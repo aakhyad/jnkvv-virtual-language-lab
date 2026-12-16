@@ -90,3 +90,19 @@ Before inviting students, verify the database RLS policies and approval workflow
 
 ## Powarkheda registration update
 The registration form currently offers College of Agriculture, Powarkheda as its only college option. Run `supabase-college-migration.sql` in Supabase SQL Editor to save this college value in each profile.
+
+
+## Admin approval dashboard update
+1. In Supabase, open **SQL Editor** → **New query**.
+2. Open `supabase-admin-approval-dashboard.sql` from this package, copy all its contents, paste into SQL Editor, and click **Run**.
+3. This migration allows authorised approvers to read pending applications and securely review them through the `review_student_registration` database function. It relies on the existing `is_lab_approver()` function in this project.
+4. Upload/replace `index.html`, `style.css`, and `supabase-auth.js` in the GitHub repository. Also upload `supabase-admin-approval-dashboard.sql` so you retain the migration with your project files.
+5. Commit the changes. Netlify should deploy automatically.
+6. Sign in with an account whose `profiles.role` is `admin` (or authorised `teacher`) and whose `approval_status` is `approved`. Open the Student login dialog to see **Admin approvals** and the pending count.
+7. Test with a separate student account. Confirm the student appears as pending, approve it from the admin dashboard, then verify the student can sign in.
+
+Security notes:
+- Never put a Supabase secret/service-role key in browser files.
+- The admin dashboard is shown only to profiles with an authorised role. Database row-level security and the server-side approval function enforce access; hiding the button is not the security boundary.
+- The blinking indicator appears for signed-in authorised approvers, not to anonymous visitors.
+- Review and test this migration in the Supabase project before using it for real student records.

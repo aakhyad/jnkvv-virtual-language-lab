@@ -26,6 +26,8 @@ function showLoginMode() {
   if (loginForm) loginForm.hidden = false;
   if (signupForm) signupForm.hidden = true;
   if (signedInPanel) signedInPanel.hidden = true;
+  if ($("adminDashboard")) $("adminDashboard").hidden = true;
+  if ($("adminControls")) $("adminControls").hidden = true;
   showMessage("Sign in with your registered college email and password.");
 }
 function showSignupMode() {
@@ -42,11 +44,17 @@ function showSignedIn(user, profile) {
     const name = profile?.full_name || user.email;
     signedInText.textContent = `Welcome, ${name}. Your account is approved and signed in.`;
   }
+  const isApprover = ["admin", "teacher"].includes(profile?.role);
+  const adminControls = $("adminControls");
+  const studentWelcome = $("studentWelcomePanel");
+  if (adminControls) adminControls.hidden = !isApprover;
+  if (studentWelcome) studentWelcome.hidden = isApprover;
+  if (isApprover) loadPendingApplications();
 }
 async function fetchProfile(userId) {
   const { data, error } = await supabase
     .from("profiles")
-    .select("full_name, roll_number, role, approval_status")
+    .select("full_name, roll_number, college, role, approval_status")
     .eq("id", userId)
     .maybeSingle();
   return { profile: data, error };
@@ -74,6 +82,83 @@ async function checkApproval(user) {
   showMessage(`Account approved. Signed in as ${profile.role}.`, "success");
   return { allowed: true, profile };
 }
+
+async function loadPendingApplications() {
+  const messageBox = $("adminDashboardMessage");
+  const list = $("pendingApplications");
+  const count = $("pendingApprovalCount");
+  if (!supabase || !list) return;
+  if (messageBox) messageBox.textContent = "Checking pending registrations…";
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id, full_name, roll_number, college, created_at, approval_status")
+    .eq("approval_status", "pending")
+    .order("created_at", { ascending: true });
+  if (error) {
+    if (messageBox) messageBox.textContent = "Could not load applications. Check the approval-dashboard SQL migration and Supabase permissions.";
+    console.error("Pending applications error:", error.message);
+    return;
+  }
+  const applications = data || [];
+  if (count) count.textContent = String(applications.length);
+  const button = $("openAdminDashboard");
+  if (button) button.setAttribute("aria-label", `${applications.length} pending student applications`);
+  list.replaceChildren();
+  if (!applications.length) {
+    if (messageBox) messageBox.textContent = "There are no pending student applications.";
+    return;
+  }
+  if (messageBox) messageBox.textContent = `${applications.length} application(s) awaiting review.`;
+  for (const student of applications) {
+    const card = document.createElement("article");
+    card.className = "pending-application";
+    const heading = document.createElement("h4");
+    heading.textContent = student.full_name || "Name not provided";
+    const details = document.createElement("p");
+    details.textContent = `Enrollment: ${student.roll_number || "Not provided"} · College: ${student.college || "College of Agriculture, Powarkheda"}`;
+    const date = document.createElement("p");
+    date.textContent = `Registered: ${student.created_at ? new Date(student.created_at).toLocaleString("en-IN") : "Date unavailable"}`;
+    const actions = document.createElement("div");
+    actions.className = "pending-actions";
+    const approve = document.createElement("button");
+    approve.className = "pending-approve";
+    approve.type = "button";
+    approve.textContent = "Approve";
+    approve.addEventListener("click", () => reviewApplication(student.id, "approved", approve, reject));
+    const reject = document.createElement("button");
+    reject.className = "pending-reject";
+    reject.type = "button";
+    reject.textContent = "Reject";
+    reject.addEventListener("click", () => reviewApplication(student.id, "rejected", approve, reject));
+    actions.append(approve, reject);
+    card.append(heading, details, date, actions);
+    list.append(card);
+  }
+}
+async function reviewApplication(studentId, decision, approveButton, rejectButton) {
+  approveButton.disabled = true;
+  rejectButton.disabled = true;
+  const messageBox = $("adminDashboardMessage");
+  if (messageBox) messageBox.textContent = `Saving ${decision} decision…`;
+  const { error } = await supabase.rpc("review_student_registration", {
+    p_student_id: studentId,
+    p_decision: decision
+  });
+  if (error) {
+    if (messageBox) messageBox.textContent = "The decision could not be saved. Verify the approval SQL migration and try again.";
+    console.error("Approval action error:", error.message);
+    approveButton.disabled = false;
+    rejectButton.disabled = false;
+    return;
+  }
+  await loadPendingApplications();
+}
+$("openAdminDashboard")?.addEventListener("click", () => {
+  const panel = $("adminDashboard");
+  if (panel) panel.hidden = !panel.hidden;
+  if (panel && !panel.hidden) loadPendingApplications();
+});
+$("refreshPending")?.addEventListener("click", loadPendingApplications);
 
 const configured = SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("PASTE_YOUR") &&
