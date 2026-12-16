@@ -1,32 +1,26 @@
-# JNKVV Virtual Language Laboratory
+# Virtual Language Laboratory — College of Agriculture, Powarkheda
 
-A free, responsive, static website starter for the College of Agriculture, Powarkheda.
+A responsive, interactive static website prototype for the College of Agriculture, Powarkheda. The visual identity uses navy blue, teal and white. The header displays the university acronym once, with the college name alongside it.
 
 ## Files
-- `index.html` — website structure and learning modules
+- `index.html` — accessible page structure and learning content
 - `style.css` — responsive visual design
-- `script.js` — speaking/listening practice, browser speech features, quiz and local progress
-- `.nojekyll` — GitHub Pages helper
+- `script.js` — mobile navigation, practice activities, browser speech tools, vocabulary spotlight, quiz and local-only progress summary
 
-## Publish free with GitHub Pages
-1. Sign in to GitHub.
-2. Create a new **Public** repository named `jnkvv-virtual-language-lab`.
-3. Upload `index.html`, `style.css`, `script.js`, and `.nojekyll` to the repository root.
-4. Open **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Choose branch `main` and folder `/ (root)`, then Save.
-7. Wait for GitHub Pages to publish. The URL will look like:
-   `https://YOUR-USERNAME.github.io/jnkvv-virtual-language-lab/`
+## Publish with Netlify
+1. Replace the corresponding files in the connected GitHub repository.
+2. Commit the changes to the `main` branch.
+3. Netlify will deploy automatically.
+4. For this plain HTML/CSS/JavaScript site, leave the build command blank and set the publish directory to `.`.
 
-## Important privacy and functionality notes
-- The website is static and does not need a paid hosting plan or database.
-- Quiz scores and practice-day counts are stored in the learner's own browser using localStorage. They are not visible to teachers and do not sync between devices.
-- Text-to-speech uses the browser's speech synthesis feature.
-- Speech recognition is browser-dependent (commonly supported in current Chrome/Edge). Some browsers may send speech audio to their speech service provider. The site does not itself upload or store recordings.
-- Do not collect student names, IDs, passwords, marks or private recordings in this static version.
-- GitHub Pages is public hosting: anything committed to the repository can be viewed by anyone. Never upload private student data, credentials or confidential institutional files.
-- Google Fonts is loaded from Google Fonts when internet access is available. The site remains readable if fonts cannot load.
-- Use of JNKVV name, official logo, branding and institutional claims should be approved by the university/college before public launch.
+## Current functionality
+- Six learning paths: speaking, listening, pronunciation, grammar and vocabulary, agriculture English, and academic/career communication.
+- Browser text-to-speech for model sentences and vocabulary.
+- Optional speech recognition where the browser supports it and the learner grants microphone permission.
+- Interactive five-question quiz with explanations and instant score.
+- Vocabulary spotlight with multiple words and pronunciation playback.
+- Local practice summary stored in the current browser only.
+- Responsive navigation, FAQ accordions and student-login information dialog.
 
-## Suggested next phase
-For secure student logins, centralized progress, teacher dashboards and institutional reporting, add a properly secured backend/database or integrate an institution-managed LMS. Do not put API keys or admin passwords in browser JavaScript.
+## Important security note
+The student login is currently an information dialog, not a working authentication system. Local progress is not a college-wide student record. To activate secure student accounts, connect a Supabase project, configure authentication and Row Level Security, and provision student accounts through an authorized administrator. Never put a Supabase service-role key in front-end code.
