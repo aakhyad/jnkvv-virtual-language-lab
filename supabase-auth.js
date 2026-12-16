@@ -3,11 +3,13 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./supabase-config.js";
 
 const $ = (id) => document.getElementById(id);
 const dialog = $("loginDialog");
-const form = $("studentLoginForm");
+const loginForm = $("studentLoginForm");
+const signupForm = $("studentSignupForm");
 const message = $("authMessage");
 const signedInPanel = $("signedInPanel");
 const signedInText = $("signedInText");
-const submit = $("studentLoginSubmit");
+const loginSubmit = $("studentLoginSubmit");
+const signupSubmit = $("studentSignupSubmit");
 let supabase = null;
 
 function showMessage(text, kind = "info") {
@@ -15,21 +17,62 @@ function showMessage(text, kind = "info") {
   message.textContent = text;
   message.dataset.kind = kind;
 }
-function setBusy(busy) {
-  if (submit) {
-    submit.disabled = busy;
-    submit.textContent = busy ? "Please wait…" : "Sign in securely";
+function setBusy(button, busy, normalText) {
+  if (!button) return;
+  button.disabled = busy;
+  button.textContent = busy ? "Please wait…" : normalText;
+}
+function showLoginMode() {
+  if (loginForm) loginForm.hidden = false;
+  if (signupForm) signupForm.hidden = true;
+  if (signedInPanel) signedInPanel.hidden = true;
+  showMessage("Sign in with your registered college email and password.");
+}
+function showSignupMode() {
+  if (loginForm) loginForm.hidden = true;
+  if (signupForm) signupForm.hidden = false;
+  if (signedInPanel) signedInPanel.hidden = true;
+  showMessage("Complete the form. Your registration will be reviewed by the college.");
+}
+function showSignedIn(user, profile) {
+  if (loginForm) loginForm.hidden = true;
+  if (signupForm) signupForm.hidden = true;
+  if (signedInPanel) signedInPanel.hidden = false;
+  if (signedInText) {
+    const name = profile?.full_name || user.email;
+    signedInText.textContent = `Welcome, ${name}. Your account is approved and signed in.`;
   }
 }
-function showSignedIn(user) {
-  if (!user) {
-    if (form) form.hidden = false;
-    if (signedInPanel) signedInPanel.hidden = true;
-    return;
+async function fetchProfile(userId) {
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("full_name, roll_number, role, approval_status")
+    .eq("id", userId)
+    .maybeSingle();
+  return { profile: data, error };
+}
+async function checkApproval(user) {
+  const { profile, error } = await fetchProfile(user.id);
+  if (error || !profile) {
+    showMessage("Your account profile could not be loaded. Please contact the College Librarian.", "error");
+    return { allowed: false, profile: null };
   }
-  if (form) form.hidden = true;
-  if (signedInPanel) signedInPanel.hidden = false;
-  if (signedInText) signedInText.textContent = `Signed in as ${user.email}. Your account is authenticated.`;
+  if (profile.approval_status !== "approved") {
+    if (profile.approval_status === "rejected") {
+      showMessage("Your registration has not been approved. Please contact the College Librarian for details.", "error");
+    } else {
+      showMessage("Your registration has been received and is awaiting approval by the College Librarian or an authorised teacher. You can sign in again after approval.", "info");
+    }
+    await supabase.auth.signOut();
+    showLoginMode();
+    showMessage(profile.approval_status === "rejected"
+      ? "Your registration has not been approved. Please contact the College Librarian for details."
+      : "Your registration is pending approval. Please try signing in after the college approves your account.", profile.approval_status === "rejected" ? "error" : "info");
+    return { allowed: false, profile };
+  }
+  showSignedIn(user, profile);
+  showMessage(`Account approved. Signed in as ${profile.role}.`, "success");
+  return { allowed: true, profile };
 }
 
 const configured = SUPABASE_URL.startsWith("https://") &&
@@ -37,50 +80,88 @@ const configured = SUPABASE_URL.startsWith("https://") &&
   SUPABASE_ANON_KEY.length > 20 &&
   !SUPABASE_ANON_KEY.includes("PASTE_YOUR");
 
+$("showSignup")?.addEventListener("click", showSignupMode);
+$("showLogin")?.addEventListener("click", showLoginMode);
+
 if (!configured) {
-  showMessage("Supabase is not connected yet. Complete the dashboard setup, then add your Project URL and publishable key to supabase-config.js.");
+  showMessage("Supabase is not connected yet. Add your Project URL and publishable key to supabase-config.js.", "error");
 } else {
   supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
 
-  supabase.auth.getSession().then(({ data, error }) => {
-    if (error) showMessage(error.message, "error");
-    showSignedIn(data?.session?.user || null);
+  supabase.auth.getSession().then(async ({ data, error }) => {
+    if (error) showMessage("Could not check your sign-in session. Please refresh and try again.", "error");
+    const user = data?.session?.user;
+    if (user) await checkApproval(user);
   });
 
-  supabase.auth.onAuthStateChange((_event, session) => {
-    showSignedIn(session?.user || null);
+  // Registration: the database trigger creates a profile with role=student and approval_status=pending.
+  signupForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!supabase) return;
+    const fullName = $("signupFullName").value.trim();
+    const rollNumber = $("signupRollNumber").value.trim();
+    const email = $("signupEmail").value.trim();
+    const password = $("signupPassword").value;
+    const confirmPassword = $("signupPasswordConfirm").value;
+    if (!fullName || !rollNumber || !email) {
+      showMessage("Please complete all registration fields.", "error");
+      return;
+    }
+    if (password.length < 8) {
+      showMessage("Please choose a password with at least 8 characters.", "error");
+      return;
+    }
+    if (password !== confirmPassword) {
+      showMessage("The passwords do not match. Please check and try again.", "error");
+      return;
+    }
+    setBusy(signupSubmit, true, "Submit registration");
+    showMessage("Submitting your registration…");
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: `${window.location.origin}/`,
+        data: { full_name: fullName, roll_number: rollNumber }
+      }
+    });
+    setBusy(signupSubmit, false, "Submit registration");
+    if (error) {
+      const duplicateRoll = /duplicate key|unique/i.test(error.message);
+      showMessage(duplicateRoll
+        ? "This roll number may already be registered. Please check it or contact the College Librarian."
+        : "Registration could not be completed. Check your details or contact the College Librarian.", "error");
+      console.error("Supabase sign-up error:", error.message);
+      return;
+    }
+    if (data?.session?.user) {
+      // Some projects may not require email confirmation. The trigger should have created a pending profile.
+      await checkApproval(data.session.user);
+    } else {
+      showLoginMode();
+      showMessage("Registration submitted. Check your email if confirmation is requested. Your account will remain pending until the College Librarian or an authorised teacher approves it.", "success");
+    }
+    signupForm.reset();
   });
 
-  form?.addEventListener("submit", async (event) => {
+  loginForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!supabase) return;
     const email = $("studentEmail").value.trim();
     const password = $("studentPassword").value;
-    setBusy(true);
+    setBusy(loginSubmit, true, "Sign in securely");
     showMessage("Checking your college account…");
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    setBusy(false);
+    setBusy(loginSubmit, false, "Sign in securely");
     if (error) {
-      showMessage("Sign-in failed. Check your email and password, or contact the college administrator.", "error");
+      showMessage("Sign-in failed. Check your email and password, confirm your email if requested, or contact the college administrator.", "error");
       console.error("Supabase sign-in error:", error.message);
       return;
     }
-    const { data: profileData, error: profileError } = await supabase
-      .from("profiles")
-      .select("full_name, roll_number, role")
-      .eq("id", data.user.id)
-      .maybeSingle();
-    if (profileError) {
-      showMessage("You are signed in, but your student profile could not be loaded. Contact the administrator.", "error");
-      return;
-    }
-    const name = profileData?.full_name || data.user.email;
-    const role = profileData?.role || "student";
-    showMessage(`Welcome, ${name}. Account role: ${role}.`, "success");
-    showSignedIn(data.user);
-    if (dialog?.open) setTimeout(() => dialog.close(), 900);
+    const result = await checkApproval(data.user);
+    if (result.allowed && dialog?.open) setTimeout(() => dialog.close(), 900);
   });
 
   $("forgotPassword")?.addEventListener("click", async () => {
@@ -101,7 +182,7 @@ if (!configured) {
     const { error } = await supabase.auth.signOut();
     if (error) showMessage("Could not sign out. Please try again.", "error");
     else {
-      showSignedIn(null);
+      showLoginMode();
       showMessage("You have signed out safely.", "success");
     }
   });

@@ -141,14 +141,28 @@
   <dialog class="login-dialog" id="loginDialog" aria-labelledby="loginTitle">
     <div class="dialog-head"><div class="dialog-brand"><img class="institution-logo dialog-institution-logo" src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda logo"><span>STUDENT PORTAL</span></div><button class="dialog-close" id="closeLogin" type="button" aria-label="Close login dialog">×</button></div>
     <p class="section-label">SECURE STUDENT ACCESS</p><h2 id="loginTitle">Welcome to your learning space.</h2>
-    <p class="login-notice">Sign in using the email address and password issued or approved by your college administrator.</p>
+    <p class="login-notice" id="authIntro">Sign in to your account, or create a student account and wait for college approval.</p>
+
     <form id="studentLoginForm" class="auth-form">
       <label for="studentEmail">College email address</label><input id="studentEmail" name="email" type="email" autocomplete="username" required placeholder="student@college.edu.in">
       <label for="studentPassword">Password</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Enter your password">
       <button class="btn btn-teal auth-submit" id="studentLoginSubmit" type="submit">Sign in securely</button>
       <button class="auth-link" id="forgotPassword" type="button">Forgot password?</button>
-      <p id="authMessage" class="auth-message" role="status" aria-live="polite">Student accounts are created by the administrator. Public registration is disabled.</p>
+      <p class="auth-switch">New student? <button class="auth-link-inline" id="showSignup" type="button">Create an account</button></p>
     </form>
+
+    <form id="studentSignupForm" class="auth-form" hidden>
+      <label for="signupFullName">Student full name</label><input id="signupFullName" name="full_name" type="text" autocomplete="name" required maxlength="120" placeholder="Enter your full name">
+      <label for="signupRollNumber">College roll number</label><input id="signupRollNumber" name="roll_number" type="text" required maxlength="60" placeholder="Enter your roll number">
+      <label for="signupEmail">College email address</label><input id="signupEmail" name="email" type="email" autocomplete="email" required placeholder="student@college.edu.in">
+      <label for="signupPassword">Create password</label><input id="signupPassword" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+      <label for="signupPasswordConfirm">Confirm password</label><input id="signupPasswordConfirm" name="password_confirm" type="password" autocomplete="new-password" required minlength="8" placeholder="Enter password again">
+      <button class="btn btn-teal auth-submit" id="studentSignupSubmit" type="submit">Submit registration</button>
+      <p class="auth-switch">Already registered? <button class="auth-link-inline" id="showLogin" type="button">Sign in</button></p>
+      <p class="signup-note">After registration, your account will remain pending until the College Librarian or an authorised teacher approves it.</p>
+    </form>
+
+    <p id="authMessage" class="auth-message" role="status" aria-live="polite">Student registration is open. Approval is required before access is granted.</p>
     <div id="signedInPanel" class="signed-in-panel" hidden><p id="signedInText"></p><button class="btn btn-teal" id="studentSignOut" type="button">Sign out</button></div>
     <p class="dialog-security">Never share your password. Use this portal only on a trusted device and sign out when finished.</p>
   </dialog>
