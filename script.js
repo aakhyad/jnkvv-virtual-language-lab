@@ -16,12 +16,11 @@ if (menuToggle && mainNav) {
   }));
 }
 
-// Student login information dialog (authentication will be connected after secure setup)
+// Student portal dialog shell; Supabase authentication is handled in supabase-auth.js.
 const loginDialog = $("#loginDialog");
 const openLogin = () => { if (loginDialog?.showModal) loginDialog.showModal(); };
 $("#loginButton")?.addEventListener("click", openLogin);
 $("#closeLogin")?.addEventListener("click", () => loginDialog?.close());
-$("#dismissLogin")?.addEventListener("click", () => loginDialog?.close());
 loginDialog?.addEventListener("click", event => {
   if (event.target === loginDialog) loginDialog.close();
 });
@@ -250,9 +249,6 @@ renderProgress();
 renderWord();
 renderQuestion();
 
-/* SUPABASE INTEGRATION NOTE
-   This static preview is not an authentication system. When the college provisions a Supabase project,
-   connect it through a separate public config file. Never expose a service-role key in browser code.
-   Add authentication, role-based access and student progress writes only after Row Level Security
-   policies and administrator-managed account provisioning have been configured and tested.
-*/
+/* Supabase authentication is implemented separately in supabase-auth.js.
+   Keep the Supabase publishable/anon key only in supabase-config.js; NEVER add a service-role key here.
+   College-wide student progress and privileged actions require additional RLS policies/backend functions. */

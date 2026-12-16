@@ -28,3 +28,7 @@ The student login is currently an information dialog, not a working authenticati
 
 ## Institutional logo
 The official College of Agriculture, Powarkheda logo is stored at `assets/college-agriculture-powarkheda-logo.webp` and is used in the website header, footer and student portal dialog. Keep the `assets` folder in the repository when uploading the updated website.
+
+
+## Stage 1: Supabase authentication foundation
+See `STAGE1-SETUP.md` for exact dashboard instructions and `supabase-stage1-schema.sql` for the secure profiles table and RLS policy. Add the Supabase Project URL and publishable/anon key to `supabase-config.js`. Never expose a service-role key.

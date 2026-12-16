@@ -138,7 +138,21 @@
 
   <footer class="site-footer"><div class="footer-main"><div class="footer-brand"><img class="institution-logo footer-institution-logo" src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda official logo"><div><strong>Virtual Language Laboratory</strong><small>College of Agriculture, Powarkheda</small></div></div><p>Learn with purpose. Practise with confidence. Communicate with clarity.</p><div class="footer-links"><a href="#learning">Learning paths</a><a href="#practice">Practice studio</a><a href="#about">About</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> College of Agriculture, Powarkheda</span><span>LEARN · PRACTISE · COMMUNICATE</span></div></footer>
 
-  <dialog class="login-dialog" id="loginDialog" aria-labelledby="loginTitle"><div class="dialog-head"><div class="dialog-brand"><img class="institution-logo dialog-institution-logo" src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda logo"><span>STUDENT PORTAL</span></div><button class="dialog-close" id="closeLogin" type="button" aria-label="Close login dialog">×</button></div><p class="section-label">STUDENT ACCESS</p><h2 id="loginTitle">Your learning space is coming soon.</h2><p class="login-notice">Secure login using college-issued student credentials will be activated after the authentication system and student account permissions are configured.</p><div class="login-status"><span class="live-dot"></span> Login setup in progress</div><button class="btn btn-teal dialog-dismiss" id="dismissLogin" type="button">Continue exploring</button><p class="dialog-security">Please do not enter or share passwords until the official student portal is activated.</p></dialog>
+  <dialog class="login-dialog" id="loginDialog" aria-labelledby="loginTitle">
+    <div class="dialog-head"><div class="dialog-brand"><img class="institution-logo dialog-institution-logo" src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda logo"><span>STUDENT PORTAL</span></div><button class="dialog-close" id="closeLogin" type="button" aria-label="Close login dialog">×</button></div>
+    <p class="section-label">SECURE STUDENT ACCESS</p><h2 id="loginTitle">Welcome to your learning space.</h2>
+    <p class="login-notice">Sign in using the email address and password issued or approved by your college administrator.</p>
+    <form id="studentLoginForm" class="auth-form">
+      <label for="studentEmail">College email address</label><input id="studentEmail" name="email" type="email" autocomplete="username" required placeholder="student@college.edu.in">
+      <label for="studentPassword">Password</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Enter your password">
+      <button class="btn btn-teal auth-submit" id="studentLoginSubmit" type="submit">Sign in securely</button>
+      <button class="auth-link" id="forgotPassword" type="button">Forgot password?</button>
+      <p id="authMessage" class="auth-message" role="status" aria-live="polite">Student accounts are created by the administrator. Public registration is disabled.</p>
+    </form>
+    <div id="signedInPanel" class="signed-in-panel" hidden><p id="signedInText"></p><button class="btn btn-teal" id="studentSignOut" type="button">Sign out</button></div>
+    <p class="dialog-security">Never share your password. Use this portal only on a trusted device and sign out when finished.</p>
+  </dialog>
   <script src="script.js"></script>
+  <script type="module" src="supabase-auth.js"></script>
 </body>
 </html>
