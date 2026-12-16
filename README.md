@@ -24,3 +24,7 @@ A responsive, interactive static website prototype for the College of Agricultur
 
 ## Important security note
 The student login is currently an information dialog, not a working authentication system. Local progress is not a college-wide student record. To activate secure student accounts, connect a Supabase project, configure authentication and Row Level Security, and provision student accounts through an authorized administrator. Never put a Supabase service-role key in front-end code.
+
+
+## Institutional logo
+The official College of Agriculture, Powarkheda logo is stored at `assets/college-agriculture-powarkheda-logo.webp` and is used in the website header, footer and student portal dialog. Keep the `assets` folder in the repository when uploading the updated website.
