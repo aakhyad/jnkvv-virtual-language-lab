@@ -103,6 +103,7 @@ if (!configured) {
     const fullName = $("signupFullName").value.trim();
     const rollNumber = $("signupRollNumber").value.trim();
     const email = $("signupEmail").value.trim();
+    const college = $("signupCollege").value;
     const password = $("signupPassword").value;
     const confirmPassword = $("signupPasswordConfirm").value;
     if (!fullName || !rollNumber || !email) {
@@ -124,7 +125,7 @@ if (!configured) {
       password,
       options: {
         emailRedirectTo: `${window.location.origin}/`,
-        data: { full_name: fullName, roll_number: rollNumber }
+        data: { full_name: fullName, roll_number: rollNumber, college }
       }
     });
     setBusy(signupSubmit, false, "Submit registration");

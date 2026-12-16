@@ -86,3 +86,7 @@ Commit to `main`. Netlify should deploy automatically. No build command is neede
 The updated portal includes a student sign-up form that submits the student's full name, college roll number, email address and password to Supabase Auth. The existing `handle_new_language_lab_user` database trigger creates a profile with the default `student` role and `pending` approval status. Students with a pending or rejected profile are not accepted by the portal sign-in flow; only profiles marked `approved` can complete portal sign-in. Email confirmation behavior is controlled in Supabase Authentication settings.
 
 Before inviting students, verify the database RLS policies and approval workflow with test accounts. Static learning content on the public website remains publicly viewable; this sign-in check does not by itself protect static pages or resources from public access.
+
+
+## Powarkheda registration update
+The registration form currently offers College of Agriculture, Powarkheda as its only college option. Run `supabase-college-migration.sql` in Supabase SQL Editor to save this college value in each profile.

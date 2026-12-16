@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An interactive virtual language laboratory of JNKVV College of Agriculture, Powarkheda. Practise English speaking, listening, pronunciation, reading, writing and agricultural communication.">
   <meta name="theme-color" content="#102b4e">
-  <title>Virtual Language Laboratory | College of Agriculture, Powarkheda</title>
+  <title>JNKVV Virtual Language Laboratory | College of Agriculture, Powarkheda</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
     <div class="header-inner">
       <a class="brand" href="#home" aria-label="JNKVV College of Agriculture, Powarkheda home">
         <img class="institution-logo" src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda official logo">
-        <span class="brand-copy"><strong>Virtual Language Laboratory</strong><small>College of Agriculture, Powarkheda</small></span>
+        <span class="brand-copy"><strong>JNKVV Virtual Language Laboratory</strong><small>College of Agriculture, Powarkheda</small></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
@@ -136,7 +136,7 @@
     <section class="faq-section section" id="faq"><div class="section-heading"><div><p class="section-label">GOOD TO KNOW</p><h2>Frequently asked <em>questions.</em></h2></div><p class="section-intro">A few quick answers to help you get started with the language laboratory.</p></div><div class="faq-list"><details><summary>Can I use the language lab from home?</summary><p>Yes. The website is accessible through an internet browser on a laptop, tablet or mobile phone, both on campus and from home.</p></details><details><summary>Do I need to install any software?</summary><p>No special installation is required for the learning pages. Speaking recognition depends on browser support and microphone permission. Chrome or Edge generally offer the best support.</p></details><details><summary>Are my practice scores saved?</summary><p>The current preview stores quiz results and practice activity locally in the browser you use. Secure student accounts and institution-wide reporting are planned for a later phase.</p></details><details><summary>Is the laboratory only for agriculture-related English?</summary><p>No. You can practise general communication, listening, pronunciation, grammar, vocabulary, academic presentations, interviews and agriculture-specific English.</p></details></div></section>
   </main>
 
-  <footer class="site-footer"><div class="footer-main"><div class="footer-brand"><img class="institution-logo footer-institution-logo" src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda official logo"><div><strong>Virtual Language Laboratory</strong><small>College of Agriculture, Powarkheda</small></div></div><p>Learn with purpose. Practise with confidence. Communicate with clarity.</p><div class="footer-links"><a href="#learning">Learning paths</a><a href="#practice">Practice studio</a><a href="#about">About</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> College of Agriculture, Powarkheda</span><span>LEARN · PRACTISE · COMMUNICATE</span></div></footer>
+  <footer class="site-footer"><div class="footer-main"><div class="footer-brand"><img class="institution-logo footer-institution-logo" src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda official logo"><div><strong>JNKVV Virtual Language Laboratory</strong><small>College of Agriculture, Powarkheda</small></div></div><p>Learn with purpose. Practise with confidence. Communicate with clarity.</p><div class="footer-links"><a href="#learning">Learning paths</a><a href="#practice">Practice studio</a><a href="#about">About</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> College of Agriculture, Powarkheda</span><span>LEARN · PRACTISE · COMMUNICATE</span></div></footer>
 
   <dialog class="login-dialog" id="loginDialog" aria-labelledby="loginTitle">
     <div class="dialog-head"><div class="dialog-brand"><img class="institution-logo dialog-institution-logo" src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda logo"><span>STUDENT PORTAL</span></div><button class="dialog-close" id="closeLogin" type="button" aria-label="Close login dialog">×</button></div>
@@ -144,7 +144,7 @@
     <p class="login-notice" id="authIntro">Sign in to your account, or create a student account and wait for college approval.</p>
 
     <form id="studentLoginForm" class="auth-form">
-      <label for="studentEmail">College email address</label><input id="studentEmail" name="email" type="email" autocomplete="username" required placeholder="student@college.edu.in">
+      <label for="studentEmail">Email address</label><input id="studentEmail" name="email" type="email" autocomplete="username" required placeholder="Enter your email address">
       <label for="studentPassword">Password</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Enter your password">
       <button class="btn btn-teal auth-submit" id="studentLoginSubmit" type="submit">Sign in securely</button>
       <button class="auth-link" id="forgotPassword" type="button">Forgot password?</button>
@@ -153,8 +153,9 @@
 
     <form id="studentSignupForm" class="auth-form" hidden>
       <label for="signupFullName">Student full name</label><input id="signupFullName" name="full_name" type="text" autocomplete="name" required maxlength="120" placeholder="Enter your full name">
-      <label for="signupRollNumber">College roll number</label><input id="signupRollNumber" name="roll_number" type="text" required maxlength="60" placeholder="Enter your roll number">
-      <label for="signupEmail">College email address</label><input id="signupEmail" name="email" type="email" autocomplete="email" required placeholder="student@college.edu.in">
+      <label for="signupRollNumber">Enrollment Number</label><input id="signupRollNumber" name="roll_number" type="text" required maxlength="60" placeholder="Enter your enrollment number">
+      <label for="signupEmail">Email address</label><input id="signupEmail" name="email" type="email" autocomplete="email" required placeholder="Enter your email address">
+      <label for="signupCollege">College</label><select id="signupCollege" name="college" required><option value="College of Agriculture, Powarkheda" selected>College of Agriculture, Powarkheda</option></select>
       <label for="signupPassword">Create password</label><input id="signupPassword" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
       <label for="signupPasswordConfirm">Confirm password</label><input id="signupPasswordConfirm" name="password_confirm" type="password" autocomplete="new-password" required minlength="8" placeholder="Enter password again">
       <button class="btn btn-teal auth-submit" id="studentSignupSubmit" type="submit">Submit registration</button>
