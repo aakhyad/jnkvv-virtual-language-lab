@@ -11,6 +11,7 @@ const signedInText = $("signedInText");
 const loginSubmit = $("studentLoginSubmit");
 const signupSubmit = $("studentSignupSubmit");
 let supabase = null;
+let adminLoginMode = false;
 
 function showMessage(text, kind = "info") {
   if (!message) return;
@@ -23,12 +24,26 @@ function setBusy(button, busy, normalText) {
   button.textContent = busy ? "Please wait…" : normalText;
 }
 function showLoginMode() {
+  dialog?.classList.toggle("admin-mode", adminLoginMode);
   if (loginForm) loginForm.hidden = false;
   if (signupForm) signupForm.hidden = true;
   if (signedInPanel) signedInPanel.hidden = true;
   if ($("adminDashboard")) $("adminDashboard").hidden = true;
   if ($("adminControls")) $("adminControls").hidden = true;
-  showMessage("Sign in with your registered college email and password.");
+  const intro = $("authIntro");
+  const title = $("loginTitle");
+  const portal = document.querySelector(".dialog-brand span");
+  if (adminLoginMode) {
+    if (intro) intro.textContent = "Administrator access is restricted to authorised JNKVV laboratory administrators.";
+    if (title) title.textContent = "Administrator sign in.";
+    if (portal) portal.textContent = "ADMINISTRATOR PORTAL";
+    if ($("auth-switch-placeholder")) $("auth-switch-placeholder").hidden = true;
+  } else {
+    if (intro) intro.textContent = "Sign in to your account, or create a student account and wait for college approval.";
+    if (title) title.textContent = "Welcome to your learning space.";
+    if (portal) portal.textContent = "STUDENT PORTAL";
+  }
+  showMessage(adminLoginMode ? "Sign in with your authorised administrator email and password." : "Sign in with your registered college email and password.");
 }
 function showSignupMode() {
   if (loginForm) loginForm.hidden = true;
@@ -165,8 +180,14 @@ const configured = SUPABASE_URL.startsWith("https://") &&
   SUPABASE_ANON_KEY.length > 20 &&
   !SUPABASE_ANON_KEY.includes("PASTE_YOUR");
 
-$("showSignup")?.addEventListener("click", showSignupMode);
-$("showLogin")?.addEventListener("click", showLoginMode);
+$("showSignup")?.addEventListener("click", () => { adminLoginMode = false; showSignupMode(); });
+$("showLogin")?.addEventListener("click", () => { adminLoginMode = false; showLoginMode(); });
+$("adminLoginButton")?.addEventListener("click", () => {
+  adminLoginMode = true;
+  showLoginMode();
+  if (dialog && !dialog.open) dialog.showModal();
+});
+$("loginButton")?.addEventListener("click", () => { adminLoginMode = false; showLoginMode(); });
 
 if (!configured) {
   showMessage("Supabase is not connected yet. Add your Project URL and publishable key to supabase-config.js.", "error");
@@ -247,6 +268,12 @@ if (!configured) {
       return;
     }
     const result = await checkApproval(data.user);
+    if (result.allowed && adminLoginMode && result.profile?.role !== "admin") {
+      await supabase.auth.signOut();
+      showLoginMode();
+      showMessage("Access denied. This login is reserved for an authorised administrator account.", "error");
+      return;
+    }
     if (result.allowed && dialog?.open) setTimeout(() => dialog.close(), 900);
   });
 
