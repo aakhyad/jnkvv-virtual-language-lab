@@ -244,7 +244,61 @@ function renderModuleReading(module, item) {
   };
   const readButton = $("#moduleReadAloud");
   if (readButton) readButton.onclick = () => speak(passage, `reading-${activeLearningModule}`);
+  renderSavedModuleAnnotations();
+  const selectedLabel = $("#annotationSelectedText");
+  const passageNode = $("#moduleReadingPassage");
+  if (passageNode && selectedLabel) passageNode.onmouseup = passageNode.ontouchend = () => {
+    const selected = window.getSelection()?.toString().trim() || "";
+    if (selected) selectedLabel.textContent = `Selected: “${selected}”`;
+  };
 }
+
+// Annotation notes are stored in this browser only; they are not yet synced to Supabase.
+const ANNOTATION_STORAGE_KEY = "jnkvv-language-lab-annotations-v1";
+function readModuleAnnotations() {
+  try { return JSON.parse(localStorage.getItem(ANNOTATION_STORAGE_KEY)) || []; }
+  catch { return []; }
+}
+function renderSavedModuleAnnotations() {
+  const host = $("#moduleSavedAnnotations"); if (!host) return;
+  const title = learningModules[activeLearningModule]?.items[activeModuleItem]?.[0] || "";
+  const notes = readModuleAnnotations().filter(note => note.module === activeLearningModule && note.activity === title);
+  host.replaceChildren();
+  if (!notes.length) { const empty=document.createElement("p"); empty.className="annotation-empty"; empty.textContent="No annotations saved for this activity yet."; host.append(empty); return; }
+  notes.forEach(note => {
+    const card=document.createElement("article"); card.className="saved-annotation-card";
+    const quote=document.createElement("blockquote"); quote.textContent=note.quote;
+    const body=document.createElement("p"); body.textContent=note.note;
+    const date=document.createElement("small"); date.textContent=new Date(note.createdAt).toLocaleString();
+    const remove=document.createElement("button"); remove.type="button"; remove.className="annotation-delete"; remove.textContent="Delete note";
+    remove.addEventListener("click",()=>{localStorage.setItem(ANNOTATION_STORAGE_KEY,JSON.stringify(readModuleAnnotations().filter(item=>item.id!==note.id)));renderSavedModuleAnnotations();});
+    card.append(quote,body,date,remove); host.append(card);
+  });
+}
+$("#highlightModuleSelection")?.addEventListener("click",()=>{
+  const selection=window.getSelection(); const passage=$("#moduleReadingPassage");
+  if (!selection || selection.isCollapsed || !passage?.contains(selection.anchorNode) || !passage.contains(selection.focusNode)) {
+    $("#annotationFeedback").textContent="First select a word or sentence inside the reading passage."; return;
+  }
+  const text=selection.toString().trim();
+  if (!text) return;
+  try {
+    const mark=document.createElement("mark"); mark.className="learner-highlight";
+    const range=selection.getRangeAt(0); range.surroundContents(mark); selection.removeAllRanges();
+    $("#annotationSelectedText").textContent=`Highlighted: “${text}”`;
+    $("#annotationFeedback").textContent="Text highlighted. Add a note and save it below.";
+  } catch { $("#annotationFeedback").textContent="Please select text within one paragraph, then try highlighting again."; }
+});
+$("#clearModuleSelection")?.addEventListener("click",()=>{window.getSelection()?.removeAllRanges();$("#annotationSelectedText").textContent="No text selected yet.";$("#annotationFeedback").textContent="Selection cleared.";});
+$("#saveModuleAnnotation")?.addEventListener("click",()=>{
+  const quote=(window.getSelection()?.toString() || "").trim() || ($("#annotationSelectedText")?.textContent.match(/[“”]([^“”]+)[“”]/)?.[1] || "General note");
+  const note=$("#moduleAnnotationNote")?.value.trim() || "";
+  if (!note) { $("#annotationFeedback").textContent="Please write a note before saving."; return; }
+  const records=readModuleAnnotations();
+  records.push({id:`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,module:activeLearningModule,activity:learningModules[activeLearningModule]?.items[activeModuleItem]?.[0] || "",quote,note,createdAt:new Date().toISOString()});
+  try { localStorage.setItem(ANNOTATION_STORAGE_KEY,JSON.stringify(records)); $("#moduleAnnotationNote").value=""; $("#annotationFeedback").textContent="Your annotation has been saved in this browser."; renderSavedModuleAnnotations(); }
+  catch { $("#annotationFeedback").textContent="Could not save. Your browser storage may be full or disabled."; }
+});
 
 $("#backToLearning")?.addEventListener("click",closeLearningModule);
 $("#moduleNextActivity")?.addEventListener("click",()=>{const m=learningModules[activeLearningModule];if(!m)return;activeModuleItem=(activeModuleItem+1)%m.items.length;renderLearningModuleItem();});

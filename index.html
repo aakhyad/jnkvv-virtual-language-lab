@@ -239,19 +239,25 @@
           <div class="module-response-area"><label for="moduleWrittenResponse">Your notes / written response</label><textarea id="moduleWrittenResponse" rows="4" placeholder="Write your response here to practise..." ></textarea><p class="privacy-note">Your written practice stays in this browser unless you submit it through a connected learning feature.</p></div>
           <div class="studio-actions module-actions"><button class="btn btn-teal" id="moduleStartSpeaking" type="button">● Start speaking</button><button class="btn btn-light-outline" id="moduleHearModel" type="button">▶ Hear model</button><button class="btn btn-light-outline" id="moduleNextActivity" type="button">Next activity →</button></div>
           <div class="speech-output" id="moduleSpeechOutput" aria-live="polite">Your speaking feedback will appear here.</div>
-          <section class="module-reading-card" aria-labelledby="moduleReadingHeading">
-            <div class="activity-meta"><span class="activity-type">READING & COMPREHENSION</span><span class="level-pill">READ · UNDERSTAND · RESPOND</span></div>
-            <h2 id="moduleReadingHeading">Read and understand</h2>
-            <p id="moduleReadingPassage" class="module-reading-passage">Read the passage carefully. Then answer the question below.</p>
-            <div class="studio-actions"><button class="btn btn-light-outline" id="moduleReadAloud" type="button">▶ Listen to passage</button></div>
-            <h3 class="module-comprehension-title">Check your understanding</h3>
-            <p id="moduleComprehensionQuestion" class="activity-instruction">Answer the question based on the passage.</p>
-            <label for="moduleComprehensionAnswer">Your answer</label>
-            <textarea id="moduleComprehensionAnswer" rows="3" placeholder="Write your answer in your own words..."></textarea>
-            <button class="btn btn-teal" id="checkModuleComprehension" type="button">Check answer</button>
-            <p id="moduleComprehensionFeedback" class="speech-output" role="status">Write your answer, then select Check answer.</p>
-          </section>
         </article>
+        <section class="module-reading-card" aria-labelledby="moduleReadingHeading">
+          <div class="annotation-heading-row"><div><p class="section-label">READING & UNDERSTANDING</p><h2 id="moduleReadingHeading">Read the passage</h2></div><span class="annotation-badge">READ • HIGHLIGHT • NOTE</span></div>
+          <p class="reading-help">Select a word or sentence in the passage, then choose “Highlight selection”. You can add your own note and save it for later review on this browser.</p>
+          <p class="module-reading-passage" id="moduleReadingPassage" tabindex="0">Your reading passage will appear here.</p>
+          <div class="studio-actions annotation-actions"><button class="btn btn-light-outline" id="moduleReadAloud" type="button">▶ Read aloud</button><button class="btn btn-light-outline" id="highlightModuleSelection" type="button">🖍 Highlight selection</button><button class="btn btn-light-outline" id="clearModuleSelection" type="button">Clear selection</button></div>
+          <p class="annotation-selected" id="annotationSelectedText" aria-live="polite">No text selected yet.</p>
+          <label for="moduleAnnotationNote">Your annotation / note</label>
+          <textarea id="moduleAnnotationNote" rows="3" placeholder="Write a meaning, translation, grammar point, question or personal note..."></textarea>
+          <button class="btn btn-teal annotation-save" id="saveModuleAnnotation" type="button">Save annotation</button>
+          <p class="annotation-feedback" id="annotationFeedback" aria-live="polite"></p>
+          <div class="saved-annotations"><h3>My saved annotations</h3><div id="moduleSavedAnnotations"><p class="annotation-empty">Your saved notes will appear here.</p></div></div>
+          <h3 class="module-comprehension-title">Check your understanding</h3>
+          <p id="moduleComprehensionQuestion"></p>
+          <label for="moduleComprehensionAnswer">Your answer</label>
+          <textarea id="moduleComprehensionAnswer" rows="3" placeholder="Write your answer in your own words..."></textarea>
+          <button class="btn btn-teal" id="checkModuleComprehension" type="button">Check answer</button>
+          <p class="speech-output" id="moduleComprehensionFeedback" aria-live="polite">Write your answer, then select Check answer.</p>
+        </section>
         <div class="module-learning-tip"><strong>Learning tip</strong><p id="moduleLearningTip">Practise slowly and clearly. Repeat the activity to improve confidence.</p></div>
       </div>
     </section>

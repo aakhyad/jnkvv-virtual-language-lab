@@ -1425,3 +1425,23 @@ body.learning-module-open .site-footer { display:none; }
 .module-reading-card label{font-weight:700;color:#29445b}
 .module-reading-card .speech-output{margin:0}
 @media(max-width:640px){.module-reading-card{padding:16px}.module-reading-passage{padding:15px;font-size:.96rem;line-height:1.75}}
+
+/* Reading annotations and learner note cards */
+.annotation-heading-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.annotation-badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:#e2f4f1;color:#126b67;font-size:.72rem;font-weight:800;letter-spacing:.04em}
+.reading-help,.annotation-empty{margin:0;color:#617487;font-size:.92rem;line-height:1.6}
+.annotation-actions{display:flex;gap:10px;flex-wrap:wrap}
+.annotation-selected{margin:0;padding:10px 13px;background:#edf4fa;border-radius:9px;color:#29445b;font-size:.9rem}
+.module-reading-passage{user-select:text;cursor:text}
+.module-reading-passage mark.learner-highlight{background:#ffec8b;color:#263e52;padding:1px 2px;border-radius:3px;box-shadow:0 0 0 1px #e5c94d}
+.annotation-save{justify-self:start}
+.annotation-feedback{margin:0;min-height:1.3em;color:#14736e;font-weight:650;font-size:.9rem}
+.saved-annotations{display:grid;gap:10px;padding-top:12px;border-top:1px solid #dce7ef}
+.saved-annotations h3{margin:0;color:#173554;font-size:1.05rem}
+#moduleSavedAnnotations{display:grid;gap:10px}
+.saved-annotation-card{padding:14px;background:#fff;border:1px solid #dce7ef;border-radius:12px;display:grid;gap:8px}
+.saved-annotation-card blockquote{margin:0;padding-left:12px;border-left:3px solid #e5c94d;color:#425b70;font-weight:700}
+.saved-annotation-card p{margin:0;color:#263e52;white-space:pre-wrap}
+.saved-annotation-card small{color:#718397}
+.annotation-delete{justify-self:start;border:0;background:transparent;color:#a23d3d;padding:4px 0;font:inherit;font-size:.85rem;cursor:pointer}
+@media(max-width:640px){.annotation-actions{display:grid;grid-template-columns:1fr}.annotation-badge{font-size:.65rem}}
