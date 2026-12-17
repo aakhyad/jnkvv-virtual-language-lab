@@ -261,3 +261,60 @@ renderQuestion();
 /* Supabase authentication is implemented separately in supabase-auth.js.
    Keep the Supabase publishable/anon key only in supabase-config.js; NEVER add a service-role key here.
    College-wide student progress and privileged actions require additional RLS policies/backend functions. */
+
+
+// Three-question interactive daily challenge with instant explanations.
+const quickCheckQuestions = [
+  { q:"Choose the correct sentence.", options:["The farmer is sowed seeds.","The farmer sowed the seeds yesterday.","The farmer sow the seeds yesterday."], answer:1, explanation:"Correct: 'sowed' is the simple past form of 'sow'. Use it for a completed action in the past." },
+  { q:"Choose the correct word: Farmers use ______ to supply water to crops.", options:["irrigation","conversation","celebration"], answer:0, explanation:"Irrigation is the artificial application of water to soil or crops." },
+  { q:"Which is the most polite way to ask for clarification?", options:["Explain again now.","You are not clear.","Could you please explain that again?"], answer:2, explanation:"'Could you please…?' is a polite and respectful way to request clarification." }
+];
+let quickCheckIndex=0, quickCheckScore=0, quickCheckAnswered=false, quickCheckComplete=false;
+function renderQuickCheck() {
+  const question=quickCheckQuestions[quickCheckIndex], counter=$("#quickCheckCounter"), progress=$("#quickCheckProgress");
+  const prompt=$("#quickCheckQuestion"), options=$("#quickCheckOptions"), feedback=$("#quickCheckFeedback"), next=$("#quickCheckNext");
+  if(!question||!options||!next)return;
+  quickCheckAnswered=false; quickCheckComplete=false;
+  if(counter)counter.textContent=`QUESTION ${quickCheckIndex+1} OF ${quickCheckQuestions.length}`;
+  if(progress)progress.style.width=`${((quickCheckIndex+1)/quickCheckQuestions.length)*100}%`;
+  if(prompt)prompt.textContent=question.q;
+  if(feedback){feedback.className="quick-check-feedback";feedback.textContent="Select an answer to see an explanation.";}
+  next.disabled=true;next.textContent=quickCheckIndex===quickCheckQuestions.length-1?"See my result →":"Next question →";
+  options.replaceChildren();
+  question.options.forEach((option,index)=>{
+    const button=document.createElement("button");button.type="button";button.className="quick-check-option";
+    button.textContent=`${String.fromCharCode(65+index)}. ${option}`;
+    button.addEventListener("click",()=>answerQuickCheck(index));options.appendChild(button);
+  });
+  const score=$("#quickCheckScore");if(score)score.textContent=`Score: ${quickCheckScore} / ${quickCheckQuestions.length}`;
+}
+function answerQuickCheck(index) {
+  if(quickCheckAnswered||quickCheckComplete)return;
+  quickCheckAnswered=true;const question=quickCheckQuestions[quickCheckIndex],correct=index===question.answer;
+  if(correct)quickCheckScore++;
+  $$(".quick-check-option").forEach((button,i)=>{button.disabled=true;if(i===question.answer)button.classList.add("correct");if(i===index&&!correct)button.classList.add("wrong");});
+  const feedback=$("#quickCheckFeedback");
+  if(feedback){feedback.className=`quick-check-feedback ${correct?"is-correct":"is-wrong"}`;feedback.textContent=`${correct?"Correct! ":"Not quite. "}${question.explanation}`;}
+  const score=$("#quickCheckScore");if(score)score.textContent=`Score: ${quickCheckScore} / ${quickCheckQuestions.length}`;
+  const next=$("#quickCheckNext");if(next)next.disabled=false;
+  markPractice("quick-check");
+}
+$("#quickCheckNext")?.addEventListener("click",()=>{
+  if(!quickCheckAnswered&&!quickCheckComplete)return;
+  if(quickCheckIndex<quickCheckQuestions.length-1){quickCheckIndex++;renderQuickCheck();return;}
+  if(!quickCheckComplete){
+    quickCheckComplete=true;const percentage=Math.round(quickCheckScore/quickCheckQuestions.length*100);
+    const counter=$("#quickCheckCounter"),progress=$("#quickCheckProgress"),prompt=$("#quickCheckQuestion"),options=$("#quickCheckOptions"),feedback=$("#quickCheckFeedback"),next=$("#quickCheckNext");
+    if(counter)counter.textContent="CHALLENGE COMPLETED";if(progress)progress.style.width="100%";
+    if(prompt)prompt.textContent=`Your score: ${quickCheckScore} out of ${quickCheckQuestions.length} (${percentage}%)`;
+    if(options)options.innerHTML=`<div class="prompt-card"><span>YOUR RESULT</span><p>${percentage>=80?"Excellent work! Keep practising and challenge yourself again.":percentage>=60?"Good effort! Review the explanations and try again.":"Keep learning. Practise a little every day and try again."}</p></div>`;
+    if(feedback){feedback.className="quick-check-feedback is-correct";feedback.textContent="You have completed today's three-question challenge.";}
+    if(next){next.disabled=false;next.textContent="Try again ↻";}
+    const data=getProgress();data.quizzes.push({date:new Date().toISOString(),score:percentage,type:"three-question-challenge"});data.best=Math.max(data.best||0,percentage);saveProgress(data);renderProgress();return;
+  }
+  quickCheckIndex=0;quickCheckScore=0;quickCheckComplete=false;renderQuickCheck();
+});
+$$('#quick-resources [data-practice]').forEach(link=>link.addEventListener("click",()=>{
+  const key=link.dataset.practice;if(activities[key])renderActivity(key);
+}));
+renderQuickCheck();
