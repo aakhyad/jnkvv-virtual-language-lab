@@ -121,3 +121,11 @@ body.authenticated .access-gate { display:none; }
   filter: brightness(1.05);
   transform: translateY(-2px);
 }
+
+/* Registration form visibility and modal fallback */
+#studentSignupForm[hidden], #studentLoginForm[hidden], #signedInPanel[hidden] {
+  display: none !important;
+}
+#studentSignupForm:not([hidden]), #studentLoginForm:not([hidden]) {
+  display: flex;
+}

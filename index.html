@@ -261,6 +261,58 @@
     </div>
     <p class="dialog-security">Never share your password. Use this portal only on a trusted device and sign out when finished.</p>
   </dialog>
+
+  <!-- Independent registration-button handler: works even if the Supabase module has a loading error. -->
+  <script>
+    (() => {
+      const openRegistration = () => {
+        const dialog = document.getElementById("loginDialog");
+        const loginForm = document.getElementById("studentLoginForm");
+        const signupForm = document.getElementById("studentSignupForm");
+        const signedInPanel = document.getElementById("signedInPanel");
+        const roleSelect = document.getElementById("signupRequestedRole");
+        const title = document.getElementById("loginTitle");
+        const intro = document.getElementById("authIntro");
+        const sectionLabel = document.getElementById("authSectionLabel");
+        const portal = document.querySelector(".dialog-brand span");
+
+        if (!dialog || !signupForm) {
+          alert("Registration form could not be found. Please update index.html from the latest package.");
+          return;
+        }
+
+        if (loginForm) loginForm.hidden = true;
+        signupForm.hidden = false;
+        if (signedInPanel) signedInPanel.hidden = true;
+        if (title) title.textContent = "New user registration";
+        if (intro) intro.textContent = "Register as a Student or Teacher. Select your role and complete the relevant details below.";
+        if (sectionLabel) sectionLabel.textContent = "STUDENT & TEACHER REGISTRATION";
+        if (portal) portal.textContent = "NEW USER REGISTRATION";
+
+        if (roleSelect) {
+          roleSelect.value = "student";
+          roleSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+
+        const message = document.getElementById("authMessage");
+        if (message) {
+          message.textContent = "Choose Student or Teacher, complete the form, and submit your registration for college approval.";
+          message.dataset.kind = "info";
+        }
+
+        if (!dialog.open) {
+          if (typeof dialog.showModal === "function") dialog.showModal();
+          else dialog.setAttribute("open", "");
+        }
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const button = document.getElementById("gateRegister");
+        if (button) button.addEventListener("click", openRegistration);
+      });
+    })();
+  </script>
+
   <script src="script.js"></script>
   <script type="module" src="supabase-auth.js"></script>
 </body>
