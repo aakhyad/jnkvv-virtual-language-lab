@@ -170,6 +170,7 @@ const learningModules = {
     ["Build on another speaker's idea","Connect your contribution to a previous point and add new evidence.","Explain how education and extension services can support agricultural innovation.","Building on that point, agricultural extension services can help farmers understand and apply new practices. Demonstrations and local-language resources can connect research findings with field-level decisions.","ADVANCED"],
     ["Conclude a discussion","Summarise key points and identify common ground.","Conclude a discussion on teamwork and individual achievement.","To conclude, both individual effort and teamwork are important. Individual responsibility supports quality work, while collaboration brings different skills and perspectives together. The most effective approach balances both.","ADVANCED"]]}
 };
+learningModules["ai-tutor"] = {title:"AI Language Tutor",description:"Practise English through guided conversations, grammar explanations, vocabulary support and writing feedback.",tip:"Ask one clear question at a time. Tell the tutor your CEFR level and ask for examples when you need them.",items:[["Start an AI tutoring session","Choose a focus and ask the tutor a question or practise a conversation.","Ask the AI tutor to help you improve your English.","I can help you practise English step by step. Tell me your level and learning goal.","ALL"]]};
 let activeLearningModule = null;
 let activeModuleItem = 0;
 function showLearningModule(key) {
@@ -193,7 +194,7 @@ function closeLearningModule() {
 function renderLearningModuleItem() {
   const module=learningModules[activeLearningModule]; if(!module) return;
   const item=module.items[activeModuleItem];
-  $("#moduleScreenEyebrow").textContent=`LEARNING PATH ${String(["speaking","listening","pronunciation","vocabulary","agriculture","career","writing","discussion","assessment"].indexOf(activeLearningModule)+1).padStart(2,"0")}`;
+  $("#moduleScreenEyebrow").textContent=`LEARNING PATH ${String(["speaking","listening","pronunciation","vocabulary","agriculture","career","writing","discussion","assessment","ai-tutor"].indexOf(activeLearningModule)+1).padStart(2,"0")}`;
   $("#moduleScreenTitle").textContent=module.title; $("#moduleScreenDescription").textContent=module.description;
   $("#moduleActivityCounter").textContent=`ACTIVITY ${activeModuleItem+1} OF ${module.items.length}`;
   $("#moduleActivityType").textContent="GUIDED LEARNING";
@@ -208,14 +209,16 @@ function renderLearningModuleItem() {
   const phoneticsPanel = $("#phoneticsLabPanel");
   const stage3Panel = $("#stage3PracticePanel");
   const stage4Panel = $("#stage4AssessmentPanel");
+  const aiTutorPanel = $("#aiTutorPanel");
   const readingPanel = $(".module-reading-card");
   const lessonCard = $(".module-lesson-card");
   if (listeningPanel) listeningPanel.hidden = activeLearningModule !== "listening";
   if (phoneticsPanel) phoneticsPanel.hidden = activeLearningModule !== "pronunciation";
   if (stage3Panel) stage3Panel.hidden = !["speaking","vocabulary","writing","discussion"].includes(activeLearningModule);
   if (stage4Panel) stage4Panel.hidden = activeLearningModule !== "assessment";
+  if (aiTutorPanel) aiTutorPanel.hidden = activeLearningModule !== "ai-tutor";
   if (readingPanel) readingPanel.hidden = !["agriculture","career"].includes(activeLearningModule);
-  if (lessonCard) lessonCard.hidden = ["listening","pronunciation","writing","discussion","assessment"].includes(activeLearningModule);
+  if (lessonCard) lessonCard.hidden = ["listening","pronunciation","writing","discussion","assessment","ai-tutor"].includes(activeLearningModule);
   ["stage3SpeakingPanel","stage3GrammarPanel","stage3WritingPanel","stage3DiscussionPanel"].forEach(id=>{const el=$("#"+id);if(el)el.hidden=true;});
   if (activeLearningModule === "speaking") { $("#stage3SpeakingPanel").hidden=false; renderStage3Speaking(); }
   if (activeLearningModule === "vocabulary") { $("#stage3GrammarPanel").hidden=false; renderStage3Grammar(); }

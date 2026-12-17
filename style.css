@@ -1561,3 +1561,30 @@ body.learning-module-open .site-footer { display:none; }
 .performance-table tbody tr:last-child td{border-bottom:0}
 .performance-data-note{margin:12px 0 0;color:#7b8997;font-size:11px;line-height:1.6}
 @media(max-width:760px){.performance-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-stat{padding:12px}.performance-stat strong{font-size:21px}}
+
+/* Stage 6 – AI Language Tutor */
+.ai-tutor-panel{margin-top:24px;padding:clamp(20px,3vw,32px);background:#fff;border:1px solid #dce7ef;border-radius:18px;box-shadow:0 12px 32px rgba(20,47,72,.06);display:grid;gap:18px}
+.ai-tutor-panel[hidden]{display:none!important}
+.ai-tutor-heading{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.ai-tutor-heading h2{margin:5px 0 8px;color:#173554;font:800 clamp(1.5rem,3vw,2rem)/1.2 Manrope,sans-serif}
+.ai-tutor-heading p:last-child{color:#66788a;line-height:1.65;max-width:700px;margin:0}
+.ai-tutor-chip{white-space:nowrap;padding:8px 11px;background:#eaf7f5;color:#167f79;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.06em}
+.ai-tutor-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ai-tutor-controls label{display:grid;gap:7px;font-weight:700;color:#29445b;font-size:.9rem}
+.ai-tutor-controls select,.ai-tutor-compose textarea{width:100%;border:1px solid #d4e0e8;border-radius:10px;padding:12px;font:inherit;background:#fff;color:#243c52}
+.ai-tutor-chat{min-height:260px;max-height:480px;overflow:auto;padding:16px;background:#f5f8fb;border:1px solid #e1eaf0;border-radius:14px;display:flex;flex-direction:column;gap:12px}
+.ai-chat-empty{margin:auto;text-align:center;max-width:480px;color:#617488;line-height:1.6}
+.ai-chat-empty strong{color:#173554}
+.ai-chat-empty p{margin:7px 0 0}
+.ai-chat-message{max-width:min(86%,720px);padding:12px 15px;border-radius:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-chat-message.user{align-self:flex-end;background:#e1f3f0;color:#174b49;border-bottom-right-radius:4px}
+.ai-chat-message.assistant{align-self:flex-start;background:#fff;border:1px solid #e0e8ee;color:#263e52;border-bottom-left-radius:4px}
+.ai-chat-message small{display:block;margin-bottom:4px;font-size:.68rem;font-weight:800;letter-spacing:.07em;color:#718398}
+.ai-tutor-status{margin:0;padding:10px 12px;background:#f0f5f8;border-radius:9px;color:#5c7185;font-size:.84rem}
+.ai-tutor-status[data-kind="error"]{background:#fff0ee;color:#a33c31}
+.ai-tutor-status[data-kind="success"]{background:#eaf7f1;color:#216b4a}
+.ai-tutor-compose{display:grid;gap:10px}
+.ai-tutor-compose textarea{resize:vertical;min-height:86px}
+.ai-tutor-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}
+.ai-tutor-disclaimer{margin:0;color:#788899;font-size:.76rem;line-height:1.6}
+@media(max-width:640px){.ai-tutor-heading{display:block}.ai-tutor-chip{display:inline-block;margin-top:12px}.ai-tutor-controls{grid-template-columns:1fr}.ai-chat-message{max-width:96%}.ai-tutor-actions>*{width:100%}}
