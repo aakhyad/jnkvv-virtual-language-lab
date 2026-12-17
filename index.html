@@ -22,9 +22,10 @@
       <p class="gate-instruction">Please choose your login to continue.</p>
       <div class="gate-actions">
         <button class="header-login gate-login-student" id="gateStudentLogin" type="button">↗ &nbsp; Student login</button>
+        <button class="header-admin-login gate-login-admin" id="gateTeacherLogin" type="button">♙ &nbsp; Teacher login</button>
         <button class="header-admin-login gate-login-admin" id="gateAdminLogin" type="button">♙ &nbsp; Admin login</button>
       </div>
-      <p class="gate-footnote">Students must register and receive administrator approval before accessing the learning laboratory.</p>
+      <p class="gate-footnote">Students must register and receive approval. Teachers must be authorised by the administrator before signing in.</p>
     </div>
   </section>
 
@@ -34,7 +35,7 @@
         <img src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda logo">
         <div><strong>JNKVV Virtual Language Laboratory</strong><small>College of Agriculture, Powarkheda</small></div>
       </div>
-      <button class="admin-logout" id="adminSignOut" type="button">Sign out</button>
+      <div class="portal-user-area"><span class="portal-user-name" id="portalUserName">Administrator</span><span class="portal-role-chip" id="portalRoleChip">ADMIN</span><button class="admin-main-page" id="portalMainPage" type="button">⌂ Main Page</button><button class="admin-logout" id="adminSignOut" type="button">Sign out</button></div>
     </div>
     <div class="admin-portal-content">
       <p class="section-label">JNKVV ADMINISTRATION</p>
@@ -58,7 +59,8 @@
         <p id="adminDashboardMessage" class="admin-dashboard-message">Loading applications…</p>
         <div id="pendingApplications" class="pending-applications"></div>
       </div>
-      <p class="admin-portal-footnote">For authorised college administration only. Sign out when you finish reviewing applications.</p>
+      <div class="admin-panel-card learning-report-card"><div class="admin-dashboard-head"><div><p class="section-label">LEARNING ANALYTICS</p><h2>Student learning time</h2></div><button class="btn btn-light-outline" id="refreshLearningReport" type="button">↻ Refresh report</button></div><p id="learningReportMessage" class="admin-dashboard-message">Learning-time report will appear here after the tracking table is created.</p><div id="learningTimeReport" class="learning-time-report"></div></div>
+      <p class="admin-portal-footnote">For authorised college administration and teachers only. Sign out when you finish.</p>
     </div>
   </section>
   <header class="site-header">
@@ -66,6 +68,7 @@
       <a class="brand" href="#home" aria-label="JNKVV College of Agriculture, Powarkheda home">
         <img class="institution-logo" src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda official logo">
         <span class="brand-copy"><strong>JNKVV Virtual Language Laboratory</strong><small>College of Agriculture, Powarkheda</small></span>
+        <span class="student-user-chip" id="studentUserChip" hidden><span id="studentHeaderName">Student</span><small>STUDENT</small></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
@@ -78,6 +81,7 @@
       <div class="header-auth-actions">
         <button class="header-login" id="loginButton" type="button"><span aria-hidden="true">↗</span> Student login</button>
         <button class="header-admin-login" id="adminLoginButton" type="button"><span aria-hidden="true">♙</span> Admin login</button>
+        <button class="header-admin-login dashboard-return" id="mainDashboardReturn" type="button" hidden>Dashboard</button>
       </div>
     </div>
   </header>
@@ -178,8 +182,9 @@
     </section>
 
     <section class="progress-section section" id="progress">
-      <div class="section-heading"><div><p class="section-label">YOUR PERSONAL PRACTICE SUMMARY</p><h2>Every effort <em>counts.</em></h2></div><p class="section-intro">Your activity summary is stored only in this browser for now. Individual student records and college-wide reports will be enabled after secure accounts are configured.</p></div>
+      <div class="section-heading"><div><p class="section-label">YOUR PERSONAL PRACTICE SUMMARY</p><h2>Every effort <em>counts.</em></h2></div><p class="section-intro">Your quiz summary is stored in this browser. Your signed-in account also records active time spent on each learning module and content item.</p></div>
       <div class="progress-grid"><article class="progress-tile"><span>PRACTICE DAYS</span><strong id="daysCount">0</strong><small>Days you practised</small></article><article class="progress-tile"><span>QUIZZES COMPLETED</span><strong id="quizCount">0</strong><small>On this browser</small></article><article class="progress-tile"><span>BEST QUIZ SCORE</span><strong id="bestScore">—</strong><small>Your highest result</small></article><article class="progress-tile progress-encourage"><span class="sparkle">✦</span><strong>Keep going!</strong><small>Small steps create lasting progress.</small></article></div>
+      <div class="student-time-card"><div class="admin-dashboard-head"><div><p class="section-label">YOUR LEARNING TIME</p><h3>Time spent by module and content</h3></div><button class="text-button" id="refreshMyLearningTime" type="button">↻ Refresh</button></div><p id="myLearningTimeMessage" class="admin-dashboard-message">Your learning-time summary will appear here as you use the laboratory.</p><div id="myLearningTimeSummary" class="learning-time-report"></div></div>
     </section>
 
     <section class="about-section" id="about"><div class="about-inner"><div><p class="section-label light-label">COLLEGE OF AGRICULTURE, POWARKHEDA</p><h2>Communication for <em>knowledge and opportunity.</em></h2><p>The Virtual Language Laboratory supports students in developing practical English communication skills for classroom learning, agricultural extension, research discussions and professional life. Learn independently, practise regularly and use your voice with confidence.</p></div><a class="btn btn-white" href="#learning">Explore learning paths <span>→</span></a></div></section>
@@ -199,7 +204,7 @@
       <label for="studentPassword">Password</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Enter your password">
       <button class="btn btn-teal auth-submit" id="studentLoginSubmit" type="submit">Sign in securely</button>
       <button class="auth-link" id="forgotPassword" type="button">Forgot password?</button>
-      <p class="auth-switch">New student? <button class="auth-link-inline" id="showSignup" type="button">Create an account</button></p>
+      <p class="auth-switch" id="studentSignupSwitch">New student? <button class="auth-link-inline" id="showSignup" type="button">Create an account</button></p>
     </form>
 
     <form id="studentSignupForm" class="auth-form" hidden>

@@ -65,6 +65,8 @@ function showSignedIn(user, profile) {
   const isAdmin = profile?.role === "admin";
   const isApprover = ["admin", "teacher"].includes(profile?.role);
   document.body.classList.toggle("admin-authenticated", isApprover);
+  document.body.classList.remove("admin-main-view");
+  if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
   const adminPortal = $("adminPortal");
   if (adminPortal) adminPortal.hidden = !isApprover;
   const portalName = $("portalUserName"); if (portalName) portalName.textContent = profile?.full_name || user.email;
@@ -440,6 +442,23 @@ if (!configured) {
   });
 }
 
+
+// Switch between the administration dashboard and the main learning homepage without signing out.
+function showMainHomepage() {
+  document.body.classList.add("admin-main-view");
+  if ($("adminPortal")) $("adminPortal").hidden = true;
+  if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function showApproverDashboard() {
+  document.body.classList.remove("admin-main-view");
+  if ($("adminPortal")) $("adminPortal").hidden = false;
+  if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("portalMainPage")?.addEventListener("click", showMainHomepage);
+$("mainDashboardReturn")?.addEventListener("click", showApproverDashboard);
+
 $("adminSignOut")?.addEventListener("click", async () => {
   if (!supabase) return;
   const { error } = await supabase.auth.signOut();
@@ -448,7 +467,8 @@ $("adminSignOut")?.addEventListener("click", async () => {
     if (box) box.textContent = "Could not sign out. Please try again.";
     return;
   }
-  document.body.classList.remove("authenticated", "admin-authenticated");
+  document.body.classList.remove("authenticated", "admin-authenticated", "admin-main-view");
+  if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
   const portal = $("adminPortal");
   if (portal) portal.hidden = true;
   loginRole = "student";

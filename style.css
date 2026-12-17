@@ -108,3 +108,13 @@ body.admin-authenticated>.admin-portal{display:block!important}
 
 .student-time-card{margin-top:22px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(16,43,78,.045)}
 .student-time-card h3{font:800 18px Manrope;color:var(--navy);margin:0}
+
+/* Admin/teacher can switch between their dashboard and the main learning homepage without signing out. */
+.admin-main-page,.dashboard-return{border:1px solid #cfe5e2;border-radius:9px;background:#eff9f7;color:#147f78;padding:10px 15px;font-size:12px;font-weight:800;white-space:nowrap}
+.admin-main-page:hover,.dashboard-return:hover{background:#dff3ef;border-color:#9dd9d1}
+body.admin-authenticated.admin-main-view>.admin-portal{display:none!important}
+body.admin-authenticated.admin-main-view>.site-header,body.admin-authenticated.admin-main-view>main,body.admin-authenticated.admin-main-view>.site-footer{display:block!important}
+body.admin-authenticated.admin-main-view>.site-header{display:block!important}
+body.admin-authenticated.admin-main-view>.site-header .header-login,body.admin-authenticated.admin-main-view>.site-header #adminLoginButton{display:none!important}
+.dashboard-return[hidden]{display:none!important}
+@media(max-width:820px){.admin-portal-top{align-items:flex-start}.portal-user-area{gap:6px}.admin-main-page,.admin-logout,.dashboard-return{padding:8px 10px;font-size:10px}}
