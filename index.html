@@ -217,12 +217,30 @@
         <p class="section-intro">Choose a learning path based on your goals. Each area includes practical activities for everyday, academic and professional communication.</p>
       </div>
       <div class="learning-grid">
-        <article class="learning-card card-blue" data-path="speaking" tabindex="0" aria-label="Open Speaking & conversation learning activity">><div class="learning-card-head"><span class="learning-icon">◉</span><span class="module-no">PATH 01</span></div><h3>Speaking & conversation</h3><p>Introduce yourself, express ideas, ask questions and take part in discussions.</p><div class="card-meta"><span>Speaking confidence</span><a href="#practice" data-practice="speaking" aria-label="Start speaking practice">Explore <b>↗</b></a></div></article>
-        <article class="learning-card card-teal" data-path="listening" tabindex="0" aria-label="Open Listening & comprehension learning activity">><div class="learning-card-head"><span class="learning-icon">♫</span><span class="module-no">PATH 02</span></div><h3>Listening & comprehension</h3><p>Understand spoken English, identify key information and respond appropriately.</p><div class="card-meta"><span>Listen and understand</span><a href="#practice" data-practice="listening">Explore <b>↗</b></a></div></article>
-        <article class="learning-card card-violet" data-path="pronunciation" tabindex="0" aria-label="Open Pronunciation & fluency learning activity">><div class="learning-card-head"><span class="learning-icon">Aa</span><span class="module-no">PATH 03</span></div><h3>Pronunciation & fluency</h3><p>Practise clear sounds, word stress, pace and natural sentence rhythm.</p><div class="card-meta"><span>Clearer speech</span><a href="#practice" data-practice="pronunciation">Explore <b>↗</b></a></div></article>
-        <article class="learning-card card-gold" data-path="vocabulary" tabindex="0" aria-label="Open Grammar & vocabulary learning activity">><div class="learning-card-head"><span class="learning-icon">✎</span><span class="module-no">PATH 04</span></div><h3>Grammar & vocabulary</h3><p>Build accurate sentences and expand the words you use in daily communication.</p><div class="card-meta"><span>Words and sentences</span><a href="#practice" data-practice="vocabulary">Explore <b>↗</b></a></div></article>
-        <article class="learning-card card-green" data-path="agriculture" tabindex="0" aria-label="Open English for agriculture learning activity">><div class="learning-card-head"><span class="learning-icon">❋</span><span class="module-no">PATH 05</span></div><h3>English for agriculture</h3><p>Explain crops, soil, irrigation, farm practices and agricultural innovations.</p><div class="card-meta"><span>Subject-specific English</span><a href="#practice" data-practice="agriculture">Explore <b>↗</b></a></div></article>
-        <article class="learning-card card-slate" data-path="career" tabindex="0" aria-label="Open Academic & career skills learning activity">><div class="learning-card-head"><span class="learning-icon">↗</span><span class="module-no">PATH 06</span></div><h3>Academic & career skills</h3><p>Prepare presentations, interviews, group discussions and professional interactions.</p><div class="card-meta"><span>Ready for opportunities</span><a href="#practice" data-practice="career">Explore <b>↗</b></a></div></article>
+        <article class="learning-card card-blue" data-learning-module="speaking" tabindex="0" role="button" aria-label="Open speaking learning module"><div class="learning-card-head"><span class="learning-icon">◉</span><span class="module-no">PATH 01</span></div><h3>Speaking & conversation</h3><p>Introduce yourself, express ideas, ask questions and take part in discussions.</p><div class="card-meta"><span>Speaking confidence</span><a href="#learning-module" data-practice="speaking" aria-label="Start speaking practice">Explore <b>↗</b></a></div></article>
+        <article class="learning-card card-teal" data-learning-module="listening" tabindex="0" role="button" aria-label="Open listening learning module"><div class="learning-card-head"><span class="learning-icon">♫</span><span class="module-no">PATH 02</span></div><h3>Listening & comprehension</h3><p>Understand spoken English, identify key information and respond appropriately.</p><div class="card-meta"><span>Listen and understand</span><a href="#learning-module" data-practice="listening">Explore <b>↗</b></a></div></article>
+        <article class="learning-card card-violet" data-learning-module="pronunciation" tabindex="0" role="button" aria-label="Open pronunciation learning module"><div class="learning-card-head"><span class="learning-icon">Aa</span><span class="module-no">PATH 03</span></div><h3>Pronunciation & fluency</h3><p>Practise clear sounds, word stress, pace and natural sentence rhythm.</p><div class="card-meta"><span>Clearer speech</span><a href="#learning-module" data-practice="pronunciation">Explore <b>↗</b></a></div></article>
+        <article class="learning-card card-gold" data-learning-module="vocabulary" tabindex="0" role="button" aria-label="Open vocabulary learning module"><div class="learning-card-head"><span class="learning-icon">✎</span><span class="module-no">PATH 04</span></div><h3>Grammar & vocabulary</h3><p>Build accurate sentences and expand the words you use in daily communication.</p><div class="card-meta"><span>Words and sentences</span><a href="#learning-module" data-practice="vocabulary">Explore <b>↗</b></a></div></article>
+        <article class="learning-card card-green" data-learning-module="agriculture" tabindex="0" role="button" aria-label="Open agriculture learning module"><div class="learning-card-head"><span class="learning-icon">❋</span><span class="module-no">PATH 05</span></div><h3>English for agriculture</h3><p>Explain crops, soil, irrigation, farm practices and agricultural innovations.</p><div class="card-meta"><span>Subject-specific English</span><a href="#learning-module" data-practice="agriculture">Explore <b>↗</b></a></div></article>
+        <article class="learning-card card-slate" data-learning-module="career" tabindex="0" role="button" aria-label="Open career learning module"><div class="learning-card-head"><span class="learning-icon">↗</span><span class="module-no">PATH 06</span></div><h3>Academic & career skills</h3><p>Prepare presentations, interviews, group discussions and professional interactions.</p><div class="card-meta"><span>Ready for opportunities</span><a href="#learning-module" data-practice="career">Explore <b>↗</b></a></div></article>
+      </div>
+    </section>
+
+    <section class="learning-module-screen" id="learningModuleScreen" hidden aria-live="polite" aria-labelledby="moduleScreenTitle">
+      <div class="module-screen-inner">
+        <button class="btn btn-light-outline module-back-button" id="backToLearning" type="button">← Back to Learning Dashboard</button>
+        <div class="module-screen-heading"><p class="section-label" id="moduleScreenEyebrow">LEARNING MODULE</p><h1 id="moduleScreenTitle">Speaking &amp; Conversation</h1><p id="moduleScreenDescription">Build confidence through guided activities.</p></div>
+        <div class="module-progress-strip"><span id="moduleActivityCounter">ACTIVITY 1 OF 5</span><span id="moduleActivityType">GUIDED PRACTICE</span></div>
+        <article class="module-lesson-card">
+          <div class="activity-meta"><span class="activity-type" id="moduleActivityLabel">SPEAKING PRACTICE</span><span class="level-pill" id="moduleActivityLevel">BEGINNER</span></div>
+          <h2 id="moduleActivityTitle">Introduce yourself</h2>
+          <p class="activity-instruction" id="moduleActivityInstruction">Read the prompt and practise aloud.</p>
+          <div class="prompt-card"><span id="modulePromptLabel">YOUR PRACTICE TASK</span><p id="moduleActivityPrompt"></p></div>
+          <div class="module-response-area"><label for="moduleWrittenResponse">Your notes / written response</label><textarea id="moduleWrittenResponse" rows="4" placeholder="Write your response here to practise..." ></textarea><p class="privacy-note">Your written practice stays in this browser unless you submit it through a connected learning feature.</p></div>
+          <div class="studio-actions module-actions"><button class="btn btn-teal" id="moduleStartSpeaking" type="button">● Start speaking</button><button class="btn btn-light-outline" id="moduleHearModel" type="button">▶ Hear model</button><button class="btn btn-light-outline" id="moduleNextActivity" type="button">Next activity →</button></div>
+          <div class="speech-output" id="moduleSpeechOutput" aria-live="polite">Your speaking feedback will appear here.</div>
+        </article>
+        <div class="module-learning-tip"><strong>Learning tip</strong><p id="moduleLearningTip">Practise slowly and clearly. Repeat the activity to improve confidence.</p></div>
       </div>
     </section>
 
@@ -302,16 +320,16 @@
         <article class="free-resource-card resource-speaking">
           <div class="resource-icon">🎙️</div><h4>Speaking</h4>
           <p>Practise speaking aloud, listen to model sentences and build confidence.</p>
-          <a href="#practice" data-practice="speaking">Open speaking practice <span>↗</span></a>
-          <a href="#practice" data-practice="pronunciation">Pronunciation practice <span>↗</span></a>
-          <a href="#practice" data-practice="career">Interview introduction <span>↗</span></a>
+          <a href="#learning-module" data-practice="speaking">Open speaking practice <span>↗</span></a>
+          <a href="#learning-module" data-practice="pronunciation">Pronunciation practice <span>↗</span></a>
+          <a href="#learning-module" data-practice="career">Interview introduction <span>↗</span></a>
         </article>
         <article class="free-resource-card resource-writing">
           <div class="resource-icon">✍️</div><h4>Writing</h4>
           <p>Check grammar and practise clear academic and professional writing.</p>
           <a href="https://languagetool.org/" target="_blank" rel="noopener noreferrer">LanguageTool <span>↗</span></a>
           <a href="#learning" data-practice="career">Academic communication <span>↗</span></a>
-          <a href="#practice" data-practice="vocabulary">Grammar &amp; vocabulary <span>↗</span></a>
+          <a href="#learning-module" data-practice="vocabulary">Grammar &amp; vocabulary <span>↗</span></a>
         </article>
         <article class="free-resource-card resource-agri">
           <div class="resource-icon">🌱</div><h4>Agri reading</h4>

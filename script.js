@@ -115,28 +115,99 @@ function renderActivity(key) {
   bindPracticeButtons();
 }
 $$(".studio-tab").forEach(button => button.addEventListener("click", () => renderActivity(button.dataset.tab)));
-function openLearningPath(key) {
-  if (!activities[key]) return;
-  renderActivity(key);
-  const practiceSection = $("#practice");
-  if (practiceSection) practiceSection.scrollIntoView({ behavior: "smooth", block: "start" });
+$$("[data-practice]").forEach(link => link.addEventListener("click", () => renderActivity(link.dataset.practice)));
+
+
+// Dedicated learning-module screens: each learning path opens as its own workspace.
+const learningModules = {
+  speaking: {title:"Speaking & Conversation",description:"Develop confidence in everyday conversations, classroom discussions and group communication.",tip:"Speak in complete sentences. Record your own ideas in the notes box, then say them aloud.",items:[
+    ["Introduce yourself confidently","Prepare a 45-second introduction including your name, course, interests and goals.","Hello, my name is ____. I am studying agriculture. I am interested in learning new things and contributing to my community.","Hello! My name is ____. I am a student of agriculture. My interests include learning, teamwork and communication.","BEGINNER"],
+    ["Ask for clarification","Practise asking a polite question when you do not understand a classroom instruction.","Could you please explain the last point once again? I would like to make sure I have understood it correctly.","Could you please clarify the last point? Thank you.","BEGINNER"],
+    ["Express your opinion","Give your opinion on why communication skills are important for agriculture students.","In my opinion, communication skills are important because they help us share scientific knowledge with farmers and colleagues.","I believe communication skills help agriculture students share knowledge clearly and work effectively with others.","INTERMEDIATE"],
+    ["Take part in a group discussion","Speak for one minute about the benefits of teamwork in agricultural development.","Teamwork brings together different ideas and skills. It helps people solve problems and achieve shared goals.","Teamwork combines different skills, encourages new ideas and helps solve problems.","INTERMEDIATE"],
+    ["Handle a professional conversation","Practise greeting a visiting expert and asking about their research area.","Good morning, Professor. Welcome to our college. May I ask about the focus of your current research?","Good morning, Professor. Welcome to our college. Could you tell me about your current research?","ADVANCED"]]},
+  listening: {title:"Listening & Comprehension",description:"Improve your ability to understand spoken English, identify key details and respond accurately.",tip:"Listen to the model twice. First identify the main idea, then listen again for specific details.",items:[
+    ["Identify the main idea","Listen to the model and state its central message in one sentence.","Regular reading improves vocabulary, strengthens concentration and helps learners understand new ideas.","Regular reading supports vocabulary development, concentration and learning.","BEGINNER"],
+    ["Listen for specific details","Listen and note the two practices mentioned in the model.","Farmers can conserve water by using drip irrigation and applying mulch around plants.","The two practices are drip irrigation and mulching.","BEGINNER"],
+    ["Understand instructions","Listen to the instruction and explain what students should do first.","Before collecting the soil sample, remove surface litter and use a clean tool to collect soil from the required depth.","First remove surface litter, then collect soil with a clean tool.","INTERMEDIATE"],
+    ["Recognise cause and effect","Listen and explain why soil testing is useful.","Soil testing identifies nutrient availability and soil properties. This helps farmers select suitable fertilisers and improve crop management.","Soil testing guides fertiliser selection and crop management.","INTERMEDIATE"],
+    ["Summarise a short talk","Listen and summarise the speaker's message in two sentences.","Climate-smart agriculture aims to improve productivity, strengthen resilience and reduce environmental impacts through suitable practices.","Climate-smart agriculture improves productivity and resilience while reducing environmental impacts.","ADVANCED"]]},
+  pronunciation: {title:"Pronunciation & Fluency Lab",description:"Practise clear sounds, word stress, pacing and natural sentence rhythm.",tip:"Repeat each model sentence three times: slowly, at a natural pace and with confident expression.",items:[
+    ["Practise clear vowel sounds","Read the words clearly and notice the difference between the vowel sounds.","Seed – sit – seat. Please read each word slowly and distinctly.","Seed /siːd/, sit /sɪt/, seat /siːt/.","BEGINNER"],
+    ["Practise word stress","Say the words aloud and place emphasis on the stressed syllable.","AG-ri-culture, ir-ri-GA-tion, fer-TI-liz-er.","Agriculture, irrigation, fertilizer. Focus on the stressed syllables.","BEGINNER"],
+    ["Improve consonant clarity","Repeat the sentence, giving attention to the initial sounds in the key words.","Farmers prepare fields before planting the crop.","Farmers prepare fields before planting the crop.","INTERMEDIATE"],
+    ["Use natural sentence rhythm","Read the sentence in meaningful groups rather than word by word.","Good agricultural practices / can improve productivity / and protect natural resources.","Good agricultural practices can improve productivity and protect natural resources.","INTERMEDIATE"],
+    ["Deliver a fluent explanation","Speak for 30 seconds with a steady pace and clear pauses.","Explain one agricultural innovation and describe how it benefits farmers.","An agricultural innovation can help farmers save resources, improve efficiency and make informed decisions.","ADVANCED"]]},
+  vocabulary: {title:"Grammar & Vocabulary Centre",description:"Strengthen sentence construction, grammar accuracy and useful everyday and academic vocabulary.",tip:"Write your own sentence using the target word or grammar pattern before checking the model.",items:[
+    ["Build a correct sentence","Arrange your thoughts into a complete sentence with a subject and verb.","Use these words: students / learn / communication skills.","Students learn communication skills.","BEGINNER"],
+    ["Choose the correct tense","Describe an activity that is happening now.","Complete the sentence: The students ____ (attend) an English class now.","The students are attending an English class now.","BEGINNER"],
+    ["Use academic vocabulary","Use the word 'significant' in a sentence about agricultural research.","Write one sentence using the word significant in an academic context.","The study shows a significant improvement in water-use efficiency.","INTERMEDIATE"],
+    ["Connect ideas logically","Join two related ideas using an appropriate linking word.","The rainfall was limited. The farmers adopted water-saving methods. Combine the ideas logically.","Although rainfall was limited, the farmers adopted water-saving methods.","INTERMEDIATE"],
+    ["Edit for formal style","Rewrite the sentence in a more formal academic style.","Change this informal sentence: A lot of farmers got help from the new scheme.","Many farmers benefited from the newly introduced scheme.","ADVANCED"]]},
+  agriculture: {title:"English for Agriculture",description:"Communicate agricultural concepts clearly using relevant technical vocabulary and practical examples.",tip:"Use the technical term, explain it in simple English and give a practical example.",items:[
+    ["Describe a crop","Introduce a crop and mention one important use.","Describe wheat in two simple sentences.","Wheat is an important cereal crop. Its grain is used to prepare flour and other food products.","BEGINNER"],
+    ["Explain soil health","Explain why healthy soil is important for crop growth.","Use the terms organic matter, nutrients and soil structure.","Healthy soil contains organic matter, provides nutrients and has a structure that supports root growth.","BEGINNER"],
+    ["Describe irrigation methods","Compare drip irrigation with flood irrigation in two or three sentences.","Explain one advantage of drip irrigation for water management.","Drip irrigation delivers water near plant roots and can reduce water loss compared with surface flooding.","INTERMEDIATE"],
+    ["Explain crop rotation","Describe how crop rotation can support sustainable farming.","Use the terms sequence, nutrients and pest management.","Crop rotation is the planned sequence of crops grown in a field. It can support nutrient management and help interrupt pest cycles.","INTERMEDIATE"],
+    ["Communicate a research finding","Explain a research result to a farmer using clear, non-technical language.","Explain how a recommended soil-test-based fertiliser plan may benefit a farmer.","A soil-test-based fertiliser plan helps apply nutrients according to crop needs, which can improve efficiency and reduce unnecessary input costs.","ADVANCED"]]},
+  career: {title:"Academic & Career Skills Centre",description:"Prepare for seminars, presentations, interviews, research communication and professional interactions.",tip:"Keep your message structured: opening, two or three key points and a clear closing statement.",items:[
+    ["Prepare a seminar opening","Introduce your seminar topic and explain why it matters.","Open a short seminar on sustainable agriculture.","Good morning everyone. Today I will discuss sustainable agriculture and its role in improving productivity while conserving natural resources.","BEGINNER"],
+    ["Answer an interview question","Answer the question: What are your strengths as a student?","Mention two strengths and support one with an example.","My strengths include curiosity and teamwork. I enjoy learning new concepts and working with others to complete tasks.","BEGINNER"],
+    ["Describe a research project","Explain the objective and expected outcome of a small research project.","Describe a project that studies water-use efficiency in crops.","The project aims to compare irrigation methods and identify practices that improve water-use efficiency without reducing crop performance.","INTERMEDIATE"],
+    ["Present data clearly","Explain a simple result to an audience without reading directly from a slide.","Imagine a chart shows that treatment A produced a higher yield than treatment B. Explain the finding carefully.","The results indicate that treatment A recorded a higher yield than treatment B under the conditions of this study.","INTERMEDIATE"],
+    ["Write a professional email opening","Draft a polite opening and purpose statement for an email to a resource person.","Request guidance about an academic seminar.","Dear Professor, I am writing to request your guidance regarding our upcoming academic seminar on sustainable agriculture.","ADVANCED"]]}
+};
+let activeLearningModule = null;
+let activeModuleItem = 0;
+function showLearningModule(key) {
+  const module = learningModules[key]; if (!module) return;
+  activeLearningModule = key; activeModuleItem = 0;
+  const main = $("#main"), screen = $("#learningModuleScreen");
+  if (!main || !screen) return;
+  main.classList.add("learning-module-mode"); screen.hidden = false;
+  document.body.classList.add("learning-module-open");
+  renderLearningModuleItem();
+  history.replaceState(null, "", `#module-${key}`);
+  window.scrollTo({top:0,behavior:"smooth"});
+  window.dispatchEvent(new CustomEvent("lab:content", {detail:{module:key,content:module.title}}));
 }
-$$("[data-practice]").forEach(link => link.addEventListener("click", event => {
-  event.preventDefault();
-  openLearningPath(link.dataset.practice);
-}));
-$$(".learning-card[data-path]").forEach(card => {
-  card.addEventListener("click", event => {
-    if (event.target.closest("a, button")) return;
-    openLearningPath(card.dataset.path);
-  });
-  card.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openLearningPath(card.dataset.path);
-    }
-  });
+function closeLearningModule() {
+  const main=$("#main"), screen=$("#learningModuleScreen");
+  main?.classList.remove("learning-module-mode"); if(screen) screen.hidden=true;
+  document.body.classList.remove("learning-module-open"); activeLearningModule=null;
+  history.replaceState(null,"", "#learning"); window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderLearningModuleItem() {
+  const module=learningModules[activeLearningModule]; if(!module) return;
+  const item=module.items[activeModuleItem];
+  $("#moduleScreenEyebrow").textContent=`LEARNING PATH ${String(["speaking","listening","pronunciation","vocabulary","agriculture","career"].indexOf(activeLearningModule)+1).padStart(2,"0")}`;
+  $("#moduleScreenTitle").textContent=module.title; $("#moduleScreenDescription").textContent=module.description;
+  $("#moduleActivityCounter").textContent=`ACTIVITY ${activeModuleItem+1} OF ${module.items.length}`;
+  $("#moduleActivityType").textContent="GUIDED LEARNING";
+  $("#moduleActivityLabel").textContent=module.title.toUpperCase();
+  $("#moduleActivityLevel").textContent=item[4]; $("#moduleActivityTitle").textContent=item[0];
+  $("#moduleActivityInstruction").textContent=item[1]; $("#modulePromptLabel").textContent="YOUR LEARNING TASK";
+  $("#moduleActivityPrompt").textContent=item[2]; $("#moduleLearningTip").textContent=module.tip;
+  $("#moduleWrittenResponse").value=""; $("#moduleSpeechOutput").textContent="Your speaking feedback will appear here.";
+  $("#moduleNextActivity").textContent=activeModuleItem===module.items.length-1?"Restart this module ↻":"Next activity →";
+  markPractice(`module-${activeLearningModule}`);
+}
+$("#backToLearning")?.addEventListener("click",closeLearningModule);
+$("#moduleNextActivity")?.addEventListener("click",()=>{const m=learningModules[activeLearningModule];if(!m)return;activeModuleItem=(activeModuleItem+1)%m.items.length;renderLearningModuleItem();});
+$("#moduleHearModel")?.addEventListener("click",()=>{const item=learningModules[activeLearningModule]?.items[activeModuleItem];if(item)speak(item[3],`module-${activeLearningModule}`);});
+$("#moduleStartSpeaking")?.addEventListener("click",()=>{
+  const output=$("#moduleSpeechOutput"), SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){output.textContent="Speech recognition is not available in this browser. Use Hear model and practise aloud, or try an updated Chrome or Edge.";return;}
+  const recognition=new SpeechRecognition();recognition.lang="en-IN";recognition.interimResults=false;recognition.maxAlternatives=1;
+  output.textContent="Listening… Please speak clearly.";
+  recognition.onresult=event=>{const spoken=event.results[0][0].transcript;output.textContent=`You said: “${spoken}”`;markPractice(`module-${activeLearningModule}`);};
+  recognition.onerror=event=>{output.textContent=`Microphone issue: ${event.error}. Please check browser microphone permission.`;};
+  recognition.onend=()=>{};recognition.start();
 });
+const learningGrid=$(".learning-grid");
+learningGrid?.addEventListener("click",event=>{const card=event.target.closest("[data-learning-module]");if(!card)return;event.preventDefault();showLearningModule(card.dataset.learningModule);});
+learningGrid?.addEventListener("keydown",event=>{const card=event.target.closest("[data-learning-module]");if(!card||event.target.closest("a"))return;if(event.key==="Enter"||event.key===" "){event.preventDefault();showLearningModule(card.dataset.learningModule);}});
+$("#mainNav")?.addEventListener("click",event=>{if(event.target.closest("a")&&activeLearningModule)closeLearningModule();});
 
 // Tell the authenticated tracker which learning section is currently open.
 $$ ("#learning, #practice, #word-of-day, #assessment, #progress").forEach(section => {
