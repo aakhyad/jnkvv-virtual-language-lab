@@ -212,7 +212,7 @@ function renderLearningModuleItem() {
   if (phoneticsPanel) phoneticsPanel.hidden = activeLearningModule !== "pronunciation";
   if (stage3Panel) stage3Panel.hidden = !["speaking","vocabulary","writing","discussion"].includes(activeLearningModule);
   if (readingPanel) readingPanel.hidden = !["agriculture","career"].includes(activeLearningModule);
-  if (lessonCard) lessonCard.hidden = ["writing","discussion"].includes(activeLearningModule);
+  if (lessonCard) lessonCard.hidden = ["listening","pronunciation","writing","discussion"].includes(activeLearningModule);
   ["stage3SpeakingPanel","stage3GrammarPanel","stage3WritingPanel","stage3DiscussionPanel"].forEach(id=>{const el=$("#"+id);if(el)el.hidden=true;});
   if (activeLearningModule === "speaking") { $("#stage3SpeakingPanel").hidden=false; renderStage3Speaking(); }
   if (activeLearningModule === "vocabulary") { $("#stage3GrammarPanel").hidden=false; renderStage3Grammar(); }

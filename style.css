@@ -1510,3 +1510,14 @@ body.learning-module-open .site-footer { display:none; }
 .stage3-timer{font:800 2rem/1.2 Manrope,sans-serif;color:#168f88!important;letter-spacing:.04em}
 .stage3-checklist{margin:0;padding-left:20px;color:#536779;line-height:1.8}
 @media(max-width:640px){.stage3-panel{padding:15px}.stage3-actions .btn{width:100%}.stage3-writing-meta{display:grid}}
+
+
+/* Module isolation fix: always respect the hidden attribute even when component
+   styles define display:grid/flex. Each learning path shows only its own activity. */
+.module-reading-card[hidden],
+.module-lesson-card[hidden],
+.stage3-panel[hidden],
+.stage3-subpanel[hidden],
+.stage2-panel[hidden] {
+  display: none !important;
+}
