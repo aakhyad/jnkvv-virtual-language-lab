@@ -103,3 +103,21 @@ body.authenticated .access-gate { display:none; }
   border: 1px solid rgba(16, 43, 78, 0.12);
   font-weight: 800;
 }
+
+/* Dedicated registration button on the first access screen */
+.access-gate-card .gate-actions #gateRegister {
+  background: linear-gradient(135deg, #d49a35, #edbd58) !important;
+  border: 2px solid #bd8425 !important;
+  color: #26384b !important;
+  border-radius: 10px;
+  min-width: 210px;
+  min-height: 56px;
+  padding: 15px 20px;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 7px 18px rgba(190,137,43,.20);
+}
+.access-gate-card .gate-actions #gateRegister:hover {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+}

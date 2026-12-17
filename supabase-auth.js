@@ -38,6 +38,8 @@ function showLoginMode() {
   const intro = $("authIntro");
   const title = $("loginTitle");
   const portal = document.querySelector(".dialog-brand span");
+  const sectionLabel = $("authSectionLabel");
+  if (sectionLabel) sectionLabel.textContent = loginRole === "student" ? "SECURE STUDENT ACCESS" : "SECURE AUTHORISED ACCESS";
   if (loginRole !== "student") {
     const roleLabel = loginRole === "teacher" ? "teacher" : "administrator";
     if (intro) intro.textContent = `Sign in with your authorised JNKVV ${roleLabel} account.`;
@@ -49,15 +51,31 @@ function showLoginMode() {
     if (intro) intro.textContent = "Sign in to your account, or create a student account and wait for college approval.";
     if (title) title.textContent = "Welcome to your learning space.";
     if (portal) portal.textContent = "STUDENT PORTAL";
-    if ($("studentSignupSwitch")) $("studentSignupSwitch").hidden = false;
+    if ($("studentSignupSwitch")) $("studentSignupSwitch").hidden = true;
   }
   showMessage(loginRole !== "student" ? `Sign in with your authorised ${loginRole} email and password.` : "Sign in with your registered college email and password.");
 }
 function showSignupMode() {
+  dialog?.classList.remove("admin-mode");
   if (loginForm) loginForm.hidden = true;
   if (signupForm) signupForm.hidden = false;
   if (signedInPanel) signedInPanel.hidden = true;
-  showMessage("Complete the form. Your registration will be reviewed by the college.");
+
+  const intro = $("authIntro");
+  const title = $("loginTitle");
+  const portal = document.querySelector(".dialog-brand span");
+  const sectionLabel = $("authSectionLabel");
+  if (intro) intro.textContent = "Register as a Student or Teacher. Select your role and complete the relevant details below.";
+  if (title) title.textContent = "New user registration";
+  if (portal) portal.textContent = "NEW USER REGISTRATION";
+  if (sectionLabel) sectionLabel.textContent = "STUDENT & TEACHER REGISTRATION";
+
+  const roleSelect = $("signupRequestedRole");
+  if (roleSelect) {
+    roleSelect.value = "student";
+    roleSelect.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  showMessage("Choose Student or Teacher, complete the form, and submit your registration for college approval.");
 }
 function showSignedIn(user, profile) {
   document.body.classList.add("authenticated");
@@ -276,7 +294,11 @@ const configured = SUPABASE_URL.startsWith("https://") &&
   SUPABASE_ANON_KEY.length > 20 &&
   !SUPABASE_ANON_KEY.includes("PASTE_YOUR");
 
-$("showSignup")?.addEventListener("click", () => { loginRole = "student"; showSignupMode(); });
+$("gateRegister")?.addEventListener("click", () => {
+  loginRole = "student";
+  showSignupMode();
+  if (dialog && !dialog.open) dialog.showModal();
+});
 $("showLogin")?.addEventListener("click", () => { loginRole = "student"; showLoginMode(); });
 $("gateAdminLogin")?.addEventListener("click", () => {
   loginRole = "admin"; showLoginMode(); if (dialog && !dialog.open) dialog.showModal();
