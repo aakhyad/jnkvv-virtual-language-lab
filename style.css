@@ -93,3 +93,18 @@ body.authenticated .access-gate { display:none; }
 body.admin-authenticated>.site-header,body.admin-authenticated>main,body.admin-authenticated>.site-footer{display:none!important}
 body.admin-authenticated>.admin-portal{display:block!important}
 @media(max-width:600px){.admin-portal-top{padding:12px 16px}.admin-portal-brand img{width:44px;height:44px}.admin-portal-brand strong{font-size:12px}.admin-portal-content{padding:32px 16px}.admin-stat-grid{grid-template-columns:1fr}.admin-panel-card{padding:16px}}
+
+/* Role identity and learning-time reporting */
+.portal-user-area{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.portal-user-name{font-weight:800;color:var(--navy);font-size:13px}
+.portal-role-chip{font-size:9px;font-weight:900;letter-spacing:1px;background:#e2f4f1;color:#087e78;padding:6px 9px;border-radius:20px}
+.student-user-chip{margin-left:auto;display:flex;align-items:flex-end;flex-direction:column;gap:2px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:#f7fbfc;color:var(--navy);font-size:12px;font-weight:800}
+.student-user-chip small{font-size:9px;letter-spacing:1px;color:#16877e}
+.student-user-chip[hidden]{display:none!important}
+.learning-time-report{display:grid;gap:10px}
+.learning-time-row{display:grid;grid-template-columns:minmax(130px,1fr) auto auto;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:12px}
+.learning-time-row strong{color:var(--navy)}
+@media(max-width:600px){.portal-user-area{gap:6px}.portal-user-name{font-size:11px}.student-user-chip{margin-left:0}.learning-time-row{grid-template-columns:1fr auto}}
+
+.student-time-card{margin-top:22px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(16,43,78,.045)}
+.student-time-card h3{font:800 18px Manrope;color:var(--navy);margin:0}

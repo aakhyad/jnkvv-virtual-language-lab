@@ -11,7 +11,12 @@ const signedInText = $("signedInText");
 const loginSubmit = $("studentLoginSubmit");
 const signupSubmit = $("studentSignupSubmit");
 let supabase = null;
-let adminLoginMode = false;
+let loginRole = "student";
+let activeUser = null;
+let activeProfile = null;
+let timeTarget = { module: "home", content: "Home" };
+let timeStartedAt = null;
+let timeFlushTimer = null;
 
 function showMessage(text, kind = "info") {
   if (!message) return;
@@ -24,7 +29,7 @@ function setBusy(button, busy, normalText) {
   button.textContent = busy ? "Please wait…" : normalText;
 }
 function showLoginMode() {
-  dialog?.classList.toggle("admin-mode", adminLoginMode);
+  dialog?.classList.toggle("admin-mode", loginRole !== "student");
   if (loginForm) loginForm.hidden = false;
   if (signupForm) signupForm.hidden = true;
   if (signedInPanel) signedInPanel.hidden = true;
@@ -33,17 +38,20 @@ function showLoginMode() {
   const intro = $("authIntro");
   const title = $("loginTitle");
   const portal = document.querySelector(".dialog-brand span");
-  if (adminLoginMode) {
-    if (intro) intro.textContent = "Administrator access is restricted to authorised JNKVV laboratory administrators.";
-    if (title) title.textContent = "Administrator sign in.";
-    if (portal) portal.textContent = "ADMINISTRATOR PORTAL";
+  if (loginRole !== "student") {
+    const roleLabel = loginRole === "teacher" ? "teacher" : "administrator";
+    if (intro) intro.textContent = `Sign in with your authorised JNKVV ${roleLabel} account.`;
+    if (title) title.textContent = `${loginRole === "teacher" ? "Teacher" : "Administrator"} sign in.`;
+    if (portal) portal.textContent = `${loginRole.toUpperCase()} PORTAL`;
+    if ($("studentSignupSwitch")) $("studentSignupSwitch").hidden = true;
     if ($("auth-switch-placeholder")) $("auth-switch-placeholder").hidden = true;
   } else {
     if (intro) intro.textContent = "Sign in to your account, or create a student account and wait for college approval.";
     if (title) title.textContent = "Welcome to your learning space.";
     if (portal) portal.textContent = "STUDENT PORTAL";
+    if ($("studentSignupSwitch")) $("studentSignupSwitch").hidden = false;
   }
-  showMessage(adminLoginMode ? "Sign in with your authorised administrator email and password." : "Sign in with your registered college email and password.");
+  showMessage(loginRole !== "student" ? `Sign in with your authorised ${loginRole} email and password.` : "Sign in with your registered college email and password.");
 }
 function showSignupMode() {
   if (loginForm) loginForm.hidden = true;
@@ -53,13 +61,18 @@ function showSignupMode() {
 }
 function showSignedIn(user, profile) {
   document.body.classList.add("authenticated");
+  activeUser = user; activeProfile = profile;
   const isAdmin = profile?.role === "admin";
-  document.body.classList.toggle("admin-authenticated", isAdmin);
+  const isApprover = ["admin", "teacher"].includes(profile?.role);
+  document.body.classList.toggle("admin-authenticated", isApprover);
   const adminPortal = $("adminPortal");
-  if (adminPortal) adminPortal.hidden = !isAdmin;
+  if (adminPortal) adminPortal.hidden = !isApprover;
+  const portalName = $("portalUserName"); if (portalName) portalName.textContent = profile?.full_name || user.email;
+  const roleChip = $("portalRoleChip"); if (roleChip) roleChip.textContent = (profile?.role || "").toUpperCase();
+  const portalTitle = $("adminPortalTitle"); if (portalTitle) portalTitle.textContent = isAdmin ? "Administrator Dashboard" : "Teacher Dashboard";
   const adminWelcome = $("adminWelcomeText");
-  if (adminWelcome) adminWelcome.textContent = `Welcome, ${profile?.full_name || user.email}. You are signed in as administrator.`;
-  if (isAdmin && dialog?.open) dialog.close();
+  if (adminWelcome) adminWelcome.textContent = `Welcome, ${profile?.full_name || user.email}. You are signed in as ${profile?.role === "teacher" ? "an authorised teacher" : "administrator"}.`;
+  if (isApprover && dialog?.open) dialog.close();
   if (loginForm) loginForm.hidden = true;
   if (signupForm) signupForm.hidden = true;
   if (signedInPanel) signedInPanel.hidden = false;
@@ -67,10 +80,13 @@ function showSignedIn(user, profile) {
     const name = profile?.full_name || user.email;
     signedInText.textContent = `Welcome, ${name}. Your account is approved and signed in.`;
   }
-  const isApprover = ["admin", "teacher"].includes(profile?.role);
+  const studentChip = $("studentUserChip"); if (studentChip) studentChip.hidden = isApprover;
+  const studentName = $("studentHeaderName"); if (studentName) studentName.textContent = profile?.full_name || user.email;
   const studentWelcome = $("studentWelcomePanel");
   if (studentWelcome) studentWelcome.hidden = isApprover;
-  if (isAdmin) loadPendingApplications();
+  if (isApprover) { loadPendingApplications(); loadLearningTimeReport(); }
+  if (!isApprover) loadMyLearningTimeSummary();
+  startLearningTimeTracking();
 }
 async function fetchProfile(userId) {
   const { data, error } = await supabase
@@ -179,25 +195,123 @@ async function reviewApplication(studentId, decision, approveButton, rejectButto
 $("openAdminDashboard")?.addEventListener("click", loadPendingApplications);
 $("refreshPending")?.addEventListener("click", loadPendingApplications);
 
+// Learning-time tracking: records active time for each module/content while the tab is visible.
+function startLearningTimeTracking() {
+  if (!activeUser || !activeProfile || activeProfile.role !== "student") return;
+  if (timeFlushTimer) clearInterval(timeFlushTimer);
+  timeStartedAt = Date.now();
+  timeFlushTimer = setInterval(flushLearningTime, 15000);
+  window.addEventListener("lab:content", event => {
+    flushLearningTime();
+    timeTarget = event.detail || { module: "learning", content: "Learning" };
+    timeStartedAt = Date.now();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) flushLearningTime(true);
+    else timeStartedAt = Date.now();
+  });
+  window.addEventListener("pagehide", () => flushLearningTime(true));
+}
+async function flushLearningTime(force = false) {
+  if (!supabase || !activeUser || activeProfile?.role !== "student" || !timeStartedAt) return;
+  const now = Date.now();
+  const seconds = Math.floor((now - timeStartedAt) / 1000);
+  timeStartedAt = now;
+  if (seconds < 3 || (document.hidden && !force)) return;
+  const { error } = await supabase.from("learning_time_logs").insert({
+    student_id: activeUser.id,
+    module_key: String(timeTarget.module || "learning").slice(0, 80),
+    content_title: String(timeTarget.content || "Learning content").slice(0, 180),
+    duration_seconds: Math.min(seconds, 60),
+    recorded_at: new Date().toISOString()
+  });
+  if (error) console.warn("Learning-time log could not be saved:", error.message);
+  else if ($("myLearningTimeSummary")) loadMyLearningTimeSummary();
+}
+async function loadMyLearningTimeSummary() {
+  const messageBox = $("myLearningTimeMessage"), report = $("myLearningTimeSummary");
+  if (!supabase || !activeUser || !report) return;
+  if (messageBox) messageBox.textContent = "Loading your learning-time summary…";
+  const { data, error } = await supabase.from("learning_time_logs")
+    .select("module_key, content_title, duration_seconds")
+    .eq("student_id", activeUser.id);
+  if (error) { if (messageBox) messageBox.textContent = "Your time summary will be available after the learning-time SQL setup is completed."; return; }
+  const totals = new Map();
+  for (const item of data || []) {
+    const key = `${item.module_key}|${item.content_title}`;
+    totals.set(key, (totals.get(key) || 0) + Number(item.duration_seconds || 0));
+  }
+  report.replaceChildren();
+  if (!totals.size) { if (messageBox) messageBox.textContent = "Start a learning activity. Your active time will be recorded here."; return; }
+  if (messageBox) messageBox.textContent = "Your recorded active learning time:";
+  for (const [key, seconds] of [...totals.entries()].sort((a,b) => b[1]-a[1])) {
+    const [module, content] = key.split("|");
+    const row = document.createElement("div"); row.className = "learning-time-row";
+    const title = document.createElement("strong"); title.textContent = content;
+    const category = document.createElement("span"); category.textContent = module;
+    const duration = document.createElement("b"); duration.textContent = formatDuration(seconds);
+    row.append(title, category, duration); report.append(row);
+  }
+}
+$("refreshMyLearningTime")?.addEventListener("click", loadMyLearningTimeSummary);
+
+function formatDuration(seconds) {
+  const mins = Math.floor(seconds / 60), secs = seconds % 60;
+  return mins ? `${mins} min ${secs} sec` : `${secs} sec`;
+}
+async function loadLearningTimeReport() {
+  const messageBox = $("learningReportMessage"), report = $("learningTimeReport");
+  if (!supabase || !report) return;
+  if (messageBox) messageBox.textContent = "Loading student learning time…";
+  const { data, error } = await supabase.from("learning_time_logs")
+    .select("student_id, module_key, content_title, duration_seconds, recorded_at, profiles(full_name, roll_number)")
+    .order("recorded_at", { ascending: false }).limit(1000);
+  if (error) {
+    if (messageBox) messageBox.textContent = "Learning-time report is not available yet. Run the supplied SQL migration and check Supabase permissions.";
+    console.warn("Learning report error:", error.message); return;
+  }
+  const totals = new Map();
+  for (const item of data || []) {
+    const name = item.profiles?.full_name || item.student_id;
+    const key = `${name}|${item.module_key}|${item.content_title}`;
+    const row = totals.get(key) || { name, roll: item.profiles?.roll_number || "", module: item.module_key, content: item.content_title, seconds: 0 };
+    row.seconds += Number(item.duration_seconds || 0); totals.set(key, row);
+  }
+  report.replaceChildren();
+  if (!totals.size) { if (messageBox) messageBox.textContent = "No learning-time records have been collected yet. Student activity will appear here as they use the learning laboratory."; return; }
+  if (messageBox) messageBox.textContent = "Showing recorded active learning time by student and content (latest 1,000 records).";
+  for (const row of [...totals.values()].sort((a,b) => b.seconds-a.seconds)) {
+    const el = document.createElement("div"); el.className = "learning-time-row";
+    const who = document.createElement("strong"); who.textContent = `${row.name}${row.roll ? ` (${row.roll})` : ""}`;
+    const what = document.createElement("span"); what.textContent = `${row.module} · ${row.content}`;
+    const duration = document.createElement("b"); duration.textContent = formatDuration(row.seconds);
+    el.append(who, what, duration); report.append(el);
+  }
+}
+$("refreshLearningReport")?.addEventListener("click", loadLearningTimeReport);
+
 const configured = SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("PASTE_YOUR") &&
   SUPABASE_ANON_KEY.length > 20 &&
   !SUPABASE_ANON_KEY.includes("PASTE_YOUR");
 
-$("showSignup")?.addEventListener("click", () => { adminLoginMode = false; showSignupMode(); });
-$("showLogin")?.addEventListener("click", () => { adminLoginMode = false; showLoginMode(); });
+$("showSignup")?.addEventListener("click", () => { loginRole = "student"; showSignupMode(); });
+$("showLogin")?.addEventListener("click", () => { loginRole = "student"; showLoginMode(); });
 $("gateAdminLogin")?.addEventListener("click", () => {
-  adminLoginMode = true; showLoginMode(); if (dialog && !dialog.open) dialog.showModal();
+  loginRole = "admin"; showLoginMode(); if (dialog && !dialog.open) dialog.showModal();
+});
+$("gateTeacherLogin")?.addEventListener("click", () => {
+  loginRole = "teacher"; showLoginMode(); if (dialog && !dialog.open) dialog.showModal();
 });
 $("gateStudentLogin")?.addEventListener("click", () => {
-  adminLoginMode = false; showLoginMode(); if (dialog && !dialog.open) dialog.showModal();
+  loginRole = "student"; showLoginMode(); if (dialog && !dialog.open) dialog.showModal();
 });
 $("adminLoginButton")?.addEventListener("click", () => {
-  adminLoginMode = true;
+  loginRole = "admin";
   showLoginMode();
   if (dialog && !dialog.open) dialog.showModal();
 });
-$("loginButton")?.addEventListener("click", () => { adminLoginMode = false; showLoginMode(); });
+$("loginButton")?.addEventListener("click", () => { loginRole = "student"; showLoginMode(); });
 
 if (!configured) {
   showMessage("Supabase is not connected yet. Add your Project URL and publishable key to supabase-config.js.", "error");
@@ -278,17 +392,19 @@ if (!configured) {
       return;
     }
     const result = await checkApproval(data.user);
-    if (result.allowed && adminLoginMode && result.profile?.role !== "admin") {
+    if (result.allowed && loginRole !== "student" && result.profile?.role !== loginRole) {
       await supabase.auth.signOut();
+      document.body.classList.remove("authenticated", "admin-authenticated");
+      if ($("adminPortal")) $("adminPortal").hidden = true;
+      if ($("studentUserChip")) $("studentUserChip").hidden = true;
       showLoginMode();
-      showMessage("Access denied. This login is reserved for an authorised administrator account.", "error");
+      showMessage(`Access denied. This login is reserved for an authorised ${loginRole} account.`, "error");
       return;
     }
     if (result.allowed && dialog?.open) {
-      if (adminLoginMode && result.profile?.role === "admin") {
-        const panel = $("adminDashboard");
-        if (panel) panel.hidden = false;
+      if (loginRole !== "student" && ["admin", "teacher"].includes(result.profile?.role)) {
         loadPendingApplications();
+        loadLearningTimeReport();
       } else {
         setTimeout(() => dialog.close(), 700);
       }
@@ -317,7 +433,7 @@ if (!configured) {
       const adminPortal = $("adminPortal");
       if (adminPortal) adminPortal.hidden = true;
       if (dialog?.open) dialog.close();
-      adminLoginMode = false;
+      loginRole = "student";
       showLoginMode();
       showMessage("You have signed out safely.", "success");
     }
@@ -335,7 +451,7 @@ $("adminSignOut")?.addEventListener("click", async () => {
   document.body.classList.remove("authenticated", "admin-authenticated");
   const portal = $("adminPortal");
   if (portal) portal.hidden = true;
-  adminLoginMode = false;
+  loginRole = "student";
   showLoginMode();
   if (dialog && !dialog.open) dialog.showModal();
   showMessage("You have signed out safely.", "success");

@@ -94,6 +94,7 @@ let currentActivity = "speaking";
 
 function renderActivity(key) {
   if (!activities[key]) return;
+  window.dispatchEvent(new CustomEvent("lab:content", { detail: { module: key, content: activities[key].title } }));
   currentActivity = key;
   const activity = activities[key];
   const panel = $("#practicePanel");
@@ -115,6 +116,14 @@ function renderActivity(key) {
 }
 $$(".studio-tab").forEach(button => button.addEventListener("click", () => renderActivity(button.dataset.tab)));
 $$("[data-practice]").forEach(link => link.addEventListener("click", () => renderActivity(link.dataset.practice)));
+
+// Tell the authenticated tracker which learning section is currently open.
+$$ ("#learning, #practice, #word-of-day, #assessment, #progress").forEach(section => {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) window.dispatchEvent(new CustomEvent("lab:content", { detail: { module: section.id, content: section.querySelector("h2")?.textContent?.trim() || section.id } }));
+  }, { threshold: 0.35 });
+  observer.observe(section);
+});
 
 function speak(text, activity = currentActivity) {
   if (!("speechSynthesis" in window)) {
