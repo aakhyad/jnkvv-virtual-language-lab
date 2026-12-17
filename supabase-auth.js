@@ -88,7 +88,7 @@ function showSignedIn(user, profile) {
   const studentName = $("studentHeaderName"); if (studentName) studentName.textContent = profile?.full_name || user.email;
   const studentWelcome = $("studentWelcomePanel");
   if (studentWelcome) studentWelcome.hidden = isApprover;
-  if (isApprover) { loadPendingApplications(); loadLearningTimeReport(); loadTeacherAssignments(); }
+  if (isApprover) { loadPendingApplications(); loadLearningTimeReport(); loadTeacherAssignments(); loadStudentPerformanceOverview(); }
   if (!isApprover) { loadMyLearningTimeSummary(); if ($("studentAssignmentsButton")) $("studentAssignmentsButton").hidden = false; } else if ($("studentAssignmentsButton")) $("studentAssignmentsButton").hidden = true;
   startLearningTimeTracking();
 }
@@ -339,6 +339,59 @@ async function loadLearningTimeReport() {
   }
 }
 $("refreshLearningReport")?.addEventListener("click", loadLearningTimeReport);
+
+// Stage 5: role-aware overview based only on existing Supabase learning and assignment records.
+async function loadStudentPerformanceOverview() {
+  const messageBox = $("studentPerformanceMessage");
+  const rowsBox = $("studentPerformanceRows");
+  if (!supabase || !activeUser || !["teacher", "admin"].includes(activeProfile?.role) || !rowsBox) return;
+  if (messageBox) messageBox.textContent = "Loading student performance records…";
+  rowsBox.replaceChildren();
+  const [timeResult, submissionResult] = await Promise.all([
+    supabase.from("learning_time_logs").select("student_id,duration_seconds").limit(5000),
+    supabase.from("lab_assignment_submissions").select("student_id,marks,evaluated_at").limit(5000)
+  ]);
+  if (timeResult.error && submissionResult.error) {
+    if (messageBox) messageBox.textContent = "Performance data is unavailable. Check that the learning-time and assignment tables exist and that your teacher/admin role has permission to read the permitted records.";
+    const tr = document.createElement("tr"), td = document.createElement("td"); td.colSpan = 5; td.textContent = "No data could be retrieved. Check Supabase setup and permissions."; tr.append(td); rowsBox.append(tr);
+    console.warn("Performance overview errors:", timeResult.error.message, submissionResult.error.message); return;
+  }
+  const times = timeResult.data || [], submissions = submissionResult.data || [];
+  const byStudent = new Map();
+  const getRow = id => { if (!byStudent.has(id)) byStudent.set(id, { id, seconds: 0, submissions: 0, evaluated: 0, marks: [] }); return byStudent.get(id); };
+  for (const item of times) { const row = getRow(item.student_id); row.seconds += Number(item.duration_seconds || 0); }
+  for (const item of submissions) { const row = getRow(item.student_id); row.submissions += 1; if (item.evaluated_at) { row.evaluated += 1; if (item.marks !== null && item.marks !== undefined && Number.isFinite(Number(item.marks))) row.marks.push(Number(item.marks)); } }
+  const ids = [...byStudent.keys()];
+  let profiles = [];
+  if (ids.length) {
+    const { data, error } = await supabase.from("profiles").select("id,full_name,roll_number").in("id", ids);
+    if (!error) profiles = data || []; else console.warn("Student names unavailable in performance overview:", error.message);
+  }
+  const profileMap = new Map(profiles.map(p => [p.id, p]));
+  const entries = [...byStudent.values()].sort((a,b) => b.seconds-a.seconds || b.submissions-a.submissions);
+  const activeCount = entries.filter(x => x.seconds > 0 || x.submissions > 0).length;
+  const totalSeconds = entries.reduce((sum,x) => sum+x.seconds, 0);
+  const evaluatedCount = submissions.filter(x => x.evaluated_at).length;
+  const setMetric = (id, value) => { const el = $(id); if (el) el.textContent = String(value); };
+  setMetric("performanceActiveLearners", activeCount);
+  setMetric("performanceLearningHours", (totalSeconds / 3600).toFixed(1));
+  setMetric("performanceSubmissions", submissions.length);
+  setMetric("performanceEvaluated", evaluatedCount);
+  if (!entries.length) {
+    if (messageBox) messageBox.textContent = "No student learning or assignment activity has been recorded yet. Data will appear after students use the laboratory and submit assignments.";
+    const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="No student activity recorded yet.";tr.append(td);rowsBox.append(tr);return;
+  }
+  if (messageBox) messageBox.textContent = `Showing ${entries.length} student record(s), based on up to 5,000 records from each source.`;
+  for (const item of entries) {
+    const profile = profileMap.get(item.id);
+    const tr = document.createElement("tr");
+    const values = [profile?.full_name || "Student", profile?.roll_number || "", `${Math.floor(item.seconds/3600)}h ${Math.floor((item.seconds%3600)/60)}m`, item.submissions, item.evaluated, item.marks.length ? (item.marks.reduce((a,b)=>a+b,0)/item.marks.length).toFixed(1) : "—"];
+    const nameCell = document.createElement("td"); nameCell.textContent = values[0] + (values[1] ? ` · ${values[1]}` : ""); tr.append(nameCell);
+    for (const value of values.slice(2)) { const td=document.createElement("td");td.textContent=String(value);tr.append(td); }
+    rowsBox.append(tr);
+  }
+}
+$("refreshStudentPerformance")?.addEventListener("click", loadStudentPerformanceOverview);
 
 const configured = SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("PASTE_YOUR") &&

@@ -85,6 +85,19 @@
         <h3 class="assignment-subheading">Submissions to evaluate</h3><div id="teacherSubmissionList" class="assignment-list">Choose an assignment to view its submissions.</div>
       </div>
       <div class="admin-panel-card learning-report-card"><div class="admin-dashboard-head"><div><p class="section-label">LEARNING ANALYTICS</p><h2>Student learning time</h2></div><button class="btn btn-light-outline" id="refreshLearningReport" type="button">↻ Refresh report</button></div><p id="learningReportMessage" class="admin-dashboard-message">Learning-time report will appear here after the tracking table is created.</p><div id="learningTimeReport" class="learning-time-report"></div></div>
+      <section class="admin-panel-card student-performance-centre" id="studentPerformanceCentre" aria-labelledby="studentPerformanceTitle">
+        <div class="admin-dashboard-head"><div><p class="section-label">STAGE 5 • STUDENT MONITORING</p><h2 id="studentPerformanceTitle">Student Performance Overview</h2><p>Review learning activity and assignment outcomes from records currently available in Supabase.</p></div><button class="btn btn-light-outline" id="refreshStudentPerformance" type="button">↻ Refresh overview</button></div>
+        <p class="admin-dashboard-message" id="studentPerformanceMessage" role="status">Performance overview will load after sign-in.</p>
+        <div class="performance-stat-grid">
+          <article class="performance-stat"><span>ACTIVE LEARNERS</span><strong id="performanceActiveLearners">—</strong><small>Students with recorded activity</small></article>
+          <article class="performance-stat"><span>LEARNING HOURS</span><strong id="performanceLearningHours">—</strong><small>Based on recorded learning time</small></article>
+          <article class="performance-stat"><span>SUBMISSIONS</span><strong id="performanceSubmissions">—</strong><small>Assignment submissions recorded</small></article>
+          <article class="performance-stat"><span>EVALUATED</span><strong id="performanceEvaluated">—</strong><small>Submissions with teacher evaluation</small></article>
+        </div>
+        <h3 class="assignment-subheading">Student activity summary</h3>
+        <div class="performance-table-wrap"><table class="performance-table"><thead><tr><th>Student</th><th>Learning time</th><th>Submissions</th><th>Evaluated</th><th>Average marks</th></tr></thead><tbody id="studentPerformanceRows"><tr><td colspan="5">No performance data loaded.</td></tr></tbody></table></div>
+        <p class="performance-data-note">This overview uses existing learning_time_logs and lab_assignment_submissions records. It does not create CEFR scores or speaking grades that have not yet been assessed and saved. Results depend on your Supabase table permissions and data.</p>
+      </section>
       <p class="admin-portal-footnote">For authorised college administration and teachers only. Sign out when you finish.</p>
     </div>
   <section class="admin-panel-card reports-centre" id="adminReportsCentre" aria-labelledby="adminReportsTitle">
