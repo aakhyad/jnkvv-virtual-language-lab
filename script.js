@@ -115,7 +115,28 @@ function renderActivity(key) {
   bindPracticeButtons();
 }
 $$(".studio-tab").forEach(button => button.addEventListener("click", () => renderActivity(button.dataset.tab)));
-$$("[data-practice]").forEach(link => link.addEventListener("click", () => renderActivity(link.dataset.practice)));
+function openLearningPath(key) {
+  if (!activities[key]) return;
+  renderActivity(key);
+  const practiceSection = $("#practice");
+  if (practiceSection) practiceSection.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$$("[data-practice]").forEach(link => link.addEventListener("click", event => {
+  event.preventDefault();
+  openLearningPath(link.dataset.practice);
+}));
+$$(".learning-card[data-path]").forEach(card => {
+  card.addEventListener("click", event => {
+    if (event.target.closest("a, button")) return;
+    openLearningPath(card.dataset.path);
+  });
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLearningPath(card.dataset.path);
+    }
+  });
+});
 
 // Tell the authenticated tracker which learning section is currently open.
 $$ ("#learning, #practice, #word-of-day, #assessment, #progress").forEach(section => {

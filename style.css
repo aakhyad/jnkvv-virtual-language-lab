@@ -1391,3 +1391,17 @@ body.authenticated .access-gate { display:none; }
 }
 
 .admin-reports-shortcut[hidden], #adminReportsCentre[hidden] { display:none !important; }
+
+
+/* Accessible, fully clickable learning-path cards */
+.learning-card[data-path] {
+  cursor: pointer;
+}
+.learning-card[data-path]:focus-visible {
+  outline: 3px solid #168f87;
+  outline-offset: 4px;
+}
+.learning-card[data-path] .card-meta a {
+  position: relative;
+  z-index: 2;
+}
