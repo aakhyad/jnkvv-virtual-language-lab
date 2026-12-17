@@ -1,0 +1,13 @@
+{
+  "name": "JNKVV Virtual Language Laboratory",
+  "short_name": "JNKVV Language Lab",
+  "description": "Interactive English language learning for College of Agriculture, Powarkheda.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8fb",
+  "theme_color": "#102b4e",
+  "icons": [
+    {"src":"assets/college-agriculture-powarkheda-logo.webp","sizes":"any","type":"image/webp","purpose":"any maskable"}
+  ]
+}
