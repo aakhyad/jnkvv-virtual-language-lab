@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -242,6 +241,7 @@
           <div class="flashcard-footer"><p id="flashcardStatus">Review the card, then rate how well you remembered it.</p><button class="text-button" id="flashcardNext" type="button">Skip for now →</button></div>
         </article>
       </div>
+      <p class="resource-data-note">The dictionary currently contains a curated starter collection. Expansion to a larger bilingual dictionary will use a licensed, quality-checked source.</p>
     </section>
 
     <section class="section learning-section" id="learning">
@@ -273,6 +273,23 @@
           <div class="studio-actions module-actions"><button class="btn btn-teal" id="moduleStartSpeaking" type="button">● Start speaking</button><button class="btn btn-light-outline" id="moduleHearModel" type="button">▶ Hear model</button><button class="btn btn-light-outline" id="moduleNextActivity" type="button">Next activity →</button></div>
           <div class="speech-output" id="moduleSpeechOutput" aria-live="polite">Your speaking feedback will appear here.</div>
         </article>
+        <section class="stage2-panel listening-lab-panel" id="listeningLabPanel" hidden aria-labelledby="listeningLabTitle">
+          <div class="stage2-panel-heading"><div><p class="section-label">AUDIO COMPREHENSION</p><h2 id="listeningLabTitle">Listening Laboratory</h2><p>Listen carefully, adjust the playback speed, repeat the sentence and check your understanding.</p></div><span class="stage2-tag">LISTEN • REPEAT • RESPOND</span></div>
+          <div class="listening-toolbar">
+            <label for="listeningLevel">Practice level<select id="listeningLevel"><option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1" selected>B1 · Intermediate</option><option value="B2">B2 · Upper intermediate</option><option value="C1">C1 · Advanced</option><option value="C2">C2 · Proficient</option></select></label>
+            <label for="listeningSpeed">Speech speed <strong id="listeningSpeedValue">1.0×</strong><input id="listeningSpeed" type="range" min="0.5" max="1.5" step="0.25" value="1"></label>
+          </div>
+          <div class="listening-player-card"><div class="listening-player-top"><span id="listeningItemLevel" class="level-pill">B1</span><span id="listeningItemCounter">SENTENCE 1 OF 20</span></div><p id="listeningPrompt" class="listening-prompt">Listen to the sentence and identify its main idea.</p><div class="listening-controls"><button class="btn btn-teal" id="playListeningSentence" type="button">▶ Play sentence</button><button class="btn btn-light-outline" id="repeatListeningSentence" type="button">↻ Repeat</button><button class="btn btn-light-outline" id="showListeningText" type="button">Show transcript</button></div><p id="listeningTranscript" class="listening-transcript" hidden></p><div class="listening-nav"><button class="btn btn-light-outline" id="previousListeningItem" type="button">← Previous</button><button class="btn btn-light-outline" id="nextListeningItem" type="button">Next sentence →</button></div></div>
+          <div class="dictation-card"><h3>Listening dictation</h3><p>Listen to the sentence, type what you hear, and check your attempt.</p><textarea id="listeningDictationAnswer" rows="3" placeholder="Type the sentence you heard..."></textarea><div class="listening-controls"><button class="btn btn-teal" id="checkListeningDictation" type="button">Check dictation</button><button class="btn btn-light-outline" id="clearListeningDictation" type="button">Clear answer</button></div><p id="listeningDictationFeedback" class="speech-output" aria-live="polite">Your dictation feedback will appear here.</p></div>
+        </section>
+        <section class="stage2-panel phonetics-lab-panel" id="phoneticsLabPanel" hidden aria-labelledby="phoneticsLabTitle">
+          <div class="stage2-panel-heading"><div><p class="section-label">SOUNDS OF ENGLISH</p><h2 id="phoneticsLabTitle">Phonetics & Pronunciation Laboratory</h2><p>Explore IPA symbols through example words, listen to model words and practise speaking.</p></div><span class="stage2-tag">IPA • SOUNDS • STRESS</span></div>
+          <div class="phonetics-intro"><strong>How to use this chart</strong><p>Select a sound card to hear its example word. The IPA symbol is a learning reference; browser speech voices pronounce the example word rather than an isolated phoneme.</p></div>
+          <h3 class="phonetics-group-title">Vowel sounds</h3><div class="phonetics-grid" id="vowelPhoneticsGrid"></div>
+          <h3 class="phonetics-group-title">Consonant sounds</h3><div class="phonetics-grid" id="consonantPhoneticsGrid"></div>
+          <div class="pronunciation-practice-card"><h3>Pronunciation practice</h3><p id="pronunciationTarget">The farmer measured the moisture in the soil.</p><div class="listening-controls"><button class="btn btn-teal" id="playPronunciationModel" type="button">▶ Hear model</button><button class="btn btn-light-outline" id="recordPronunciationAttempt" type="button">● Record my speech</button></div><label for="pronunciationSpeed">Model speed <select id="pronunciationSpeed"><option value="0.7">Slow · 0.7×</option><option value="0.85">Careful · 0.85×</option><option value="1" selected>Natural · 1×</option><option value="1.15">Brisk · 1.15×</option></select></label><p id="pronunciationFeedback" class="speech-output" aria-live="polite">Listen to the model, then record yourself. Speech recognition availability depends on your browser.</p></div>
+        </section>
+
         <section class="module-reading-card" aria-labelledby="moduleReadingHeading">
           <div class="annotation-heading-row"><div><p class="section-label">READING & UNDERSTANDING</p><h2 id="moduleReadingHeading">Read the passage</h2></div><span class="annotation-badge">READ • HIGHLIGHT • NOTE</span></div>
           <p class="reading-help">Select a word or sentence in the passage, then choose “Highlight selection”. You can add your own note and save it for later review on this browser.</p>

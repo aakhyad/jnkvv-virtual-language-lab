@@ -191,6 +191,12 @@ function renderLearningModuleItem() {
   $("#moduleWrittenResponse").value=""; $("#moduleSpeechOutput").textContent="Your speaking feedback will appear here.";
   $("#moduleNextActivity").textContent=activeModuleItem===module.items.length-1?"Restart this module ↻":"Next activity →";
   renderModuleReading(module, item);
+  const listeningPanel = $("#listeningLabPanel");
+  const phoneticsPanel = $("#phoneticsLabPanel");
+  if (listeningPanel) listeningPanel.hidden = activeLearningModule !== "listening";
+  if (phoneticsPanel) phoneticsPanel.hidden = activeLearningModule !== "pronunciation";
+  if (activeLearningModule === "listening") renderListeningLab();
+  if (activeLearningModule === "pronunciation") renderPhoneticsLab();
   markPractice(`module-${activeLearningModule}`);
 }
 
@@ -252,6 +258,63 @@ function renderModuleReading(module, item) {
     if (selected) selectedLabel.textContent = `Selected: “${selected}”`;
   };
 }
+
+// Stage 2: curated listening and IPA-based pronunciation practice.
+const listeningLibrary = [
+ {level:"A1",prompt:"Listen and identify the everyday activity.",text:"I read an English paragraph every morning."},
+ {level:"A1",prompt:"Listen for the place mentioned.",text:"The students are practising in the college language laboratory."},
+ {level:"A1",prompt:"Listen and identify the person.",text:"The teacher explains the new words to the class."},
+ {level:"A2",prompt:"Listen for the two activities.",text:"After the lecture, we discussed the topic and wrote a short summary."},
+ {level:"A2",prompt:"Listen for the time reference.",text:"The agricultural seminar will begin at ten o'clock tomorrow morning."},
+ {level:"A2",prompt:"Listen for the instruction.",text:"Please read the passage carefully and underline the unfamiliar words."},
+ {level:"B1",prompt:"Listen for the main purpose.",text:"Soil testing helps farmers understand nutrient availability and make informed fertiliser decisions."},
+ {level:"B1",prompt:"Listen for the two water-saving practices.",text:"Drip irrigation and mulching can help reduce water loss in crop production."},
+ {level:"B1",prompt:"Listen for the relationship between the ideas.",text:"Although rainfall was limited, the farmers adopted practices that conserved soil moisture."},
+ {level:"B1",prompt:"Listen for the research activity.",text:"The students collected field observations, entered the data and prepared a short report."},
+ {level:"B2",prompt:"Listen for the central argument.",text:"Effective communication connects scientific findings with practical decisions made by farmers and rural communities."},
+ {level:"B2",prompt:"Listen for the sequence of actions.",text:"Before interpreting the results, researchers should verify the data, examine outliers and document their methods."},
+ {level:"B2",prompt:"Listen for the contrast.",text:"While digital tools can improve access to information, their benefits depend on reliable data and appropriate training."},
+ {level:"B2",prompt:"Listen for the recommendation.",text:"The findings suggest that water management strategies should be adapted to local soil, climate and crop conditions."},
+ {level:"C1",prompt:"Listen for the qualification in the statement.",text:"The intervention appears promising, although its long-term effectiveness requires evaluation across diverse agroecological settings."},
+ {level:"C1",prompt:"Listen for the methodological point.",text:"A robust interpretation requires transparent methods, appropriate statistical analysis and careful consideration of contextual limitations."},
+ {level:"C1",prompt:"Listen for the key implication.",text:"Integrating farmers' experiential knowledge with scientific evidence can strengthen the relevance of agricultural extension programmes."},
+ {level:"C1",prompt:"Listen for the distinction being made.",text:"Correlation may indicate an association between variables, but it does not by itself establish a causal relationship."},
+ {level:"C2",prompt:"Listen for the overall position.",text:"The value of an innovation should be assessed not merely by its technical performance, but also by its accessibility, adaptability and wider social consequences."},
+ {level:"C2",prompt:"Listen for the concluding idea.",text:"A nuanced assessment recognises that sustainable development depends on the interaction of ecological resilience, institutional capacity and equitable participation."}
+];
+let listeningIndex = 0;
+function selectedListeningItems(){const level=$("#listeningLevel")?.value||"B1";return listeningLibrary.filter(item=>item.level===level);}
+function renderListeningLab(){
+ const items=selectedListeningItems();listeningIndex=Math.min(listeningIndex,items.length-1);const item=items[listeningIndex];if(!item)return;
+ $("#listeningItemLevel").textContent=item.level;$("#listeningItemCounter").textContent=`SENTENCE ${listeningIndex+1} OF ${items.length}`;
+ $("#listeningPrompt").textContent=item.prompt;$("#listeningTranscript").textContent=item.text;$("#listeningTranscript").hidden=true;
+ $("#showListeningText").textContent="Show transcript";$("#listeningDictationAnswer").value="";$("#listeningDictationFeedback").textContent="Your dictation feedback will appear here.";
+}
+function speakAtRate(text,rate,activity){if(!("speechSynthesis" in window)){alert("Audio playback is not supported in this browser. Please try an updated Chrome or Edge.");return;}
+ window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-IN";u.rate=rate;window.speechSynthesis.speak(u);if(activity)markPractice(activity);}
+$("#listeningLevel")?.addEventListener("change",()=>{listeningIndex=0;renderListeningLab();});
+$("#listeningSpeed")?.addEventListener("input",e=>{$("#listeningSpeedValue").textContent=`${Number(e.target.value).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')}×`;});
+function playCurrentListening(){const item=selectedListeningItems()[listeningIndex];if(item)speakAtRate(item.text,Number($("#listeningSpeed")?.value||1),"listening-sentence");}
+$("#playListeningSentence")?.addEventListener("click",playCurrentListening);
+$("#repeatListeningSentence")?.addEventListener("click",playCurrentListening);
+$("#showListeningText")?.addEventListener("click",()=>{const el=$("#listeningTranscript");el.hidden=!el.hidden;$("#showListeningText").textContent=el.hidden?"Show transcript":"Hide transcript";});
+$("#previousListeningItem")?.addEventListener("click",()=>{const items=selectedListeningItems();listeningIndex=(listeningIndex-1+items.length)%items.length;renderListeningLab();});
+$("#nextListeningItem")?.addEventListener("click",()=>{const items=selectedListeningItems();listeningIndex=(listeningIndex+1)%items.length;renderListeningLab();});
+$("#clearListeningDictation")?.addEventListener("click",()=>{$("#listeningDictationAnswer").value="";$("#listeningDictationFeedback").textContent="Answer cleared. Listen again and try once more.";});
+$("#checkListeningDictation")?.addEventListener("click",()=>{const item=selectedListeningItems()[listeningIndex];const typed=$("#listeningDictationAnswer").value.trim();if(!typed){$("#listeningDictationFeedback").textContent="Please type what you heard first.";return;}
+ const norm=v=>v.toLowerCase().replace(/[^a-z0-9\s']/g,'').replace(/\s+/g,' ').trim();const expected=norm(item.text),actual=norm(typed);const a=actual.split(' '),b=expected.split(' ');const correct=a.filter((word,i)=>word===b[i]).length;const pct=Math.round(correct/Math.max(a.length,b.length)*100);
+ $("#listeningDictationFeedback").textContent=pct>=90?`Excellent transcription (${pct}% word-position match).`:`You have approximately ${pct}% word-position match. Show the transcript, compare carefully and try again.`;markPractice("listening-dictation");});
+
+const phonetics = {
+ vowels:[ ["/iː/","see","Long 'ee' sound"],["/ɪ/","sit","Short relaxed 'i' sound"],["/e/","bed","Short 'e' sound"],["/æ/","cat","Open front vowel"],["/ɑː/","father","Long open 'ah' sound"],["/ɒ/","hot","Short rounded vowel"],["/ɔː/","thought","Long rounded vowel"],["/ʊ/","book","Short 'oo' sound"],["/uː/","food","Long 'oo' sound"],["/ʌ/","cup","Central short vowel"],["/ɜː/","bird","Stressed central vowel"],["/ə/","about","Schwa in an unstressed syllable"] ],
+ consonants:[["/p/","pen","Voiceless bilabial"],["/b/","book","Voiced bilabial"],["/t/","tea","Voiceless alveolar"],["/d/","day","Voiced alveolar"],["/k/","key","Voiceless velar"],["/g/","go","Voiced velar"],["/f/","fine","Voiceless labiodental"],["/v/","voice","Voiced labiodental"],["/θ/","think","Voiceless dental"],["/ð/","this","Voiced dental"],["/s/","sun","Voiceless alveolar"],["/z/","zoo","Voiced alveolar"],["/ʃ/","ship","Voiceless postalveolar"],["/ʒ/","measure","Voiced postalveolar"],["/tʃ/","chair","Affricate"],["/dʒ/","judge","Voiced affricate"],["/m/","man","Nasal sound"],["/n/","no","Nasal sound"],["/ŋ/","sing","Velar nasal"],["/h/","hat","Glottal sound"],["/l/","light","Lateral approximant"],["/r/","red","Approximant"],["/w/","we","Approximant"],["/j/","yes","Palatal approximant"]]
+};
+function renderPhoneticsLab(){for(const [key,id] of [["vowels","vowelPhoneticsGrid"],["consonants","consonantPhoneticsGrid"]]){const host=$("#"+id);if(!host)return;host.replaceChildren();phonetics[key].forEach(([ipa,word,desc])=>{const btn=document.createElement("button");btn.type="button";btn.className="phonetic-sound-card";btn.innerHTML=`<strong>${ipa}</strong><span>${word}</span><small>${desc}</small>`;btn.addEventListener("click",()=>speakAtRate(word,Number($("#pronunciationSpeed")?.value||1),"phonetics-example"));host.append(btn);});}}
+$("#playPronunciationModel")?.addEventListener("click",()=>speakAtRate($("#pronunciationTarget").textContent,Number($("#pronunciationSpeed")?.value||1),"pronunciation-model"));
+$("#recordPronunciationAttempt")?.addEventListener("click",()=>{const out=$("#pronunciationFeedback"),SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){out.textContent="Speech recognition is not available in this browser. Please use a supported Chrome or Edge browser, or record and compare your speech manually.";return;}
+ const target=$("#pronunciationTarget").textContent;const rec=new SR();rec.lang="en-IN";rec.interimResults=false;rec.maxAlternatives=1;out.textContent="Listening… Please say the displayed sentence clearly.";
+ rec.onresult=e=>{const said=e.results[0][0].transcript;const clean=v=>v.toLowerCase().replace(/[^a-z0-9\s]/g,'').trim();const expected=clean(target).split(/\s+/),actual=clean(said).split(/\s+/);const matched=expected.filter((w,i)=>actual[i]===w).length;const score=Math.round(matched/Math.max(expected.length,actual.length)*100);out.textContent=`Speech recognition heard: “${said}”. Approximate word match: ${score}%. This is a transcript comparison, not a validated pronunciation score.`;markPractice("pronunciation-recording");};
+ rec.onerror=e=>{out.textContent=`Microphone or speech recognition issue: ${e.error}. Check microphone permission and try again.`;};try{rec.start();}catch{out.textContent="Could not start microphone recognition. Check browser permission.";}});
 
 // Annotation notes are stored in this browser only; they are not yet synced to Supabase.
 const ANNOTATION_STORAGE_KEY = "jnkvv-language-lab-annotations-v1";
