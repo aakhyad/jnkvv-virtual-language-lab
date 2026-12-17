@@ -1414,3 +1414,14 @@ body.learning-module-open .site-footer { display:none; }
 .learning-card[data-learning-module] { cursor:pointer; }
 .learning-card[data-learning-module]:focus-visible { outline:3px solid #1a9c91; outline-offset:4px; }
 @media(max-width:640px){#main.learning-module-mode > #learningModuleScreen{padding:25px 15px 45px}.module-progress-strip{font-size:.65rem}.module-actions>*{width:100%}}
+
+
+/* Dedicated reading and comprehension area in every learning module */
+.module-reading-card{margin-top:24px;padding:clamp(20px,3vw,32px);background:#f5f9fc;border:1px solid #dce7ef;border-radius:18px;display:grid;gap:14px}
+.module-reading-card h2{margin:0;color:#173554;font:800 clamp(1.3rem,2.6vw,1.8rem)/1.25 Manrope,sans-serif}
+.module-reading-passage{margin:0;padding:20px 22px;background:#fff;border-left:4px solid #159b91;border-radius:10px;color:#263e52;font-size:1.02rem;line-height:1.9;white-space:normal}
+.module-comprehension-title{margin:8px 0 0;color:#173554;font:750 1.1rem Manrope,sans-serif}
+.module-reading-card textarea{width:100%;min-height:88px;padding:12px;border:1px solid #cbd8e3;border-radius:10px;font:inherit;resize:vertical}
+.module-reading-card label{font-weight:700;color:#29445b}
+.module-reading-card .speech-output{margin:0}
+@media(max-width:640px){.module-reading-card{padding:16px}.module-reading-passage{padding:15px;font-size:.96rem;line-height:1.75}}

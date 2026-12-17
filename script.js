@@ -190,8 +190,62 @@ function renderLearningModuleItem() {
   $("#moduleActivityPrompt").textContent=item[2]; $("#moduleLearningTip").textContent=module.tip;
   $("#moduleWrittenResponse").value=""; $("#moduleSpeechOutput").textContent="Your speaking feedback will appear here.";
   $("#moduleNextActivity").textContent=activeModuleItem===module.items.length-1?"Restart this module ↻":"Next activity →";
+  renderModuleReading(module, item);
   markPractice(`module-${activeLearningModule}`);
 }
+
+// Reading and comprehension are integrated into every dedicated learning path.
+function renderModuleReading(module, item) {
+  const title = item[0];
+  const task = item[2];
+  const model = item[3];
+  const passages = {
+    speaking: `Effective speaking is an important skill in academic and professional life. A clear speaker organises ideas, uses complete sentences and listens respectfully to others. In a classroom or field visit, asking a polite question and explaining an idea with a relevant example helps communication become more useful. ${model}`,
+    listening: `Good listeners focus on the speaker's main message before noting individual details. They listen for important words, instructions, examples and relationships such as cause and effect. Listening to a message more than once can help learners check their understanding and prepare an accurate response. ${model}`,
+    pronunciation: `Clear pronunciation helps a listener understand a message without unnecessary effort. Speakers can improve by noticing syllables, word stress, vowel and consonant sounds, and pauses between meaningful groups of words. Reading a sentence slowly first and then at a natural pace can build clarity and fluency. ${model}`,
+    vocabulary: `Strong grammar and vocabulary help learners express ideas accurately. A useful way to learn a new word is to understand its meaning, notice how it is used in a sentence and then create an original example. Editing a sentence for tense, word choice and logical connections makes communication clearer. ${model}`,
+    agriculture: `Agricultural communication connects scientific knowledge with practical decisions in the field. Students and professionals need to explain crops, soil, water management and research findings in language that farmers and other audiences can understand. A technical term becomes more useful when it is supported by a simple explanation and a practical example. ${model}`,
+    career: `Academic and professional communication requires preparation, clarity and respect for the audience. A good presentation has a clear opening, organised key points and a concise conclusion. In interviews, seminars and professional emails, specific examples and polite language help communicate ideas with confidence. ${model}`
+  };
+  const passage = passages[activeLearningModule] || `${task} ${model}`;
+  const passageEl = $("#moduleReadingPassage");
+  if (passageEl) passageEl.textContent = passage;
+  const heading = $("#moduleReadingHeading");
+  if (heading) heading.textContent = `Read: ${title}`;
+  const question = $("#moduleComprehensionQuestion");
+  if (question) question.textContent = activeLearningModule === "agriculture"
+    ? "Why is clear communication important in this topic?"
+    : activeLearningModule === "pronunciation"
+      ? "Name two features that help make spoken English clear."
+      : activeLearningModule === "vocabulary"
+        ? "What are two ways to improve the accuracy of a sentence?"
+        : activeLearningModule === "listening"
+          ? "What should a listener identify before noting smaller details?"
+          : activeLearningModule === "career"
+            ? "What are the three parts of a well-organised presentation?"
+            : "Mention two habits that make communication effective.";
+  const answer = $("#moduleComprehensionAnswer"); if (answer) answer.value = "";
+  const feedback = $("#moduleComprehensionFeedback"); if (feedback) feedback.textContent = "Write your answer, then select Check answer.";
+  const check = $("#checkModuleComprehension");
+  if (check) check.onclick = () => {
+    const value = (answer?.value || "").trim();
+    if (value.length < 8) { feedback.textContent = "Please write a complete answer (at least a few words)."; return; }
+    const terms = {
+      speaking: ["complete sentences", "listen", "question", "example"],
+      listening: ["main message", "main idea", "central message"],
+      pronunciation: ["stress", "syllables", "sounds", "pauses", "vowel", "consonant"],
+      vocabulary: ["word", "tense", "editing", "sentence", "example"],
+      agriculture: ["farmers", "scientific knowledge", "practical", "explain", "field"],
+      career: ["opening", "key points", "conclusion"]
+    }[activeLearningModule] || [];
+    const hits = terms.filter(term => value.toLowerCase().includes(term));
+    feedback.textContent = hits.length ? `Good effort! Your answer includes ${hits.length} relevant idea(s). Compare it with the passage and improve it if needed.` : "Please review the passage and add one or two key ideas from it. Then check again.";
+    markPractice(`reading-${activeLearningModule}`);
+  };
+  const readButton = $("#moduleReadAloud");
+  if (readButton) readButton.onclick = () => speak(passage, `reading-${activeLearningModule}`);
+}
+
 $("#backToLearning")?.addEventListener("click",closeLearningModule);
 $("#moduleNextActivity")?.addEventListener("click",()=>{const m=learningModules[activeLearningModule];if(!m)return;activeModuleItem=(activeModuleItem+1)%m.items.length;renderLearningModuleItem();});
 $("#moduleHearModel")?.addEventListener("click",()=>{const item=learningModules[activeLearningModule]?.items[activeModuleItem];if(item)speak(item[3],`module-${activeLearningModule}`);});

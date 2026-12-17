@@ -239,6 +239,18 @@
           <div class="module-response-area"><label for="moduleWrittenResponse">Your notes / written response</label><textarea id="moduleWrittenResponse" rows="4" placeholder="Write your response here to practise..." ></textarea><p class="privacy-note">Your written practice stays in this browser unless you submit it through a connected learning feature.</p></div>
           <div class="studio-actions module-actions"><button class="btn btn-teal" id="moduleStartSpeaking" type="button">● Start speaking</button><button class="btn btn-light-outline" id="moduleHearModel" type="button">▶ Hear model</button><button class="btn btn-light-outline" id="moduleNextActivity" type="button">Next activity →</button></div>
           <div class="speech-output" id="moduleSpeechOutput" aria-live="polite">Your speaking feedback will appear here.</div>
+          <section class="module-reading-card" aria-labelledby="moduleReadingHeading">
+            <div class="activity-meta"><span class="activity-type">READING & COMPREHENSION</span><span class="level-pill">READ · UNDERSTAND · RESPOND</span></div>
+            <h2 id="moduleReadingHeading">Read and understand</h2>
+            <p id="moduleReadingPassage" class="module-reading-passage">Read the passage carefully. Then answer the question below.</p>
+            <div class="studio-actions"><button class="btn btn-light-outline" id="moduleReadAloud" type="button">▶ Listen to passage</button></div>
+            <h3 class="module-comprehension-title">Check your understanding</h3>
+            <p id="moduleComprehensionQuestion" class="activity-instruction">Answer the question based on the passage.</p>
+            <label for="moduleComprehensionAnswer">Your answer</label>
+            <textarea id="moduleComprehensionAnswer" rows="3" placeholder="Write your answer in your own words..."></textarea>
+            <button class="btn btn-teal" id="checkModuleComprehension" type="button">Check answer</button>
+            <p id="moduleComprehensionFeedback" class="speech-output" role="status">Write your answer, then select Check answer.</p>
+          </section>
         </article>
         <div class="module-learning-tip"><strong>Learning tip</strong><p id="moduleLearningTip">Practise slowly and clearly. Repeat the activity to improve confidence.</p></div>
       </div>
