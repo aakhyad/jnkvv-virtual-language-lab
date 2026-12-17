@@ -56,34 +56,16 @@ function showLoginMode() {
   showMessage(loginRole !== "student" ? `Sign in with your authorised ${loginRole} email and password.` : "Sign in with your registered college email and password.");
 }
 function showSignupMode() {
-  dialog?.classList.remove("admin-mode");
   if (loginForm) loginForm.hidden = true;
   if (signupForm) signupForm.hidden = false;
   if (signedInPanel) signedInPanel.hidden = true;
-
-  const intro = $("authIntro");
-  const title = $("loginTitle");
-  const portal = document.querySelector(".dialog-brand span");
-  const sectionLabel = $("authSectionLabel");
-  if (intro) intro.textContent = "Register as a Student or Teacher. Select your role and complete the relevant details below.";
-  if (title) title.textContent = "New user registration";
-  if (portal) portal.textContent = "NEW USER REGISTRATION";
-  if (sectionLabel) sectionLabel.textContent = "STUDENT & TEACHER REGISTRATION";
-
-  const roleSelect = $("signupRequestedRole");
-  if (roleSelect) {
-    roleSelect.value = "student";
-    roleSelect.dispatchEvent(new Event("change", { bubbles: true }));
-  }
-  showMessage("Choose Student or Teacher, complete the form, and submit your registration for college approval.");
+  showMessage("Complete the form. Your registration will be reviewed by the college.");
 }
 function showSignedIn(user, profile) {
   document.body.classList.add("authenticated");
   activeUser = user; activeProfile = profile;
   const isAdmin = profile?.role === "admin";
   const isApprover = ["admin", "teacher"].includes(profile?.role);
-  const reportsCentre = $("adminReportsCentre"); if (reportsCentre) reportsCentre.hidden = profile?.role !== "admin";
-  const reportsShortcut = $("adminReportsShortcut"); if (reportsShortcut) reportsShortcut.hidden = profile?.role !== "admin";
   document.body.classList.toggle("admin-authenticated", isApprover);
   document.body.classList.remove("admin-main-view");
   if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
@@ -149,10 +131,14 @@ async function loadPendingApplications() {
   const teacherList = $("teacherRegistrationList");
   if (!supabase || !studentList) return;
   if (messageBox) messageBox.textContent = "Checking pending registrations…";
-  const { data, error } = await supabase.from("profiles")
-    .select("id, full_name, roll_number, college, department, role, created_at, approval_status")
-    .eq("approval_status", "pending").in("role", ["student", "teacher"]).order("created_at", { ascending: true });
-  if (error) { if (messageBox) messageBox.textContent = "Could not load registrations. Check the registration approval SQL migration and Supabase permissions."; console.error("Pending registrations error:", error.message); return; }
+  // This SECURITY DEFINER RPC returns applicant emails from Auth only to approved reviewers.
+  // Admins receive student + teacher applications; approved teachers receive student applications only.
+  const { data, error } = await supabase.rpc("get_pending_lab_registrations");
+  if (error) {
+    if (messageBox) messageBox.textContent = "Could not load registrations. Check the get_pending_lab_registrations function and reviewer permissions.";
+    console.error("Pending registrations RPC error:", error.message);
+    return;
+  }
   const rows = data || [];
   const students = rows.filter(x => x.role === "student");
   const teachers = rows.filter(x => x.role === "teacher");
@@ -167,7 +153,11 @@ async function loadPendingApplications() {
     for (const applicant of items) {
       const card=document.createElement("article"); card.className="pending-application";
       const h=document.createElement("h4"); h.textContent=applicant.full_name || "Name not provided";
-      const details=document.createElement("p"); details.textContent=role === "student" ? `Enrollment: ${applicant.roll_number || "Not provided"} · College: ${applicant.college || "College of Agriculture, Powarkheda"}` : `Department / Designation: ${applicant.department || "Not provided"} · College: ${applicant.college || "College of Agriculture, Powarkheda"}`;
+      const details=document.createElement("p");
+      details.textContent = role === "student"
+        ? `Enrollment: ${applicant.roll_number || "Not provided"} · College: ${applicant.college || "College of Agriculture, Powarkheda"}`
+        : `Department / Designation: ${applicant.department || "Not provided"} · College: ${applicant.college || "College of Agriculture, Powarkheda"}`;
+      const email=document.createElement("p"); email.textContent=`Email: ${applicant.email || "Not available"}`;
       const date=document.createElement("p"); date.textContent=`Registered: ${applicant.created_at ? new Date(applicant.created_at).toLocaleString("en-IN") : "Date unavailable"}`;
       const actions=document.createElement("div"); actions.className="pending-actions";
       const approve=document.createElement("button"); approve.className="pending-approve"; approve.type="button"; approve.textContent="Approve";
@@ -175,33 +165,78 @@ async function loadPendingApplications() {
       approve.addEventListener("click",()=>reviewApplication(applicant.id,"approved",approve,reject,role));
       reject.addEventListener("click",()=>reviewApplication(applicant.id,"rejected",approve,reject,role));
       if (activeProfile?.role !== "admin" && role === "teacher") { approve.disabled=true; reject.disabled=true; }
-      actions.append(approve,reject); card.append(h,details,date,actions); target.append(card);
+      actions.append(approve,reject); card.append(h,details,email,date,actions); target.append(card);
     }
   };
   render(students,studentList,"student"); render(teachers,teacherList,"teacher");
   if (messageBox) messageBox.textContent=`${students.length} student and ${teachers.length} teacher request(s) awaiting review.`;
 }
 async function reviewApplication(userId, decision, approveButton, rejectButton, requestedRole) {
-  if (requestedRole === "teacher" && activeProfile?.role !== "admin") { const m=$("registrationMessage"); if(m)m.textContent="Only the administrator can approve or reject teacher registrations."; return; }
-  approveButton.disabled=true; rejectButton.disabled=true;
-  const messageBox=$("registrationMessage") || $("adminDashboardMessage");
-  if(messageBox)messageBox.textContent=`Saving ${decision} decision…`;
-  const {error}=await supabase.rpc("review_lab_registration",{p_user_id:userId,p_decision:decision});
-  if(error){if(messageBox)messageBox.textContent="Could not save the decision. Verify the registration approval SQL migration.";console.error("Registration review error:",error.message);approveButton.disabled=false;rejectButton.disabled=false;return;}
-  // The approval decision is already saved. Send the notification separately so an email issue never reverses the decision.
-  const {data: emailResult, error: emailError}=await supabase.functions.invoke("send-registration-notification",{
-    body:{user_id:userId,decision}
-  });
-  if(emailError || emailResult?.error){
-    console.error("Registration notification error:",emailError || emailResult?.error);
-    if(messageBox)messageBox.textContent=`Application ${decision}, but the email could not be sent. Check Edge Function logs and email configuration.`;
-  } else if(messageBox){
-    messageBox.textContent=emailResult?.already_sent
-      ? `Application ${decision}. Notification was already recorded.`
-      : emailResult?.audit_warning
-        ? `Application ${decision}. Email sent, but the notification log could not be saved.`
-        : `Application ${decision}. Notification email sent.`;
+  // Client-side guard for usability; the database RPC remains the authoritative permission check.
+  if (requestedRole === "teacher" && activeProfile?.role !== "admin") {
+    const m = $("registrationMessage") || $("adminDashboardMessage");
+    if (m) m.textContent = "Only an administrator can approve or reject teacher registrations.";
+    return;
   }
+  if (!activeUser || !activeProfile || !["admin", "teacher"].includes(activeProfile.role)) {
+    const m = $("registrationMessage") || $("adminDashboardMessage");
+    if (m) m.textContent = "Please sign in with an authorised administrator or teacher account.";
+    return;
+  }
+
+  approveButton.disabled = true;
+  rejectButton.disabled = true;
+  const messageBox = $("registrationMessage") || $("adminDashboardMessage");
+  if (messageBox) messageBox.textContent = `Saving ${decision} decision…`;
+
+  // Save the decision first. Never roll back or misreport a successfully saved decision
+  // just because the separate email provider is unavailable.
+  const { error: reviewError } = await supabase.rpc("review_lab_registration", {
+    p_user_id: userId,
+    p_decision: decision
+  });
+
+  if (reviewError) {
+    if (messageBox) messageBox.textContent = `Could not save the decision: ${reviewError.message}`;
+    console.error("Registration review error:", reviewError);
+    approveButton.disabled = false;
+    rejectButton.disabled = false;
+    return;
+  }
+
+  if (messageBox) messageBox.textContent = "Decision saved. Sending applicant notification…";
+
+  // supabase.functions.invoke uses the current Supabase session and supplies its access token.
+  // The body keys must match the Edge Function: user_id and decision.
+  const { data: notificationData, error: notificationError } = await supabase.functions.invoke(
+    "send-registration-notification",
+    { body: { user_id: userId, decision } }
+  );
+
+  if (notificationError) {
+    let detail = notificationError.message || "Notification request failed.";
+    try {
+      const response = notificationError.context;
+      if (response && typeof response.json === "function") {
+        const body = await response.json();
+        if (body?.error) detail = body.error;
+      }
+    } catch (_) { /* Keep the original Functions error message. */ }
+    console.error("Registration email notification failed:", notificationError, detail);
+    if (messageBox) {
+      messageBox.textContent = `The ${decision} decision was saved, but the email was not sent: ${detail}. Check the Edge Function and Resend logs.`;
+    }
+  } else if (notificationData?.success) {
+    if (messageBox) {
+      messageBox.textContent = notificationData.already_sent
+        ? `Decision saved. This ${decision} notification was already recorded.`
+        : `Decision saved and notification request completed: ${notificationData.message || "Email sent."}`;
+    }
+  } else {
+    console.warn("Unexpected registration notification response:", notificationData);
+    if (messageBox) messageBox.textContent = `The ${decision} decision was saved, but the email service did not confirm delivery.`;
+  }
+
   await loadPendingApplications();
 }
 $("studentRequestsTab")?.addEventListener("click",()=>{activeRegistrationRole="student";$("studentRequestsTab").classList.add("active");$("teacherRequestsTab")?.classList.remove("active");$("studentRequestsTab").setAttribute("aria-selected","true");$("teacherRequestsTab")?.setAttribute("aria-selected","false");if($("studentRegistrationList"))$("studentRegistrationList").hidden=false;if($("teacherRegistrationList"))$("teacherRegistrationList").hidden=true;});
@@ -305,181 +340,11 @@ async function loadLearningTimeReport() {
 }
 $("refreshLearningReport")?.addEventListener("click", loadLearningTimeReport);
 
-
-// Administrator-only report generation and exports.
-let currentAdminReport = { title: "", columns: [], rows: [] };
-const reportText = (value) => value === null || value === undefined ? "" : String(value);
-const reportDate = (value) => value ? new Date(value).toLocaleString("en-IN") : "";
-const reportInRange = (value, from, to) => {
-  if (!value) return true;
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return true;
-  if (from && d < new Date(`${from}T00:00:00`)) return false;
-  if (to && d > new Date(`${to}T23:59:59.999`)) return false;
-  return true;
-};
-function reportEscape(value) {
-  return reportText(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-}
-function renderAdminReport(report) {
-  const preview = $("adminReportPreview"), title = $("adminReportPreviewTitle"), count = $("adminReportRecordCount");
-  if (!preview) return;
-  title.textContent = report.title;
-  count.textContent = `${report.rows.length} record(s)`;
-  if (!report.rows.length) {
-    preview.innerHTML = '<p class="reports-empty">No records match the selected filters and date range.</p>';
-    return;
-  }
-  const head = `<thead><tr>${report.columns.map(c => `<th>${reportEscape(c.label)}</th>`).join("")}</tr></thead>`;
-  const body = `<tbody>${report.rows.map(row => `<tr>${report.columns.map(c => `<td>${reportEscape(row[c.key])}</td>`).join("")}</tr>`).join("")}</tbody>`;
-  preview.innerHTML = `<table>${head}${body}</table>`;
-}
-async function generateAdminReport() {
-  const message = $("adminReportMessage"), button = $("generateAdminReport");
-  if (!supabase || activeProfile?.role !== "admin") {
-    if (message) message.textContent = "Only the administrator account can generate and download institutional reports.";
-    return;
-  }
-  const type = $("adminReportType").value, from = $("adminReportFrom").value, to = $("adminReportTo").value;
-  const role = $("adminReportRole").value, status = $("adminReportStatus").value;
-  if (from && to && from > to) { message.textContent = "The From date must be earlier than or equal to the To date."; return; }
-  button.disabled = true;
-  message.textContent = "Retrieving report records securely from Supabase…";
-  let resultRows = [], columns = [], title = "";
-  try {
-    if (type === "profiles") {
-      let q = supabase.from("profiles")
-        .select("full_name,roll_number,college,department,role,approval_status,created_at,approved_at")
-        .order("created_at", { ascending: false }).limit(5000);
-      if (role !== "all") q = q.eq("role", role);
-      if (status !== "all") q = q.eq("approval_status", status);
-      const { data, error } = await q;
-      if (error) throw error;
-      resultRows = (data || []).filter(r => reportInRange(r.created_at, from, to)).map(r => ({
-        full_name:r.full_name, enrollment_number:r.roll_number, college:r.college,
-        department_designation:r.department, role:r.role, approval_status:r.approval_status,
-        registered_on:reportDate(r.created_at), approved_on:reportDate(r.approved_at)
-      }));
-      columns = [
-        {key:"full_name",label:"Full name"},{key:"enrollment_number",label:"Enrollment number"},
-        {key:"college",label:"College"},{key:"department_designation",label:"Department / Designation"},
-        {key:"role",label:"Role"},{key:"approval_status",label:"Approval status"},
-        {key:"registered_on",label:"Registered on"},{key:"approved_on",label:"Approved on"}
-      ];
-      title = "Student & Teacher Registration Report";
-    } else if (type === "learning") {
-      let q = supabase.from("learning_time_logs")
-        .select("student_id,module_key,content_title,duration_seconds,recorded_at,profiles(full_name,roll_number)")
-        .order("recorded_at", {ascending:false}).limit(5000);
-      const {data,error}=await q; if(error)throw error;
-      resultRows=(data||[]).filter(r=>reportInRange(r.recorded_at,from,to)).map(r=>({
-        student_name:r.profiles?.full_name || r.student_id,
-        enrollment_number:r.profiles?.roll_number || "",
-        module:r.module_key, content:r.content_title,
-        duration_minutes:(Number(r.duration_seconds||0)/60).toFixed(2),
-        recorded_at:reportDate(r.recorded_at)
-      }));
-      columns=[
-        {key:"student_name",label:"Student"},{key:"enrollment_number",label:"Enrollment number"},
-        {key:"module",label:"Module"},{key:"content",label:"Learning content"},
-        {key:"duration_minutes",label:"Duration (minutes)"},{key:"recorded_at",label:"Recorded at"}
-      ];
-      title="Learning Time & Module Usage Report";
-    } else if (type === "assignments") {
-      let q=supabase.from("lab_assignments")
-        .select("title,instructions,due_at,max_marks,audience,status,created_at,teacher_id")
-        .order("created_at",{ascending:false}).limit(5000);
-      const {data,error}=await q;if(error)throw error;
-      resultRows=(data||[]).filter(r=>reportInRange(r.created_at,from,to)).map(r=>({
-        title:r.title,instructions:r.instructions,due_at:reportDate(r.due_at),
-        maximum_marks:r.max_marks,audience:r.audience,status:r.status,
-        created_on:reportDate(r.created_at),teacher_id:r.teacher_id
-      }));
-      columns=[
-        {key:"title",label:"Assignment title"},{key:"instructions",label:"Instructions"},
-        {key:"due_at",label:"Due date"},{key:"maximum_marks",label:"Maximum marks"},
-        {key:"audience",label:"Audience"},{key:"status",label:"Status"},
-        {key:"created_on",label:"Created on"},{key:"teacher_id",label:"Teacher ID"}
-      ];
-      title="Assignment Creation Report";
-    } else if (type === "submissions") {
-      let q=supabase.from("lab_assignment_submissions")
-        .select("assignment_id,student_id,response_text,submitted_at,marks,feedback,evaluated_at")
-        .order("submitted_at",{ascending:false}).limit(5000);
-      const {data,error}=await q;if(error)throw error;
-      resultRows=(data||[]).filter(r=>reportInRange(r.submitted_at,from,to)).map(r=>({
-        assignment_id:r.assignment_id,student_id:r.student_id,response_text:r.response_text,
-        submitted_at:reportDate(r.submitted_at),marks:r.marks,feedback:r.feedback,
-        evaluated_at:reportDate(r.evaluated_at),evaluation_status:r.evaluated_at?"Evaluated":"Pending evaluation"
-      }));
-      columns=[
-        {key:"assignment_id",label:"Assignment ID"},{key:"student_id",label:"Student ID"},
-        {key:"response_text",label:"Response"},{key:"submitted_at",label:"Submitted at"},
-        {key:"marks",label:"Marks"},{key:"feedback",label:"Teacher feedback"},
-        {key:"evaluated_at",label:"Evaluated at"},{key:"evaluation_status",label:"Evaluation status"}
-      ];
-      title="Assignment Submissions & Marks Report";
-    }
-    currentAdminReport={title,columns,rows:resultRows};
-    renderAdminReport(currentAdminReport);
-    const exportButtons=["exportAdminReportCsv","exportAdminReportExcel","exportAdminReportPdf"];
-    exportButtons.forEach(id=>{const el=$(id);if(el)el.disabled=false;});
-    message.textContent=`${resultRows.length} record(s) generated. The current browser export contains up to 5,000 records per report query.`;
-  } catch(error) {
-    currentAdminReport={title:"",columns:[],rows:[]};
-    renderAdminReport({title:"Report unavailable",columns:[],rows:[]});
-    ["exportAdminReportCsv","exportAdminReportExcel","exportAdminReportPdf"].forEach(id=>{const el=$(id);if(el)el.disabled=true;});
-    message.textContent=`Could not generate this report: ${error.message || "Check Supabase table permissions and setup."}`;
-    console.error("Admin report error:",error);
-  } finally { button.disabled=false; }
-}
-function reportDownload(blob, filename) {
-  const url=URL.createObjectURL(blob), a=document.createElement("a");
-  a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
-}
-function reportFilename(ext) {
-  const stamp=new Date().toISOString().slice(0,10);
-  return `${currentAdminReport.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}-${stamp}.${ext}`;
-}
-function exportAdminReportCsv() {
-  if(activeProfile?.role!=="admin"||!currentAdminReport.rows.length)return;
-  const quote=v=>`"${reportText(v).replace(/"/g,'""')}"`;
-  const lines=[currentAdminReport.columns.map(c=>quote(c.label)).join(","),...currentAdminReport.rows.map(r=>currentAdminReport.columns.map(c=>quote(r[c.key])).join(","))];
-  reportDownload(new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}),reportFilename("csv"));
-}
-function exportAdminReportExcel() {
-  if(activeProfile?.role!=="admin"||!currentAdminReport.rows.length)return;
-  const headers=currentAdminReport.columns.map(c=>`<th>${reportEscape(c.label)}</th>`).join("");
-  const rows=currentAdminReport.rows.map(r=>`<tr>${currentAdminReport.columns.map(c=>`<td>${reportEscape(r[c.key])}</td>`).join("")}</tr>`).join("");
-  const workbook=`<html><head><meta charset="utf-8"></head><body><h2>${reportEscape(currentAdminReport.title)}</h2><table border="1"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table></body></html>`;
-  reportDownload(new Blob(["\uFEFF",workbook],{type:"application/vnd.ms-excel;charset=utf-8"}),reportFilename("xls"));
-}
-function exportAdminReportPdf() {
-  if(activeProfile?.role!=="admin"||!currentAdminReport.rows.length)return;
-  document.body.classList.add("admin-report-printing");
-  window.print();
-  setTimeout(()=>document.body.classList.remove("admin-report-printing"),800);
-}
-$("generateAdminReport")?.addEventListener("click",generateAdminReport);
-$("exportAdminReportCsv")?.addEventListener("click",exportAdminReportCsv);
-$("exportAdminReportExcel")?.addEventListener("click",exportAdminReportExcel);
-$("exportAdminReportPdf")?.addEventListener("click",exportAdminReportPdf);
-$("adminReportsShortcut")?.addEventListener("click",()=>{
-  if(activeProfile?.role!=="admin"){showMessage("Reports are available only to the administrator.");return;}
-  $("adminReportsCentre")?.scrollIntoView({behavior:"smooth",block:"start"});
-});
-
 const configured = SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("PASTE_YOUR") &&
   SUPABASE_ANON_KEY.length > 20 &&
   !SUPABASE_ANON_KEY.includes("PASTE_YOUR");
 
-$("gateRegister")?.addEventListener("click", () => {
-  loginRole = "student";
-  showSignupMode();
-  if (dialog && !dialog.open) dialog.showModal();
-});
 $("showLogin")?.addEventListener("click", () => { loginRole = "student"; showLoginMode(); });
 $("gateAdminLogin")?.addEventListener("click", () => {
   loginRole = "admin"; showLoginMode(); if (dialog && !dialog.open) dialog.showModal();
