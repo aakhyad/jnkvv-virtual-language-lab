@@ -188,18 +188,20 @@ async function reviewApplication(userId, decision, approveButton, rejectButton, 
   if(messageBox)messageBox.textContent=`Saving ${decision} decision…`;
   const {error}=await supabase.rpc("review_lab_registration",{p_user_id:userId,p_decision:decision});
   if(error){if(messageBox)messageBox.textContent="Could not save the decision. Verify the registration approval SQL migration.";console.error("Registration review error:",error.message);approveButton.disabled=false;rejectButton.disabled=false;return;}
-
-  // Send a decision email only after the database confirms the status change.
-  // The Edge Function verifies the caller's role and fetches the recipient email server-side.
-  const { data: emailResult, error: emailError } = await supabase.functions.invoke("registration-decision-email", {
-    body: { user_id: userId, decision }
+  // The approval decision is already saved. Send the notification separately so an email issue never reverses the decision.
+  const {data: emailResult, error: emailError}=await supabase.functions.invoke("send-registration-notification",{
+    body:{user_id:userId,decision}
   });
-  if (messageBox) {
-    messageBox.textContent = emailError
-      ? `Registration ${decision}, but the notification email could not be sent. Ask the administrator to check the email service and retry.`
-      : `Registration ${decision}. A notification email has been sent to the applicant.`;
+  if(emailError || emailResult?.error){
+    console.error("Registration notification error:",emailError || emailResult?.error);
+    if(messageBox)messageBox.textContent=`Application ${decision}, but the email could not be sent. Check Edge Function logs and email configuration.`;
+  } else if(messageBox){
+    messageBox.textContent=emailResult?.already_sent
+      ? `Application ${decision}. Notification was already recorded.`
+      : emailResult?.audit_warning
+        ? `Application ${decision}. Email sent, but the notification log could not be saved.`
+        : `Application ${decision}. Notification email sent.`;
   }
-  if (emailError) console.error("Registration notification email error:", emailError.message, emailResult);
   await loadPendingApplications();
 }
 $("studentRequestsTab")?.addEventListener("click",()=>{activeRegistrationRole="student";$("studentRequestsTab").classList.add("active");$("teacherRequestsTab")?.classList.remove("active");$("studentRequestsTab").setAttribute("aria-selected","true");$("teacherRequestsTab")?.setAttribute("aria-selected","false");if($("studentRegistrationList"))$("studentRegistrationList").hidden=false;if($("teacherRegistrationList"))$("teacherRegistrationList").hidden=true;});
