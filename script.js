@@ -90,114 +90,55 @@ const activities = {
     model: "I am a motivated student of agriculture with an interest in learning, teamwork and problem-solving. I enjoy applying knowledge to practical challenges."
   }
 };
-// Fresh, curated practice content. Each path rotates through its own bank and
-// remembers the next item in this browser. This is offline content rotation,
-// not live AI generation; no external API key is exposed in the browser.
-const activityBanks = {
-  speaking: [
-    {title:"Introduce yourself with confidence",instruction:"Give a 30-second introduction. Include your name, course and one interest.",prompt:"Hello, my name is ____. I am studying agriculture at ____. I am interested in ____ because ____.",model:"Hello, my name is Ananya. I am studying agriculture at my university. I am interested in sustainable farming because it supports farmers and the environment."},
-    {title:"Share your opinion politely",instruction:"State your view, give one reason and invite another opinion.",prompt:"In my opinion, practical field training is important because ____. What do you think?",model:"In my opinion, practical field training is important because it connects classroom knowledge with real farming situations. What do you think?"},
-    {title:"Ask for clarification",instruction:"Practise asking a speaker to explain an unfamiliar point politely.",prompt:"Could you please explain how ____ affects crop growth?",model:"Could you please explain how soil moisture affects crop growth?"},
-    {title:"Describe a daily routine",instruction:"Describe three activities in the present simple tense.",prompt:"I usually begin my day by ____. After that, I ____. In the evening, I ____.",model:"I usually begin my day by reviewing my notes. After that, I attend classes and practical sessions. In the evening, I revise what I have learned."},
-    {title:"Take part in a group discussion",instruction:"Make a point, support it with an example and respond respectfully.",prompt:"One important way to conserve water in agriculture is ____. For example, ____.",model:"One important way to conserve water in agriculture is drip irrigation. For example, it delivers water near the plant roots and can reduce losses."}
-  ],
-  listening: [
-    {title:"Listen for the main idea",instruction:"Listen to the model sentence and say its main message in your own words.",prompt:"Weather forecasts help farmers plan irrigation, sowing and harvesting activities.",model:"Weather forecasts help farmers plan irrigation, sowing and harvesting activities."},
-    {title:"Identify key details",instruction:"Listen carefully. Repeat the date, place and activity you hear.",prompt:"The soil health awareness programme will be held at the college farm on Friday morning.",model:"The soil health awareness programme will be held at the college farm on Friday morning."},
-    {title:"Follow instructions",instruction:"Listen and repeat the sequence using first, next and finally.",prompt:"First collect a representative soil sample, next label it clearly, and finally send it to the laboratory.",model:"First collect a representative soil sample, next label it clearly, and finally send it to the laboratory."},
-    {title:"Understand an explanation",instruction:"Listen to the explanation and summarise it in one sentence.",prompt:"Mulching covers the soil surface. It helps conserve moisture, moderate soil temperature and suppress weeds.",model:"Mulching covers the soil surface. It helps conserve moisture, moderate soil temperature and suppress weeds."},
-    {title:"Listen for contrast",instruction:"Notice the contrast word and explain the difference being described.",prompt:"Rainfed farming depends mainly on rainfall, whereas irrigated farming receives water through planned systems.",model:"Rainfed farming depends mainly on rainfall, whereas irrigated farming receives water through planned systems."}
-  ],
-  pronunciation: [
-    {title:"Practise clear word stress",instruction:"Say the sentence slowly, then repeat it at a natural pace. Stress the capitalised word.",prompt:"SUSTAINABLE agriculture protects natural RESOURCES.",model:"Sustainable agriculture protects natural resources."},
-    {title:"Improve difficult sounds",instruction:"Repeat the words clearly, then use them in the sentence.",prompt:"THREE · SOIL · CROP · GROWTH. The three crops showed healthy growth.",model:"Three. Soil. Crop. Growth. The three crops showed healthy growth."},
-    {title:"Practise sentence rhythm",instruction:"Pause briefly at the comma and give emphasis to the final phrase.",prompt:"With careful planning, farmers can improve productivity and reduce waste.",model:"With careful planning, farmers can improve productivity and reduce waste."},
-    {title:"Speak numbers clearly",instruction:"Read the measurements distinctly, including units.",prompt:"The plot measured  twenty-five metres by ten metres and received  forty millimetres of rainfall.",model:"The plot measured twenty-five metres by ten metres and received forty millimetres of rainfall."},
-    {title:"Build fluency with a longer sentence",instruction:"Read in meaningful groups of words without rushing.",prompt:"Researchers evaluated the improved variety under different soil and climatic conditions.",model:"Researchers evaluated the improved variety under different soil and climatic conditions."}
-  ],
-  vocabulary: [
-    {title:"Choose precise academic words",instruction:"Replace the general word ‘good’ with a more precise word and read the sentence.",prompt:"The experiment produced good results. Try: promising, reliable or significant.",model:"The experiment produced promising results."},
-    {title:"Use the correct tense",instruction:"Describe a completed research activity using the simple past tense.",prompt:"Yesterday, the students ____ (collect) samples from the experimental field.",model:"Yesterday, the students collected samples from the experimental field."},
-    {title:"Build a formal sentence",instruction:"Turn the informal statement into a polite academic sentence.",prompt:"Tell me why you did this experiment.",model:"Could you please explain the objective of this experiment?"},
-    {title:"Expand your vocabulary",instruction:"Use the word ‘mitigate’ in a sentence related to agriculture.",prompt:"MITIGATE means to make something less severe or harmful.",model:"Crop diversification can help mitigate some risks associated with changing weather."},
-    {title:"Improve sentence structure",instruction:"Combine the ideas using ‘because’ without changing their meaning.",prompt:"The crop was irrigated. Rainfall was insufficient.",model:"The crop was irrigated because rainfall was insufficient."}
-  ],
-  agriculture: [
-    {title:"Explain soil health",instruction:"Explain the concept to a first-year student in two clear sentences.",prompt:"What is soil health, and why is it important for crop production?",model:"Soil health is the continued capacity of soil to function as a living ecosystem. Healthy soil supports roots, stores water and supplies nutrients."},
-    {title:"Describe an irrigation method",instruction:"Compare drip irrigation with flood irrigation using one advantage.",prompt:"Drip irrigation is useful because ____.",model:"Drip irrigation is useful because it applies water close to plant roots and can reduce evaporation and runoff."},
-    {title:"Discuss climate-smart farming",instruction:"Give one practice and explain how it helps farmers adapt.",prompt:"One climate-smart agricultural practice is ____ because ____.",model:"One climate-smart agricultural practice is crop diversification because it can reduce dependence on a single crop and spread production risk."},
-    {title:"Explain crop rotation",instruction:"Describe the practice and mention one possible benefit.",prompt:"Crop rotation involves ____. It can help ____.",model:"Crop rotation involves growing different crops in sequence on the same field. It can help improve soil health and disrupt pest cycles."},
-    {title:"Present a field observation",instruction:"Report an observation objectively, then suggest what should be checked.",prompt:"During the field visit, I observed ____. This may be related to ____.",model:"During the field visit, I observed yellowing on older leaves. This may be related to nutrient deficiency, so soil and plant tests should be considered."}
-  ],
-  career: [
-    {title:"Answer an interview question",instruction:"Give a concise answer with a skill, an example and a learning goal.",prompt:"What is one strength you would bring to a team?",model:"One strength I bring to a team is reliability. During practical work, I complete assigned tasks carefully and communicate progress to others."},
-    {title:"Present a research finding",instruction:"Introduce a finding, mention the evidence and state its implication.",prompt:"Our results indicate that ____. This suggests that ____.",model:"Our results indicate that the treatment improved water-use efficiency. This suggests that the method may be useful under limited water availability."},
-    {title:"Write a professional email opening",instruction:"Use a suitable greeting and clearly state the purpose of your message.",prompt:"You are writing to request information about a training programme.",model:"Dear Sir or Madam, I am writing to request further information about the upcoming training programme."},
-    {title:"Speak during a seminar",instruction:"Ask a concise, respectful question related to the speaker’s presentation.",prompt:"May I ask how ____ was measured in your study?",model:"May I ask how water-use efficiency was measured in your study?"},
-    {title:"Describe a project",instruction:"Summarise the objective, your role and the outcome in three sentences.",prompt:"Our project aimed to ____. My responsibility was ____. We learned that ____.",model:"Our project aimed to assess water-saving practices. My responsibility was to record field observations. We learned that careful scheduling can improve water management."}
-  ]
-};
-const activityNextIndex = (() => { try { return JSON.parse(localStorage.getItem("jnkvv-activity-next-v1") || "{}"); } catch { return {}; } })();
 let currentActivity = "speaking";
-function renderActivity(key, advance = false) {
+
+function renderActivity(key) {
   if (!activities[key]) return;
-  const bank = activityBanks[key] || [];
-  if (!bank.length) return;
-  const previousIndex = Number.isInteger(activityNextIndex[key]) ? activityNextIndex[key] : -1;
-  const chosenIndex = advance || previousIndex < 0 ? (previousIndex + 1) % bank.length : previousIndex;
-  const fresh = bank[chosenIndex];
-  activityNextIndex[key] = chosenIndex;
-  try { localStorage.setItem("jnkvv-activity-next-v1", JSON.stringify(activityNextIndex)); } catch {}
-  const activity = { ...activities[key], ...fresh, type: activities[key].type, model: fresh.model || fresh.prompt };
-  window.dispatchEvent(new CustomEvent("lab:content", { detail: { module: key, content: activity.title } }));
+  window.dispatchEvent(new CustomEvent("lab:content", { detail: { module: key, content: activities[key].title } }));
   currentActivity = key;
+  const activity = activities[key];
   const panel = $("#practicePanel");
   if (!panel) return;
   panel.innerHTML = `
-    <div class="activity-meta"><span class="activity-type">${activity.type}</span><span class="level-pill">NEW PRACTICE ${chosenIndex + 1} / ${bank.length}</span></div>
+    <div class="activity-meta"><span class="activity-type">${activity.type}</span><span class="level-pill">SELF-PACED</span></div>
     <h3>${activity.title}</h3>
     <p class="activity-instruction">${activity.instruction}</p>
     <div class="prompt-card"><span>YOUR PRACTICE PROMPT</span><p>“${activity.prompt}”</p></div>
-    <div class="studio-actions"><button class="btn btn-teal" id="startSpeech" type="button">● Start speaking</button><button class="btn btn-light-outline" id="speakModel" type="button">▶ Hear the model</button><button class="btn btn-light-outline" id="nextActivity" type="button">↻ New activity</button></div>
+    <div class="studio-actions"><button class="btn btn-teal" id="startSpeech" type="button">● Start speaking</button><button class="btn btn-light-outline" id="speakModel" type="button">▶ Hear the model</button></div>
     <div class="speech-output" id="speechOutput" aria-live="polite">Your spoken words or practice feedback will appear here.</div>
-    <p class="privacy-note">Microphone access is used only when you choose Start speaking. Audio is not uploaded or recorded by this practice preview.</p>`;
+    <p class="privacy-note">Microphone access is used only when you choose Start speaking. This preview does not upload or save audio recordings.</p>`;
   $$(".studio-tab").forEach(button => {
     const selected = button.dataset.tab === key;
     button.classList.toggle("selected", selected);
     button.setAttribute("aria-selected", String(selected));
   });
   bindPracticeButtons();
-  $("#nextActivity")?.addEventListener("click", () => renderActivity(key, true));
 }
-$$(".studio-tab").forEach(button => button.addEventListener("click", () => renderActivity(button.dataset.tab, true)));
-$$("[data-practice]").forEach(link => link.addEventListener("click", event => {
-  const key = link.dataset.practice;
+$$(".studio-tab").forEach(button => button.addEventListener("click", () => renderActivity(button.dataset.tab)));
+function openLearningPath(key) {
   if (!activities[key]) return;
+  renderActivity(key);
+  const practiceSection = $("#practice");
+  if (practiceSection) practiceSection.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$$("[data-practice]").forEach(link => link.addEventListener("click", event => {
   event.preventDefault();
-  renderActivity(key, true);
-  document.querySelector("#practice")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  openLearningPath(link.dataset.practice);
 }));
-// Make the complete learning card clickable while preserving its Explore link.
-$$(".learning-card").forEach(card => {
-  const link = card.querySelector("[data-practice]");
-  if (!link) return;
-  const key = link.dataset.practice;
-  card.setAttribute("tabindex", "0");
-  card.setAttribute("role", "link");
-  card.setAttribute("aria-label", `Open ${card.querySelector("h3")?.textContent || "learning"} practice`);
+$$(".learning-card[data-path]").forEach(card => {
   card.addEventListener("click", event => {
-    if (event.target.closest("a")) return;
-    renderActivity(key, true);
-    document.querySelector("#practice")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (event.target.closest("a, button")) return;
+    openLearningPath(card.dataset.path);
   });
   card.addEventListener("keydown", event => {
-    if (event.target !== card || !["Enter", " "].includes(event.key)) return;
-    event.preventDefault();
-    renderActivity(key, true);
-    document.querySelector("#practice")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLearningPath(card.dataset.path);
+    }
   });
 });
 
+// Tell the authenticated tracker which learning section is currently open.
 $$ ("#learning, #practice, #word-of-day, #assessment, #progress").forEach(section => {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) window.dispatchEvent(new CustomEvent("lab:content", { detail: { module: section.id, content: section.querySelector("h2")?.textContent?.trim() || section.id } }));

@@ -1392,9 +1392,16 @@ body.authenticated .access-gate { display:none; }
 
 .admin-reports-shortcut[hidden], #adminReportsCentre[hidden] { display:none !important; }
 
+
 /* Accessible, fully clickable learning-path cards */
-.learning-card[role="link"]{cursor:pointer;outline:none}
-.learning-card[role="link"]:focus-visible{outline:3px solid var(--teal);outline-offset:4px;box-shadow:0 0 0 5px rgba(21,159,152,.12)}
-.learning-card[role="link"] .card-meta a{position:relative;z-index:2}
-#nextActivity{background:#f0f7f6;border-color:#cfe7e3;color:#167f79}
-@media(max-width:560px){.studio-actions{flex-direction:column}.studio-actions .btn{width:100%}}
+.learning-card[data-path] {
+  cursor: pointer;
+}
+.learning-card[data-path]:focus-visible {
+  outline: 3px solid #168f87;
+  outline-offset: 4px;
+}
+.learning-card[data-path] .card-meta a {
+  position: relative;
+  z-index: 2;
+}
