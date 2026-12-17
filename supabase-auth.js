@@ -188,6 +188,18 @@ async function reviewApplication(userId, decision, approveButton, rejectButton, 
   if(messageBox)messageBox.textContent=`Saving ${decision} decision…`;
   const {error}=await supabase.rpc("review_lab_registration",{p_user_id:userId,p_decision:decision});
   if(error){if(messageBox)messageBox.textContent="Could not save the decision. Verify the registration approval SQL migration.";console.error("Registration review error:",error.message);approveButton.disabled=false;rejectButton.disabled=false;return;}
+
+  // Send a decision email only after the database confirms the status change.
+  // The Edge Function verifies the caller's role and fetches the recipient email server-side.
+  const { data: emailResult, error: emailError } = await supabase.functions.invoke("registration-decision-email", {
+    body: { user_id: userId, decision }
+  });
+  if (messageBox) {
+    messageBox.textContent = emailError
+      ? `Registration ${decision}, but the notification email could not be sent. Ask the administrator to check the email service and retry.`
+      : `Registration ${decision}. A notification email has been sent to the applicant.`;
+  }
+  if (emailError) console.error("Registration notification email error:", emailError.message, emailResult);
   await loadPendingApplications();
 }
 $("studentRequestsTab")?.addEventListener("click",()=>{activeRegistrationRole="student";$("studentRequestsTab").classList.add("active");$("teacherRequestsTab")?.classList.remove("active");$("studentRequestsTab").setAttribute("aria-selected","true");$("teacherRequestsTab")?.setAttribute("aria-selected","false");if($("studentRegistrationList"))$("studentRegistrationList").hidden=false;if($("teacherRegistrationList"))$("teacherRegistrationList").hidden=true;});
@@ -512,11 +524,9 @@ if (!configured) {
     if (!supabase) return;
     const fullName = $("signupFullName").value.trim();
     const requestedRole = $("signupRequestedRole")?.value || "student";
-    // Normalize identifiers before sending them to Supabase.
-    // Enrollment numbers are case-insensitive; email addresses are stored lowercase.
-    const rollNumber = $("signupRollNumber")?.value.trim().toUpperCase() || "";
+    const rollNumber = $("signupRollNumber")?.value.trim() || "";
     const department = $("signupDepartment")?.value.trim() || "";
-    const email = $("signupEmail").value.trim().toLowerCase();
+    const email = $("signupEmail").value.trim();
     const college = $("signupCollege").value;
     const password = $("signupPassword").value;
     const confirmPassword = $("signupPasswordConfirm").value;
@@ -544,28 +554,9 @@ if (!configured) {
     });
     setBusy(signupSubmit, false, "Submit registration");
     if (error) {
-      const errorText = String(error.message || "");
-      const duplicateEmail = /already registered|already exists|email.*(taken|exists|registered)/i.test(errorText);
-      const duplicateEnrollment = /duplicate key|unique constraint|profiles_enrollment_normalized_unique|roll_number/i.test(errorText);
-      if (duplicateEmail) {
-        showMessage("This email address is already registered. Please sign in or use a different email address.", "error");
-      } else if (duplicateEnrollment) {
-        showMessage("This enrollment number is already registered. Each student can register only once. Please sign in or contact the College Librarian.", "error");
-      } else {
-        // A profile-trigger failure can be returned by Supabase as a generic database error.
-        // Do not reveal database details; explain the likely duplicate case without claiming certainty.
-        const possibleDuplicate = /database error saving new user|user already registered/i.test(errorText);
-        showMessage(possibleDuplicate
-          ? "Registration could not be completed. This email or enrollment number may already be registered. Please check your details or contact the College Librarian."
-          : "Registration could not be completed. Please check your details or contact the College Librarian.", "error");
-      }
+      const duplicateRoll = /duplicate key|unique/i.test(error.message);
+      showMessage(duplicateRoll ? "This enrollment number may already be registered. Please check it or contact the College Librarian." : "Registration could not be completed. Check your details or contact the College Librarian.", "error");
       console.error("Supabase sign-up error:", error.message);
-      return;
-    }
-    // Supabase may intentionally return an obfuscated user (empty identities) for an
-    // already-registered email when email confirmation is enabled.
-    if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-      showMessage("This email address is already registered. Please sign in or use a different email address.", "error");
       return;
     }
     if (data?.session?.user) {
