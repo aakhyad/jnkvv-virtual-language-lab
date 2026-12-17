@@ -24,7 +24,7 @@
         <button class="header-login gate-login-student" id="gateStudentLogin" type="button">↗ &nbsp; Student login</button>
         <button class="header-admin-login gate-login-admin" id="gateTeacherLogin" type="button">♙ &nbsp; Teacher login</button>
         <button class="header-admin-login gate-login-admin" id="gateAdminLogin" type="button">♙ &nbsp; Admin login</button>
-        <button class="gate-register-button" id="gateRegister" type="button">＋ &nbsp; New user? Register here</button>
+      <button class="gate-register-button" id="gateRegister" type="button">＋ &nbsp; New user? Register here</button>
       </div>
       <p class="gate-footnote">Students must register and receive approval. Teachers must be authorised by the administrator before signing in.</p>
     </div>
@@ -226,7 +226,7 @@
 
   <dialog class="login-dialog" id="loginDialog" aria-labelledby="loginTitle">
     <div class="dialog-head"><div class="dialog-brand"><img class="institution-logo dialog-institution-logo" src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda logo"><span>STUDENT PORTAL</span></div><button class="dialog-close" id="closeLogin" type="button" aria-label="Close login dialog">×</button></div>
-    <p class="section-label">SECURE STUDENT ACCESS</p><h2 id="loginTitle">Welcome to your learning space.</h2>
+    <p class="section-label" id="authSectionLabel">SECURE ACCOUNT ACCESS</p><h2 id="loginTitle">Welcome to your learning space.</h2>
     <p class="login-notice" id="authIntro">Sign in to your account, or create a student account and wait for college approval.</p>
 
     <form id="studentLoginForm" class="auth-form">
@@ -234,7 +234,6 @@
       <label for="studentPassword">Password</label><input id="studentPassword" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Enter your password">
       <button class="btn btn-teal auth-submit" id="studentLoginSubmit" type="submit">Sign in securely</button>
       <button class="auth-link" id="forgotPassword" type="button">Forgot password?</button>
-      <p class="auth-switch" id="studentSignupSwitch">New user? <button class="auth-link-inline" id="showSignup" type="button">Register as student or teacher</button></p>
     </form>
 
     <form id="studentSignupForm" class="auth-form" hidden>
