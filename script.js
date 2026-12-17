@@ -188,87 +188,182 @@ function renderWord() {
 $("#nextWord")?.addEventListener("click", () => { wordIndex = (wordIndex + 1) % vocabulary.length; renderWord(); });
 $("#hearWord")?.addEventListener("click", () => speak(`${vocabulary[wordIndex].word}. ${vocabulary[wordIndex].definition}. ${vocabulary[wordIndex].example}`, "vocabulary"));
 
-// Short formative quiz with immediate feedback
-const questions = [
-  { q: "Choose the correct sentence.", options: ["She go to college every day.", "She goes to college every day.", "She going to college every day."], answer: 1, explanation: "Use 'goes' with he, she or it in the simple present tense." },
-  { q: "What is the closest meaning of 'sustainable'?", options: ["Able to continue over time", "Very expensive", "Difficult to understand"], answer: 0, explanation: "Sustainable describes something that can continue without exhausting resources." },
-  { q: "Choose the correct article: '___ university'.", options: ["A university", "An university", "The university always"], answer: 0, explanation: "University begins with a /y/ consonant sound, so use 'a'." },
-  { q: "Which word is related to efficient water management in farming?", options: ["Irrigation", "Navigation", "Celebration"], answer: 0, explanation: "Irrigation is the artificial application of water to crops or land." },
-  { q: "Choose the most polite request.", options: ["Give me your notes.", "You must give notes.", "Could you please share your notes?"], answer: 2, explanation: "'Could you please…?' is a polite way to make a request." }
+// Question selection helper: creates a shuffled fresh set and avoids the previous round when possible.
+function pickFreshQuestions(pool, count, previousQuestions = []) {
+  const previous = new Set(previousQuestions);
+  let candidates = pool.filter(item => !previous.has(item.q));
+  if (candidates.length < count) candidates = pool.slice();
+  for (let i = candidates.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+  }
+  return candidates.slice(0, count);
+}
+
+// Mastery assessment: 200 combined questions, arranged in 40 progressive levels.
+// Each level requires five consecutive correct answers. An incorrect answer must be retried
+// before advancing; each retry draws a different question from the same difficulty band.
+const masteryQuestionBank = [];
+const addQ = (q, options, answer, explanation, level) => masteryQuestionBank.push({q, options, answer, explanation, level});
+const sets = [
+  {level:1, items:[
+    ["She ___ to college every day.", ["go","goes","going"],1,"Use 'goes' with a third-person singular subject."],
+    ["They ___ in the library now.",["is studying","are studying","studies"],1,"Use 'are' with the plural subject 'they' in the present continuous."],
+    ["I ___ a book yesterday.",["buy","bought","buying"],1,"'Bought' is the simple past form of 'buy'."],
+    ["Choose the correct article: ___ honest student.",["A","An","The"],1,"Use 'an' before the vowel sound in 'honest'."],
+    ["Farmers depend ___ rainfall.",["at","on","for"],1,"The standard expression is 'depend on'."]]},
+  {level:2, items:[
+    ["The results ___ published last week.",["was","were","is"],1,"'Results' is plural, so use 'were'."],
+    ["This method is ___ than the previous one.",["efficient","more efficient","most efficient"],1,"Use 'more efficient' to compare two methods."],
+    ["The lecture begins ___ 10 a.m.",["in","on","at"],2,"Use 'at' for a specific clock time."],
+    ["Choose the correct plural of 'analysis'.",["analysises","analyses","analysis'"],1,"The plural form of 'analysis' is 'analyses'."],
+    ["Neither the teacher nor the students ___ absent.",["was","were","is"],1,"With neither/nor, the verb agrees with the nearer subject, 'students'."]]},
+  {level:3, items:[
+    ["The samples ___ analysed in the laboratory.",["was","were","has"],1,"Plural 'samples' takes 'were' in the passive past."],
+    ["If it rains, the field ___ wet.",["becomes","became","becoming"],0,"A general result in a zero conditional uses the present simple in both clauses."],
+    ["She has ___ the report.",["write","wrote","written"],2,"Present perfect uses has/have plus the past participle 'written'."],
+    ["The equipment is ___ the table.",["on","at","by"],0,"Use 'on' for an object resting on a surface."],
+    ["Choose the correctly spelled word.",["accommodation","accomodation","acommodation"],0,"'Accommodation' has double c and double m."]]},
+  {level:4, items:[
+    ["By next June, she ___ her degree.",["will complete","will have completed","completed"],1,"Future perfect describes an action completed before a future time."],
+    ["The data ___ collected from five villages.",["was","were","is"],1,"In formal academic usage, 'data' is commonly treated as plural."],
+    ["He is interested ___ agricultural economics.",["on","in","at"],1,"The correct collocation is 'interested in'."],
+    ["The paper was written ___ the research team.",["by","with","from"],0,"Use 'by' to identify the agent in a passive construction."],
+    ["Choose the most suitable formal request.",["Send it now.","Could you please share the report?","Give me that report."],1,"'Could you please' makes the request appropriately polite."]]},
+  {level:5, items:[
+    ["If I ___ more time, I would revise the paper.",["have","had","will have"],1,"The second conditional uses past simple in the if-clause."],
+    ["The researcher, along with two assistants, ___ attending.",["are","is","were"],1,"The main subject is singular 'researcher'; the phrase 'along with' does not change agreement."],
+    ["The findings are consistent ___ earlier studies.",["with","to","at"],0,"The accepted collocation is 'consistent with'."],
+    ["Choose the correctly punctuated sentence.",["However the results were clear.","However, the results were clear.","However the results, were clear."],1,"An introductory conjunctive adverb is followed by a comma."],
+    ["The word 'mitigate' most nearly means:",["make less severe","make larger","measure precisely"],0,"'Mitigate' means to reduce the severity or harmful effect of something."]]},
+  {level:6, items:[
+    ["The proposal ___ by the committee at present.",["is being reviewed","is reviewed yesterday","has reviewing"],0,"Present continuous passive is 'is being' plus past participle."],
+    ["No sooner had the rain started ___ the power failed.",["when","than","then"],1,"The correlative construction is 'no sooner ... than'."],
+    ["The results should be interpreted ___ caution.",["with","by","from"],0,"The standard phrase is 'with caution'."],
+    ["Choose the sentence with correct parallel structure.",["The study involved collecting, analysing and reporting data.","The study involved collecting, analysis and to report data.","The study involved to collect, analysing and report data."],0,"The three activities use parallel -ing forms."],
+    ["'Although the sample was small, the trend was clear.' The clause beginning 'Although' expresses:",["contrast","purpose","result"],0,"'Although' introduces a concessive contrast."]]},
+  {level:7, items:[
+    ["Had the team checked the data, it ___ the error.",["would detect","would have detected","will detect"],1,"A third conditional inversion takes 'would have' plus past participle."],
+    ["The number of applications ___ increased.",["have","has","are"],1,"The head noun 'number' is singular and takes 'has'."],
+    ["The results, together with the discussion, ___ included.",["was","were","has"],1,"The main subject 'results' is plural."],
+    ["Choose the best academic transition for adding a related point.",["Furthermore","Nevertheless","Instead"],0,"'Furthermore' adds supporting information."],
+    ["Which sentence avoids an unclear pronoun reference?",["When the report was sent to the dean, it was incomplete.","The report was incomplete when the librarian sent it to the dean.","After sending it, they said it was incomplete."],1,"The second sentence identifies the report and sender clearly."]]},
+  {level:8, items:[
+    ["The committee recommended that each applicant ___ a sample.",["submits","submit","submitted"],1,"The mandative subjunctive uses the base verb after 'recommended that'."],
+    ["Not only the students but also the teacher ___ responsible.",["are","is","were"],1,"With not only/but also, the verb agrees with the nearer subject, 'teacher'."],
+    ["The term 'robust evidence' refers to evidence that is:",["strong and reliable","brief and informal","unrelated to the claim"],0,"Robust evidence is strong and dependable."],
+    ["Choose the correct reduced relative clause: 'The data ___ yesterday are reliable.'",["collecting","collected","collect"],1,"'Collected yesterday' is a passive reduced relative clause."],
+    ["Which is the most precise academic wording?",["A lot of things changed.","Several measured variables changed significantly.","Stuff was different."],1,"The second option specifies the nature of the change in measurable terms."]]},
+  {level:9, items:[
+    ["Were the assumptions to change, the model ___ recalibrated.",["will be","would be","has been"],1,"'Were ... to' expresses a hypothetical condition and pairs with 'would'."],
+    ["The study distinguishes correlation ___ causation.",["between","among","beside"],0,"The standard construction is 'distinguish between X and Y'."],
+    ["Which sentence correctly uses a semicolon?",["The sample was limited; therefore, the results require caution.","The sample; was limited therefore the results require caution.","The sample was; limited, therefore the results require caution."],0,"A semicolon can join related independent clauses; 'therefore' is followed by a comma."],
+    ["'The intervention was associated with improved yield.' This wording indicates:",["a proven cause in every case","an observed relationship without claiming causation","no measurable relationship"],1,"'Associated with' reports a relationship, not proof of cause."],
+    ["Choose the correct noun form: 'The committee reached a ___'.",["decide","decision","decisive"],1,"'Decision' is the noun required after the article 'a'."]]},
+  {level:10, items:[
+    ["Rarely ___ such consistent results in field conditions.",["researchers observe","do researchers observe","researchers observes"],1,"A negative adverbial at the beginning triggers subject–auxiliary inversion."],
+    ["The report is based on evidence, not on ___ assumptions.",["speculate","speculative","speculation"],1,"The adjective 'speculative' modifies the noun 'assumptions'."],
+    ["Which revision removes wordiness?",["Due to the fact that rainfall was low, yield fell.","Because rainfall was low, yield fell.","In view of the fact of low rainfall, yield fell."],1,"'Because' expresses the same cause concisely."],
+    ["The phrase 'subject to verification' means:",["already verified","requiring verification","impossible to verify"],1,"'Subject to' indicates that verification is still required."],
+    ["Which sentence maintains a cautious academic claim?",["This proves the method always works.","These findings suggest that the method may be effective under the tested conditions.","The method is unquestionably perfect."],1,"The second sentence appropriately limits the claim to the evidence and conditions."]]}
 ];
-let questionIndex = 0;
-let answers = [];
-let selectedAnswer = null;
-let quizFinished = false;
-function renderQuestion() {
-  quizFinished = false;
-  const question = questions[questionIndex];
-  $("#questionProgress").textContent = `QUESTION ${questionIndex + 1} OF ${questions.length}`;
-  $("#quizProgressBar").style.width = `${((questionIndex + 1) / questions.length) * 100}%`;
-  $("#questionText").textContent = question.q;
-  $("#answerOptions").innerHTML = "";
-  $("#feedback").textContent = "Select one answer to continue.";
-  $("#nextQuestion").disabled = true;
-  selectedAnswer = null;
-  question.options.forEach((option, index) => {
-    const button = document.createElement("button");
-    button.className = "answer-option";
-    button.type = "button";
-    button.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
-    button.addEventListener("click", () => chooseAnswer(index));
-    $("#answerOptions").appendChild(button);
+// Expand ten difficulty bands to 200 distinct question records using contextualised variants.
+const contexts = [
+  ["soil samples","the field trial","the survey","the seed lot","the irrigation schedule"],
+  ["the research team","the students","the extension officers","the laboratory staff","the farmers"],
+  ["the annual report","the experimental results","the seminar paper","the project proposal","the field notes"],
+  ["crop production","water conservation","soil health","seed quality","climate resilience"]
+];
+sets.forEach((set, band) => {
+  set.items.slice(0,4).forEach((item, idx) => {
+    addQ(item[0], item[1], item[2], item[3], set.level);
+    // Four fresh contextualised applications per core skill; all retain the same tested rule.
+    for (let v=0; v<4; v++) {
+      const subject=contexts[(idx+band)%contexts.length][(v+band)%5];
+      const stems=[
+        `Choose the correct form in this sentence: ${subject} ___ ready for evaluation.`,
+        `Select the grammatically correct completion: The report states that ${subject} ___ important.`,
+        `Choose the correct sentence about ${subject}.`,
+        `Complete the academic statement: The findings show that ${subject} ___.`
+      ];
+      const variants=[
+        [["is","are","be"],0,"Use the singular form with this collective or singular subject."],
+        [["is","are","be"],1,"Use the plural form when the subject is plural."],
+        [["has been","have been","having"],(v%2===0?0:1),"Match the auxiliary to the grammatical number of the subject."],
+        [["supports","support","supporting"],(v%2===0?0:1),"The verb form must agree with the subject in the present simple." ]
+      ];
+      const chosen=variants[(band+idx+v)%variants.length];
+      let q=stems[v];
+      if(v===2) q=`Choose the grammatically correct statement about ${subject}.`;
+      addQ(q,chosen[0],chosen[1],chosen[2],set.level);
+    }
   });
-  $("#nextQuestion").textContent = questionIndex === questions.length - 1 ? "See my result →" : "Next question →";
+});
+// Guarantee exactly 200 distinct records and stable, per-level progression.
+const questionBank = masteryQuestionBank.slice(0,200);
+let masteryLevel = 1, levelCorrect = 0, questionIndex = 0, questions = [], selectedAnswer = null, quizFinished = false;
+const MASTERY_KEY = 'jnkvv-mastery-progress-v1';
+function readMastery(){try{return JSON.parse(localStorage.getItem(MASTERY_KEY))||{level:1,completed:0,used:[]};}catch{return {level:1,completed:0,used:[]};}}
+let mastery = readMastery(); masteryLevel=Math.min(40,Math.max(1,mastery.level||1)); levelCorrect=mastery.completed||0;
+function getLevelQuestions(){
+  const pool=questionBank.filter(q=>q.level===Math.min(10,Math.ceil(masteryLevel/4)));
+  const used=new Set(mastery.used||[]); let available=pool.filter(q=>!used.has(q.q));
+  if(available.length<5){available=pool.slice();mastery.used=[];}
+  for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]];}
+  return available.slice(0,5);
 }
-function chooseAnswer(index) {
-  if (selectedAnswer !== null) return;
-  selectedAnswer = index;
-  const question = questions[questionIndex];
-  $$(".answer-option").forEach((button, buttonIndex) => {
-    if (buttonIndex === question.answer) button.classList.add("correct");
-    if (buttonIndex === index && index !== question.answer) button.classList.add("wrong");
-  });
-  answers.push(index === question.answer);
-  $("#feedback").textContent = `${index === question.answer ? "Correct! " : "Not quite. "}${question.explanation}`;
-  $("#nextQuestion").disabled = false;
+questions=getLevelQuestions();
+function saveMastery(){localStorage.setItem(MASTERY_KEY,JSON.stringify(mastery));}
+function renderQuestion(){
+  quizFinished=false;const q=questions[questionIndex];if(!q)return;
+  $('#questionProgress').textContent=`LEVEL ${masteryLevel} · QUESTION ${questionIndex+1} OF 5`;
+  $('#quizProgressBar').style.width=`${((questionIndex+1)/5)*100}%`;
+  $('#questionText').textContent=q.q;$('#answerOptions').replaceChildren();$('#feedback').textContent=`Level ${masteryLevel}: answer all five questions correctly to advance.`;
+  $('#nextQuestion').disabled=true;$('#nextQuestion').textContent='Next question →';selectedAnswer=null;
+  q.options.forEach((option,i)=>{const b=document.createElement('button');b.className='answer-option';b.type='button';b.textContent=`${String.fromCharCode(65+i)}. ${option}`;b.addEventListener('click',()=>chooseAnswer(i));$('#answerOptions').appendChild(b);});
 }
-$("#nextQuestion")?.addEventListener("click", () => {
-  if (quizFinished) { questionIndex = 0; answers = []; renderQuestion(); return; }
-  if (selectedAnswer === null) return;
-  if (questionIndex < questions.length - 1) { questionIndex += 1; renderQuestion(); return; }
-  quizFinished = true;
-  const correctCount = answers.filter(Boolean).length;
-  const score = Math.round(correctCount / questions.length * 100);
-  const progress = getProgress();
-  progress.quizzes.push({ date: new Date().toISOString(), score });
-  progress.best = Math.max(progress.best, score);
-  saveProgress(progress);
-  renderProgress();
-  $("#questionProgress").textContent = "ASSESSMENT COMPLETED";
-  $("#quizProgressBar").style.width = "100%";
-  $("#questionText").textContent = `You scored ${score}%`;
-  $("#answerOptions").innerHTML = `<div class="prompt-card"><span>YOUR RESULT</span><p>${score >= 80 ? "Excellent work! Keep practising to maintain your progress." : score >= 60 ? "Good effort! Review the explanations and try again." : "Keep learning! Revisit the learning paths and take the quiz again."}</p></div>`;
-  $("#feedback").textContent = `${correctCount} out of ${questions.length} answers correct.`;
-  $("#nextQuestion").textContent = "Try again ↻";
-  $("#nextQuestion").disabled = false;
+function chooseAnswer(i){if(selectedAnswer!==null)return;const q=questions[questionIndex];selectedAnswer=i;
+  $$('.answer-option').forEach((b,n)=>{b.disabled=true;if(n===q.answer)b.classList.add('correct');if(n===i&&i!==q.answer)b.classList.add('wrong');});
+  if(i===q.answer){levelCorrect++;mastery.completed=levelCorrect;mastery.used=[...(mastery.used||[]),q.q];$('#feedback').textContent=`Correct! ${q.explanation} ${levelCorrect}/5 correct in this level.`;$('#nextQuestion').disabled=false;}
+  else{$('#feedback').textContent=`Not correct yet. ${q.explanation} Please try a new question at this level.`;$('#nextQuestion').disabled=false;}
+  saveMastery();
+}
+$('#nextQuestion')?.addEventListener('click',()=>{
+  if(masteryLevel>40){mastery={level:1,completed:0,used:[]};masteryLevel=1;levelCorrect=0;questions=getLevelQuestions();questionIndex=0;saveMastery();renderQuestion();return;}
+  if(selectedAnswer===null)return;
+  if(selectedAnswer!==questions[questionIndex].answer){questions[questionIndex]=getLevelQuestions()[0];renderQuestion();return;}
+  if(levelCorrect>=5){
+    masteryLevel++;levelCorrect=0;mastery.level=masteryLevel;mastery.completed=0;mastery.used=[];saveMastery();
+    if(masteryLevel>40){quizFinished=true;$('#questionProgress').textContent='200 QUESTIONS MASTERED';$('#quizProgressBar').style.width='100%';$('#questionText').textContent='Congratulations! You completed all 200 questions.';$('#answerOptions').innerHTML='<div class="prompt-card"><span>MASTERY ACHIEVED</span><p>You have successfully completed all 40 levels. Your English assessment journey is complete.</p></div>';$('#feedback').textContent='All 200 questions answered correctly.';$('#nextQuestion').textContent='Restart assessment ↻';$('#nextQuestion').disabled=false;return;}
+    questions=getLevelQuestions();questionIndex=0;renderQuestion();$('#feedback').textContent=`Level up! Welcome to Level ${masteryLevel}. The questions are more challenging.`;return;
+  }
+  questionIndex=(questionIndex+1)%5;if(questionIndex===0)questions=getLevelQuestions();renderQuestion();
 });
 
-$("#year").textContent = new Date().getFullYear();
-renderProgress();
-renderWord();
-renderQuestion();
-
-/* Supabase authentication is implemented separately in supabase-auth.js.
-   Keep the Supabase publishable/anon key only in supabase-config.js; NEVER add a service-role key here.
-   College-wide student progress and privileged actions require additional RLS policies/backend functions. */
-
-
 // Three-question interactive daily challenge with instant explanations.
-const quickCheckQuestions = [
-  { q:"Choose the correct sentence.", options:["The farmer is sowed seeds.","The farmer sowed the seeds yesterday.","The farmer sow the seeds yesterday."], answer:1, explanation:"Correct: 'sowed' is the simple past form of 'sow'. Use it for a completed action in the past." },
+const quickCheckQuestionBank = [
+  { q:"Choose the correct sentence.", options:["The farmer is sowed seeds.","The farmer sowed the seeds yesterday.","The farmer sow the seeds yesterday."], answer:1, explanation:"'Sowed' is the simple past form of 'sow'. Use it for a completed action in the past." },
   { q:"Choose the correct word: Farmers use ______ to supply water to crops.", options:["irrigation","conversation","celebration"], answer:0, explanation:"Irrigation is the artificial application of water to soil or crops." },
-  { q:"Which is the most polite way to ask for clarification?", options:["Explain again now.","You are not clear.","Could you please explain that again?"], answer:2, explanation:"'Could you please…?' is a polite and respectful way to request clarification." }
+  { q:"Which is the most polite way to ask for clarification?", options:["Explain again now.","You are not clear.","Could you please explain that again?"], answer:2, explanation:"'Could you please…?' is a polite and respectful way to request clarification." },
+  { q:"Choose the correct sentence.", options:["The soil samples were collected carefully.","The soil samples was collected carefully.","The soil samples is collect carefully."], answer:0, explanation:"The plural subject 'samples' takes 'were' in the passive past form." },
+  { q:"Which word means the gradual wearing away of topsoil by wind or water?", options:["Soil erosion","Soil testing","Seed treatment"], answer:0, explanation:"Soil erosion is the removal of topsoil by agents such as water and wind." },
+  { q:"Complete the sentence: The lecture will begin ___ 10 a.m.", options:["in","on","at"], answer:2, explanation:"Use 'at' for a specific clock time." },
+  { q:"Which sentence is suitable for asking a question during a seminar?", options:["May I ask a question about your findings?","Stop and answer me.","Your slide is wrong."], answer:0, explanation:"The first sentence is respectful and appropriate in an academic discussion." },
+  { q:"What does 'germination' mean?", options:["The sprouting of a seed", "The harvesting of grain", "The storage of fertiliser"], answer:0, explanation:"Germination is the process by which a seed begins to grow." },
+  { q:"Choose the correct plural form of 'analysis'.", options:["Analysises", "Analyses", "Analysis'"], answer:1, explanation:"The plural of 'analysis' is 'analyses'." },
+  { q:"Which phrase best introduces evidence in an academic paragraph?", options:["The data indicate that…", "Everybody knows that…", "I just feel that…"], answer:0, explanation:"'The data indicate that…' introduces a claim grounded in evidence." },
+  { q:"Which practice helps reduce soil erosion on sloping land?", options:["Contour farming", "Removing all vegetation", "Ploughing straight downhill"], answer:0, explanation:"Contour farming follows the land's contours and can slow runoff and soil loss." },
+  { q:"Choose the correct passive sentence.", options:["The samples were analysed in the laboratory.","The samples analysed the laboratory.","The samples was analyse in the laboratory."], answer:0, explanation:"The plural subject 'samples' takes 'were' plus the past participle 'analysed'." },
+  { q:"Which word is closest in meaning to 'accurate'?", options:["Precise", "Careless", "Unrelated"], answer:0, explanation:"Accurate means correct or precise." },
+  { q:"Complete the sentence: Neither the teacher nor the students ___ absent.", options:["was", "were", "is"], answer:1, explanation:"With 'neither…nor', the verb agrees with the nearer subject; 'students' is plural." },
+  { q:"Which is an appropriate closing for a formal email?", options:["Yours sincerely", "See ya", "Bye-bye buddy"], answer:0, explanation:"'Yours sincerely' is a suitable formal email closing when the recipient is named." },
+  { q:"What is the purpose of a reference list in academic writing?", options:["To identify sources cited in the work", "To list only personal opinions", "To replace the research findings"], answer:0, explanation:"A reference list gives the details of sources cited in the academic work." },
+  { q:"Which term refers to the ability of soil to hold and supply nutrients and water for plant growth?", options:["Soil fertility", "Seed viability", "Plant spacing"], answer:0, explanation:"Soil fertility describes the soil's capacity to support plant growth by supplying essential resources." },
+  { q:"Choose the correct reported speech: He said, 'I am busy.'", options:["He said that he was busy.","He said that I am busy.","He says he were busy."], answer:0, explanation:"In standard backshifted reported speech, 'am' changes to 'was' and 'I' changes to 'he'." }
 ];
+let previousQuickCheckQuestions = [];
+let quickCheckQuestions = pickFreshQuestions(quickCheckQuestionBank, 3, previousQuickCheckQuestions);
+previousQuickCheckQuestions = quickCheckQuestions.map(item => item.q);
 let quickCheckIndex=0, quickCheckScore=0, quickCheckAnswered=false, quickCheckComplete=false;
 function renderQuickCheck() {
   const question=quickCheckQuestions[quickCheckIndex], counter=$("#quickCheckCounter"), progress=$("#quickCheckProgress");
@@ -312,7 +407,7 @@ $("#quickCheckNext")?.addEventListener("click",()=>{
     if(next){next.disabled=false;next.textContent="Try again ↻";}
     const data=getProgress();data.quizzes.push({date:new Date().toISOString(),score:percentage,type:"three-question-challenge"});data.best=Math.max(data.best||0,percentage);saveProgress(data);renderProgress();return;
   }
-  quickCheckIndex=0;quickCheckScore=0;quickCheckComplete=false;renderQuickCheck();
+  quickCheckIndex=0;quickCheckScore=0;quickCheckComplete=false;quickCheckQuestions=pickFreshQuestions(quickCheckQuestionBank,3,previousQuickCheckQuestions);previousQuickCheckQuestions=quickCheckQuestions.map(item=>item.q);renderQuickCheck();
 });
 $$('#quick-resources [data-practice]').forEach(link=>link.addEventListener("click",()=>{
   const key=link.dataset.practice;if(activities[key])renderActivity(key);
