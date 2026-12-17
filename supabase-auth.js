@@ -86,8 +86,8 @@ function showSignedIn(user, profile) {
   const studentName = $("studentHeaderName"); if (studentName) studentName.textContent = profile?.full_name || user.email;
   const studentWelcome = $("studentWelcomePanel");
   if (studentWelcome) studentWelcome.hidden = isApprover;
-  if (isApprover) { loadPendingApplications(); loadLearningTimeReport(); }
-  if (!isApprover) loadMyLearningTimeSummary();
+  if (isApprover) { loadPendingApplications(); loadLearningTimeReport(); loadTeacherAssignments(); }
+  if (!isApprover) { loadMyLearningTimeSummary(); if ($("studentAssignmentsButton")) $("studentAssignmentsButton").hidden = false; } else if ($("studentAssignmentsButton")) $("studentAssignmentsButton").hidden = true;
   startLearningTimeTracking();
 }
 async function fetchProfile(userId) {
@@ -476,3 +476,73 @@ $("adminSignOut")?.addEventListener("click", async () => {
   if (dialog && !dialog.open) dialog.showModal();
   showMessage("You have signed out safely.", "success");
 });
+
+
+// ---------------- Assignment management ----------------
+const assignmentBucket = "lab-assignment-files";
+const escapeHtml = (value="") => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const assignmentDate = value => value ? new Date(value).toLocaleString("en-IN") : "Not set";
+async function loadAssignmentStudents() {
+  const box = $("assignmentStudentList"); if (!box || !supabase) return;
+  box.textContent = "Loading approved students…";
+  const {data,error}=await supabase.from("profiles").select("id,full_name,roll_number").eq("role","student").eq("approval_status","approved").order("full_name");
+  if(error){box.textContent="Could not load students. Check the assignment SQL policies.";console.error(error);return;}
+  if(!data?.length){box.textContent="No approved students found.";return;}
+  box.innerHTML=data.map(s=>`<label class="assignment-student-option"><input type="checkbox" value="${s.id}"> <span>${escapeHtml(s.full_name||"Student")} · ${escapeHtml(s.roll_number||"No enrollment number")}</span></label>`).join("");
+}
+async function loadTeacherAssignments(){
+  if(!supabase||!activeUser||!["teacher","admin"].includes(activeProfile?.role))return;
+  const box=$("teacherAssignmentList"); if(!box)return; box.textContent="Loading assignments…";
+  let q=supabase.from("lab_assignments").select("id,title,instructions,due_at,max_marks,audience,status,created_at,attachment_path,teacher_id").order("created_at",{ascending:false});
+  if(activeProfile.role==="teacher")q=q.eq("teacher_id",activeUser.id);
+  const {data,error}=await q;
+  if(error){box.textContent="Could not load assignments. Please run assignment-management-setup.sql.";console.error(error);return;}
+  if(!data?.length){box.textContent="No assignments posted yet.";return;}
+  box.innerHTML=data.map(a=>`<article class="assignment-card"><h4>${escapeHtml(a.title)}</h4><p>${escapeHtml(a.instructions)}</p><p class="assignment-meta">Due: ${assignmentDate(a.due_at)} · Maximum marks: ${a.max_marks} · ${a.audience==="all"?"All approved students":"Selected students"} · ${a.status}</p><div class="assignment-card-actions">${a.attachment_path?`<button class="assignment-secondary" data-open-file="${escapeHtml(a.attachment_path)}">Open instructions attachment</button>`:""}<button class="assignment-primary" data-view-submissions="${a.id}">View submissions / evaluate</button></div></article>`).join("");
+  box.querySelectorAll("[data-view-submissions]").forEach(b=>b.addEventListener("click",()=>loadAssignmentSubmissions(b.dataset.viewSubmissions)));
+  box.querySelectorAll("[data-open-file]").forEach(b=>b.addEventListener("click",async()=>{const {data,error}=await supabase.storage.from(assignmentBucket).createSignedUrl(b.dataset.openFile,300);if(error){alert("Could not open file: "+error.message);return;}window.open(data.signedUrl,"_blank","noopener");}));
+}
+async function loadAssignmentSubmissions(assignmentId){
+  const box=$("teacherSubmissionList");if(!box)return;box.textContent="Loading submissions…";
+  const {data,error}=await supabase.from("lab_assignment_submissions").select("id,student_id,response_text,file_path,submitted_at,marks,feedback,evaluated_at,profiles(full_name,roll_number)").eq("assignment_id",assignmentId).order("submitted_at",{ascending:false});
+  if(error){box.textContent="Could not load submissions. Check assignment policies.";console.error(error);return;}
+  if(!data?.length){box.textContent="No submissions received for this assignment yet.";return;}
+  box.innerHTML=data.map(s=>`<article class="assignment-card"><h4>${escapeHtml(s.profiles?.full_name||"Student")} · ${escapeHtml(s.profiles?.roll_number||"")}</h4><p class="assignment-meta">Submitted: ${assignmentDate(s.submitted_at)}</p><p>${escapeHtml(s.response_text||"No written response")}</p><div class="assignment-card-actions">${s.file_path?`<button class="assignment-secondary" data-open-file="${escapeHtml(s.file_path)}">Open submitted file</button>`:""}</div><form class="grade-form" data-grade-form="${s.id}"><label>Marks</label><input type="number" name="marks" min="0" step="0.5" value="${s.marks??""}" placeholder="Enter marks" required><label>Feedback</label><textarea name="feedback" rows="2" placeholder="Feedback for the student">${escapeHtml(s.feedback||"")}</textarea><button class="assignment-primary" type="submit">Save evaluation & return</button></form></article>`).join("");
+  box.querySelectorAll("[data-open-file]").forEach(b=>b.addEventListener("click",async()=>{const {data,error}=await supabase.storage.from(assignmentBucket).createSignedUrl(b.dataset.openFile,300);if(error){alert("Could not open file: "+error.message);return;}window.open(data.signedUrl,"_blank","noopener");}));
+  box.querySelectorAll("[data-grade-form]").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();const fd=new FormData(f);const marks=Number(fd.get("marks"));if(!Number.isFinite(marks)||marks<0){alert("Enter valid marks.");return;}const {error}=await supabase.from("lab_assignment_submissions").update({marks,feedback:String(fd.get("feedback")||""),evaluated_by:activeUser.id,evaluated_at:new Date().toISOString()}).eq("id",f.dataset.gradeForm);if(error){alert("Could not save evaluation: "+error.message);return;}alert("Evaluation saved. The student can now see the marks and feedback.");await loadAssignmentSubmissions(assignmentId);}));
+}
+async function publishAssignment(e){
+  e.preventDefault();const msg=$("assignmentCreateMessage"),btn=$("publishAssignmentButton");if(!supabase||!activeUser)return;
+  const title=$("assignmentTitle").value.trim(),instructions=$("assignmentInstructions").value.trim(),due=$("assignmentDue").value,maxMarks=Number($("assignmentMarks").value),audience=$("assignmentAudience").value,file=$("assignmentAttachment").files[0];
+  const selected=[...document.querySelectorAll("#assignmentStudentList input:checked")].map(x=>x.value);
+  if(!title||!instructions||!due||!maxMarks){msg.textContent="Please complete all required fields.";return;}if(new Date(due)<=new Date()){msg.textContent="Please choose a future submission deadline.";return;}if(audience==="selected"&&!selected.length){msg.textContent="Select at least one student.";return;}if(file&&file.size>15*1024*1024){msg.textContent="Attachment must be 15 MB or smaller.";return;}
+  btn.disabled=true;msg.textContent="Publishing assignment…";let path=null;
+  try{
+    const id=crypto.randomUUID();
+    if(file){path=`${id}/${activeUser.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;const {error:upErr}=await supabase.storage.from(assignmentBucket).upload(path,file,{upsert:false});if(upErr)throw upErr;}
+    const {error}=await supabase.from("lab_assignments").insert({id,teacher_id:activeUser.id,title,instructions,due_at:new Date(due).toISOString(),max_marks:maxMarks,audience,attachment_path:path,status:"published"});if(error)throw error;
+    if(audience==="selected"){const rows=selected.map(student_id=>({assignment_id:id,student_id}));const {error:targetErr}=await supabase.from("lab_assignment_targets").insert(rows);if(targetErr)throw targetErr;}
+    e.target.reset();$("assignmentStudentPicker").hidden=true;msg.textContent="Assignment published successfully.";await loadTeacherAssignments();
+  }catch(err){msg.textContent="Could not publish assignment: "+(err.message||"Please check the SQL setup.");console.error(err);}finally{btn.disabled=false;}
+}
+async function loadStudentAssignments(){
+  const box=$("studentAssignmentList"),msg=$("studentAssignmentMessage");if(!supabase||!activeUser||activeProfile?.role!=="student"||!box)return;
+  msg.textContent="Loading your assignments…";box.textContent="";
+  const {data:assignments,error}=await supabase.from("lab_assignments").select("id,title,instructions,due_at,max_marks,audience,attachment_path,created_at").eq("status","published").order("due_at");
+  if(error){msg.textContent="Could not load assignments. Please contact your teacher.";console.error(error);return;}
+  const {data:targets}=await supabase.from("lab_assignment_targets").select("assignment_id").eq("student_id",activeUser.id);
+  const targetSet=new Set((targets||[]).map(t=>t.assignment_id));const visible=(assignments||[]).filter(a=>a.audience==="all"||targetSet.has(a.id));
+  if(!visible.length){msg.textContent="No assignments have been posted for you yet.";return;}
+  const {data:submissions}=await supabase.from("lab_assignment_submissions").select("id,assignment_id,response_text,file_path,submitted_at,marks,feedback,evaluated_at").eq("student_id",activeUser.id);
+  const subMap=new Map((submissions||[]).map(s=>[s.assignment_id,s]));
+  msg.textContent=`You have ${visible.length} assignment(s).`;
+  box.innerHTML=visible.map(a=>{const s=subMap.get(a.id);const overdue=new Date(a.due_at)<new Date()&&!s;return `<article class="assignment-card"><h4>${escapeHtml(a.title)}</h4><p>${escapeHtml(a.instructions)}</p><p class="assignment-meta">Due: ${assignmentDate(a.due_at)} · Maximum marks: ${a.max_marks}</p>${a.attachment_path?`<div class="assignment-card-actions"><button class="assignment-secondary" type="button" data-student-open-file="${escapeHtml(a.attachment_path)}">Open instructions attachment</button></div>`:""}<span class="assignment-status ${s?.evaluated_at?"graded":overdue?"late":""}">${s?.evaluated_at?"Evaluated":s?"Submitted":overdue?"Overdue":"Not submitted"}</span>${s?.evaluated_at?`<p class="student-assignment-result"><strong>Marks: ${s.marks??"Not entered"} / ${a.max_marks}</strong><br>${escapeHtml(s.feedback||"No feedback provided")}</p>`:""}<form class="student-submit-form" data-submit-assignment="${a.id}"><label>Written response (optional if you upload a file)</label><textarea name="response_text" rows="3" placeholder="Type your answer here">${escapeHtml(s?.response_text||"")}</textarea><label>Attach your work (PDF, Word or audio; max 15 MB)</label><input type="file" name="submission_file" accept=".pdf,.doc,.docx,.mp3,.wav,.m4a"><button class="assignment-primary" type="submit">${s?"Update submission":"Submit assignment"}</button></form></article>`;}).join("");
+  box.querySelectorAll("[data-student-open-file]").forEach(b=>b.addEventListener("click",async()=>{const {data,error}=await supabase.storage.from(assignmentBucket).createSignedUrl(b.dataset.studentOpenFile,300);if(error){alert("Could not open file: "+error.message);return;}window.open(data.signedUrl,"_blank","noopener");}));
+  box.querySelectorAll("[data-submit-assignment]").forEach(f=>{if(subMap.has(f.dataset.submitAssignment)){const b=f.querySelector("button");if(b){b.disabled=true;b.textContent="Already submitted";}}});
+  box.querySelectorAll("[data-submit-assignment]").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget;const aid=form.dataset.submitAssignment;const fd=new FormData(form);const response=String(fd.get("response_text")||"").trim();const file=form.querySelector('input[type="file"]').files[0];if(!response&&!file){alert("Please write a response or attach a file.");return;}if(file&&file.size>15*1024*1024){alert("File must be 15 MB or smaller.");return;}const submitBtn=form.querySelector("button");submitBtn.disabled=true;try{let filePath=subMap.get(aid)?.file_path||null;if(file){filePath=`${aid}/${activeUser.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;const {error:upErr}=await supabase.storage.from(assignmentBucket).upload(filePath,file,{upsert:false});if(upErr)throw upErr;}const payload={assignment_id:aid,student_id:activeUser.id,response_text:response||null,file_path:filePath,submitted_at:new Date().toISOString(),marks:null,feedback:null,evaluated_by:null,evaluated_at:null};const {error}=await supabase.from("lab_assignment_submissions").insert(payload);if(error)throw error;alert("Your assignment has been submitted.");await loadStudentAssignments();}catch(err){alert("Submission failed: "+(err.message||"Please try again."));console.error(err);}finally{submitBtn.disabled=false;}}));
+}
+$("assignmentAudience")?.addEventListener("change",async e=>{const picker=$("assignmentStudentPicker");picker.hidden=e.target.value!=="selected";if(!picker.hidden)await loadAssignmentStudents();});
+$("createAssignmentForm")?.addEventListener("submit",publishAssignment);
+$("refreshTeacherAssignments")?.addEventListener("click",loadTeacherAssignments);
+$("refreshStudentAssignments")?.addEventListener("click",loadStudentAssignments);
+$("studentAssignmentsButton")?.addEventListener("click",()=>{const panel=$("studentAssignmentsPanel");if(panel){panel.hidden=false;panel.scrollIntoView({behavior:"smooth"});loadStudentAssignments();}});

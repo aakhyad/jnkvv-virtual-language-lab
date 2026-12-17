@@ -59,6 +59,20 @@
         <p id="adminDashboardMessage" class="admin-dashboard-message">Loading applications…</p>
         <div id="pendingApplications" class="pending-applications"></div>
       </div>
+      <div class="admin-panel-card assignment-teacher-card" id="teacherAssignmentPanel">
+        <div class="admin-dashboard-head"><div><p class="section-label">TEACHING & ASSESSMENT</p><h2>Assignment management</h2><p class="assignment-help">Create work for all approved students or selected students, then review and grade submissions.</p></div><button class="btn btn-light-outline" id="refreshTeacherAssignments" type="button">↻ Refresh</button></div>
+        <form id="createAssignmentForm" class="assignment-form">
+          <label for="assignmentTitle">Assignment title</label><input id="assignmentTitle" required maxlength="180" placeholder="e.g. Self-introduction in English">
+          <label for="assignmentInstructions">Instructions</label><textarea id="assignmentInstructions" required rows="4" placeholder="Explain what students must do..."></textarea>
+          <div class="assignment-form-grid"><div><label for="assignmentDue">Submission deadline</label><input id="assignmentDue" type="datetime-local" required></div><div><label for="assignmentMarks">Maximum marks</label><input id="assignmentMarks" type="number" min="1" max="1000" value="10" required></div></div>
+          <label for="assignmentAudience">Assign to</label><select id="assignmentAudience"><option value="all">All approved students</option><option value="selected">Selected students only</option></select>
+          <div id="assignmentStudentPicker" class="assignment-student-picker" hidden><p>Select students:</p><div id="assignmentStudentList">Loading students…</div></div>
+          <label for="assignmentAttachment">Instructions attachment (optional)</label><input id="assignmentAttachment" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.mp3,.wav,.m4a">
+          <button class="btn btn-teal" type="submit" id="publishAssignmentButton">Publish assignment</button><p id="assignmentCreateMessage" class="assignment-message" role="status"></p>
+        </form>
+        <h3 class="assignment-subheading">Assignments posted by you</h3><div id="teacherAssignmentList" class="assignment-list">Loading assignments…</div>
+        <h3 class="assignment-subheading">Submissions to evaluate</h3><div id="teacherSubmissionList" class="assignment-list">Choose an assignment to view its submissions.</div>
+      </div>
       <div class="admin-panel-card learning-report-card"><div class="admin-dashboard-head"><div><p class="section-label">LEARNING ANALYTICS</p><h2>Student learning time</h2></div><button class="btn btn-light-outline" id="refreshLearningReport" type="button">↻ Refresh report</button></div><p id="learningReportMessage" class="admin-dashboard-message">Learning-time report will appear here after the tracking table is created.</p><div id="learningTimeReport" class="learning-time-report"></div></div>
       <p class="admin-portal-footnote">For authorised college administration and teachers only. Sign out when you finish.</p>
     </div>
@@ -81,7 +95,7 @@
       <div class="header-auth-actions">
         <button class="header-login" id="loginButton" type="button"><span aria-hidden="true">↗</span> Student login</button>
         <button class="header-admin-login" id="adminLoginButton" type="button"><span aria-hidden="true">♙</span> Admin login</button>
-        <button class="header-admin-login dashboard-return" id="mainDashboardReturn" type="button" hidden>Dashboard</button>
+        <button class="header-login student-assignments-button" id="studentAssignmentsButton" type="button" hidden>My Assignments</button><button class="header-admin-login dashboard-return" id="mainDashboardReturn" type="button" hidden>Dashboard</button>
       </div>
     </div>
   </header>
@@ -190,6 +204,11 @@
     <section class="about-section" id="about"><div class="about-inner"><div><p class="section-label light-label">COLLEGE OF AGRICULTURE, POWARKHEDA</p><h2>Communication for <em>knowledge and opportunity.</em></h2><p>The Virtual Language Laboratory supports students in developing practical English communication skills for classroom learning, agricultural extension, research discussions and professional life. Learn independently, practise regularly and use your voice with confidence.</p></div><a class="btn btn-white" href="#learning">Explore learning paths <span>→</span></a></div></section>
 
     <section class="faq-section section" id="faq"><div class="section-heading"><div><p class="section-label">GOOD TO KNOW</p><h2>Frequently asked <em>questions.</em></h2></div><p class="section-intro">A few quick answers to help you get started with the language laboratory.</p></div><div class="faq-list"><details><summary>Can I use the language lab from home?</summary><p>Yes. The website is accessible through an internet browser on a laptop, tablet or mobile phone, both on campus and from home.</p></details><details><summary>Do I need to install any software?</summary><p>No special installation is required for the learning pages. Speaking recognition depends on browser support and microphone permission. Chrome or Edge generally offer the best support.</p></details><details><summary>Are my practice scores saved?</summary><p>The current preview stores quiz results and practice activity locally in the browser you use. Secure student accounts and institution-wide reporting are planned for a later phase.</p></details><details><summary>Is the laboratory only for agriculture-related English?</summary><p>No. You can practise general communication, listening, pronunciation, grammar, vocabulary, academic presentations, interviews and agriculture-specific English.</p></details></div></section>
+
+    <section id="studentAssignmentsPanel" class="student-assignments-panel" hidden aria-labelledby="studentAssignmentsTitle">
+      <div class="section-heading"><div><p class="section-label">YOUR COURSEWORK</p><h2 id="studentAssignmentsTitle">My Assignments</h2></div><button class="btn btn-light-outline" id="refreshStudentAssignments" type="button">↻ Refresh</button></div>
+      <p id="studentAssignmentMessage" class="assignment-message">Your published assignments will appear here.</p><div id="studentAssignmentList" class="assignment-list"></div>
+    </section>
   </main>
 
   <footer class="site-footer"><div class="footer-main"><div class="footer-brand"><img class="institution-logo footer-institution-logo" src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda official logo"><div><strong>JNKVV Virtual Language Laboratory</strong><small>College of Agriculture, Powarkheda</small></div></div><p>Learn with purpose. Practise with confidence. Communicate with clarity.</p><div class="footer-links"><a href="#learning">Learning paths</a><a href="#practice">Practice studio</a><a href="#about">About</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> College of Agriculture, Powarkheda</span><span>LEARN · PRACTISE · COMMUNICATE</span></div></footer>
