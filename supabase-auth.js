@@ -122,78 +122,57 @@ async function checkApproval(user) {
   return { allowed: true, profile };
 }
 
+let activeRegistrationRole = "student";
 async function loadPendingApplications() {
-  const messageBox = $("adminDashboardMessage");
-  const list = $("pendingApplications");
-  const count = $("pendingApprovalCount");
-  if (!supabase || !list) return;
+  const messageBox = $("registrationMessage") || $("adminDashboardMessage");
+  const studentList = $("studentRegistrationList") || $("pendingApplications");
+  const teacherList = $("teacherRegistrationList");
+  if (!supabase || !studentList) return;
   if (messageBox) messageBox.textContent = "Checking pending registrations…";
-  const { data, error } = await supabase
-    .from("profiles")
-    .select("id, full_name, roll_number, college, created_at, approval_status")
-    .eq("approval_status", "pending")
-    .order("created_at", { ascending: true });
-  if (error) {
-    if (messageBox) messageBox.textContent = "Could not load applications. Check the approval-dashboard SQL migration and Supabase permissions.";
-    console.error("Pending applications error:", error.message);
-    return;
-  }
-  const applications = data || [];
-  if (count) count.textContent = String(applications.length);
-  const stat = $("adminPendingStat");
-  if (stat) stat.textContent = String(applications.length);
-  const button = $("openAdminDashboard");
-  if (button) button.setAttribute("aria-label", `${applications.length} pending student applications`);
-  list.replaceChildren();
-  if (!applications.length) {
-    if (messageBox) messageBox.textContent = "There are no pending student applications.";
-    return;
-  }
-  if (messageBox) messageBox.textContent = `${applications.length} application(s) awaiting review.`;
-  for (const student of applications) {
-    const card = document.createElement("article");
-    card.className = "pending-application";
-    const heading = document.createElement("h4");
-    heading.textContent = student.full_name || "Name not provided";
-    const details = document.createElement("p");
-    details.textContent = `Enrollment: ${student.roll_number || "Not provided"} · College: ${student.college || "College of Agriculture, Powarkheda"}`;
-    const date = document.createElement("p");
-    date.textContent = `Registered: ${student.created_at ? new Date(student.created_at).toLocaleString("en-IN") : "Date unavailable"}`;
-    const actions = document.createElement("div");
-    actions.className = "pending-actions";
-    const approve = document.createElement("button");
-    approve.className = "pending-approve";
-    approve.type = "button";
-    approve.textContent = "Approve";
-    approve.addEventListener("click", () => reviewApplication(student.id, "approved", approve, reject));
-    const reject = document.createElement("button");
-    reject.className = "pending-reject";
-    reject.type = "button";
-    reject.textContent = "Reject";
-    reject.addEventListener("click", () => reviewApplication(student.id, "rejected", approve, reject));
-    actions.append(approve, reject);
-    card.append(heading, details, date, actions);
-    list.append(card);
-  }
+  const { data, error } = await supabase.from("profiles")
+    .select("id, full_name, roll_number, college, department, role, created_at, approval_status")
+    .eq("approval_status", "pending").in("role", ["student", "teacher"]).order("created_at", { ascending: true });
+  if (error) { if (messageBox) messageBox.textContent = "Could not load registrations. Check the registration approval SQL migration and Supabase permissions."; console.error("Pending registrations error:", error.message); return; }
+  const rows = data || [];
+  const students = rows.filter(x => x.role === "student");
+  const teachers = rows.filter(x => x.role === "teacher");
+  if ($("studentRequestCount")) $("studentRequestCount").textContent = String(students.length);
+  if ($("teacherRequestCount")) $("teacherRequestCount").textContent = String(teachers.length);
+  if ($("pendingApprovalCount")) $("pendingApprovalCount").textContent = String(rows.length);
+  if ($("adminPendingStat")) $("adminPendingStat").textContent = String(rows.length);
+  studentList.replaceChildren(); if (teacherList) teacherList.replaceChildren();
+  const render = (items, target, role) => {
+    if (!target) return;
+    if (!items.length) { const p=document.createElement("p"); p.textContent=`There are no pending ${role} requests.`; target.append(p); return; }
+    for (const applicant of items) {
+      const card=document.createElement("article"); card.className="pending-application";
+      const h=document.createElement("h4"); h.textContent=applicant.full_name || "Name not provided";
+      const details=document.createElement("p"); details.textContent=role === "student" ? `Enrollment: ${applicant.roll_number || "Not provided"} · College: ${applicant.college || "College of Agriculture, Powarkheda"}` : `Department / Designation: ${applicant.department || "Not provided"} · College: ${applicant.college || "College of Agriculture, Powarkheda"}`;
+      const date=document.createElement("p"); date.textContent=`Registered: ${applicant.created_at ? new Date(applicant.created_at).toLocaleString("en-IN") : "Date unavailable"}`;
+      const actions=document.createElement("div"); actions.className="pending-actions";
+      const approve=document.createElement("button"); approve.className="pending-approve"; approve.type="button"; approve.textContent="Approve";
+      const reject=document.createElement("button"); reject.className="pending-reject"; reject.type="button"; reject.textContent="Reject";
+      approve.addEventListener("click",()=>reviewApplication(applicant.id,"approved",approve,reject,role));
+      reject.addEventListener("click",()=>reviewApplication(applicant.id,"rejected",approve,reject,role));
+      if (activeProfile?.role !== "admin" && role === "teacher") { approve.disabled=true; reject.disabled=true; }
+      actions.append(approve,reject); card.append(h,details,date,actions); target.append(card);
+    }
+  };
+  render(students,studentList,"student"); render(teachers,teacherList,"teacher");
+  if (messageBox) messageBox.textContent=`${students.length} student and ${teachers.length} teacher request(s) awaiting review.`;
 }
-async function reviewApplication(studentId, decision, approveButton, rejectButton) {
-  approveButton.disabled = true;
-  rejectButton.disabled = true;
-  const messageBox = $("adminDashboardMessage");
-  if (messageBox) messageBox.textContent = `Saving ${decision} decision…`;
-  const { error } = await supabase.rpc("review_student_registration", {
-    p_student_id: studentId,
-    p_decision: decision
-  });
-  if (error) {
-    if (messageBox) messageBox.textContent = "The decision could not be saved. Verify the approval SQL migration and try again.";
-    console.error("Approval action error:", error.message);
-    approveButton.disabled = false;
-    rejectButton.disabled = false;
-    return;
-  }
+async function reviewApplication(userId, decision, approveButton, rejectButton, requestedRole) {
+  if (requestedRole === "teacher" && activeProfile?.role !== "admin") { const m=$("registrationMessage"); if(m)m.textContent="Only the administrator can approve or reject teacher registrations."; return; }
+  approveButton.disabled=true; rejectButton.disabled=true;
+  const messageBox=$("registrationMessage") || $("adminDashboardMessage");
+  if(messageBox)messageBox.textContent=`Saving ${decision} decision…`;
+  const {error}=await supabase.rpc("review_lab_registration",{p_user_id:userId,p_decision:decision});
+  if(error){if(messageBox)messageBox.textContent="Could not save the decision. Verify the registration approval SQL migration.";console.error("Registration review error:",error.message);approveButton.disabled=false;rejectButton.disabled=false;return;}
   await loadPendingApplications();
 }
+$("studentRequestsTab")?.addEventListener("click",()=>{activeRegistrationRole="student";$("studentRequestsTab").classList.add("active");$("teacherRequestsTab")?.classList.remove("active");$("studentRequestsTab").setAttribute("aria-selected","true");$("teacherRequestsTab")?.setAttribute("aria-selected","false");if($("studentRegistrationList"))$("studentRegistrationList").hidden=false;if($("teacherRegistrationList"))$("teacherRegistrationList").hidden=true;});
+$("teacherRequestsTab")?.addEventListener("click",()=>{activeRegistrationRole="teacher";$("teacherRequestsTab").classList.add("active");$("studentRequestsTab")?.classList.remove("active");$("teacherRequestsTab").setAttribute("aria-selected","true");$("studentRequestsTab")?.setAttribute("aria-selected","false");if($("studentRegistrationList"))$("studentRegistrationList").hidden=true;if($("teacherRegistrationList"))$("teacherRegistrationList").hidden=false;});
+$("refreshRegistrations")?.addEventListener("click",loadPendingApplications);
 $("openAdminDashboard")?.addEventListener("click", loadPendingApplications);
 $("refreshPending")?.addEventListener("click", loadPendingApplications);
 
@@ -315,6 +294,16 @@ $("adminLoginButton")?.addEventListener("click", () => {
 });
 $("loginButton")?.addEventListener("click", () => { loginRole = "student"; showLoginMode(); });
 
+$("signupRequestedRole")?.addEventListener("change", (event) => {
+  const role=event.target.value; const student=role==="student";
+  if($("studentRegistrationFields"))$("studentRegistrationFields").hidden=!student;
+  if($("teacherRegistrationFields"))$("teacherRegistrationFields").hidden=student;
+  if($("signupRollNumber"))$("signupRollNumber").required=student;
+  if($("signupDepartment"))$("signupDepartment").required=!student;
+  if($("signupNameLabel"))$("signupNameLabel").textContent=student?"Student full name":"Teacher full name";
+  if($("signupFullName"))$("signupFullName").placeholder=student?"Enter your full name":"Enter teacher full name";
+});
+
 if (!configured) {
   showMessage("Supabase is not connected yet. Add your Project URL and publishable key to supabase-config.js.", "error");
 } else {
@@ -333,13 +322,15 @@ if (!configured) {
     event.preventDefault();
     if (!supabase) return;
     const fullName = $("signupFullName").value.trim();
-    const rollNumber = $("signupRollNumber").value.trim();
+    const requestedRole = $("signupRequestedRole")?.value || "student";
+    const rollNumber = $("signupRollNumber")?.value.trim() || "";
+    const department = $("signupDepartment")?.value.trim() || "";
     const email = $("signupEmail").value.trim();
     const college = $("signupCollege").value;
     const password = $("signupPassword").value;
     const confirmPassword = $("signupPasswordConfirm").value;
-    if (!fullName || !rollNumber || !email) {
-      showMessage("Please complete all registration fields.", "error");
+    if (!fullName || !email || (requestedRole === "student" && !rollNumber) || (requestedRole === "teacher" && !department)) {
+      showMessage("Please complete all required registration fields.", "error");
       return;
     }
     if (password.length < 8) {
@@ -357,15 +348,13 @@ if (!configured) {
       password,
       options: {
         emailRedirectTo: `${window.location.origin}/`,
-        data: { full_name: fullName, roll_number: rollNumber, college }
+        data: { full_name: fullName, roll_number: rollNumber || null, college, requested_role: requestedRole, department: department || null }
       }
     });
     setBusy(signupSubmit, false, "Submit registration");
     if (error) {
       const duplicateRoll = /duplicate key|unique/i.test(error.message);
-      showMessage(duplicateRoll
-        ? "This roll number may already be registered. Please check it or contact the College Librarian."
-        : "Registration could not be completed. Check your details or contact the College Librarian.", "error");
+      showMessage(duplicateRoll ? "This enrollment number may already be registered. Please check it or contact the College Librarian." : "Registration could not be completed. Check your details or contact the College Librarian.", "error");
       console.error("Supabase sign-up error:", error.message);
       return;
     }
@@ -374,7 +363,7 @@ if (!configured) {
       await checkApproval(data.session.user);
     } else {
       showLoginMode();
-      showMessage("Registration submitted. Check your email if confirmation is requested. Your account will remain pending until the College Librarian or an authorised teacher approves it.", "success");
+      showMessage(`Your ${requestedRole} registration has been submitted. ${requestedRole === "teacher" ? "The administrator" : "An authorised teacher or administrator"} must approve it before access is granted.`, "success");
     }
     signupForm.reset();
   });
