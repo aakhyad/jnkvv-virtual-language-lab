@@ -665,3 +665,15 @@ body.authenticated .access-gate { display:none; }
   .free-resource-card p { min-height:0; }
   .quick-check-footer { align-items:flex-start; flex-direction:column; }
 }
+
+
+/* Main navigation refinement: student sign-in remains on the access gate, not the public header. */
+@media (min-width: 1050px) {
+  .main-nav { gap: clamp(8px, 1vw, 16px); }
+  .main-nav .nav-link { white-space: nowrap; }
+}
+@media (max-width: 1150px) and (min-width: 901px) {
+  .header-inner { gap: 12px; }
+  .main-nav { gap: 6px; }
+  .main-nav .nav-link { padding: 9px 10px; font-size: 11px; }
+}
