@@ -53,6 +53,13 @@ function showSignupMode() {
 }
 function showSignedIn(user, profile) {
   document.body.classList.add("authenticated");
+  const isAdmin = profile?.role === "admin";
+  document.body.classList.toggle("admin-authenticated", isAdmin);
+  const adminPortal = $("adminPortal");
+  if (adminPortal) adminPortal.hidden = !isAdmin;
+  const adminWelcome = $("adminWelcomeText");
+  if (adminWelcome) adminWelcome.textContent = `Welcome, ${profile?.full_name || user.email}. You are signed in as administrator.`;
+  if (isAdmin && dialog?.open) dialog.close();
   if (loginForm) loginForm.hidden = true;
   if (signupForm) signupForm.hidden = true;
   if (signedInPanel) signedInPanel.hidden = false;
@@ -61,11 +68,9 @@ function showSignedIn(user, profile) {
     signedInText.textContent = `Welcome, ${name}. Your account is approved and signed in.`;
   }
   const isApprover = ["admin", "teacher"].includes(profile?.role);
-  const adminControls = $("adminControls");
   const studentWelcome = $("studentWelcomePanel");
-  if (adminControls) adminControls.hidden = !isApprover;
   if (studentWelcome) studentWelcome.hidden = isApprover;
-  if (isApprover) loadPendingApplications();
+  if (isAdmin) loadPendingApplications();
 }
 async function fetchProfile(userId) {
   const { data, error } = await supabase
@@ -117,6 +122,8 @@ async function loadPendingApplications() {
   }
   const applications = data || [];
   if (count) count.textContent = String(applications.length);
+  const stat = $("adminPendingStat");
+  if (stat) stat.textContent = String(applications.length);
   const button = $("openAdminDashboard");
   if (button) button.setAttribute("aria-label", `${applications.length} pending student applications`);
   list.replaceChildren();
@@ -169,11 +176,7 @@ async function reviewApplication(studentId, decision, approveButton, rejectButto
   }
   await loadPendingApplications();
 }
-$("openAdminDashboard")?.addEventListener("click", () => {
-  const panel = $("adminDashboard");
-  if (panel) panel.hidden = !panel.hidden;
-  if (panel && !panel.hidden) loadPendingApplications();
-});
+$("openAdminDashboard")?.addEventListener("click", loadPendingApplications);
 $("refreshPending")?.addEventListener("click", loadPendingApplications);
 
 const configured = SUPABASE_URL.startsWith("https://") &&
@@ -310,7 +313,9 @@ if (!configured) {
     const { error } = await supabase.auth.signOut();
     if (error) showMessage("Could not sign out. Please try again.", "error");
     else {
-      document.body.classList.remove("authenticated");
+      document.body.classList.remove("authenticated", "admin-authenticated");
+      const adminPortal = $("adminPortal");
+      if (adminPortal) adminPortal.hidden = true;
       if (dialog?.open) dialog.close();
       adminLoginMode = false;
       showLoginMode();
@@ -318,3 +323,20 @@ if (!configured) {
     }
   });
 }
+
+$("adminSignOut")?.addEventListener("click", async () => {
+  if (!supabase) return;
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    const box = $("adminDashboardMessage");
+    if (box) box.textContent = "Could not sign out. Please try again.";
+    return;
+  }
+  document.body.classList.remove("authenticated", "admin-authenticated");
+  const portal = $("adminPortal");
+  if (portal) portal.hidden = true;
+  adminLoginMode = false;
+  showLoginMode();
+  if (dialog && !dialog.open) dialog.showModal();
+  showMessage("You have signed out safely.", "success");
+});

@@ -27,6 +27,40 @@
       <p class="gate-footnote">Students must register and receive administrator approval before accessing the learning laboratory.</p>
     </div>
   </section>
+
+  <section id="adminPortal" class="admin-portal" hidden aria-labelledby="adminPortalTitle">
+    <div class="admin-portal-top">
+      <div class="admin-portal-brand">
+        <img src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda logo">
+        <div><strong>JNKVV Virtual Language Laboratory</strong><small>College of Agriculture, Powarkheda</small></div>
+      </div>
+      <button class="admin-logout" id="adminSignOut" type="button">Sign out</button>
+    </div>
+    <div class="admin-portal-content">
+      <p class="section-label">JNKVV ADMINISTRATION</p>
+      <h1 id="adminPortalTitle">Administrator Dashboard</h1>
+      <p class="admin-portal-subtitle" id="adminWelcomeText">Welcome to the administration portal.</p>
+      <div class="admin-stat-grid">
+        <article class="admin-stat-card"><span>NEW APPLICATIONS</span><strong id="adminPendingStat">0</strong><small>Awaiting review</small></article>
+        <article class="admin-stat-card"><span>APPLICATION MANAGEMENT</span><strong>Review</strong><small>Approve or reject registrations</small></article>
+      </div>
+      <div class="admin-panel-card">
+        <div class="admin-dashboard-head">
+          <div><p class="section-label">STUDENT MANAGEMENT</p><h2>Pending student applications</h2></div>
+          <button class="btn btn-light-outline" id="refreshPending" type="button">↻ Refresh</button>
+        </div>
+        <div class="admin-controls">
+          <button class="btn btn-teal" id="openAdminDashboard" type="button">
+            <span class="admin-bell" aria-hidden="true">●</span>
+            Pending approvals <span id="pendingApprovalCount" class="pending-count">0</span>
+          </button>
+        </div>
+        <p id="adminDashboardMessage" class="admin-dashboard-message">Loading applications…</p>
+        <div id="pendingApplications" class="pending-applications"></div>
+      </div>
+      <p class="admin-portal-footnote">For authorised college administration only. Sign out when you finish reviewing applications.</p>
+    </div>
+  </section>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#home" aria-label="JNKVV College of Agriculture, Powarkheda home">
@@ -183,20 +217,6 @@
     <p id="authMessage" class="auth-message" role="status" aria-live="polite">Student registration is open. Approval is required before access is granted.</p>
     <div id="signedInPanel" class="signed-in-panel" hidden>
       <p id="signedInText"></p>
-      <div id="adminControls" class="admin-controls" hidden>
-        <button class="btn btn-teal" id="openAdminDashboard" type="button">
-          <span class="admin-bell" aria-hidden="true">●</span>
-          Admin approvals <span id="pendingApprovalCount" class="pending-count">0</span>
-        </button>
-        <section id="adminDashboard" class="admin-dashboard" hidden aria-live="polite">
-          <div class="admin-dashboard-head">
-            <div><p class="section-label">JNKVV ADMINISTRATION</p><h3>Pending student applications</h3></div>
-            <button class="btn btn-light-outline" id="refreshPending" type="button">Refresh</button>
-          </div>
-          <p id="adminDashboardMessage" class="admin-dashboard-message">Loading applications…</p>
-          <div id="pendingApplications" class="pending-applications"></div>
-        </section>
-      </div>
       <div id="studentWelcomePanel" class="student-welcome-panel" hidden>
         <h3>Your learning space is ready</h3>
         <p>Your account is approved. You can now explore the language laboratory.</p>
