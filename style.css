@@ -129,3 +129,78 @@ body.authenticated .access-gate { display:none; }
 #studentSignupForm:not([hidden]), #studentLoginForm:not([hidden]) {
   display: flex;
 }
+
+
+/* Refreshed access-gate button colours with distinct hover colours */
+.access-gate-card .gate-actions button {
+  border: 2px solid transparent !important;
+  border-radius: 11px;
+  min-height: 56px;
+  font-weight: 800;
+  transition: background .22s ease, color .22s ease, border-color .22s ease,
+              transform .22s ease, box-shadow .22s ease;
+}
+
+/* Student: blue -> bright blue on hover */
+.access-gate-card .gate-actions #gateStudentLogin {
+  background: #2457a6 !important;
+  border-color: #1d478b !important;
+  color: #ffffff !important;
+  box-shadow: 0 7px 17px rgba(36,87,166,.20);
+}
+.access-gate-card .gate-actions #gateStudentLogin:hover {
+  background: #13a6df !important;
+  border-color: #0789bd !important;
+  color: #ffffff !important;
+  box-shadow: 0 9px 22px rgba(19,166,223,.28);
+}
+
+/* Teacher: green -> fresh lime green on hover */
+.access-gate-card .gate-actions #gateTeacherLogin {
+  background: #16845f !important;
+  border-color: #116b4c !important;
+  color: #ffffff !important;
+  box-shadow: 0 7px 17px rgba(22,132,95,.20);
+}
+.access-gate-card .gate-actions #gateTeacherLogin:hover {
+  background: #69b82b !important;
+  border-color: #4e9820 !important;
+  color: #ffffff !important;
+  box-shadow: 0 9px 22px rgba(105,184,43,.26);
+}
+
+/* Admin: purple -> vivid violet on hover */
+.access-gate-card .gate-actions #gateAdminLogin {
+  background: #68409d !important;
+  border-color: #563383 !important;
+  color: #ffffff !important;
+  box-shadow: 0 7px 17px rgba(104,64,157,.20);
+}
+.access-gate-card .gate-actions #gateAdminLogin:hover {
+  background: #9b59d0 !important;
+  border-color: #8041b6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 9px 22px rgba(155,89,208,.27);
+}
+
+/* Registration: orange -> coral on hover */
+.access-gate-card .gate-actions #gateRegister {
+  background: #e58a22 !important;
+  border-color: #c87516 !important;
+  color: #ffffff !important;
+  box-shadow: 0 7px 17px rgba(229,138,34,.22);
+}
+.access-gate-card .gate-actions #gateRegister:hover {
+  background: #e64f75 !important;
+  border-color: #c9365d !important;
+  color: #ffffff !important;
+  box-shadow: 0 9px 22px rgba(230,79,117,.27);
+}
+
+.access-gate-card .gate-actions button:hover {
+  transform: translateY(-3px);
+}
+.access-gate-card .gate-actions button:focus-visible {
+  outline: 3px solid rgba(16,43,78,.25);
+  outline-offset: 3px;
+}
