@@ -49,3 +49,18 @@
 
 /* Administrator login uses the same secure Supabase sign-in, but never offers student registration. */
 .login-dialog.admin-mode .auth-switch{display:none}
+
+/* First-screen authentication gate: the learning site stays hidden until an approved account signs in. */
+body:not(.authenticated) > .site-header, body:not(.authenticated) > main, body:not(.authenticated) > .site-footer { display:none !important; }
+.access-gate { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px 18px; background:radial-gradient(circle at 85% 15%,#dff4f0 0,transparent 32%),linear-gradient(135deg,#f3f8fc,#eaf7f4); }
+body.authenticated .access-gate { display:none; }
+.access-gate-card { width:min(560px,100%); padding:42px 38px; border:1px solid #e1e9ee; border-radius:24px; background:#fff; box-shadow:0 24px 70px rgba(16,43,78,.12); text-align:center; }
+.gate-logo { width:88px; height:88px; object-fit:contain; border-radius:50%; margin:0 auto 18px; box-shadow:0 4px 18px rgba(16,43,78,.12); }
+.access-gate-card .section-label { margin:0 0 10px; }
+.access-gate-card h1 { margin:0; color:var(--navy); font:800 clamp(24px,4vw,32px)/1.2 Manrope,sans-serif; }
+.gate-subtitle { margin:10px 0 0; color:var(--muted); }
+.gate-instruction { margin:30px 0 16px; color:var(--ink); font-weight:700; }
+.gate-actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+.gate-actions button { min-width:170px; padding:15px 20px; font-size:14px; }
+.gate-footnote { max-width:390px; margin:22px auto 0; color:#7c8b99; font-size:11px; line-height:1.6; }
+@media(max-width:520px) { .access-gate-card { padding:32px 20px; } .gate-actions { flex-direction:column; } .gate-actions button { width:100%; } }

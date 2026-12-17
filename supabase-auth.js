@@ -52,6 +52,7 @@ function showSignupMode() {
   showMessage("Complete the form. Your registration will be reviewed by the college.");
 }
 function showSignedIn(user, profile) {
+  document.body.classList.add("authenticated");
   if (loginForm) loginForm.hidden = true;
   if (signupForm) signupForm.hidden = true;
   if (signedInPanel) signedInPanel.hidden = false;
@@ -182,6 +183,12 @@ const configured = SUPABASE_URL.startsWith("https://") &&
 
 $("showSignup")?.addEventListener("click", () => { adminLoginMode = false; showSignupMode(); });
 $("showLogin")?.addEventListener("click", () => { adminLoginMode = false; showLoginMode(); });
+$("gateAdminLogin")?.addEventListener("click", () => {
+  adminLoginMode = true; showLoginMode(); if (dialog && !dialog.open) dialog.showModal();
+});
+$("gateStudentLogin")?.addEventListener("click", () => {
+  adminLoginMode = false; showLoginMode(); if (dialog && !dialog.open) dialog.showModal();
+});
 $("adminLoginButton")?.addEventListener("click", () => {
   adminLoginMode = true;
   showLoginMode();
@@ -274,7 +281,15 @@ if (!configured) {
       showMessage("Access denied. This login is reserved for an authorised administrator account.", "error");
       return;
     }
-    if (result.allowed && dialog?.open) setTimeout(() => dialog.close(), 900);
+    if (result.allowed && dialog?.open) {
+      if (adminLoginMode && result.profile?.role === "admin") {
+        const panel = $("adminDashboard");
+        if (panel) panel.hidden = false;
+        loadPendingApplications();
+      } else {
+        setTimeout(() => dialog.close(), 700);
+      }
+    }
   });
 
   $("forgotPassword")?.addEventListener("click", async () => {
@@ -295,6 +310,9 @@ if (!configured) {
     const { error } = await supabase.auth.signOut();
     if (error) showMessage("Could not sign out. Please try again.", "error");
     else {
+      document.body.classList.remove("authenticated");
+      if (dialog?.open) dialog.close();
+      adminLoginMode = false;
       showLoginMode();
       showMessage("You have signed out safely.", "success");
     }
