@@ -155,7 +155,19 @@ const learningModules = {
     ["Answer an interview question","Answer the question: What are your strengths as a student?","Mention two strengths and support one with an example.","My strengths include curiosity and teamwork. I enjoy learning new concepts and working with others to complete tasks.","BEGINNER"],
     ["Describe a research project","Explain the objective and expected outcome of a small research project.","Describe a project that studies water-use efficiency in crops.","The project aims to compare irrigation methods and identify practices that improve water-use efficiency without reducing crop performance.","INTERMEDIATE"],
     ["Present data clearly","Explain a simple result to an audience without reading directly from a slide.","Imagine a chart shows that treatment A produced a higher yield than treatment B. Explain the finding carefully.","The results indicate that treatment A recorded a higher yield than treatment B under the conditions of this study.","INTERMEDIATE"],
-    ["Write a professional email opening","Draft a polite opening and purpose statement for an email to a resource person.","Request guidance about an academic seminar.","Dear Professor, I am writing to request your guidance regarding our upcoming academic seminar on sustainable agriculture.","ADVANCED"]]}
+    ["Write a professional email opening","Draft a polite opening and purpose statement for an email to a resource person.","Request guidance about an academic seminar.","Dear Professor, I am writing to request your guidance regarding our upcoming academic seminar on sustainable agriculture.","ADVANCED"]]},
+  writing: {title:"Writing Laboratory",description:"Develop clear, accurate writing for academic, professional and everyday communication.",tip:"Plan before writing: purpose, audience, main point, supporting details and a clear ending.",items:[
+    ["Write a clear paragraph","Write 80–100 words with a topic sentence, supporting details and a conclusion.","Write about why communication skills matter for university students.","Communication skills are important for university students because they support learning, teamwork and professional growth. Students use speaking and writing to ask questions, explain ideas and share information. Clear communication also helps them participate in seminars and work effectively on projects. Developing these skills prepares students for academic and career opportunities.","BEGINNER"],
+    ["Write a formal email","Draft a polite email to a teacher requesting clarification about an assignment.","Include a subject, greeting, clear request, thanks and closing.",`Subject: Clarification regarding the assignment\nDear Professor,\nI am writing to request clarification about the assignment instructions. Could you please explain the expected format and submission requirements? Thank you for your guidance.\nKind regards,\n[Your Name]`,"BEGINNER"],
+    ["Summarise a passage","Write a concise summary without copying every sentence.","Summarise a short academic passage in 3–4 sentences.","A good summary presents the central idea and the most important supporting points in a concise form. It uses the writer's own words and avoids unnecessary examples or repetition.","INTERMEDIATE"],
+    ["Write a research abstract","Prepare a short abstract with background, objective, method and key finding.","Describe a small study on water-use efficiency in crop production.","Water-use efficiency is important for sustainable crop production. This study evaluates selected irrigation practices and their relationship with crop performance. Field observations and water-use records are used to compare the practices. The findings can help identify approaches that improve water management.","ADVANCED"],
+    ["Edit for academic style","Improve clarity, precision, cohesion and formal tone.","Rewrite an informal paragraph using precise academic language.","Academic writing communicates ideas through precise vocabulary, logical organisation and evidence-based statements. Each paragraph should develop one central point and connect it clearly to the overall argument.","ADVANCED"]]},
+  discussion: {title:"Group Discussion Studio",description:"Build confidence in expressing opinions, supporting arguments and responding respectfully to others.",tip:"Use a clear structure: state your view, give a reason, add an example and acknowledge another perspective.",items:[
+    ["Open a discussion","Introduce the topic and invite different viewpoints.","Topic: Should communication skills be compulsory for university students? Prepare a 30-second opening.","Good morning everyone. Today we are discussing whether communication skills should be compulsory for university students. I believe they are essential because students need to explain ideas, collaborate and communicate professionally. I look forward to hearing different perspectives.","BEGINNER"],
+    ["Support your opinion","Give two reasons and one relevant example.","Topic: Can technology make agriculture more sustainable? State your position.","Technology can support sustainable agriculture by improving the use of water and other inputs. For example, precision irrigation can help deliver water according to crop requirements. However, technology should be accessible and supported by appropriate training.","INTERMEDIATE"],
+    ["Agree and disagree politely","Respond to another viewpoint without interrupting or dismissing it.","Use expressions such as 'I see your point, however...' and 'I agree because...'.","I see your point about the cost of new technology. However, I believe its long-term benefits should also be considered. Training and local support can help make adoption more practical.","INTERMEDIATE"],
+    ["Build on another speaker's idea","Connect your contribution to a previous point and add new evidence.","Explain how education and extension services can support agricultural innovation.","Building on that point, agricultural extension services can help farmers understand and apply new practices. Demonstrations and local-language resources can connect research findings with field-level decisions.","ADVANCED"],
+    ["Conclude a discussion","Summarise key points and identify common ground.","Conclude a discussion on teamwork and individual achievement.","To conclude, both individual effort and teamwork are important. Individual responsibility supports quality work, while collaboration brings different skills and perspectives together. The most effective approach balances both.","ADVANCED"]]}
 };
 let activeLearningModule = null;
 let activeModuleItem = 0;
@@ -180,7 +192,7 @@ function closeLearningModule() {
 function renderLearningModuleItem() {
   const module=learningModules[activeLearningModule]; if(!module) return;
   const item=module.items[activeModuleItem];
-  $("#moduleScreenEyebrow").textContent=`LEARNING PATH ${String(["speaking","listening","pronunciation","vocabulary","agriculture","career"].indexOf(activeLearningModule)+1).padStart(2,"0")}`;
+  $("#moduleScreenEyebrow").textContent=`LEARNING PATH ${String(["speaking","listening","pronunciation","vocabulary","agriculture","career","writing","discussion"].indexOf(activeLearningModule)+1).padStart(2,"0")}`;
   $("#moduleScreenTitle").textContent=module.title; $("#moduleScreenDescription").textContent=module.description;
   $("#moduleActivityCounter").textContent=`ACTIVITY ${activeModuleItem+1} OF ${module.items.length}`;
   $("#moduleActivityType").textContent="GUIDED LEARNING";
@@ -193,8 +205,19 @@ function renderLearningModuleItem() {
   renderModuleReading(module, item);
   const listeningPanel = $("#listeningLabPanel");
   const phoneticsPanel = $("#phoneticsLabPanel");
+  const stage3Panel = $("#stage3PracticePanel");
+  const readingPanel = $(".module-reading-card");
+  const lessonCard = $(".module-lesson-card");
   if (listeningPanel) listeningPanel.hidden = activeLearningModule !== "listening";
   if (phoneticsPanel) phoneticsPanel.hidden = activeLearningModule !== "pronunciation";
+  if (stage3Panel) stage3Panel.hidden = !["speaking","vocabulary","writing","discussion"].includes(activeLearningModule);
+  if (readingPanel) readingPanel.hidden = !["agriculture","career"].includes(activeLearningModule);
+  if (lessonCard) lessonCard.hidden = ["writing","discussion"].includes(activeLearningModule);
+  ["stage3SpeakingPanel","stage3GrammarPanel","stage3WritingPanel","stage3DiscussionPanel"].forEach(id=>{const el=$("#"+id);if(el)el.hidden=true;});
+  if (activeLearningModule === "speaking") { $("#stage3SpeakingPanel").hidden=false; renderStage3Speaking(); }
+  if (activeLearningModule === "vocabulary") { $("#stage3GrammarPanel").hidden=false; renderStage3Grammar(); }
+  if (activeLearningModule === "writing") { $("#stage3WritingPanel").hidden=false; renderStage3Writing(); }
+  if (activeLearningModule === "discussion") { $("#stage3DiscussionPanel").hidden=false; renderStage3Discussion(); }
   if (activeLearningModule === "listening") renderListeningLab();
   if (activeLearningModule === "pronunciation") renderPhoneticsLab();
   markPractice(`module-${activeLearningModule}`);
@@ -364,6 +387,33 @@ $("#saveModuleAnnotation")?.addEventListener("click",()=>{
 });
 
 $("#backToLearning")?.addEventListener("click",closeLearningModule);
+// Stage 3 interactive learning activities. Feedback is rule-based guidance, not AI grading.
+const stage3GrammarQuestions = [
+ {q:"Choose the grammatically correct sentence.",o:["She go to the library every day.","She goes to the library every day.","She going to the library every day."],a:1,e:"Use 'goes' with the third-person singular subject 'she' in the simple present."},
+ {q:"Complete the sentence: The students ____ preparing for the seminar now.",o:["is","are","was"],a:1,e:"Use 'are' with the plural subject 'students' and the present continuous form."},
+ {q:"Choose the correct connector: ____ the rainfall was low, the farmers used water-saving methods.",o:["Although","Because of","Despite of"],a:0,e:"'Although' introduces a contrast and is followed by a clause."},
+ {q:"Choose the correct article: She presented ____ useful research finding.",o:["a","an","the"],a:0,e:"'Useful' begins with a /juː/ consonant sound, so use 'a'."},
+ {q:"Choose the correct passive form: Researchers collected the samples.",o:["The samples collected researchers.","The samples were collected by researchers.","The samples are collect by researchers."],a:1,e:"Past simple passive uses 'were' + past participle."}
+];
+let stage3GrammarIndex=0, stage3DiscussionInterval=null, stage3DiscussionSeconds=120, stage3SpeakingIndex=0;
+const stage3SpeakingPrompts=["Describe a skill you would like to develop and explain why.","Explain one way students can contribute to a positive learning environment.","Describe an agricultural innovation that could benefit local farmers."];
+function renderStage3Speaking(){const el=$("#stage3SpeakingPrompt");if(el)el.textContent=stage3SpeakingPrompts[stage3SpeakingIndex%stage3SpeakingPrompts.length];}
+function renderStage3Grammar(){const q=stage3GrammarQuestions[stage3GrammarIndex%stage3GrammarQuestions.length];$("#stage3GrammarQuestion").textContent=q.q;$("#stage3GrammarFeedback").textContent="Select an answer to see feedback.";$("#stage3GrammarOptions").innerHTML="";q.o.forEach((option,i)=>{const b=document.createElement("button");b.type="button";b.className="stage3-option";b.textContent=String.fromCharCode(65+i)+". "+option;b.addEventListener("click",()=>{$("#stage3GrammarFeedback").textContent=(i===q.a?"Correct. ":"Not quite. ")+q.e;$("#stage3GrammarOptions").querySelectorAll("button").forEach((x,n)=>{x.disabled=true;if(n===q.a)x.classList.add("correct");else if(n===i)x.classList.add("incorrect");});});$("#stage3GrammarOptions").appendChild(b);});}
+function renderStage3Writing(){const box=$("#stage3WritingResponse");if(box)box.value="";updateStage3WordCount();$("#stage3WritingFeedback").textContent="Write your response, then select Review my writing for a checklist.";}
+function renderStage3Discussion(){const notes=$("#stage3DiscussionNotes");if(notes)notes.value="";stage3DiscussionSeconds=120;updateStage3Timer();$("#stage3DiscussionFeedback").textContent="Prepare your points before starting the timed practice.";}
+function updateStage3WordCount(){const text=$("#stage3WritingResponse")?.value||"";const count=text.trim()?text.trim().split(/\s+/).length:0;const out=$("#stage3WordCount");if(out)out.textContent=`${count} words`;}
+function updateStage3Timer(){const out=$("#stage3DiscussionTimer");if(out)out.textContent=`${String(Math.floor(stage3DiscussionSeconds/60)).padStart(2,"0")}:${String(stage3DiscussionSeconds%60).padStart(2,"0")}`;}
+$("#stage3SpeakingNext")?.addEventListener("click",()=>{stage3SpeakingIndex++;renderStage3Speaking();});
+$("#stage3SpeakingModel")?.addEventListener("click",()=>speak("A skill I would like to develop is clear communication. It will help me share ideas, work with others and contribute confidently in academic and professional situations.","stage3-speaking-model"));
+$("#stage3SpeakingRecord")?.addEventListener("click",()=>{const btn=$("#moduleStartSpeaking");if(btn)btn.click();else $("#stage3SpeakingFeedback").textContent="Use your browser microphone permission to practise speaking.";});
+$("#stage3GrammarNext")?.addEventListener("click",()=>{stage3GrammarIndex++;renderStage3Grammar();});
+$("#stage3WritingResponse")?.addEventListener("input",updateStage3WordCount);
+$("#stage3WritingReview")?.addEventListener("click",()=>{const text=$("#stage3WritingResponse").value.trim();const words=text?text.split(/\s+/).length:0;const sentences=(text.match(/[.!?]+/g)||[]).length;const hasCaps=/^[A-Z]/.test(text);const hasEnd=/[.!?]$/.test(text);$("#stage3WritingFeedback").textContent=words<40?`You have written ${words} words. Develop your ideas further with a topic sentence and supporting details.`:`Writing checklist: ${words} words; approximately ${sentences} sentence endings. ${hasCaps?"The opening begins with a capital letter.":"Check the opening capital letter."} ${hasEnd?"The response ends with punctuation.":"Add suitable ending punctuation."} Review paragraph organisation, grammar, evidence and clarity. This is an automated checklist, not AI or teacher evaluation.`;});
+$("#stage3WritingModel")?.addEventListener("click",()=>{$("#stage3WritingFeedback").textContent="Suggested structure: 1. Topic sentence. 2. Two or three supporting details or examples. 3. Concluding sentence that reinforces the main idea.";});
+$("#stage3WritingClear")?.addEventListener("click",()=>{ $("#stage3WritingResponse").value="";updateStage3WordCount();$("#stage3WritingFeedback").textContent="Your writing area is clear.";});
+$("#stage3DiscussionTopic")?.addEventListener("change",()=>{$("#stage3DiscussionPrompt").textContent=`Prepare an opening statement, two supporting points and one respectful response to a different opinion on: ${$("#stage3DiscussionTopic").value}`;});
+$("#stage3DiscussionStart")?.addEventListener("click",()=>{if(stage3DiscussionInterval){clearInterval(stage3DiscussionInterval);stage3DiscussionInterval=null;$("#stage3DiscussionStart").textContent="Resume 2-minute practice";return;}if(stage3DiscussionSeconds<=0)stage3DiscussionSeconds=120;$("#stage3DiscussionStart").textContent="Pause practice";stage3DiscussionInterval=setInterval(()=>{stage3DiscussionSeconds--;updateStage3Timer();if(stage3DiscussionSeconds<=0){clearInterval(stage3DiscussionInterval);stage3DiscussionInterval=null;$("#stage3DiscussionStart").textContent="Restart 2-minute practice";$("#stage3DiscussionFeedback").textContent="Time is up. Review your opening, reasons, examples, respectful responses and conclusion.";}},1000);});
+$("#stage3DiscussionModel")?.addEventListener("click",()=>{$("#stage3DiscussionFeedback").textContent="Discussion structure: Opening (state the issue) → Position (share your view) → Reasons and examples → Response to another viewpoint → Brief conclusion.";});
 $("#moduleNextActivity")?.addEventListener("click",()=>{const m=learningModules[activeLearningModule];if(!m)return;activeModuleItem=(activeModuleItem+1)%m.items.length;renderLearningModuleItem();});
 $("#moduleHearModel")?.addEventListener("click",()=>{const item=learningModules[activeLearningModule]?.items[activeModuleItem];if(item)speak(item[3],`module-${activeLearningModule}`);});
 $("#moduleStartSpeaking")?.addEventListener("click",()=>{

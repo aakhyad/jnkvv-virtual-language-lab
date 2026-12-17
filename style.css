@@ -1487,3 +1487,26 @@ body.learning-module-open .site-footer { display:none; }
 .phonetic-sound-card small{color:#718296;line-height:1.4}
 .pronunciation-practice-card label{max-width:260px}
 @media(max-width:640px){.listening-toolbar{grid-template-columns:1fr}.listening-controls>*{flex:1 1 100%}.stage2-panel{padding:16px}.phonetics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Stage 3: grammar, speaking, writing and group discussion */
+.stage3-panel{margin-top:24px;padding:clamp(20px,3vw,32px);background:#f5f9fc;border:1px solid #dce7ef;border-radius:18px;display:grid;gap:18px}
+.stage3-panel[hidden],.stage3-subpanel[hidden]{display:none!important}
+.stage3-subpanel{background:#fff;border:1px solid #e0e8ef;border-radius:14px;padding:clamp(16px,2.5vw,24px);display:grid;gap:13px}
+.stage3-subpanel h3{margin:0;color:#173554;font:800 1.25rem/1.3 Manrope,sans-serif}
+.stage3-subpanel p{margin:0;line-height:1.65;color:#536779}
+.stage3-prompt{background:#eff8f7;border-left:4px solid #168f88;border-radius:10px;padding:16px;color:#173c52;font-weight:650;line-height:1.65}
+.stage3-actions{display:flex;gap:10px;flex-wrap:wrap}
+.stage3-options{display:grid;gap:9px}
+.stage3-option{border:1px solid #d5e0e9;border-radius:10px;background:#fff;padding:13px 15px;text-align:left;color:#243f56;font:inherit;cursor:pointer}
+.stage3-option:hover:not(:disabled){border-color:#168f88;background:#f2faf8}
+.stage3-option.correct{border-color:#16834d;background:#eaf8f0}
+.stage3-option.incorrect{border-color:#c45b54;background:#fff1ef}
+.stage3-option:disabled{cursor:default}
+.stage3-subpanel textarea{width:100%;max-width:100%;box-sizing:border-box;border:1px solid #ccd9e3;border-radius:10px;padding:13px;font:inherit;resize:vertical;min-height:120px}
+.stage3-subpanel label{font-weight:700;color:#29445b;display:grid;gap:8px}
+.stage3-subpanel select{max-width:100%;padding:10px;border:1px solid #ccd9e3;border-radius:9px;font:inherit;background:#fff}
+.stage3-writing-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#6b7d8b;font-size:.82rem}
+.stage3-timer{font:800 2rem/1.2 Manrope,sans-serif;color:#168f88!important;letter-spacing:.04em}
+.stage3-checklist{margin:0;padding-left:20px;color:#536779;line-height:1.8}
+@media(max-width:640px){.stage3-panel{padding:15px}.stage3-actions .btn{width:100%}.stage3-writing-meta{display:grid}}
