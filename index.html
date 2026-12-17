@@ -36,7 +36,7 @@
         <img src="assets/college-agriculture-powarkheda-logo.webp" alt="College of Agriculture, Powarkheda logo">
         <div><strong>JNKVV Virtual Language Laboratory</strong><small>College of Agriculture, Powarkheda</small></div>
       </div>
-      <div class="portal-user-area"><span class="portal-user-name" id="portalUserName">Administrator</span><span class="portal-role-chip" id="portalRoleChip">ADMIN</span><button class="admin-main-page" id="portalMainPage" type="button">⌂ Main Page</button><button class="admin-logout" id="adminSignOut" type="button">Sign out</button></div>
+      <div class="portal-user-area"><span class="portal-user-name" id="portalUserName">Administrator</span><span class="portal-role-chip" id="portalRoleChip">ADMIN</span><button class="admin-main-page" id="portalMainPage" type="button">⌂ Main Page</button><button class="admin-reports-shortcut" id="adminReportsShortcut" type="button">▤ Reports &amp; Downloads</button><button class="admin-logout" id="adminSignOut" type="button">Sign out</button></div>
     </div>
     <div class="admin-portal-content">
       <p class="section-label">JNKVV ADMINISTRATION</p>
@@ -87,7 +87,71 @@
       <div class="admin-panel-card learning-report-card"><div class="admin-dashboard-head"><div><p class="section-label">LEARNING ANALYTICS</p><h2>Student learning time</h2></div><button class="btn btn-light-outline" id="refreshLearningReport" type="button">↻ Refresh report</button></div><p id="learningReportMessage" class="admin-dashboard-message">Learning-time report will appear here after the tracking table is created.</p><div id="learningTimeReport" class="learning-time-report"></div></div>
       <p class="admin-portal-footnote">For authorised college administration and teachers only. Sign out when you finish.</p>
     </div>
-  </section>
+  <section class="admin-panel-card reports-centre" id="adminReportsCentre" aria-labelledby="adminReportsTitle">
+        <div class="admin-dashboard-head">
+          <div>
+            <p class="section-label">INSTITUTIONAL REPORTING</p>
+            <h2 id="adminReportsTitle">Reports &amp; Downloads Centre</h2>
+            <p>Generate and download reports from records currently stored in the JNKVV Language Laboratory database.</p>
+          </div>
+          <span class="reports-admin-only">ADMIN ONLY</span>
+        </div>
+        <div class="reports-filter-grid">
+          <div>
+            <label for="adminReportType">Report category</label>
+            <select id="adminReportType">
+              <option value="profiles">Student &amp; Teacher Registration</option>
+              <option value="learning">Learning Time &amp; Module Usage</option>
+              <option value="assignments">Assignments Created</option>
+              <option value="submissions">Assignment Submissions &amp; Marks</option>
+            </select>
+          </div>
+          <div>
+            <label for="adminReportFrom">From date</label>
+            <input id="adminReportFrom" type="date">
+          </div>
+          <div>
+            <label for="adminReportTo">To date</label>
+            <input id="adminReportTo" type="date">
+          </div>
+          <div>
+            <label for="adminReportRole">Role filter</label>
+            <select id="adminReportRole">
+              <option value="all">All roles</option>
+              <option value="student">Students</option>
+              <option value="teacher">Teachers</option>
+              <option value="admin">Administrators</option>
+            </select>
+          </div>
+          <div>
+            <label for="adminReportStatus">Registration status</label>
+            <select id="adminReportStatus">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+        <div class="reports-actions">
+          <button class="btn btn-teal" id="generateAdminReport" type="button">Generate report</button>
+          <button class="btn btn-light-outline" id="exportAdminReportCsv" type="button" disabled>Download CSV</button>
+          <button class="btn btn-light-outline" id="exportAdminReportExcel" type="button" disabled>Download Excel</button>
+          <button class="btn btn-light-outline" id="exportAdminReportPdf" type="button" disabled>Print / Save PDF</button>
+        </div>
+        <p id="adminReportMessage" class="admin-dashboard-message" role="status">Choose a report category and date range, then select Generate report.</p>
+        <div class="reports-preview-wrap">
+          <div class="reports-preview-heading">
+            <strong id="adminReportPreviewTitle">Report preview</strong>
+            <span id="adminReportRecordCount">0 records</span>
+          </div>
+          <div id="adminReportPreview" class="reports-preview">
+            <p class="reports-empty">Your generated report will appear here.</p>
+          </div>
+        </div>
+        <p class="reports-data-note">Data availability: registration, learning-time and assignment records are supported by the current project database. AI Tutor sessions, group discussions, live meeting attendance and speaking assessments will become reportable after those modules are implemented and begin saving records.</p>
+      </section>
+    </section>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#home" aria-label="JNKVV College of Agriculture, Powarkheda home">

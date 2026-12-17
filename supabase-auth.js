@@ -82,6 +82,8 @@ function showSignedIn(user, profile) {
   activeUser = user; activeProfile = profile;
   const isAdmin = profile?.role === "admin";
   const isApprover = ["admin", "teacher"].includes(profile?.role);
+  const reportsCentre = $("adminReportsCentre"); if (reportsCentre) reportsCentre.hidden = profile?.role !== "admin";
+  const reportsShortcut = $("adminReportsShortcut"); if (reportsShortcut) reportsShortcut.hidden = profile?.role !== "admin";
   document.body.classList.toggle("admin-authenticated", isApprover);
   document.body.classList.remove("admin-main-view");
   if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
@@ -288,6 +290,171 @@ async function loadLearningTimeReport() {
   }
 }
 $("refreshLearningReport")?.addEventListener("click", loadLearningTimeReport);
+
+
+// Administrator-only report generation and exports.
+let currentAdminReport = { title: "", columns: [], rows: [] };
+const reportText = (value) => value === null || value === undefined ? "" : String(value);
+const reportDate = (value) => value ? new Date(value).toLocaleString("en-IN") : "";
+const reportInRange = (value, from, to) => {
+  if (!value) return true;
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return true;
+  if (from && d < new Date(`${from}T00:00:00`)) return false;
+  if (to && d > new Date(`${to}T23:59:59.999`)) return false;
+  return true;
+};
+function reportEscape(value) {
+  return reportText(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function renderAdminReport(report) {
+  const preview = $("adminReportPreview"), title = $("adminReportPreviewTitle"), count = $("adminReportRecordCount");
+  if (!preview) return;
+  title.textContent = report.title;
+  count.textContent = `${report.rows.length} record(s)`;
+  if (!report.rows.length) {
+    preview.innerHTML = '<p class="reports-empty">No records match the selected filters and date range.</p>';
+    return;
+  }
+  const head = `<thead><tr>${report.columns.map(c => `<th>${reportEscape(c.label)}</th>`).join("")}</tr></thead>`;
+  const body = `<tbody>${report.rows.map(row => `<tr>${report.columns.map(c => `<td>${reportEscape(row[c.key])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  preview.innerHTML = `<table>${head}${body}</table>`;
+}
+async function generateAdminReport() {
+  const message = $("adminReportMessage"), button = $("generateAdminReport");
+  if (!supabase || activeProfile?.role !== "admin") {
+    if (message) message.textContent = "Only the administrator account can generate and download institutional reports.";
+    return;
+  }
+  const type = $("adminReportType").value, from = $("adminReportFrom").value, to = $("adminReportTo").value;
+  const role = $("adminReportRole").value, status = $("adminReportStatus").value;
+  if (from && to && from > to) { message.textContent = "The From date must be earlier than or equal to the To date."; return; }
+  button.disabled = true;
+  message.textContent = "Retrieving report records securely from Supabase…";
+  let resultRows = [], columns = [], title = "";
+  try {
+    if (type === "profiles") {
+      let q = supabase.from("profiles")
+        .select("full_name,roll_number,college,department,role,approval_status,created_at,approved_at")
+        .order("created_at", { ascending: false }).limit(5000);
+      if (role !== "all") q = q.eq("role", role);
+      if (status !== "all") q = q.eq("approval_status", status);
+      const { data, error } = await q;
+      if (error) throw error;
+      resultRows = (data || []).filter(r => reportInRange(r.created_at, from, to)).map(r => ({
+        full_name:r.full_name, enrollment_number:r.roll_number, college:r.college,
+        department_designation:r.department, role:r.role, approval_status:r.approval_status,
+        registered_on:reportDate(r.created_at), approved_on:reportDate(r.approved_at)
+      }));
+      columns = [
+        {key:"full_name",label:"Full name"},{key:"enrollment_number",label:"Enrollment number"},
+        {key:"college",label:"College"},{key:"department_designation",label:"Department / Designation"},
+        {key:"role",label:"Role"},{key:"approval_status",label:"Approval status"},
+        {key:"registered_on",label:"Registered on"},{key:"approved_on",label:"Approved on"}
+      ];
+      title = "Student & Teacher Registration Report";
+    } else if (type === "learning") {
+      let q = supabase.from("learning_time_logs")
+        .select("student_id,module_key,content_title,duration_seconds,recorded_at,profiles(full_name,roll_number)")
+        .order("recorded_at", {ascending:false}).limit(5000);
+      const {data,error}=await q; if(error)throw error;
+      resultRows=(data||[]).filter(r=>reportInRange(r.recorded_at,from,to)).map(r=>({
+        student_name:r.profiles?.full_name || r.student_id,
+        enrollment_number:r.profiles?.roll_number || "",
+        module:r.module_key, content:r.content_title,
+        duration_minutes:(Number(r.duration_seconds||0)/60).toFixed(2),
+        recorded_at:reportDate(r.recorded_at)
+      }));
+      columns=[
+        {key:"student_name",label:"Student"},{key:"enrollment_number",label:"Enrollment number"},
+        {key:"module",label:"Module"},{key:"content",label:"Learning content"},
+        {key:"duration_minutes",label:"Duration (minutes)"},{key:"recorded_at",label:"Recorded at"}
+      ];
+      title="Learning Time & Module Usage Report";
+    } else if (type === "assignments") {
+      let q=supabase.from("lab_assignments")
+        .select("title,instructions,due_at,max_marks,audience,status,created_at,teacher_id")
+        .order("created_at",{ascending:false}).limit(5000);
+      const {data,error}=await q;if(error)throw error;
+      resultRows=(data||[]).filter(r=>reportInRange(r.created_at,from,to)).map(r=>({
+        title:r.title,instructions:r.instructions,due_at:reportDate(r.due_at),
+        maximum_marks:r.max_marks,audience:r.audience,status:r.status,
+        created_on:reportDate(r.created_at),teacher_id:r.teacher_id
+      }));
+      columns=[
+        {key:"title",label:"Assignment title"},{key:"instructions",label:"Instructions"},
+        {key:"due_at",label:"Due date"},{key:"maximum_marks",label:"Maximum marks"},
+        {key:"audience",label:"Audience"},{key:"status",label:"Status"},
+        {key:"created_on",label:"Created on"},{key:"teacher_id",label:"Teacher ID"}
+      ];
+      title="Assignment Creation Report";
+    } else if (type === "submissions") {
+      let q=supabase.from("lab_assignment_submissions")
+        .select("assignment_id,student_id,response_text,submitted_at,marks,feedback,evaluated_at")
+        .order("submitted_at",{ascending:false}).limit(5000);
+      const {data,error}=await q;if(error)throw error;
+      resultRows=(data||[]).filter(r=>reportInRange(r.submitted_at,from,to)).map(r=>({
+        assignment_id:r.assignment_id,student_id:r.student_id,response_text:r.response_text,
+        submitted_at:reportDate(r.submitted_at),marks:r.marks,feedback:r.feedback,
+        evaluated_at:reportDate(r.evaluated_at),evaluation_status:r.evaluated_at?"Evaluated":"Pending evaluation"
+      }));
+      columns=[
+        {key:"assignment_id",label:"Assignment ID"},{key:"student_id",label:"Student ID"},
+        {key:"response_text",label:"Response"},{key:"submitted_at",label:"Submitted at"},
+        {key:"marks",label:"Marks"},{key:"feedback",label:"Teacher feedback"},
+        {key:"evaluated_at",label:"Evaluated at"},{key:"evaluation_status",label:"Evaluation status"}
+      ];
+      title="Assignment Submissions & Marks Report";
+    }
+    currentAdminReport={title,columns,rows:resultRows};
+    renderAdminReport(currentAdminReport);
+    const exportButtons=["exportAdminReportCsv","exportAdminReportExcel","exportAdminReportPdf"];
+    exportButtons.forEach(id=>{const el=$(id);if(el)el.disabled=false;});
+    message.textContent=`${resultRows.length} record(s) generated. The current browser export contains up to 5,000 records per report query.`;
+  } catch(error) {
+    currentAdminReport={title:"",columns:[],rows:[]};
+    renderAdminReport({title:"Report unavailable",columns:[],rows:[]});
+    ["exportAdminReportCsv","exportAdminReportExcel","exportAdminReportPdf"].forEach(id=>{const el=$(id);if(el)el.disabled=true;});
+    message.textContent=`Could not generate this report: ${error.message || "Check Supabase table permissions and setup."}`;
+    console.error("Admin report error:",error);
+  } finally { button.disabled=false; }
+}
+function reportDownload(blob, filename) {
+  const url=URL.createObjectURL(blob), a=document.createElement("a");
+  a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function reportFilename(ext) {
+  const stamp=new Date().toISOString().slice(0,10);
+  return `${currentAdminReport.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}-${stamp}.${ext}`;
+}
+function exportAdminReportCsv() {
+  if(activeProfile?.role!=="admin"||!currentAdminReport.rows.length)return;
+  const quote=v=>`"${reportText(v).replace(/"/g,'""')}"`;
+  const lines=[currentAdminReport.columns.map(c=>quote(c.label)).join(","),...currentAdminReport.rows.map(r=>currentAdminReport.columns.map(c=>quote(r[c.key])).join(","))];
+  reportDownload(new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}),reportFilename("csv"));
+}
+function exportAdminReportExcel() {
+  if(activeProfile?.role!=="admin"||!currentAdminReport.rows.length)return;
+  const headers=currentAdminReport.columns.map(c=>`<th>${reportEscape(c.label)}</th>`).join("");
+  const rows=currentAdminReport.rows.map(r=>`<tr>${currentAdminReport.columns.map(c=>`<td>${reportEscape(r[c.key])}</td>`).join("")}</tr>`).join("");
+  const workbook=`<html><head><meta charset="utf-8"></head><body><h2>${reportEscape(currentAdminReport.title)}</h2><table border="1"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table></body></html>`;
+  reportDownload(new Blob(["\uFEFF",workbook],{type:"application/vnd.ms-excel;charset=utf-8"}),reportFilename("xls"));
+}
+function exportAdminReportPdf() {
+  if(activeProfile?.role!=="admin"||!currentAdminReport.rows.length)return;
+  document.body.classList.add("admin-report-printing");
+  window.print();
+  setTimeout(()=>document.body.classList.remove("admin-report-printing"),800);
+}
+$("generateAdminReport")?.addEventListener("click",generateAdminReport);
+$("exportAdminReportCsv")?.addEventListener("click",exportAdminReportCsv);
+$("exportAdminReportExcel")?.addEventListener("click",exportAdminReportExcel);
+$("exportAdminReportPdf")?.addEventListener("click",exportAdminReportPdf);
+$("adminReportsShortcut")?.addEventListener("click",()=>{
+  if(activeProfile?.role!=="admin"){showMessage("Reports are available only to the administrator.");return;}
+  $("adminReportsCentre")?.scrollIntoView({behavior:"smooth",block:"start"});
+});
 
 const configured = SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("PASTE_YOUR") &&
