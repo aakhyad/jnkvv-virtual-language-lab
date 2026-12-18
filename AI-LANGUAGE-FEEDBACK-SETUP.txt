@@ -1,0 +1,32 @@
+JNKVV LANGUAGE LAB — AI LANGUAGE FEEDBACK SETUP
+
+FILES TO REPLACE IN THE EXISTING GITHUB REPOSITORY ROOT:
+- index.html
+- script.js
+- style.css
+
+NEW FILE TO ADD AT THE REPOSITORY ROOT:
+- language-feedback.js
+
+NEW EDGE FUNCTION FILE TO ADD:
+- supabase/functions/language-feedback/index.ts
+
+DO NOT REPLACE: supabase-auth.js, supabase-config.js, existing SQL files, existing Admin/registration/LMS code. No database migration is required for this feedback function.
+
+SUPABASE SETUP (one-time, requires Supabase CLI):
+1. Set the server-side secret: supabase secrets set OPENAI_API_KEY=YOUR_OPENAI_API_KEY
+2. Deploy only this function: supabase functions deploy language-feedback
+3. Keep JWT verification enabled. The function verifies the signed-in user and never exposes the OpenAI key to browser code.
+
+TESTING:
+- Sign in with an approved account.
+- Open Writing Laboratory, enter a paragraph, click Review my writing.
+- Open Speaking & Conversation, allow microphone access, speak a sentence; review feedback appears after speech recognition returns a transcript.
+- Open Pronunciation & Fluency and record the target sentence. Feedback compares the transcript with the target.
+- Group Discussion Studio includes Review my contribution.
+
+IMPORTANT LIMITATIONS:
+- AI correction requires an OpenAI API key and deployed Edge Function; the ZIP alone cannot activate the cloud service.
+- Browser speech recognition provides a transcript, not a validated phoneme/accent score. True acoustic pronunciation scoring needs a dedicated speech-assessment service.
+- No existing Supabase tables, RLS policies, authentication, registration, Admin approval, or LMS tables are changed.
+- Teacher/Admin central reports for these new AI feedback events are not added; this package does not store the feedback in a new database table.

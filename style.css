@@ -1591,3 +1591,20 @@ body.learning-module-open .site-footer { display:none; }
 
 /* Saved vocabulary flashcard collection */
 .saved-vocabulary{margin-top:18px;padding-top:16px;border-top:1px solid #e7eef1}.saved-vocabulary-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.saved-vocabulary-heading strong{color:#173554;font-size:14px}.saved-vocabulary-heading p{margin:4px 0 0;color:#71808e;font-size:12px}.saved-vocabulary-heading>span{color:#168c91;font-size:12px;font-weight:800;white-space:nowrap}.saved-flashcards-list{display:grid;gap:8px;max-height:220px;overflow:auto}.saved-flashcard-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e6edf0;border-radius:10px;background:#fbfdfe}.saved-flashcard-row>div{display:grid;gap:3px}.saved-flashcard-row strong{color:#173554;font-size:13px}.saved-flashcard-row span{color:#71808e;font-size:11px}
+
+
+/* AI language correction feedback panels */
+.language-feedback{margin:14px 0;padding:16px;border:1px solid #cfe2e6;border-radius:14px;background:#f7fbfc;color:#263b50;line-height:1.6}
+.language-feedback[hidden]{display:none!important}
+.language-feedback h4{margin:0 0 10px;color:#173554;font-size:16px}
+.language-feedback .feedback-original{padding:10px 12px;border-radius:9px;background:#fff;border:1px solid #e5ecef}
+.language-feedback mark.feedback-error{background:#ffe1dc;color:#9a3024;padding:1px 3px;border-radius:4px;text-decoration:line-through}
+.language-feedback mark.feedback-fix{background:#dff5e9;color:#176847;padding:1px 3px;border-radius:4px}
+.language-feedback .feedback-corrected{padding:12px;border-left:3px solid #169b86;background:#eaf7f3;border-radius:8px;margin:10px 0}
+.language-feedback .feedback-issue{padding:9px 0;border-top:1px solid #e3ecef}
+.language-feedback .feedback-issue strong{color:#9a3024}
+.language-feedback .feedback-issue em{color:#176847;font-style:normal;font-weight:700}
+.language-feedback .feedback-meta{font-size:12px;color:#6b7b89}
+.language-feedback .feedback-loading{color:#147d80;font-weight:700}
+.language-feedback .feedback-error-message{color:#9a3024}
+.language-feedback ul{margin:8px 0 0;padding-left:20px}

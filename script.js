@@ -347,7 +347,7 @@ function renderPhoneticsLab(){for(const [key,id] of [["vowels","vowelPhoneticsGr
 $("#playPronunciationModel")?.addEventListener("click",()=>speakAtRate($("#pronunciationTarget").textContent,Number($("#pronunciationSpeed")?.value||1),"pronunciation-model"));
 $("#recordPronunciationAttempt")?.addEventListener("click",()=>{const out=$("#pronunciationFeedback"),SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){out.textContent="Speech recognition is not available in this browser. Please use a supported Chrome or Edge browser, or record and compare your speech manually.";return;}
  const target=$("#pronunciationTarget").textContent;const rec=new SR();rec.lang="en-IN";rec.interimResults=false;rec.maxAlternatives=1;out.textContent="Listening… Please say the displayed sentence clearly.";
- rec.onresult=e=>{const said=e.results[0][0].transcript;const clean=v=>v.toLowerCase().replace(/[^a-z0-9\s]/g,'').trim();const expected=clean(target).split(/\s+/),actual=clean(said).split(/\s+/);const matched=expected.filter((w,i)=>actual[i]===w).length;const score=Math.round(matched/Math.max(expected.length,actual.length)*100);out.textContent=`Speech recognition heard: “${said}”. Approximate word match: ${score}%. This is a transcript comparison, not a validated pronunciation score.`;markPractice("pronunciation-recording");};
+ rec.onresult=e=>{const said=e.results[0][0].transcript;window.dispatchEvent(new CustomEvent("lab:speech-transcript",{detail:{transcript:said,source:"pronunciation",target}}));const clean=v=>v.toLowerCase().replace(/[^a-z0-9\s]/g,'').trim();const expected=clean(target).split(/\s+/),actual=clean(said).split(/\s+/);const matched=expected.filter((w,i)=>actual[i]===w).length;const score=Math.round(matched/Math.max(expected.length,actual.length)*100);out.textContent=`Speech recognition heard: “${said}”. Approximate word match: ${score}%. This is a transcript comparison, not a validated pronunciation score.`;markPractice("pronunciation-recording");};
  rec.onerror=e=>{out.textContent=`Microphone or speech recognition issue: ${e.error}. Check microphone permission and try again.`;};try{rec.start();}catch{out.textContent="Could not start microphone recognition. Check browser permission.";}});
 
 // Annotation notes are stored in this browser only; they are not yet synced to Supabase.
@@ -472,7 +472,7 @@ $("#moduleStartSpeaking")?.addEventListener("click",()=>{
   if(!SpeechRecognition){output.textContent="Speech recognition is not available in this browser. Use Hear model and practise aloud, or try an updated Chrome or Edge.";return;}
   const recognition=new SpeechRecognition();recognition.lang="en-IN";recognition.interimResults=false;recognition.maxAlternatives=1;
   output.textContent="Listening… Please speak clearly.";
-  recognition.onresult=event=>{const spoken=event.results[0][0].transcript;output.textContent=`You said: “${spoken}”`;markPractice(`module-${activeLearningModule}`);};
+  recognition.onresult=event=>{const spoken=event.results[0][0].transcript;output.textContent=`You said: “${spoken}”`;window.dispatchEvent(new CustomEvent("lab:speech-transcript",{detail:{transcript:spoken,source:activeLearningModule,target:learningModules[activeLearningModule]?.items?.[activeModuleItem]?.[3]||""}}));markPractice(`module-${activeLearningModule}`);};
   recognition.onerror=event=>{output.textContent=`Microphone issue: ${event.error}. Please check browser microphone permission.`;};
   recognition.onend=()=>{};recognition.start();
 });
