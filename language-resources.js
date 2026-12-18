@@ -83,28 +83,46 @@
   $('#dictionarySearch')?.addEventListener('input',renderDictionary);
   $('#dictionaryCategory')?.addEventListener('change',renderDictionary);
   $('#dictionaryLevel')?.addEventListener('change',renderDictionary);
-  $('#dictionaryResults')?.addEventListener('click',e=>{const say=e.target.closest('[data-say]');const add=e.target.closest('[data-add-card]');if(say)speak(say.dataset.say);if(add){const id=Number(add.dataset.addCard);if(!state.saved.includes(id)){state.saved.push(id);save();}add.textContent='✓ Saved';}});
   let currentCard=null;
-  function dueCards(){const now=Date.now();return WORDS.filter(w=>(!state.reviews[w.id]||state.reviews[w.id].due<=now));}
-  function renderFlashcard(){
-    const due=dueCards();const total=WORDS.length;const mastered=state.known.length;
-    if($('#flashcardDueCount'))$('#flashcardDueCount').textContent=`${due.length} due now`;
-    if($('#flashcardMasteredCount'))$('#flashcardMasteredCount').textContent=`${mastered} saved`;
-    currentCard=due[0]||WORDS.find(w=>!state.known.includes(w.id))||WORDS[0];
+  const levelOrder={A1:1,A2:2,B1:3,B2:4,C1:5,C2:6};
+  const lastCardKey='jnkvv-flashcard-last-session-v1';
+  function renderSavedCards(){
+    const list=$('#savedVocabularyList');if(!list)return;
+    const saved=WORDS.filter(w=>state.saved.includes(w.id));
+    if($('#savedVocabularyCount'))$('#savedVocabularyCount').textContent=`${saved.length} saved`;
+    list.replaceChildren();
+    if(!saved.length){const empty=document.createElement('p');empty.className='resource-empty';empty.textContent='You have not saved any words yet. Select + Flashcard beside a dictionary word.';list.append(empty);return;}
+    saved.forEach(w=>{const row=document.createElement('article');row.className='saved-word-card';const info=document.createElement('div');const word=document.createElement('strong');word.textContent=w.word;const meaning=document.createElement('small');meaning.textContent=`${w.hi} · ${w.level}`;info.append(word,meaning);const actions=document.createElement('div');const listen=document.createElement('button');listen.type='button';listen.textContent='▶ Listen';listen.addEventListener('click',()=>speak(w.word));const review=document.createElement('button');review.type='button';review.textContent='Review';review.addEventListener('click',()=>{currentCard=w;showCurrentCard();document.querySelector('.flashcard-panel')?.scrollIntoView({behavior:'smooth',block:'center'});});actions.append(listen,review);row.append(info,actions);list.append(row);});
+  }
+  $('#dictionaryResults')?.addEventListener('click',e=>{const say=e.target.closest('[data-say]');const add=e.target.closest('[data-add-card]');if(say)speak(say.dataset.say);if(add){const id=Number(add.dataset.addCard);if(!state.saved.includes(id)){state.saved.push(id);save();}add.textContent='✓ Saved';add.disabled=true;renderSavedCards();}});
+  function dueCards(){const now=Date.now();return WORDS.filter(w=>(!state.reviews[w.id]||state.reviews[w.id].due<=now)).sort((a,b)=>levelOrder[a.level]-levelOrder[b.level]||a.id-b.id);}
+  function showCurrentCard(){
+    if(!currentCard)return;
     if($('#flashcardFront'))$('#flashcardFront').textContent=currentCard.word;
     if($('#flashcardLevel'))$('#flashcardLevel').textContent=`${currentCard.level} · ${currentCard.category}`;
     if($('#flashcardBack'))$('#flashcardBack').innerHTML=`<strong>${escapeHTML(currentCard.hi)}</strong><p>${escapeHTML(currentCard.meaning)}</p><em>${escapeHTML(currentCard.example)}</em><small>${escapeHTML(currentCard.ipa)}</small>`;
     if($('#flashcardBack'))$('#flashcardBack').hidden=true;
     if($('#flashcardReveal'))$('#flashcardReveal').hidden=false;
     if($('#flashcardRate'))$('#flashcardRate').hidden=true;
-    if($('#flashcardStatus'))$('#flashcardStatus').textContent=due.length?'Review the card, then rate how well you remembered it.':'No cards are due. You can still browse the dictionary or add words.';
+    try{sessionStorage.setItem(lastCardKey,String(currentCard.id));}catch(_){}
+  }
+  function renderFlashcard(){
+    const due=dueCards();
+    if($('#flashcardDueCount'))$('#flashcardDueCount').textContent=`${due.length} due now`;
+    if($('#flashcardMasteredCount'))$('#flashcardMasteredCount').textContent=`${state.saved.length} saved`;
+    let last='';try{last=sessionStorage.getItem(lastCardKey)||'';}catch(_){}
+    const candidates=due.length>1?due.filter(w=>String(w.id)!==last):due;
+    currentCard=(candidates.length?candidates:due)[0]||WORDS.find(w=>!state.known.includes(w.id))||WORDS[0];
+    showCurrentCard();
+    if($('#flashcardStatus'))$('#flashcardStatus').textContent=due.length?'Review the card, then rate your memory. A different due word is selected on refresh.':'No words are due. Browse the dictionary or save a word to your collection.';
+    renderSavedCards();
+    // Reflect saved state in dictionary search results after each render.
+    $('#dictionaryResults')?.querySelectorAll('[data-add-card]').forEach(btn=>{if(state.saved.includes(Number(btn.dataset.addCard))){btn.textContent='✓ Saved';btn.disabled=true;}});
   }
   $('#flashcardReveal')?.addEventListener('click',()=>{if($('#flashcardBack'))$('#flashcardBack').hidden=false;if($('#flashcardReveal'))$('#flashcardReveal').hidden=true;if($('#flashcardRate'))$('#flashcardRate').hidden=false;});
   $('#flashcardSpeak')?.addEventListener('click',()=>{if(currentCard)speak(currentCard.word);});
-  $('#flashcardRate')?.addEventListener('click',e=>{const b=e.target.closest('[data-rating]');if(!b||!currentCard)return;const rating=b.dataset.rating;const old=state.reviews[currentCard.id]||{interval:0};const interval=rating==='again'?0.001:old.interval?Math.min(old.interval*2,30):1;if(rating==='good') state.known=Array.from(new Set([...state.known,currentCard.id]));state.reviews[currentCard.id]={interval,due:Date.now()+interval*86400000,lastRating:rating};save();renderFlashcard();});
+  $('#flashcardRate')?.addEventListener('click',e=>{const b=e.target.closest('[data-rating]');if(!b||!currentCard)return;const rating=b.dataset.rating;const old=state.reviews[currentCard.id]||{interval:0};const interval=rating==='again'?10/1440:rating==='good'?(old.interval?Math.min(old.interval*2,30):1):1;if(rating==='good') state.known=Array.from(new Set([...state.known,currentCard.id]));state.reviews[currentCard.id]={interval,due:Date.now()+interval*86400000,lastRating:rating};save();renderFlashcard();});
   $('#flashcardNext')?.addEventListener('click',()=>{if(!currentCard)return;state.reviews[currentCard.id]={interval:0,due:Date.now()+60*60*1000,lastRating:'later'};save();renderFlashcard();});
-  $('#resourceExportProgress')?.addEventListener('click',()=>{const blob=new Blob([JSON.stringify({level:state.level,known:state.known,reviews:state.reviews},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jnkvv-language-learning-progress.json';a.click();URL.revokeObjectURL(a.href);});
-  $('#resourceImportProgress')?.addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(!Array.isArray(incoming.known)||typeof incoming.reviews!=='object')throw new Error('Invalid progress file');state={...state,...incoming};save();renderFlashcard();alert('Learning progress imported.');}catch(err){alert('Could not import this progress file.');}e.target.value='';});
   renderLevel();renderDictionary();renderFlashcard();
   // Offline/PWA caching is intentionally disabled for the current online-only release.
 })();
