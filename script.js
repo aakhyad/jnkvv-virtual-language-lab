@@ -1,3 +1,7 @@
+// Online-only deployment: remove any previously installed service worker and stale caches.
+if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(reg => reg.unregister())).catch(() => {}); }
+if ('caches' in window) { caches.keys().then(keys => Promise.all(keys.map(key => caches.delete(key)))).catch(() => {}); }
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
