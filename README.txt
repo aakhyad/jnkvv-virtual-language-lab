@@ -1,19 +1,18 @@
-JNKVV Virtual Language Laboratory - Learning Path 05
-Student Answer Feedback Update
+JNKVV Virtual Language Laboratory – Learning Path 06
+Academic & Career Skills Centre
 
-This package contains the updated script.js.
+This JavaScript replacement includes:
+1. A separate Practical Activities index listing all 10 activities with direct navigation.
+2. A separate Reading & Comprehension Library with 60 reading lessons (10 each at A1, A2, B1, B2, C1 and C2).
+3. Working Start speaking controls for the career activity screen using browser speech recognition, with transcript insertion into the response box and microphone permission/error guidance.
+4. Hear the model playback for the selected activity.
 
-Feedback improvements:
-- Agriculture Reading & Comprehension (all 30 CEFR passages): displays selected answer, correct answer, correct/incorrect status, and explanation for every question, including unanswered questions.
-- Listening comprehension: displays correct answer and explanation question by question after checking.
-- Grammar/Vocabulary mastery quiz: displays the learner's answer, correct answer, and explanation for both correct and incorrect responses.
-- Daily Quick Check: displays learner's answer, correct answer, and explanation.
-- Stage 4 assessment review: labels each response as correct or incorrect and displays the correct answer and explanation.
+INSTALLATION
+- Back up the current root-level script.js.
+- Extract this ZIP and replace the repository root-level script.js with the included script.js.
+- Keep the existing HTML and CSS unchanged.
+- Commit the change to the GitHub branch deployed by Netlify.
+- Open the site over HTTPS, allow microphone permission when prompted, then refresh with Ctrl+F5.
 
-Installation:
-1. Back up your current script.js.
-2. Replace the root-level script.js in your GitHub repository with this file.
-3. Commit the change and wait for Netlify to deploy.
-4. Refresh the website with Ctrl + F5.
-
-Keep your existing HTML and CSS unchanged for this update. If your project uses a different script filename or multiple script files, verify the script reference in index.html before replacing.
+NOTE
+Speech recognition depends on browser support and microphone permissions. Use an up-to-date Google Chrome or Microsoft Edge browser over HTTPS.
