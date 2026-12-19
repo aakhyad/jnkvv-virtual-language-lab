@@ -704,6 +704,52 @@ function renderVocabularyWorkshop(item){
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 
+// Topic-aware reading passages for Learning Path 05. These support the task currently open.
+function buildAgricultureReading(item) {
+  const title = String(item?.[0] || "Agricultural communication");
+  const task = String(item?.[2] || "");
+  const model = String(item?.[3] || "");
+  const key = title.toLowerCase();
+  let context = "Agricultural communication helps students, farmers and professionals exchange accurate information and make informed field decisions. A useful message identifies the situation, explains relevant technical information in plain English and makes clear what is known and what still needs to be checked.";
+  if (key.includes("soil testing") || key.includes("soil sample")) {
+    context = "A farmer interview about soil testing should begin with listening, not immediate advice. Ask when and where the sample was collected, which part of the field it represents, whether a clean tool was used, and how the sample was labelled. A representative sample is important because the laboratory can analyse only the material it receives. The report may describe soil properties and available nutrients, but its interpretation should also consider the crop, field history and local recommendations. Students should record the farmer's answers accurately and avoid prescribing fertiliser from one isolated result.";
+  } else if (key.includes("irrigation")) {
+    context = "An irrigation discussion should consider crop stage, soil type, soil moisture, recent rainfall and the irrigation method. A fixed calendar may not reflect changing field conditions. Students can ask the farmer how irrigation decisions are made, which parts of the field dry first and whether water reaches the crop uniformly. Observations should be recorded before suggesting a change, and local crop guidance should inform the final decision.";
+  } else if (key.includes("crop rotation") || key.includes("diversification")) {
+    context = "A conversation about crop rotation should explore the field's cropping history, soil and water conditions, available labour, local climate and market opportunities. Growing the same crop repeatedly may create management challenges, but no single rotation suits every farm. Students should ask which crops were grown in previous seasons and what constraints the farmer faces. Any proposed sequence should be evaluated against local recommendations and the farmer's resources.";
+  } else if (key.includes("pest") || key.includes("plant protection")) {
+    context = "When a farmer reports crop damage, the first step is careful observation and correct identification. Leaf symptoms alone may not confirm which pest or disease is responsible. Ask when the damage began, how widely it has spread and whether insects or other signs are visible. Integrated pest management uses monitoring and suitable cultural, mechanical, biological and, where justified, registered chemical options. Product labels and authorised local advice must be followed.";
+  } else if (key.includes("seed")) {
+    context = "A discussion about seed quality can cover the variety, seed lot, label information, storage conditions and germination test. Uneven emergence may have several possible causes, so students should not draw a conclusion from a small observation alone. Ask how the seed was stored and how the test was conducted. Explain technical terms such as germination and vigour in simple language, and follow approved guidance for any seed treatment.";
+  } else if (key.includes("nutrient") || key.includes("fertiliser")) {
+    context = "Responsible nutrient management considers soil-test information, crop requirement, previous applications and local recommendations. Applying more fertiliser does not automatically improve crop performance and may increase cost or nutrient loss. Students should ask what was applied, how much, when and on what basis the decision was made. A clear explanation distinguishes the information in a soil report from the final nutrient recommendation.";
+  } else if (key.includes("post-harvest") || key.includes("storage")) {
+    context = "Post-harvest communication focuses on handling produce carefully, sorting damaged material, maintaining cleanliness and choosing storage and transport conditions suitable for the commodity. Students should ask where damage occurs, how produce is packed and how long it remains before transport. The report should describe visible evidence and avoid assuming a cause without checking handling and storage conditions.";
+  } else if (key.includes("livestock") || key.includes("housing")) {
+    context = "A discussion about livestock housing should cover ventilation, space, drainage, clean drinking water, hygiene and animal comfort. Students should ask the farmer to describe the housing conditions and identify where a problem has been observed. They should record facts respectfully and refer signs of illness or distress to a veterinarian or qualified livestock adviser rather than attempting a diagnosis.";
+  } else if (key.includes("weather") || key.includes("climate")) {
+    context = "Weather advisories should communicate the forecast clearly while acknowledging uncertainty. Students should distinguish an official forecast from weather already observed in the field. A useful message identifies the area and forecast period, encourages farmers to follow updated official bulletins and mentions practical considerations such as drainage and field safety. Avoid presenting a possibility as a certainty.";
+  } else if (key.includes("experiment") || key.includes("research") || key.includes("data")) {
+    context = "Research communication should explain the study objective, treatments, observations and limitations in a way that the audience can understand. Students should report what was measured and what the data show, then distinguish those findings from possible explanations. Replication, consistent procedures and complete field notes support interpretation. Conclusions should not extend beyond the design, data and conditions of the study.";
+  }
+  return `${context}\n\nReading task: ${task}\n\nCommunication model: ${model}`;
+}
+
+function agricultureComprehensionQuestion(item) {
+  const title = String(item?.[0] || "").toLowerCase();
+  if (title.includes("soil testing") || title.includes("soil sample")) return "Which details should a student ask the farmer about before discussing a soil-test result?";
+  if (title.includes("irrigation")) return "Name two field conditions that should be considered before deciding when to irrigate.";
+  if (title.includes("crop rotation") || title.includes("diversification")) return "Why should a crop sequence be planned according to local conditions and the farmer's resources?";
+  if (title.includes("pest") || title.includes("plant protection")) return "Why should crop damage be inspected and the pest identified before selecting a control measure?";
+  if (title.includes("seed")) return "What information should be checked before drawing a conclusion about seed quality?";
+  if (title.includes("nutrient") || title.includes("fertiliser")) return "Which sources of information should guide a responsible nutrient-management decision?";
+  if (title.includes("post-harvest") || title.includes("storage")) return "Mention two practices that can help maintain produce quality after harvest.";
+  if (title.includes("livestock") || title.includes("housing")) return "Which housing conditions should be checked to support livestock comfort and welfare?";
+  if (title.includes("weather") || title.includes("climate")) return "How should a student communicate a weather forecast without presenting uncertainty as certainty?";
+  if (title.includes("experiment") || title.includes("research") || title.includes("data")) return "How can a student distinguish a recorded research finding from its possible explanation?";
+  return "What information should be collected before explaining this agricultural issue or suggesting a next step?";
+}
+
 // Reading and comprehension are integrated into every dedicated learning path.
 function renderModuleReading(module, item) {
   const title = item[0];
@@ -717,14 +763,37 @@ function renderModuleReading(module, item) {
     agriculture: `Agricultural communication connects scientific knowledge with practical decisions in the field. Students and professionals need to explain crops, soil, water management and research findings in language that farmers and other audiences can understand. A technical term becomes more useful when it is supported by a simple explanation and a practical example. ${model}`,
     career: `Academic and professional communication requires preparation, clarity and respect for the audience. A good presentation has a clear opening, organised key points and a concise conclusion. In interviews, seminars and professional emails, specific examples and polite language help communicate ideas with confidence. ${model}`
   };
-  const passage = passages[activeLearningModule] || `${task} ${model}`;
+  if (activeLearningModule === "agriculture" && !document.getElementById("agricultureReadingSupportStyles")) {
+    const style = document.createElement("style");
+    style.id = "agricultureReadingSupportStyles";
+    style.textContent = ".agri-reading-support{margin:10px 0 16px;padding:13px 15px;border:1px solid #dcebe6;border-radius:10px;background:#f5fbf8}.agri-reading-vocab strong{display:block;margin-bottom:7px;color:#173b52}.agri-reading-focus{margin:10px 0 0;font-size:13px;line-height:1.55;color:#53666d}";
+    document.head.appendChild(style);
+  }
+  const passage = activeLearningModule === "agriculture"
+    ? buildAgricultureReading(item)
+    : (passages[activeLearningModule] || `${task} ${model}`);
   const passageEl = $("#moduleReadingPassage");
   if (passageEl) passageEl.textContent = passage;
+
+  // Add topic-specific vocabulary and an active-reading cue without changing the existing page layout.
+  if (activeLearningModule === "agriculture" && passageEl) {
+    let support = $("#agricultureReadingSupport");
+    if (!support) {
+      support = document.createElement("div");
+      support.id = "agricultureReadingSupport";
+      support.className = "agri-reading-support";
+      passageEl.insertAdjacentElement("afterend", support);
+    }
+    const terms = Array.isArray(item[6]) ? item[6] : [];
+    support.innerHTML = `<div class="agri-reading-vocab"><strong>Key agricultural vocabulary</strong><div>${terms.map(term => `<span class="agri-word">${escapeHtml(term)}</span>`).join("")}</div></div><p class="agri-reading-focus"><strong>Read actively:</strong> Identify the main issue, the information that must be collected, and the next responsible action. Separate observed facts from assumptions or advice.</p>`;
+  } else {
+    $("#agricultureReadingSupport")?.remove();
+  }
   const heading = $("#moduleReadingHeading");
   if (heading) heading.textContent = `Read: ${title}`;
   const question = $("#moduleComprehensionQuestion");
   if (question) question.textContent = activeLearningModule === "agriculture"
-    ? "Why is clear communication important in this topic?"
+    ? agricultureComprehensionQuestion(item)
     : activeLearningModule === "pronunciation"
       ? "Name two features that help make spoken English clear."
       : activeLearningModule === "vocabulary"
@@ -740,14 +809,15 @@ function renderModuleReading(module, item) {
   if (check) check.onclick = () => {
     const value = (answer?.value || "").trim();
     if (value.length < 8) { feedback.textContent = "Please write a complete answer (at least a few words)."; return; }
-    const terms = {
-      speaking: ["complete sentences", "listen", "question", "example"],
-      listening: ["main message", "main idea", "central message"],
-      pronunciation: ["stress", "syllables", "sounds", "pauses", "vowel", "consonant"],
-      vocabulary: ["word", "tense", "editing", "sentence", "example"],
-      agriculture: ["farmers", "scientific knowledge", "practical", "explain", "field"],
-      career: ["opening", "key points", "conclusion"]
-    }[activeLearningModule] || [];
+    const terms = activeLearningModule === "agriculture"
+      ? [...(Array.isArray(item[6]) ? item[6] : []), "farmer", "field", "record", "observation", "local", "report", "sample", "evidence"]
+      : ({
+          speaking: ["complete sentences", "listen", "question", "example"],
+          listening: ["main message", "main idea", "central message"],
+          pronunciation: ["stress", "syllables", "sounds", "pauses", "vowel", "consonant"],
+          vocabulary: ["word", "tense", "editing", "sentence", "example"],
+          career: ["opening", "key points", "conclusion"]
+        }[activeLearningModule] || []);
     const hits = terms.filter(term => value.toLowerCase().includes(term));
     feedback.textContent = hits.length ? `Good effort! Your answer includes ${hits.length} relevant idea(s). Compare it with the passage and improve it if needed.` : "Please review the passage and add one or two key ideas from it. Then check again.";
     markPractice(`reading-${activeLearningModule}`);
