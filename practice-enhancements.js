@@ -1,0 +1,108 @@
+/* JNKVV Virtual Language Laboratory — expanded practice activities.
+   Local feedback is educational guidance, not a substitute for teacher/AI assessment. */
+(() => {
+  'use strict';
+  const $ = (s, root=document) => root.querySelector(s);
+  const make = (tag, cls, text) => { const el=document.createElement(tag); if(cls) el.className=cls; if(text!==undefined) el.textContent=text; return el; };
+  const safeText = s => String(s||'').trim();
+  const passages = [
+    {level:'A1',title:'A Day at the College Farm',text:'Students visit the college farm every morning. They observe crops, water the plants and learn how farmers care for the soil. Their teacher explains each activity. The students write short notes in their notebooks.',qs:[['Where do the students visit?',['A college farm','A railway station','A market'],0,'The passage says that students visit the college farm.'],['What do students write?',['Long stories','Short notes','Letters'],1,'They write short notes in their notebooks.']]},
+    {level:'A2',title:'Saving Water in Agriculture',text:'Water is an important resource for agriculture. Farmers can save water by using drip irrigation, repairing leaks and watering crops at suitable times. They should also keep the soil covered to reduce evaporation. These simple practices can support healthy crops and use water more efficiently.',qs:[['Which method delivers water near plant roots?',['Drip irrigation','Flooding a road','Deep ploughing'],0,'Drip irrigation delivers water close to plant roots.'],['Why should soil be covered?',['To increase evaporation','To reduce evaporation','To remove nutrients'],1,'A soil cover can reduce water loss through evaporation.']]},
+    {level:'B1',title:'Soil Testing and Crop Production',text:'Soil testing is an important practice in modern agriculture. It helps farmers understand the nutrient status of their soil and determine suitable fertiliser applications. Farmers collect representative samples from different parts of a field and send them to a recognised laboratory. Based on the results, experts can recommend nutrient management practices. Regular testing can improve productivity and reduce unnecessary input costs.',qs:[['What does soil testing help farmers understand?',['Soil nutrient status','Market prices only','Weather forecasts'],0,'Soil testing provides information about soil nutrient status.'],['Why are representative samples collected?',['To avoid laboratory work','To reflect field conditions more reliably','To increase fertiliser use'],1,'Representative samples help provide a more reliable picture of the field.']]},
+    {level:'B2',title:'Climate-Smart Farming',text:'Climate-smart agriculture seeks to improve productivity while strengthening resilience and reducing avoidable emissions. Practices may include diversified cropping, efficient irrigation, improved soil management and timely weather information. The most suitable approach depends on local climate, available resources and farmers’ priorities. Extension services play an important role by translating research findings into practical advice that farmers can apply.',qs:[['What is the central aim of climate-smart agriculture?',['Only increasing farm size','Balancing productivity, resilience and emissions','Replacing all local crops'],1,'The paragraph identifies productivity, resilience and emissions as connected aims.'],['Why do local conditions matter?',['They determine which practices are suitable','They make research unnecessary','They are identical everywhere'],0,'The suitable approach depends on local climate, resources and priorities.']]},
+    {level:'C1',title:'Evidence-Based Agricultural Extension',text:'Effective agricultural extension requires more than the dissemination of technical recommendations. Advisers must interpret research evidence, consider the socioeconomic circumstances of farming communities and communicate uncertainty transparently. Participatory approaches can help identify locally relevant constraints and encourage the adaptation of innovations. Consequently, extension programmes should be evaluated not only by the number of activities delivered but also by the quality of farmer engagement and the outcomes achieved.',qs:[['What does the passage argue extension should consider?',['Only the number of meetings','Research evidence and farmers’ circumstances','Only technology cost'],1,'The passage explicitly links research evidence with socioeconomic circumstances.'],['How should extension programmes be evaluated?',['Only by activities delivered','By engagement quality and outcomes as well','By the length of reports'],1,'The final sentence emphasises engagement and outcomes.']]},
+    {level:'C2',title:'Interpreting Research Claims',text:'A statistically significant association should not automatically be interpreted as evidence of causation. Researchers must consider study design, potential confounding variables, measurement quality and the plausibility of alternative explanations. Transparent reporting enables readers to distinguish observed relationships from causal inferences. In applied agricultural research, this distinction is particularly important because recommendations may influence resource allocation, production decisions and environmental outcomes.',qs:[['What caution does the passage emphasise?',['Association does not automatically establish causation','All significant results are causal','Study design is irrelevant'],0,'An association alone does not demonstrate a causal relationship.'],['Why is the distinction important in agricultural research?',['It affects practical decisions and outcomes','It removes the need for evidence','It guarantees higher yields'],0,'Recommendations can affect resources, production and the environment.']]}
+  ];
+  const grammar = [
+    ['She go to college every day.','She goes to college every day.','Use “goes” with he, she or it in the simple present.'],
+    ['The students is preparing for class.','The students are preparing for class.','Use “are” with a plural subject.'],
+    ['I am go to the library yesterday.','I went to the library yesterday.','Use the simple past for a completed action yesterday.'],
+    ['Farmers uses modern equipment.','Farmers use modern equipment.','Use the base verb with a plural subject.'],
+    ['The experiment provide useful results.','The experiment provides useful results.','A singular subject takes “provides” in the simple present.'],
+    ['We discussed about the results.','We discussed the results.','“Discuss” takes a direct object; do not add “about”.'],
+    ['She is good in English.','She is good at English.','The usual expression is “good at” a subject or skill.'],
+    ['The data shows a clear trend.','The data show a clear trend.','In formal academic usage, “data” is commonly treated as plural.'],
+    ['Despite it was raining, we continued.','Although it was raining, we continued.','Use “although” before a clause; “despite” is followed by a noun or -ing form.'],
+    ['This methods are useful.','These methods are useful.','Use “these” with a plural noun.']
+  ];
+  const correctionRules = [
+    [/\bI am go(ing)?\b/gi,'I went / I am going','Choose “went” for the past or “am going” for an action happening now.'],
+    [/\b(farmers|students|researchers|workers) uses\b/gi,'use','A plural subject takes “use”, not “uses”.'],
+    [/\b(farmers|students|researchers|workers) does\b/gi,'do','A plural subject takes “do”, not “does”.'],
+    [/\b(he|she|it|the farmer|the student) go\b/gi,'goes','A third-person singular subject takes “goes” in the simple present.'],
+    [/\b(for improve|for increase|for reduce)\b/gi,'to improve / to increase / to reduce','Use “to + base verb” to express purpose.'],
+    [/\bdiscuss about\b/gi,'discuss','“Discuss” is normally followed directly by its object.'],
+    [/\bmore better\b/gi,'better','“Better” is already a comparative form.'],
+    [/\ban useful\b/gi,'a useful','“Useful” begins with a /y/ sound, so use “a”.'],
+    [/\ba important\b/gi,'an important','Use “an” before a vowel sound.'],
+    [/\bthere is many\b/gi,'there are many','Use “are” with a plural noun phrase.']
+  ];
+  function analyse(text){
+    let corrected=text, findings=[];
+    for(const [re,replacement,why] of correctionRules){
+      const matches=[...corrected.matchAll(new RegExp(re.source,re.flags.includes('g')?re.flags:re.flags+'g'))];
+      if(matches.length){ findings.push({wrong:matches.map(m=>m[0]).join(', '),right:replacement,why}); corrected=corrected.replace(re,replacement.split(' / ')[0]); }
+    }
+    if(text && !/^[A-Z“"']/.test(text)) findings.push({wrong:'Opening letter',right:'Start the sentence with a capital letter.',why:'Begin each complete sentence with a capital letter.'});
+    if(text && !/[.!?]["')\]]?$/.test(text.trim())) findings.push({wrong:'Final punctuation',right:'Add a full stop, question mark or exclamation mark.',why:'A complete sentence needs suitable ending punctuation.'});
+    return {corrected,findings};
+  }
+  function addFeedback(host, message, kind=''){host.replaceChildren();host.className='pe-feedback'+(kind?' '+kind:'');host.textContent=message;}
+  function buildParagraphPanel(){
+    const host=$('#listeningLabPanel'); if(!host || $('#peParagraphLab')) return;
+    const panel=make('section','practice-enhancement');panel.id='peParagraphLab';
+    panel.append(make('h3','', 'Paragraph listening and comprehension'));
+    panel.append(make('p','pe-muted','Listen to a complete paragraph, replay it, reveal the transcript and answer the questions.'));
+    const toolbar=make('div','pe-toolbar');const label=make('label','','CEFR level');const select=make('select');select.id='pePassageLevel';['A1','A2','B1','B2','C1','C2'].forEach(v=>{const o=make('option','',v);o.value=v;if(v==='B1')o.selected=true;select.append(o)});label.append(select);toolbar.append(label);
+    const title=make('h4','');const paragraph=make('div','pe-paragraph');paragraph.hidden=true;const actions=make('div','pe-toolbar');
+    const play=make('button','btn btn-teal','▶ Listen to paragraph');play.type='button';const repeat=make('button','btn btn-light-outline','↻ Repeat');repeat.type='button';const reveal=make('button','btn btn-light-outline','Show transcript');reveal.type='button';const next=make('button','btn btn-light-outline','Next paragraph →');next.type='button';actions.append(play,repeat,reveal,next);
+    const questions=make('div','');const feedback=make('div','pe-feedback','Choose a level and answer the questions after listening.');
+    panel.append(toolbar,title,actions,paragraph,make('h4','', 'Check your understanding'),questions,feedback);host.append(panel);
+    let current=null,shown=false;
+    function choose(){const pool=passages.filter(p=>p.level===select.value);current=pool[Math.floor(Math.random()*pool.length)];title.textContent=current.title;paragraph.textContent=current.text;paragraph.hidden=true;shown=false;reveal.textContent='Show transcript';questions.replaceChildren();current.qs.forEach((q,i)=>{const block=make('div','pe-question');block.append(make('strong','',`${i+1}. ${q[0]}`));const opts=make('div','pe-options');q[1].forEach((option,j)=>{const b=make('button','',option);b.type='button';b.addEventListener('click',()=>{opts.querySelectorAll('button').forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');addFeedback(feedback,(j===q[2]?'Correct. ':'Not quite. ')+q[3],j===q[2]?'success':'error');});opts.append(b)});block.append(opts);questions.append(block)});addFeedback(feedback,'Listen first, then answer the questions.');}
+    function speak(){if(!current)return;if(!('speechSynthesis'in window)){addFeedback(feedback,'Text-to-speech is unavailable in this browser.');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(current.text);u.lang='en-IN';u.rate=.9;speechSynthesis.speak(u);}
+    play.addEventListener('click',speak);repeat.addEventListener('click',speak);reveal.addEventListener('click',()=>{shown=!shown;paragraph.hidden=!shown;reveal.textContent=shown?'Hide transcript':'Show transcript';});next.addEventListener('click',choose);select.addEventListener('change',choose);choose();
+  }
+  function buildReadingErrorPanel(){
+    const host=$('#stage3WritingPanel'); if(!host || $('#peProofreadingLab')) return;
+    const panel=make('section','practice-enhancement');panel.id='peProofreadingLab';panel.append(make('h3','', 'Proofreading challenge'));
+    panel.append(make('p','pe-muted','Read the paragraph, find the language errors and compare your corrections with the answer key.'));
+    const prompt=make('div','pe-paragraph','Farmers uses modern technologies to improve agricultural production. Soil testing help farmers identify nutrient deficiencies. Many farmers does not follow the recommended fertiliser application methods. This practices can reduce crop productivity.');
+    const answer=make('textarea','pe-writing-input');answer.rows=4;answer.style.width='100%';answer.placeholder='Write the corrected paragraph here...';
+    const check=make('button','btn btn-teal','Check my corrections');check.type='button';const reveal=make('button','btn btn-light-outline','Show model answer');reveal.type='button';const out=make('div','pe-feedback','Find and correct the errors before checking.');
+    const toolbar=make('div','pe-toolbar');toolbar.append(check,reveal);panel.append(prompt,answer,toolbar,out);host.append(panel);
+    const model='Farmers use modern technologies to improve agricultural production. Soil testing helps farmers identify nutrient deficiencies. Many farmers do not follow the recommended fertiliser application methods. These practices can reduce crop productivity.';
+    check.addEventListener('click',()=>{const t=answer.value.trim();if(!t){addFeedback(out,'Please write your corrected paragraph first.','error');return;}const a=t.toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();const expected=model.toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();const words=expected.split(' ');const hit=words.filter((w,i)=>a.split(' ')[i]===w).length;addFeedback(out,`Your response has been checked against the model. Approximate position match: ${Math.round(hit/words.length*100)}%. Review the model answer and compare meaning, grammar and sentence structure.`,hit/words.length>.85?'success':'');});
+    reveal.addEventListener('click',()=>{out.replaceChildren();const h=make('strong','','Model answer');const p=make('p','',model);const note=make('p','pe-muted','Key corrections: uses → use; help → helps; does → do; This → These.');out.append(h,p,note);out.className='pe-feedback success';});
+  }
+  function buildSpeakingFeedback(){
+    const host=$('#stage3SpeakingPanel'); if(!host || $('#peSpeakingCoach')) return;
+    const panel=make('section','practice-enhancement');panel.id='peSpeakingCoach';panel.append(make('h3','','Speech transcript and language coach'));
+    panel.append(make('p','pe-muted','Record a short response. Your browser will transcribe the words it recognises. The language checker can flag selected common grammar patterns; it does not provide a validated pronunciation score.'));
+    const controls=make('div','pe-toolbar');const start=make('button','btn btn-teal','● Start recording');start.type='button';const stop=make('button','btn btn-light-outline','Stop recording');stop.type='button';stop.disabled=true;controls.append(start,stop);
+    const status=make('p','pe-muted','Microphone permission may be requested by your browser.');const transcript=make('textarea','pe-transcript');transcript.placeholder='Your recognised speech will appear here...';transcript.setAttribute('aria-label','Recognised speech transcript');
+    const review=make('button','btn btn-light-outline','Review transcript');review.type='button';const out=make('div','pe-feedback','Record or type a response, then review it.');panel.append(controls,status,transcript,review,out);host.append(panel);
+    let recognition=null,finalText='';const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    start.addEventListener('click',()=>{if(!SR){addFeedback(out,'Speech recognition is not supported in this browser. Try current Chrome or Edge, or type your response for language feedback.','error');return;}try{recognition=new SR();recognition.lang='en-IN';recognition.continuous=true;recognition.interimResults=true;finalText='';transcript.value='';recognition.onstart=()=>{status.textContent='Recording… Speak in complete sentences.';status.className='pe-recording';start.disabled=true;stop.disabled=false;};recognition.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const text=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=text+' ';else interim+=text;}transcript.value=(finalText+interim).trim();};recognition.onerror=e=>{status.textContent=`Recording issue: ${e.error}. Check microphone permission and try again.`;status.className='pe-muted';};recognition.onend=()=>{start.disabled=false;stop.disabled=true;status.textContent='Recording ended. Review the transcript or record again.';status.className='pe-muted';};recognition.start();}catch(err){addFeedback(out,'Could not start recording. Check that the site has microphone permission and try again.','error');start.disabled=false;stop.disabled=true;}});
+    stop.addEventListener('click',()=>{if(recognition)recognition.stop();});
+    review.addEventListener('click',()=>{const text=transcript.value.trim();if(!text){addFeedback(out,'No transcript found. Record or type your response first.','error');return;}const result=analyse(text);out.replaceChildren();out.className='pe-feedback';out.append(make('strong','','Language review (rule-based guidance)'));if(result.findings.length){const list=make('ul','pe-correction-list');result.findings.forEach(f=>{const li=make('li');li.append(make('span','pe-error',f.wrong+' '),make('span','pe-correct','→ '+f.right),make('div','pe-muted',f.why));list.append(li)});out.append(list);const p=make('p','','Suggested text: '+result.corrected);out.append(p);}else out.append(make('p','','No matching common errors were detected. This does not guarantee that every grammar or pronunciation issue is correct.'));
+    });
+  }
+  function buildWritingCoach(){
+    const host=$('#stage3WritingPanel');if(!host||$('#peWritingCoach'))return;
+    const panel=make('section','practice-enhancement');panel.id='peWritingCoach';panel.append(make('h3','','Detailed writing feedback'));
+    panel.append(make('p','pe-muted','Check selected common grammar patterns, capitalisation, punctuation and paragraph development.'));
+    const out=make('div','pe-feedback','Write at least one complete sentence, then review your work.');const button=make('button','btn btn-light-outline','Check common language errors');button.type='button';panel.append(button,out);host.append(panel);
+    button.addEventListener('click',()=>{const text=safeText($('#stage3WritingResponse')?.value);if(!text){addFeedback(out,'Please write something in the Writing Workshop first.','error');return;}const r=analyse(text);out.replaceChildren();out.className='pe-feedback';out.append(make('strong','','Writing review'));const count=text.split(/\s+/).length;out.append(make('p','',`Word count: ${count}. Sentence endings: ${(text.match(/[.!?](?=\s|$)/g)||[]).length}.`));if(r.findings.length){const ul=make('ul','pe-correction-list');r.findings.forEach(f=>{const li=make('li');li.append(make('span','pe-error',f.wrong+' '),make('span','pe-correct','→ '+f.right),make('div','pe-muted',f.why));ul.append(li)});out.append(ul);out.append(make('p','','Suggested text: '+r.corrected));}else out.append(make('p','','No matching common errors were detected. Review meaning, paragraph structure and evidence as well.'));});
+  }
+  function buildExtraGrammar(){
+    const host=$('#stage3GrammarPanel');if(!host||$('#peGrammarDrill'))return;
+    const panel=make('section','practice-enhancement');panel.id='peGrammarDrill';panel.append(make('h3','','More grammar practice'));
+    panel.append(make('p','pe-muted','Practise additional sentence-correction questions. Each new question gives an explanation.'));
+    const question=make('div','pe-paragraph');const options=make('div','pe-options');const feedback=make('div','pe-feedback','Choose the correct version.');const next=make('button','btn btn-light-outline','Another question →');next.type='button';panel.append(question,options,next,feedback);host.append(panel);let current=-1,order=[];
+    function draw(){if(order.length===0)order=grammar.map((_,i)=>i).sort(()=>Math.random()-.5);current=order.pop();const q=grammar[current];question.textContent=q[0];options.replaceChildren();[q[0],q[1],q[1].replace(/\.$/,'')+' incorrectly.'].sort(()=>Math.random()-.5).forEach(opt=>{const b=make('button','',opt);b.type='button';b.addEventListener('click',()=>{options.querySelectorAll('button').forEach(x=>x.disabled=true);const ok=opt===q[1];b.setAttribute('aria-pressed','true');addFeedback(feedback,(ok?'Correct. ':'Not quite. Correct sentence: '+q[1]+' ')+q[2],ok?'success':'error');});options.append(b)});addFeedback(feedback,'Select the grammatically correct sentence.');}
+    next.addEventListener('click',draw);draw();
+  }
+  function init(){buildParagraphPanel();buildReadingErrorPanel();buildSpeakingFeedback();buildWritingCoach();buildExtraGrammar();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();

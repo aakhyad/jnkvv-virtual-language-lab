@@ -1,0 +1,24 @@
+JNKVV VIRTUAL LANGUAGE LAB — EXPANDED PRACTICE UPDATE
+
+Files in this update:
+- index.html (adds the enhancement script reference)
+- style.css (styles for the new practice panels)
+- practice-enhancements.js (new paragraph listening, proofreading, speaking transcript and extra grammar activities)
+
+INSTALLATION
+1. Back up the current GitHub repository first.
+2. Replace index.html and style.css in the repository root with the files in this package.
+3. Add practice-enhancements.js to the repository root.
+4. Commit the three files and wait for Netlify to publish.
+5. Hard-refresh the site (Ctrl+Shift+R) and test the new panels.
+
+PROTECTED
+Do not replace supabase-auth.js, supabase-config.js, any SQL files, or the existing supabase folder. This update does not change the database or authentication.
+
+LIMITATIONS
+- The new writing and transcript checks are local rule-based practice aids, not a full AI grammar evaluation.
+- Speech recognition depends on browser support and microphone permission (current Chrome/Edge recommended).
+- Browser speech recognition is not a validated phoneme/accent scoring service.
+- Paragraph passages and question sets are curated starter content and can be expanded after review.
+- Student results are not sent to Supabase by this update. Teacher/Admin central reporting needs a separately reviewed backend design and permissions.
+- Existing AI Edge Function availability is not repaired by this package.
