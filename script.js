@@ -266,7 +266,7 @@ function renderLearningModuleItem() {
   if(!item) return;
   $("#moduleScreenEyebrow").textContent=`LEARNING PATH ${String(["speaking","listening","pronunciation","vocabulary","agriculture","career","writing","discussion","assessment","ai-tutor"].indexOf(activeLearningModule)+1).padStart(2,"0")}`;
   $("#moduleScreenTitle").textContent=module.title; $("#moduleScreenDescription").textContent=module.description;
-  $("#moduleActivityCounter").textContent=`ACTIVITY ${activeModuleItem+1} OF ${module.items.length}`;
+  $("#moduleActivityCounter").textContent=activeLearningModule==="career"?`PRACTICAL ACTIVITY ${activeModuleItem+1} OF 10`:`ACTIVITY ${activeModuleItem+1} OF ${module.items.length}`;
   $("#moduleActivityType").textContent="GUIDED LEARNING";
   $("#moduleActivityLabel").textContent=module.title.toUpperCase();
   $("#moduleActivityLevel").textContent=item[4]; $("#moduleActivityTitle").textContent=item[0];
@@ -276,6 +276,7 @@ function renderLearningModuleItem() {
   $("#moduleNextActivity").textContent=activeModuleItem===module.items.length-1?"Restart this module ↻":"Next activity →";
   renderModuleReading(module, item);
   if (activeLearningModule === "career") renderCareerPracticalIndex();
+  else document.querySelector("#careerPracticalActivityIndex")?.remove();
   const listeningPanel = $("#listeningLabPanel");
   const phoneticsPanel = $("#phoneticsLabPanel");
   const stage3Panel = $("#stage3PracticePanel");
@@ -2002,29 +2003,43 @@ const careerReadingPriority = ["Writing a Polite Academic Email", "Designing Cle
 careerReadingCollection.sort((a,b)=>careerReadingPriority.indexOf(a.title)-careerReadingPriority.indexOf(b.title));
 
 function renderCareerPracticalIndex() {
-  const host = document.querySelector("#moduleReadingPassage");
-  if (!host || !learningModules.career) return;
+  const heading = document.querySelector("#learningModuleScreen .module-screen-heading");
+  if (!heading || !learningModules.career) return;
   let panel = document.querySelector("#careerPracticalActivityIndex");
   if (!panel) {
     panel = document.createElement("section");
     panel.id = "careerPracticalActivityIndex";
-    panel.style.cssText = "margin:16px 0;padding:16px;border:1px solid #d9e7e4;border-radius:12px;background:#fff";
-    host.parentElement.insertBefore(panel, document.querySelector("#careerReadingLibraryHeading") || host);
+    panel.setAttribute("aria-label", "All ten academic and career practical activities");
+    panel.style.cssText = "margin:16px 0 20px;padding:18px;border:1px solid #d5e6e2;border-radius:14px;background:#f5fbf9";
+    heading.insertAdjacentElement("afterend", panel);
   }
   const items = learningModules.career.items;
-  panel.innerHTML = `<div style="font-size:.72rem;letter-spacing:.12em;font-weight:800;color:#168b80;text-transform:uppercase">Independent practice section</div><h2 style="margin:5px 0 6px;color:#173b4b;font-size:1.25rem">Practical Activities · ${items.length} activities</h2><p style="margin:0 0 12px;color:#52666b;font-size:.92rem">Choose any activity directly. This list is separate from the Reading &amp; Comprehension Library.</p><div id="careerPracticalActivityButtons" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px"></div>`;
+  panel.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>
+        <div style="font-size:.72rem;letter-spacing:.12em;font-weight:800;color:#168b80;text-transform:uppercase">Section A · Practical skills</div>
+        <h2 style="margin:5px 0;color:#173b4b;font-size:1.2rem">Choose a practical activity</h2>
+      </div>
+      <span style="padding:6px 10px;border-radius:99px;background:#dff3ec;color:#176c56;font-weight:750;font-size:.82rem">10 activities</span>
+    </div>
+    <p style="margin:4px 0 13px;color:#52666b;font-size:.92rem">Select any activity to open its own task, model response and speaking or writing practice. This list is independent of the reading lessons.</p>
+    <div id="careerPracticalActivityButtons" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px"></div>`;
   const list = panel.querySelector("#careerPracticalActivityButtons");
   items.forEach((item,index) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = `${String(index+1).padStart(2,"0")} · ${item[0]}`;
-    button.style.cssText = `text-align:left;padding:10px 12px;border:1px solid ${index===activeModuleItem?"#159d91":"#dbe7e4"};border-radius:8px;background:${index===activeModuleItem?"#eaf7f3":"#f8fbfa"};color:#24434b;cursor:pointer;font-size:.9rem;font-weight:${index===activeModuleItem?700:500}`;
+    button.textContent = `${String(index+1).padStart(2,"0")}  ${item[0]}`;
+    button.style.cssText = `display:flex;align-items:center;gap:10px;text-align:left;min-height:46px;padding:10px 12px;border:1px solid ${index===activeModuleItem?"#159d91":"#dbe7e4"};border-radius:9px;background:${index===activeModuleItem?"#e5f5f0":"#fff"};color:#24434b;cursor:pointer;font-size:.9rem;font-weight:${index===activeModuleItem?750:550};box-shadow:${index===activeModuleItem?"0 0 0 1px #159d91 inset":"none"}`;
     button.setAttribute("aria-current",index===activeModuleItem?"step":"false");
-    button.addEventListener("click",()=>{activeModuleItem=index;renderLearningModuleItem();panel.scrollIntoView({behavior:"smooth",block:"start"});});
+    button.addEventListener("click",()=>{
+      if (careerModuleListening) stopCareerModuleRecognition(document.querySelector("#moduleStartSpeaking"));
+      activeModuleItem=index;
+      renderLearningModuleItem();
+      document.querySelector("#moduleActivityCounter")?.scrollIntoView({behavior:"smooth",block:"center"});
+    });
     list.appendChild(button);
   });
 }
-
 function renderCareerReadingCollection() {
   const host=$("#moduleReadingPassage"); if(!host)return;
   const agriControls=$("#agricultureReadingCollection");if(agriControls)agriControls.remove();
@@ -2471,10 +2486,13 @@ function speak(text, activity = currentActivity) {
   window.speechSynthesis.speak(utterance);
   markPractice(activity);
 }
-// Career learning-path microphone controls. The activity screen is rendered dynamically,
-// so its controls must be handled through delegation rather than a one-time element lookup.
+// Career learning-path microphone controls. Controls are delegated because each activity is rendered dynamically.
 let careerModuleRecognition = null;
 let careerModuleListening = false;
+let careerModuleMicStream = null;
+let careerModuleRecorder = null;
+let careerModuleAudioChunks = [];
+let careerModuleAudioUrl = "";
 function careerModuleOutput(button) {
   let output = document.querySelector("#moduleSpeechOutput");
   if (!output) {
@@ -2482,84 +2500,135 @@ function careerModuleOutput(button) {
     output.id = "moduleSpeechOutput";
     output.className = "speech-output";
     output.setAttribute("aria-live", "polite");
-    const card = button.closest(".module-lesson-card") || button.parentElement;
-    card.appendChild(output);
+    (button.closest(".module-lesson-card") || button.parentElement).appendChild(output);
   }
   return output;
 }
 function stopCareerModuleRecognition(button) {
   careerModuleListening = false;
   try { careerModuleRecognition?.stop(); } catch (_) {}
-  if (button) button.textContent = "● Start speaking";
+  careerModuleRecognition = null;
+  try { if (careerModuleRecorder?.state === "recording") careerModuleRecorder.stop(); } catch (_) {}
+  careerModuleMicStream?.getTracks().forEach(track => track.stop());
+  careerModuleMicStream = null;
+  if (button) {
+    button.textContent = "● Start speaking";
+    button.setAttribute("aria-pressed","false");
+  }
+}
+async function startCareerModuleSpeaking(button, output) {
+  if (!window.isSecureContext && location.hostname !== "localhost") {
+    output.textContent = "Microphone access requires a secure HTTPS website. Open the published Netlify HTTPS address and try again.";
+    return;
+  }
+  if (!navigator.mediaDevices?.getUserMedia) {
+    output.textContent = "This browser does not provide microphone access. Please use the latest Chrome or Edge on the HTTPS website.";
+    return;
+  }
+  try {
+    careerModuleMicStream = await navigator.mediaDevices.getUserMedia({audio:true});
+    careerModuleAudioChunks = [];
+    if (window.MediaRecorder) {
+      careerModuleRecorder = new MediaRecorder(careerModuleMicStream);
+      careerModuleRecorder.ondataavailable = event => { if (event.data?.size) careerModuleAudioChunks.push(event.data); };
+      careerModuleRecorder.onstop = () => {
+        if (!careerModuleAudioChunks.length) return;
+        if (careerModuleAudioUrl) URL.revokeObjectURL(careerModuleAudioUrl);
+        careerModuleAudioUrl = URL.createObjectURL(new Blob(careerModuleAudioChunks,{type:careerModuleRecorder?.mimeType || "audio/webm"}));
+        let audio = document.querySelector("#careerModuleRecordedAudio");
+        if (!audio) {
+          audio = document.createElement("audio");
+          audio.id = "careerModuleRecordedAudio";
+          audio.controls = true;
+          audio.style.cssText = "display:block;width:100%;margin-top:10px";
+          output.insertAdjacentElement("afterend",audio);
+        }
+        audio.src = careerModuleAudioUrl;
+        audio.hidden = false;
+      };
+      careerModuleRecorder.start();
+    }
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    careerModuleListening = true;
+    button.textContent = "■ Stop speaking";
+    button.setAttribute("aria-pressed","true");
+    if (!Recognition) {
+      output.textContent = "Microphone recording is active. This browser does not support live speech-to-text, but your recording will be available to play when you select Stop speaking. You can also type your answer in the response box.";
+      return;
+    }
+    careerModuleRecognition = new Recognition();
+    careerModuleRecognition.lang = "en-IN";
+    careerModuleRecognition.continuous = true;
+    careerModuleRecognition.interimResults = true;
+    careerModuleRecognition.maxAlternatives = 1;
+    let finalTranscript = "";
+    careerModuleRecognition.onresult = event => {
+      let interim = "";
+      for (let i=event.resultIndex;i<event.results.length;i++) {
+        const phrase = event.results[i][0]?.transcript?.trim() || "";
+        if (event.results[i].isFinal) finalTranscript += (finalTranscript ? " " : "") + phrase;
+        else interim += (interim ? " " : "") + phrase;
+      }
+      const visible = [finalTranscript,interim].filter(Boolean).join(" ");
+      if (visible) {
+        output.textContent = `Your speech: ${visible}`;
+        const response = document.querySelector("#moduleWrittenResponse");
+        if (response) {
+          response.value = visible;
+          response.dispatchEvent(new Event("input",{bubbles:true}));
+        }
+      }
+    };
+    careerModuleRecognition.onerror = event => {
+      const messages = {
+        "not-allowed":"Microphone permission was blocked. Select the site settings icon beside the address bar, allow Microphone, then reload this page.",
+        "service-not-allowed":"The browser speech service is unavailable. Try the latest Chrome or Edge.",
+        "audio-capture":"No microphone was detected. Check that your microphone is connected and enabled.",
+        "no-speech":"No speech was detected. Please speak a little louder and try again.",
+        "network":"The browser speech service could not connect. Check your internet connection and try again."
+      };
+      output.textContent = messages[event.error] || `Speech recognition issue: ${event.error}. Your audio recording may still be available after stopping.`;
+    };
+    careerModuleRecognition.onend = () => {
+      if (careerModuleListening && careerModuleMicStream) {
+        try { careerModuleRecognition.start(); } catch (_) {}
+      }
+    };
+    careerModuleRecognition.start();
+    output.textContent = "Listening… Speak naturally. Your recognised words will appear in the response box.";
+  } catch (error) {
+    stopCareerModuleRecognition(button);
+    const messages = {
+      "NotAllowedError":"Microphone permission was denied. Allow microphone access for this website in your browser settings, then reload.",
+      "NotFoundError":"No microphone was found. Connect or enable a microphone and try again.",
+      "NotReadableError":"The microphone is being used by another application. Close that application and try again.",
+      "OverconstrainedError":"The selected microphone is not available. Check your browser's microphone settings."
+    };
+    output.textContent = messages[error?.name] || `Could not start the microphone: ${error?.message || "Check your device and browser permissions."}`;
+  }
 }
 document.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button || activeLearningModule !== "career") return;
-  const label = (button.textContent || "").replace(/[●▶→]/g, "").trim().toLowerCase();
-  if (label.includes("start speaking") || label.includes("stop speaking")) {
+  if (button.id === "moduleStartSpeaking") {
     event.preventDefault();
     const output = careerModuleOutput(button);
-    if (careerModuleListening) { stopCareerModuleRecognition(button); output.textContent = "Recording stopped. Your transcript is shown in the response box."; return; }
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      output.textContent = "Speech recognition is not supported in this browser. Please use the latest Google Chrome or Microsoft Edge. You can still type your response below.";
-      return;
-    }
-    if (!window.isSecureContext && location.hostname !== "localhost") {
-      output.textContent = "Microphone access requires a secure HTTPS website. Open the published Netlify HTTPS address and try again.";
-      return;
-    }
-    try {
-      careerModuleRecognition = new SpeechRecognition();
-      careerModuleRecognition.lang = "en-IN";
-      careerModuleRecognition.continuous = false;
-      careerModuleRecognition.interimResults = true;
-      careerModuleRecognition.maxAlternatives = 1;
-      careerModuleListening = true;
-      button.textContent = "■ Stop speaking";
-      output.textContent = "Listening… Allow microphone access if your browser asks, then speak clearly.";
-      let transcript = "";
-      careerModuleRecognition.onresult = resultEvent => {
-        transcript = Array.from(resultEvent.results).map(result => result[0].transcript).join(" ").trim();
-        output.textContent = transcript ? `Your speech: ${transcript}` : "Listening…";
-        const response = document.querySelector("#moduleWrittenResponse") || document.querySelector(".module-lesson-card textarea");
-        if (response && transcript) {
-          response.value = transcript;
-          response.dispatchEvent(new Event("input", { bubbles: true }));
-        }
-      };
-      careerModuleRecognition.onerror = errorEvent => {
-        careerModuleListening = false;
-        button.textContent = "● Start speaking";
-        const messages = {
-          "not-allowed": "Microphone permission was blocked. Select the lock/site settings icon beside the address bar, allow Microphone, then reload the page.",
-          "service-not-allowed": "The browser speech service is unavailable. Try the latest Chrome or Edge.",
-          "audio-capture": "No microphone was detected. Connect or enable your microphone and try again.",
-          "no-speech": "No speech was detected. Please try again and speak a little louder."
-        };
-        output.textContent = messages[errorEvent.error] || `Speech recognition stopped: ${errorEvent.error}. Check microphone permission and try again.`;
-      };
-      careerModuleRecognition.onend = () => {
-        careerModuleListening = false;
-        button.textContent = "● Start speaking";
-        if (transcript) output.textContent = `Speech captured. You can edit the transcript in the response box: ${transcript}`;
-        else if (output.textContent.startsWith("Listening")) output.textContent = "No speech was captured. Select Start speaking and try again.";
-      };
-      careerModuleRecognition.start();
-    } catch (error) {
-      careerModuleListening = false;
-      button.textContent = "● Start speaking";
-      output.textContent = `Could not start the microphone (${error.name || "browser error"}). Check site microphone permission and try again.`;
+    if (careerModuleListening) {
+      stopCareerModuleRecognition(button);
+      output.textContent = "Speaking practice stopped. Review or edit your transcript above. If audio recording was supported, you can play it below.";
+    } else {
+      startCareerModuleSpeaking(button,output);
     }
     return;
   }
-  if (label.includes("hear the model") || label.includes("hear model")) {
+  if (button.id === "moduleHearModel") {
     event.preventDefault();
-    const module = learningModules[activeLearningModule];
-    const item = module?.items?.[activeModuleItem];
-    if (item?.[3]) speak(item[3], `career-model-${activeModuleItem + 1}`);
+    const item = learningModules.career?.items?.[activeModuleItem];
+    if (item?.[3]) speak(item[3],`career-model-${activeModuleItem+1}`);
+    return;
   }
 }, true);
+window.addEventListener("beforeunload",()=>{if(careerModuleListening)stopCareerModuleRecognition(document.querySelector("#moduleStartSpeaking"));if(careerModuleAudioUrl)URL.revokeObjectURL(careerModuleAudioUrl);});
 
 function bindPracticeButtons() {
   $("#speakModel")?.addEventListener("click", () => speak(activities[currentActivity].model));
