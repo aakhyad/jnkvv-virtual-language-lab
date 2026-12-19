@@ -1623,3 +1623,26 @@ body.learning-module-open .site-footer { display:none; }
 .studio-model-paragraph{padding:1rem;margin:.7rem 0 1rem;border-left:4px solid var(--teal,#168b8b);border-radius:8px;background:#fff;line-height:1.8;color:#243746}
 #moduleTrainingReadStatus{font-size:.9rem;color:var(--text-muted,#526575)}
 #moduleTrainingReadFeedback{margin-top:.8rem}
+
+
+/* Clearer Stage 3 speaking coach */
+#peSpeakingCoach{margin-top:1rem;padding:1rem;border:1px solid rgba(20,75,95,.18);border-radius:14px;background:#fff}
+#peSpeakingCoach .pe-model-box{padding:1rem;margin:.8rem 0;border-left:4px solid #168b8b;border-radius:10px;background:#eef8f7}
+#peSpeakingCoach .pe-model-box p{line-height:1.75}
+#peSpeakingCoach .pe-transcript{display:block;width:100%;min-height:120px;margin:.6rem 0;padding:.8rem;border:1px solid #cbd5df;border-radius:10px;font:inherit}
+#peSpeakingCoach .pe-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0}
+#peSpeakingCoach .pe-feedback{margin-top:.8rem;padding:.8rem;border-radius:10px;background:#f3f7fa;line-height:1.6}
+#peSpeakingCoach .pe-recording{color:#b42318;font-weight:600}
+
+
+/* Stage 3 guided speaking studio */
+#peSpeakingCoach{margin-top:1rem;padding:1.1rem;border:1px solid #d9e5e8;border-radius:14px;background:#fff}
+#peSpeakingCoach .pe-speaking-steps{display:flex;flex-wrap:wrap;gap:.55rem 1.4rem;padding:.8rem 1rem  .8rem 2rem;background:#f2f8f8;border-radius:10px}
+#peSpeakingCoach .pe-model-box{margin:1rem 0;padding:1rem;border:1px solid #dce8e8;border-radius:12px;background:#f7fbfb}
+#peSpeakingCoach .pe-model-box h4{margin:.1rem 0 .55rem;color:#18384d}
+#peSpeakingCoach .pe-model-box p{line-height:1.75}
+#peSpeakingCoach .pe-transcript{display:block;width:100%;min-height:100px;margin:.6rem 0;padding:.8rem;border:1px solid #cbd5df;border-radius:10px;font:inherit;box-sizing:border-box}
+#peSpeakingCoach .pe-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0}
+#peSpeakingCoach .pe-feedback{margin-top:.8rem;padding:1rem;border-radius:10px;background:#f2f6f9;line-height:1.65}
+#peSpeakingCoach .pe-recording{color:#b42318;font-weight:700}
+#peSpeakingCoach .pe-speaking-checklist{padding-left:1.25rem}

@@ -77,16 +77,62 @@
   }
   function buildSpeakingFeedback(){
     const host=$('#stage3SpeakingPanel'); if(!host || $('#peSpeakingCoach')) return;
-    const panel=make('section','practice-enhancement');panel.id='peSpeakingCoach';panel.append(make('h3','','Speech transcript and language coach'));
-    panel.append(make('p','pe-muted','Record a short response. Your browser will transcribe the words it recognises. The language checker can flag selected common grammar patterns; it does not provide a validated pronunciation score.'));
-    const controls=make('div','pe-toolbar');const start=make('button','btn btn-teal','● Start recording');start.type='button';const stop=make('button','btn btn-light-outline','Stop recording');stop.type='button';stop.disabled=true;controls.append(start,stop);
-    const status=make('p','pe-muted','Microphone permission may be requested by your browser.');const transcript=make('textarea','pe-transcript');transcript.placeholder='Your recognised speech will appear here...';transcript.setAttribute('aria-label','Recognised speech transcript');
-    const review=make('button','btn btn-light-outline','Review transcript');review.type='button';const out=make('div','pe-feedback','Record or type a response, then review it.');panel.append(controls,status,transcript,review,out);host.append(panel);
-    let recognition=null,finalText='';const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    start.addEventListener('click',()=>{if(!SR){addFeedback(out,'Speech recognition is not supported in this browser. Try current Chrome or Edge, or type your response for language feedback.','error');return;}try{recognition=new SR();recognition.lang='en-IN';recognition.continuous=true;recognition.interimResults=true;finalText='';transcript.value='';recognition.onstart=()=>{status.textContent='Recording… Speak in complete sentences.';status.className='pe-recording';start.disabled=true;stop.disabled=false;};recognition.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const text=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=text+' ';else interim+=text;}transcript.value=(finalText+interim).trim();};recognition.onerror=e=>{status.textContent=`Recording issue: ${e.error}. Check microphone permission and try again.`;status.className='pe-muted';};recognition.onend=()=>{start.disabled=false;stop.disabled=true;status.textContent='Recording ended. Review the transcript or record again.';status.className='pe-muted';};recognition.start();}catch(err){addFeedback(out,'Could not start recording. Check that the site has microphone permission and try again.','error');start.disabled=false;stop.disabled=true;}});
-    stop.addEventListener('click',()=>{if(recognition)recognition.stop();});
-    review.addEventListener('click',()=>{const text=transcript.value.trim();if(!text){addFeedback(out,'No transcript found. Record or type your response first.','error');return;}const result=analyse(text);out.replaceChildren();out.className='pe-feedback';out.append(make('strong','','Language review (rule-based guidance)'));if(result.findings.length){const list=make('ul','pe-correction-list');result.findings.forEach(f=>{const li=make('li');li.append(make('span','pe-error',f.wrong+' '),make('span','pe-correct','→ '+f.right),make('div','pe-muted',f.why));list.append(li)});out.append(list);const p=make('p','','Suggested text: '+result.corrected);out.append(p);}else out.append(make('p','','No matching common errors were detected. This does not guarantee that every grammar or pronunciation issue is correct.'));
+    const panel=make('section','practice-enhancement');panel.id='peSpeakingCoach';
+    const prompt=()=>$('#stage3SpeakingPrompt')?.textContent?.trim()||'Describe a skill you would like to develop and explain why.';
+    panel.append(make('h3','','Your guided speaking lesson'));
+    panel.append(make('p','pe-muted','Follow the four steps. First learn from the example, then plan your ideas, speak, and review your response.'));
+    const steps=make('ol','pe-speaking-steps');
+    ['Understand the task','Study the example','Plan your own ideas','Speak, review and improve'].forEach(x=>steps.append(make('li','',x)));
+    panel.append(steps);
+    const task=make('div','pe-model-box');task.append(make('h4','','1. Understand today’s task'));
+    const taskText=make('p','',prompt());task.append(taskText);
+    const example=make('div','pe-model-box');example.append(make('h4','','2. Study this example response'));
+    const modelText=make('p','', 'One skill I would like to develop is public speaking. I want to improve this skill because it will help me express my ideas clearly in class and in my future career. I can practise by preparing short talks, taking part in group discussions and asking my teachers for feedback. I believe regular practice will help me become a confident speaker.');
+    example.append(modelText);
+    const modelActions=make('div','pe-toolbar');const hear=make('button','btn btn-light-outline','▶ Listen to example');hear.type='button';
+    const hide=make('button','btn btn-light-outline','Hide example');hide.type='button';modelActions.append(hear,hide);example.append(modelActions);
+    hide.addEventListener('click',()=>{modelText.hidden=!modelText.hidden;hide.textContent=modelText.hidden?'Show example':'Hide example';});
+    hear.addEventListener('click',()=>{if(!('speechSynthesis'in window)){addFeedback(feedback,'Text-to-speech is not supported in this browser.','error');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(modelText.textContent);u.lang='en-IN';speechSynthesis.speak(u);});
+    const planBox=make('div','pe-model-box');planBox.append(make('h4','','3. Plan your own response'));
+    planBox.append(make('p','pe-muted','Write short notes before speaking. Try to include your main idea, two supporting details and a concluding sentence.'));
+    const plan=make('textarea','pe-transcript');plan.rows=3;plan.placeholder='My main idea…\\nReason or example 1…\\nReason or example 2…\\nMy concluding sentence…';plan.setAttribute('aria-label','Speaking plan');planBox.append(plan);
+    const speakBox=make('div','pe-model-box');speakBox.append(make('h4','','4. Speak and review your answer'));
+    speakBox.append(make('p','pe-muted','Select Start speaking and allow microphone access. Your recognised words will appear while you speak. You can also type your answer if speech recognition is unavailable.'));
+    const controls=make('div','pe-toolbar');const start=make('button','btn btn-teal','● Start speaking');start.type='button';const stop=make('button','btn btn-light-outline','■ Stop');stop.type='button';stop.disabled=true;controls.append(start,stop);
+    const status=make('p','pe-muted','Microphone is ready. Use Chrome or Edge on the secure website for speech recognition.');
+    const transcript=make('textarea','pe-transcript');transcript.rows=5;transcript.placeholder='Your live transcript will appear here. You may edit it before reviewing.';transcript.setAttribute('aria-label','Live speaking transcript');
+    const actions=make('div','pe-toolbar');const listen=make('button','btn btn-light-outline','▶ Listen to my transcript');listen.type='button';const review=make('button','btn btn-teal','Review my answer');review.type='button';const retry=make('button','btn btn-light-outline','Try again');retry.type='button';actions.append(listen,review,retry);
+    const feedback=make('div','pe-feedback','Your feedback will appear here after you review your answer.');
+    speakBox.append(controls,status,transcript,actions,feedback);
+    panel.append(task,example,planBox,speakBox);host.append(panel);
+    let recognition=null, active=false, finalParts=[];
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    start.addEventListener('click',()=>{
+      if(!SR){status.textContent='Speech recognition is unavailable in this browser. You can type your answer in the transcript box and select Review my answer. Try the latest Chrome or Edge.';return;}
+      if(active)return;
+      try{
+        finalParts=[];transcript.value='';recognition=new SR();recognition.lang='en-IN';recognition.continuous=true;recognition.interimResults=true;recognition.maxAlternatives=1;active=true;
+        recognition.onstart=()=>{start.disabled=true;stop.disabled=false;status.textContent='● Listening… Speak now. Your words should appear in the transcript box.';status.className='pe-recording';};
+        recognition.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const phrase=e.results[i][0]?.transcript||'';if(e.results[i].isFinal)finalParts.push(phrase.trim());else interim+=phrase;}transcript.value=[finalParts.join(' '),interim].filter(Boolean).join(' ').trim();};
+        recognition.onerror=e=>{status.textContent=e.error==='not-allowed'?'Microphone permission was denied. Click the lock icon near the website address, allow Microphone, and reload.':`Speech recognition issue: ${e.error}. You can type your answer instead.`;status.className='pe-muted';};
+        recognition.onend=()=>{active=false;start.disabled=false;stop.disabled=true;status.textContent=transcript.value.trim()?'Recording stopped. Review your transcript below.':'No speech was recognised. Check microphone permission or type your answer.';status.className='pe-muted';};
+        recognition.start();
+      }catch(error){active=false;start.disabled=false;stop.disabled=true;status.textContent='Could not start the microphone. Check browser microphone permission and try again.';}
     });
+    stop.addEventListener('click',()=>{active=false;try{recognition?.stop();}catch(_){}start.disabled=false;stop.disabled=true;});
+    listen.addEventListener('click',()=>{if(!transcript.value.trim()){status.textContent='Please speak or type an answer first.';return;}if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(transcript.value);u.lang='en-IN';speechSynthesis.speak(u);}else status.textContent='Text-to-speech is not supported in this browser.';});
+    review.addEventListener('click',()=>{
+      const text=transcript.value.trim();if(!text){addFeedback(feedback,'Please speak or type your answer before reviewing it.','error');return;}
+      const result=analyse(text);feedback.replaceChildren();feedback.className='pe-feedback';
+      const words=text.split(/\s+/).filter(Boolean).length;const sentences=(text.match(/[.!?]+/g)||[]).length;
+      feedback.append(make('h4','','Your practice review'));
+      feedback.append(make('p','',`Response length: ${words} words · Sentence endings detected: ${sentences}.`));
+      if(result.findings.length){feedback.append(make('strong','','Language points to review'));const list=make('ul','pe-correction-list');result.findings.forEach(f=>{const li=make('li');li.append(make('span','pe-error',f.wrong+' '),make('span','pe-correct','→ '+f.right),make('div','pe-muted',f.why));list.append(li)});feedback.append(list);feedback.append(make('p','','Suggested text: '+result.corrected));}
+      else feedback.append(make('p','','No matching common grammar patterns were detected. This does not guarantee that every sentence is correct.'));
+      const checklist=make('ul','pe-speaking-checklist');['Did I answer the task?','Did I use complete sentences?','Did I give at least one reason or example?','Did I finish with a clear concluding sentence?'].forEach(item=>checklist.append(make('li','',item)));feedback.append(make('strong','','Reflect on your attempt'));feedback.append(checklist);
+      feedback.append(make('p','pe-muted','This is practice guidance, not a validated pronunciation or fluency score. Review the suggestions, then try again.'));
+    });
+    retry.addEventListener('click',()=>{transcript.value='';feedback.textContent='Ready for another attempt. Use your plan and try to make your answer clearer.';status.textContent='Ready to practise again.';});
   }
   function buildWritingCoach(){
     const host=$('#stage3WritingPanel');if(!host||$('#peWritingCoach'))return;
