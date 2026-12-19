@@ -1646,3 +1646,10 @@ body.learning-module-open .site-footer { display:none; }
 #peSpeakingCoach .pe-feedback{margin-top:.8rem;padding:1rem;border-radius:10px;background:#f2f6f9;line-height:1.65}
 #peSpeakingCoach .pe-recording{color:#b42318;font-weight:700}
 #peSpeakingCoach .pe-speaking-checklist{padding-left:1.25rem}
+
+
+/* Stage 3: ten rotating speaking prompts */
+#peSpeakingCoach .pe-speaking-steps{margin-bottom:1rem}
+#peSpeakingCoach .pe-model-box .pe-toolbar{align-items:center}
+#peSpeakingCoach .pe-model-box .pe-muted{margin:.25rem 0}
+#peSpeakingCoach .pe-model-box button{margin-top:.2rem}

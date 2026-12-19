@@ -78,7 +78,28 @@
   function buildSpeakingFeedback(){
     const host=$('#stage3SpeakingPanel'); if(!host || $('#peSpeakingCoach')) return;
     const panel=make('section','practice-enhancement');panel.id='peSpeakingCoach';
-    const prompt=()=>$('#stage3SpeakingPrompt')?.textContent?.trim()||'Describe a skill you would like to develop and explain why.';
+    const taskBank=[
+      {q:'Describe a skill you would like to develop and explain why.',m:'One skill I would like to develop is public speaking. It will help me express my ideas clearly in class and in my future career. I can practise by preparing short talks, joining group discussions and asking for feedback. Regular practice will help me become a confident speaker.'},
+      {q:'Introduce yourself, including your education, interests and future goals.',m:'Good morning. My name is Ananya Sharma. I am a student of B.Sc. Agriculture. I completed my higher secondary education in the science stream. I enjoy reading and learning about new technologies. My future goal is to contribute to agriculture and rural development.'},
+      {q:'Describe your daily routine and explain how you manage your time.',m:'I usually wake up early and prepare for my classes. I attend lectures, complete practical work and revise my notes. In the evening, I spend time reading and preparing for the next day. A planned routine helps me use my time wisely.'},
+      {q:'Talk about your favourite subject and explain why you enjoy it.',m:'My favourite subject is agricultural science because it connects classroom learning with real-life problems. I enjoy understanding crops, soil and sustainable farming methods. The subject motivates me to learn how scientific knowledge can help farmers.'},
+      {q:'Describe a memorable learning experience and what you learned from it.',m:'A memorable learning experience for me was working on a group project. We shared ideas, divided the tasks and solved problems together. I learned the importance of communication, cooperation and planning. The experience made me more confident.'},
+      {q:'Explain one problem students face in college and suggest a solution.',m:'One problem students may face in college is managing academic work and personal responsibilities. A useful solution is to prepare a weekly schedule and set realistic priorities. Students can also ask teachers for guidance when they need help.'},
+      {q:'Explain how technology can improve education.',m:'Technology can make education more accessible and engaging. Students can use digital libraries, educational videos and online learning platforms to explore subjects. However, technology should support classroom teaching and be used responsibly.'},
+      {q:'Give a short presentation on the importance of teamwork.',m:'Teamwork is important because people can combine their knowledge and skills to achieve a shared goal. Good teamwork requires listening, respect, clear communication and responsibility. When everyone contributes, the group can solve problems more effectively.'},
+      {q:'Discuss one environmental issue and suggest practical actions.',m:'Water conservation is an important environmental issue. We can save water by repairing leaks, using it carefully and adopting efficient irrigation methods. Communities, farmers and students all have a role in protecting water resources for the future.'},
+      {q:'Should college students take part in community service? Give reasons.',m:'I believe college students should take part in community service. It helps them understand local needs, develop leadership and apply their knowledge outside the classroom. Activities such as awareness campaigns and volunteering can create positive change.'}
+    ];
+    const prompt=()=>$('#stage3SpeakingPrompt')?.textContent?.trim()||taskBank[0].q;
+    let taskIndex=Math.floor(Math.random()*taskBank.length);
+    try{const previous=Number(sessionStorage.getItem('jnkvv_stage3_task_index'));if(Number.isInteger(previous)&&previous>=0&&previous<taskBank.length&&taskBank.length>1){let candidate=taskIndex;while(candidate===previous)candidate=Math.floor(Math.random()*taskBank.length);taskIndex=candidate;}sessionStorage.setItem('jnkvv_stage3_task_index',String(taskIndex));}catch(_){}
+    const setTask=()=>{
+      const item=taskBank[taskIndex];
+      const promptEl=$('#stage3SpeakingPrompt');if(promptEl)promptEl.textContent=item.q;
+      taskText.textContent=item.q;modelText.textContent=item.m;
+      plan.value='';transcript.value='';feedback.textContent='New task loaded. Study the example, plan your ideas and then practise speaking.';
+      status.textContent='Microphone is ready. Use Chrome or Edge on the secure website for speech recognition.';
+    };
     panel.append(make('h3','','Your guided speaking lesson'));
     panel.append(make('p','pe-muted','Follow the four steps. First learn from the example, then plan your ideas, speak, and review your response.'));
     const steps=make('ol','pe-speaking-steps');
@@ -86,6 +107,7 @@
     panel.append(steps);
     const task=make('div','pe-model-box');task.append(make('h4','','1. Understand today’s task'));
     const taskText=make('p','',prompt());task.append(taskText);
+    const taskNav=make('div','pe-toolbar');const nextTask=make('button','btn btn-teal','Next task →');nextTask.type='button';const taskCount=make('span','pe-muted',`Task ${taskIndex+1} of 10`);taskNav.append(nextTask,taskCount);task.append(taskNav);
     const example=make('div','pe-model-box');example.append(make('h4','','2. Study this example response'));
     const modelText=make('p','', 'One skill I would like to develop is public speaking. I want to improve this skill because it will help me express my ideas clearly in class and in my future career. I can practise by preparing short talks, taking part in group discussions and asking my teachers for feedback. I believe regular practice will help me become a confident speaker.');
     example.append(modelText);
@@ -132,6 +154,13 @@
       const checklist=make('ul','pe-speaking-checklist');['Did I answer the task?','Did I use complete sentences?','Did I give at least one reason or example?','Did I finish with a clear concluding sentence?'].forEach(item=>checklist.append(make('li','',item)));feedback.append(make('strong','','Reflect on your attempt'));feedback.append(checklist);
       feedback.append(make('p','pe-muted','This is practice guidance, not a validated pronunciation or fluency score. Review the suggestions, then try again.'));
     });
+    nextTask.addEventListener('click',()=>{
+      taskIndex=(taskIndex+1)%taskBank.length;
+      try{sessionStorage.setItem('jnkvv_stage3_task_index',String(taskIndex));}catch(_){}
+      taskCount.textContent=`Task ${taskIndex+1} of 10`;
+      setTask();
+    });
+    setTask();
     retry.addEventListener('click',()=>{transcript.value='';feedback.textContent='Ready for another attempt. Use your plan and try to make your answer clearer.';status.textContent='Ready to practise again.';});
   }
   function buildWritingCoach(){
