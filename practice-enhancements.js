@@ -78,15 +78,28 @@
   function buildSpeakingFeedback(){
     const host=$('#stage3SpeakingPanel'); if(!host || $('#peSpeakingCoach')) return;
     const panel=make('section','practice-enhancement');panel.id='peSpeakingCoach';
-    const speakingTasks=["Introduce yourself and describe your educational background.", "Describe your family and explain what you have learned from them.", "Talk about your daily routine on a college day.", "Describe your college and explain what you like about it.", "Talk about your favourite subject and why you enjoy it.", "Describe a teacher who has influenced you positively.", "Explain one skill you want to develop and why it matters.", "Talk about a hobby that helps you relax or learn.", "Describe a memorable day in your life.", "Explain how you prepare for an examination.", "Describe a challenge you faced and how you handled it.", "Talk about a book, article or story that you enjoyed.", "Describe a place you would like to visit and explain why.", "Explain how you manage your time during a busy week.", "Talk about a person you admire and the qualities you respect.", "Describe a useful habit you want to develop.", "Explain why communication skills are important for students.", "Talk about the benefits of learning English.", "Describe how you use technology for learning.", "Explain how students can maintain a healthy lifestyle.", "Describe a group project you enjoyed or would like to do.", "Talk about the importance of teamwork in college.", "Explain how you deal with nervousness before speaking.", "Describe a situation in which you helped someone.", "Talk about a goal you hope to achieve this year.", "Explain what makes a good friend.", "Describe your favourite festival and how you celebrate it.", "Talk about a traditional food from your region.", "Explain how you would welcome a new student to your college.", "Describe a positive change you would make in your campus.", "Discuss the importance of reading newspapers.", "Explain how social media can support or distract students.", "Describe the qualities of an effective leader.", "Talk about a decision that taught you an important lesson.", "Explain why punctuality matters in academic life.", "Describe how you would organise a college event.", "Discuss the advantages and disadvantages of online learning.", "Explain how students can reduce examination stress.", "Talk about the importance of asking questions in class.", "Describe a subject you find difficult and how you practise it.", "Explain how agriculture contributes to everyday life.", "Describe one problem farmers face and suggest a solution.", "Talk about the importance of soil and water conservation.", "Explain how technology can help farmers.", "Describe the benefits of sustainable agriculture.", "Discuss why food security matters to society.", "Explain how climate change affects agriculture.", "Describe a simple way to reduce food waste.", "Talk about the role of youth in rural development.", "Explain why biodiversity should be protected.", "Give a short presentation about your career goal.", "Describe the career you would like to pursue.", "Explain what makes a professional communication effective.", "Talk about how you would prepare for a job interview.", "Describe three strengths you can offer to a team.", "Explain how you respond to constructive criticism.", "Talk about a time you worked with people who had different ideas.", "Describe how you would solve a disagreement in a group.", "Explain why lifelong learning is important.", "Discuss the role of innovation in solving community problems.", "Give your opinion on whether college attendance should be compulsory.", "Discuss whether examinations are the best way to assess learning.", "Explain whether students should participate in community service.", "Give arguments for and against using mobile phones in classrooms.", "Discuss how colleges can become more environmentally friendly.", "Explain whether artificial intelligence helps students learn better.", "Discuss the importance of digital privacy for young people.", "Give your opinion on whether teamwork is more effective than individual work.", "Discuss how education can reduce inequality.", "Explain how young people can contribute to Viksit Bharat@2047.", "Describe a local environmental issue and propose a practical solution.", "Present an argument for protecting public libraries.", "Discuss the value of practical learning compared with classroom theory.", "Explain how universities can encourage research and innovation.", "Describe how you would communicate scientific information to farmers.", "Discuss the importance of ethics in professional life.", "Explain how misinformation can be identified and avoided.", "Give a balanced view of the benefits and risks of automation.", "Discuss how rural communities can benefit from digital services.", "Present a proposal to improve student participation in college.", "Explain how you would lead a team through a difficult project.", "Discuss a current issue affecting higher education.", "Defend your view on the importance of freedom of expression.", "Compare two approaches to solving a community problem.", "Explain how evidence should guide public decisions.", "Discuss the relationship between economic growth and sustainability.", "Present a persuasive case for investing in education.", "Explain how cultural diversity strengthens learning environments.", "Discuss the responsibilities of scientists towards society.", "Evaluate the impact of digital technology on human relationships.", "Present a solution to improve access to quality education.", "Discuss how institutions should respond to climate challenges.", "Defend a position on the ethical use of artificial intelligence.", "Explain how research findings can be translated into real-world impact.", "Deliver a short talk on the future of agriculture in India.", "Discuss how leadership should balance confidence and humility.", "Present a reasoned argument about the value of interdisciplinary education.", "Explain how you would build trust in a diverse professional team.", "Discuss the role of critical thinking in addressing complex global challenges.", "Deliver a persuasive two-minute talk on a change you want to see in society."];
-    let taskIndex=0;
-    try {
-      const previous=Number(localStorage.getItem('jnkvv_stage3_last_task'));
-      const candidates=speakingTasks.map((_,i)=>i).filter(i=>i!==previous);
-      taskIndex=candidates[Math.floor(Math.random()*candidates.length)] ?? 0;
-      localStorage.setItem('jnkvv_stage3_last_task',String(taskIndex));
-    } catch (_) { taskIndex=Math.floor(Math.random()*speakingTasks.length); }
-    const prompt=()=>speakingTasks[taskIndex];
+    const taskBank=[
+      {q:'Describe a skill you would like to develop and explain why.',m:'One skill I would like to develop is public speaking. It will help me express my ideas clearly in class and in my future career. I can practise by preparing short talks, joining group discussions and asking for feedback. Regular practice will help me become a confident speaker.'},
+      {q:'Introduce yourself, including your education, interests and future goals.',m:'Good morning. My name is Ananya Sharma. I am a student of B.Sc. Agriculture. I completed my higher secondary education in the science stream. I enjoy reading and learning about new technologies. My future goal is to contribute to agriculture and rural development.'},
+      {q:'Describe your daily routine and explain how you manage your time.',m:'I usually wake up early and prepare for my classes. I attend lectures, complete practical work and revise my notes. In the evening, I spend time reading and preparing for the next day. A planned routine helps me use my time wisely.'},
+      {q:'Talk about your favourite subject and explain why you enjoy it.',m:'My favourite subject is agricultural science because it connects classroom learning with real-life problems. I enjoy understanding crops, soil and sustainable farming methods. The subject motivates me to learn how scientific knowledge can help farmers.'},
+      {q:'Describe a memorable learning experience and what you learned from it.',m:'A memorable learning experience for me was working on a group project. We shared ideas, divided the tasks and solved problems together. I learned the importance of communication, cooperation and planning. The experience made me more confident.'},
+      {q:'Explain one problem students face in college and suggest a solution.',m:'One problem students may face in college is managing academic work and personal responsibilities. A useful solution is to prepare a weekly schedule and set realistic priorities. Students can also ask teachers for guidance when they need help.'},
+      {q:'Explain how technology can improve education.',m:'Technology can make education more accessible and engaging. Students can use digital libraries, educational videos and online learning platforms to explore subjects. However, technology should support classroom teaching and be used responsibly.'},
+      {q:'Give a short presentation on the importance of teamwork.',m:'Teamwork is important because people can combine their knowledge and skills to achieve a shared goal. Good teamwork requires listening, respect, clear communication and responsibility. When everyone contributes, the group can solve problems more effectively.'},
+      {q:'Discuss one environmental issue and suggest practical actions.',m:'Water conservation is an important environmental issue. We can save water by repairing leaks, using it carefully and adopting efficient irrigation methods. Communities, farmers and students all have a role in protecting water resources for the future.'},
+      {q:'Should college students take part in community service? Give reasons.',m:'I believe college students should take part in community service. It helps them understand local needs, develop leadership and apply their knowledge outside the classroom. Activities such as awareness campaigns and volunteering can create positive change.'}
+    ];
+    const prompt=()=>$('#stage3SpeakingPrompt')?.textContent?.trim()||taskBank[0].q;
+    let taskIndex=Math.floor(Math.random()*taskBank.length);
+    try{const previous=Number(sessionStorage.getItem('jnkvv_stage3_task_index'));if(Number.isInteger(previous)&&previous>=0&&previous<taskBank.length&&taskBank.length>1){let candidate=taskIndex;while(candidate===previous)candidate=Math.floor(Math.random()*taskBank.length);taskIndex=candidate;}sessionStorage.setItem('jnkvv_stage3_task_index',String(taskIndex));}catch(_){}
+    const setTask=()=>{
+      const item=taskBank[taskIndex];
+      const promptEl=$('#stage3SpeakingPrompt');if(promptEl)promptEl.textContent=item.q;
+      taskText.textContent=item.q;modelText.textContent=item.m;
+      plan.value='';transcript.value='';feedback.textContent='New task loaded. Study the example, plan your ideas and then practise speaking.';
+      status.textContent='Microphone is ready. Use Chrome or Edge on the secure website for speech recognition.';
+    };
     panel.append(make('h3','','Your guided speaking lesson'));
     panel.append(make('p','pe-muted','Follow the four steps. First learn from the example, then plan your ideas, speak, and review your response.'));
     const steps=make('ol','pe-speaking-steps');
@@ -94,30 +107,9 @@
     panel.append(steps);
     const task=make('div','pe-model-box');task.append(make('h4','','1. Understand today’s task'));
     const taskText=make('p','',prompt());task.append(taskText);
-    const taskNav=make('div','pe-toolbar');
-    const nextTask=make('button','btn btn-teal','Next task →');nextTask.type='button';
-    const taskCount=make('span','pe-muted',`Task 1 of ${speakingTasks.length}`);taskNav.append(nextTask,taskCount);task.append(taskNav);
+    const taskNav=make('div','pe-toolbar');const nextTask=make('button','btn btn-teal','Next task →');nextTask.type='button';const taskCount=make('span','pe-muted',`Task ${taskIndex+1} of 10`);taskNav.append(nextTask,taskCount);task.append(taskNav);
     const example=make('div','pe-model-box');example.append(make('h4','','2. Study this example response'));
-    const modelText=make('p','', '');
-    function refreshTask(){
-      const question=prompt();
-      taskText.textContent=question;
-      const mainPrompt=$('#stage3SpeakingPrompt'); if(mainPrompt) mainPrompt.textContent=question;
-      taskCount.textContent=`Task ${taskIndex+1} of ${speakingTasks.length}`;
-      modelText.textContent=`A useful way to respond to this task is to begin with a clear main idea. For example, when I consider the question, “${question}”, I would explain my view in a few complete sentences. I would give a relevant reason, add a real or practical example, and explain why the point matters. I would finish with a short concluding sentence. This structure helps me communicate clearly and confidently.`;
-      plan.value='';
-      transcript.value='';
-      feedback.textContent='Your feedback will appear here after you review your answer.';
-      status.textContent='New task ready. Read the question and plan your ideas.';
-    }
-    nextTask.addEventListener('click',()=>{
-      const previous=taskIndex;
-      const candidates=speakingTasks.map((_,i)=>i).filter(i=>i!==previous);
-      taskIndex=candidates[Math.floor(Math.random()*candidates.length)];
-      try{localStorage.setItem('jnkvv_stage3_last_task',String(taskIndex));}catch(_){}
-      refreshTask();
-    });
-    refreshTask();
+    const modelText=make('p','', 'One skill I would like to develop is public speaking. I want to improve this skill because it will help me express my ideas clearly in class and in my future career. I can practise by preparing short talks, taking part in group discussions and asking my teachers for feedback. I believe regular practice will help me become a confident speaker.');
     example.append(modelText);
     const modelActions=make('div','pe-toolbar');const hear=make('button','btn btn-light-outline','▶ Listen to example');hear.type='button';
     const hide=make('button','btn btn-light-outline','Hide example');hide.type='button';modelActions.append(hear,hide);example.append(modelActions);
@@ -162,6 +154,13 @@
       const checklist=make('ul','pe-speaking-checklist');['Did I answer the task?','Did I use complete sentences?','Did I give at least one reason or example?','Did I finish with a clear concluding sentence?'].forEach(item=>checklist.append(make('li','',item)));feedback.append(make('strong','','Reflect on your attempt'));feedback.append(checklist);
       feedback.append(make('p','pe-muted','This is practice guidance, not a validated pronunciation or fluency score. Review the suggestions, then try again.'));
     });
+    nextTask.addEventListener('click',()=>{
+      taskIndex=(taskIndex+1)%taskBank.length;
+      try{sessionStorage.setItem('jnkvv_stage3_task_index',String(taskIndex));}catch(_){}
+      taskCount.textContent=`Task ${taskIndex+1} of 10`;
+      setTask();
+    });
+    setTask();
     retry.addEventListener('click',()=>{transcript.value='';feedback.textContent='Ready for another attempt. Use your plan and try to make your answer clearer.';status.textContent='Ready to practise again.';});
   }
   function buildWritingCoach(){
