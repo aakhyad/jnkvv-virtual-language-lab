@@ -281,61 +281,24 @@
       <div class="module-screen-inner">
         <button class="btn btn-light-outline module-back-button" id="backToLearning" type="button">← Back to Learning Dashboard</button>
         <div class="module-screen-heading"><p class="section-label" id="moduleScreenEyebrow">LEARNING MODULE</p><h1 id="moduleScreenTitle">Speaking &amp; Conversation</h1><p id="moduleScreenDescription">Build confidence through guided activities.</p></div>
-        <div class="module-progress-strip"><span id="moduleActivityCounter">ACTIVITY 1 OF 100</span><span id="moduleActivityType">GUIDED PRACTICE</span></div>
+        <div class="module-progress-strip"><span id="moduleActivityCounter">ACTIVITY 1 OF 5</span><span id="moduleActivityType">GUIDED PRACTICE</span></div>
         <article class="module-lesson-card">
           <div class="activity-meta"><span class="activity-type" id="moduleActivityLabel">SPEAKING PRACTICE</span><span class="level-pill" id="moduleActivityLevel">BEGINNER</span></div>
           <h2 id="moduleActivityTitle">Introduce yourself</h2>
           <p class="activity-instruction" id="moduleActivityInstruction">Read the prompt and practise aloud.</p>
           <div class="prompt-card"><span id="modulePromptLabel">YOUR PRACTICE TASK</span><p id="moduleActivityPrompt"></p></div>
-          <div class="speaking-writing-studio">
-            <section class="studio-option studio-learn-first"><p class="studio-option-kicker">OPTION 1</p><h3>Learn first, then write your answer</h3>
-              <div class="studio-training-card">
-                <h4>Step 1 · Learn from an example</h4>
-                <p>Read this sample introduction. Notice how the sentences are arranged and how the speaker talks about education, interests and goals.</p>
-                <div class="studio-model-paragraph" id="moduleTrainingSample">Good morning. My name is Ananya Sharma. I am a first-year B.Sc. Agriculture student. I completed my higher secondary education in the science stream. I enjoy reading, learning about new technologies and working with others. I am especially interested in sustainable agriculture. My future goal is to become an agricultural professional and help farmers adopt useful and sustainable farming practices. Thank you.</div>
-                <button class="btn btn-light-outline" id="moduleListenTrainingSample" type="button">▶ Listen to the example</button>
-              </div>
-              <div class="studio-training-card">
-                <h4>Step 2 · Read the example aloud</h4>
-                <p>Listen once, then read the paragraph aloud using your microphone. Compare your transcript with the sample. This checks the words recognised by speech-to-text; it is not a phoneme-level pronunciation score.</p>
-                <div class="module-recording-actions"><button class="btn btn-teal" id="moduleStartTrainingRead" type="button">● Start reading</button><button class="btn btn-light-outline" id="moduleStopTrainingRead" type="button" disabled>■ Stop</button><span id="moduleTrainingReadStatus" role="status">Ready when you are.</span></div>
-                <label for="moduleTrainingReadTranscript">Your reading transcript</label><textarea id="moduleTrainingReadTranscript" rows="3" placeholder="Your recognised reading will appear here..."></textarea>
-                <div class="studio-actions module-actions"><button class="btn btn-light-outline" id="moduleCompareTrainingRead" type="button">Compare with example</button><button class="btn btn-light-outline" id="moduleListenTrainingRead" type="button">▶ Listen to my transcript</button></div>
-                <div id="moduleTrainingReadFeedback" class="module-feedback-panel" hidden aria-live="polite"></div>
-              </div>
-              <div class="studio-training-card">
-                <h4>Step 3 · Now complete your task</h4>
-                <p>Use the example as a guide, but write about yourself. Do not copy the sample. Include your own details and goals.</p>
-                <label for="moduleWrittenResponse">Your written answer</label><textarea id="moduleWrittenResponse" rows="5" placeholder="Now introduce yourself. Include your name, course, interests, educational background and future goals..."></textarea>
-                <div class="studio-actions module-actions"><button class="btn btn-teal" id="moduleWrittenReview" type="button">Check my writing</button><button class="btn btn-light-outline" id="moduleListenWriting" type="button">▶ Listen to my writing</button></div>
-                <div class="module-feedback-panel" id="moduleWrittenCorrection" hidden aria-live="polite"></div>
-              </div>
-              <label for="moduleWrittenResponse">Your written answer</label><textarea id="moduleWrittenResponse" rows="5" placeholder="Write your introduction here. Include your name, course, interests, educational background and future goals..."></textarea>
-              <div class="studio-actions module-actions"><button class="btn btn-teal" id="moduleWrittenReview" type="button">Check my writing</button><button class="btn btn-light-outline" id="moduleListenWriting" type="button">▶ Listen to my writing</button></div>
-              <div class="module-feedback-panel" id="moduleWrittenCorrection" hidden aria-live="polite"></div>
-            </section>
-            <section class="studio-option"><p class="studio-option-kicker">OPTION 2</p><h3>Speak your answer</h3><p>Use your microphone. Your recognised words will appear while you speak, where your browser supports live speech recognition.</p>
-              <div class="module-recording-actions"><button class="btn btn-teal" id="moduleStartSpeaking" type="button">● Start speaking</button><button class="btn btn-light-outline" id="moduleStopSpeaking" type="button" disabled>■ Stop speaking</button><span id="moduleRecordingStatus" role="status">Microphone is not active.</span></div>
-              <p class="module-recording-timer" id="moduleRecordingTimer">Recording time: 00:00</p>
-              <label for="moduleSpeechTranscript">Live speech transcript</label><textarea id="moduleSpeechTranscript" rows="5" placeholder="Your spoken sentences will appear here..."></textarea>
-              <div class="studio-actions module-actions"><button class="btn btn-light-outline" id="modulePlayRecording" type="button" disabled>▶ Play my recording</button><button class="btn btn-teal" id="moduleReviewSpeech" type="button">Check my speaking</button><button class="btn btn-light-outline" id="moduleListenTranscript" type="button">▶ Listen to transcript</button></div>
-              <audio id="moduleRecordedAudio" controls hidden></audio><div class="module-feedback-panel" id="moduleSpeechCorrection" hidden aria-live="polite"></div>
-            </section>
-            <section class="studio-option studio-improve-option"><p class="studio-option-kicker">OPTION 3</p><h3>Improve your answer</h3><p>Learn from your feedback, compare your original and improved answers, and practise again.</p>
-              <div class="improve-steps"><span>1. Review mistakes</span><span>2. Learn the correction</span><span>3. Try again</span></div>
-              <button class="btn btn-light-outline" id="moduleListenImproved" type="button">▶ Listen to improved answer</button>
-              <button class="btn btn-light-outline" id="moduleRetryPractice" type="button">Try this activity again</button>
-            </section>
-          </div>
-          <div class="studio-actions module-actions module-next-row"><button class="btn btn-light-outline" id="moduleNextActivity" type="button">Next activity →</button></div>
-          <div class="speech-output" id="moduleSpeechOutput" aria-live="polite">Your practice guidance and feedback will appear here.</div>
+          <div class="module-response-area"><label for="moduleWrittenResponse">Your notes / written response</label><textarea id="moduleWrittenResponse" rows="4" placeholder="Write your response here to practise..." ></textarea><p class="privacy-note">Your written practice stays in this browser unless you submit it through a connected learning feature.</p></div>
+          <div class="studio-actions module-actions"><button class="btn btn-teal" id="moduleStartSpeaking" type="button">● Start speaking</button><button class="btn btn-light-outline" id="moduleHearModel" type="button">▶ Hear model</button><button class="btn btn-light-outline" id="moduleNextActivity" type="button">Next activity →</button></div>
+          <div class="speech-output" id="moduleSpeechOutput" aria-live="polite">Your speaking feedback will appear here.</div>
         </article>
         <section class="stage3-panel" id="stage3PracticePanel" hidden aria-label="Interactive speaking, grammar, writing and discussion activities">
           <div class="stage2-panel-heading"><div><p class="section-label">STAGE 3 • ACTIVE LANGUAGE PRACTICE</p><h2 id="stage3PanelTitle">Interactive Practice Studio</h2><p id="stage3PanelIntro">Practise, review and improve your communication skills.</p></div><span class="stage2-tag">PRACTISE • APPLY • REFLECT</span></div>
           <div class="stage3-subpanel" id="stage3SpeakingPanel" hidden>
-            <h3>Speaking confidence practice</h3>
-            <p>Learn the structure, plan your ideas, speak, review your transcript and try again.</p>
+            <h3>Speaking confidence practice</h3><p>Plan your response, speak clearly, and listen to your recording or browser transcript when supported.</p>
             <div class="stage3-prompt" id="stage3SpeakingPrompt">Describe a skill you would like to develop and explain why.</div>
+            <div class="stage3-actions"><button class="btn btn-teal" id="stage3SpeakingRecord" type="button">● Start speaking</button><button class="btn btn-light-outline" id="stage3SpeakingModel" type="button">▶ Hear sample response</button><button class="btn btn-light-outline" id="stage3SpeakingNext" type="button">Next speaking prompt</button></div>
+            <p class="speech-output" id="stage3SpeakingFeedback" aria-live="polite">Your practice guidance will appear here.</p>
+            <ul class="stage3-checklist"><li>Did I speak in complete sentences?</li><li>Did I organise my ideas clearly?</li><li>Did I use an example?</li><li>Was my pace comfortable?</li></ul>
           </div>
           <div class="stage3-subpanel" id="stage3GrammarPanel" hidden>
             <h3>Grammar challenge</h3><div class="stage3-prompt" id="stage3GrammarQuestion">Choose the correct sentence.</div><div id="stage3GrammarOptions" class="stage3-options"></div><p id="stage3GrammarFeedback" class="speech-output" aria-live="polite">Select an answer to see feedback.</p><button class="btn btn-light-outline" id="stage3GrammarNext" type="button">Next grammar question →</button>
@@ -379,20 +342,20 @@
           </section>
         </section>
         <section class="stage2-panel listening-lab-panel" id="listeningLabPanel" hidden aria-labelledby="listeningLabTitle">
-          <div class="stage2-panel-heading"><div><p class="section-label">AUDIO COMPREHENSION</p><h2 id="listeningLabTitle">Listening Laboratory</h2><p>Listen to a complete passage, identify key details and answer comprehension questions.</p></div><span class="stage2-tag">LISTEN • REPEAT • RESPOND</span></div>
+          <div class="stage2-panel-heading"><div><p class="section-label">AUDIO COMPREHENSION</p><h2 id="listeningLabTitle">Listening Laboratory</h2><p>Listen carefully, adjust the playback speed, repeat the sentence and check your understanding.</p></div><span class="stage2-tag">LISTEN • REPEAT • RESPOND</span></div>
           <div class="listening-toolbar">
             <label for="listeningLevel">Practice level<select id="listeningLevel"><option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1" selected>B1 · Intermediate</option><option value="B2">B2 · Upper intermediate</option><option value="C1">C1 · Advanced</option><option value="C2">C2 · Proficient</option></select></label>
             <label for="listeningSpeed">Speech speed <strong id="listeningSpeedValue">1.0×</strong><input id="listeningSpeed" type="range" min="0.5" max="1.5" step="0.25" value="1"></label>
           </div>
-          <div class="listening-player-card"><div class="listening-player-top"><span id="listeningItemLevel" class="level-pill">B1</span><span id="listeningItemCounter">ACTIVITY 1 OF 10</span></div><p id="listeningPrompt" class="listening-prompt">Listen to the sentence and identify its main idea.</p><div class="listening-controls"><button class="btn btn-teal" id="playListeningSentence" type="button">▶ Listen to passage</button><button class="btn btn-light-outline" id="repeatListeningSentence" type="button">↻ Replay passage</button><button class="btn btn-light-outline" id="showListeningText" type="button">Show transcript</button></div><p id="listeningTranscript" class="listening-transcript" hidden></p><div class="listening-nav"><button class="btn btn-light-outline" id="previousListeningItem" type="button">← Previous activity</button><button class="btn btn-light-outline" id="nextListeningItem" type="button">Next activity →</button></div></div>
-          <div class="dictation-card"><h3>Listening dictation</h3><p>Listen to the sentence, type what you hear, and check your attempt.</p><textarea id="listeningDictationAnswer" rows="3" placeholder="Type the sentence you heard..."></textarea><div class="listening-controls"><button class="btn btn-teal" id="checkListeningDictation" type="button">Check dictation</button><button class="btn btn-light-outline" id="clearListeningDictation" type="button">Clear answer</button></div><p id="listeningDictationFeedback" class="speech-output" aria-live="polite">Your dictation feedback will appear here.</p></div>\n          <div class="listening-comprehension-card" id="listeningComprehensionQuestions"></div>
+          <div class="listening-player-card"><div class="listening-player-top"><span id="listeningItemLevel" class="level-pill">B1</span><span id="listeningItemCounter">SENTENCE 1 OF 20</span></div><p id="listeningPrompt" class="listening-prompt">Listen to the sentence and identify its main idea.</p><div class="listening-controls"><button class="btn btn-teal" id="playListeningSentence" type="button">▶ Play sentence</button><button class="btn btn-light-outline" id="repeatListeningSentence" type="button">↻ Repeat</button><button class="btn btn-light-outline" id="showListeningText" type="button">Show transcript</button></div><p id="listeningTranscript" class="listening-transcript" hidden></p><div class="listening-nav"><button class="btn btn-light-outline" id="previousListeningItem" type="button">← Previous</button><button class="btn btn-light-outline" id="nextListeningItem" type="button">Next sentence →</button></div></div>
+          <div class="dictation-card"><h3>Listening dictation</h3><p>Listen to the sentence, type what you hear, and check your attempt.</p><textarea id="listeningDictationAnswer" rows="3" placeholder="Type the sentence you heard..."></textarea><div class="listening-controls"><button class="btn btn-teal" id="checkListeningDictation" type="button">Check dictation</button><button class="btn btn-light-outline" id="clearListeningDictation" type="button">Clear answer</button></div><p id="listeningDictationFeedback" class="speech-output" aria-live="polite">Your dictation feedback will appear here.</p></div>
         </section>
         <section class="stage2-panel phonetics-lab-panel" id="phoneticsLabPanel" hidden aria-labelledby="phoneticsLabTitle">
           <div class="stage2-panel-heading"><div><p class="section-label">SOUNDS OF ENGLISH</p><h2 id="phoneticsLabTitle">Phonetics & Pronunciation Laboratory</h2><p>Explore IPA symbols through example words, listen to model words and practise speaking.</p></div><span class="stage2-tag">IPA • SOUNDS • STRESS</span></div>
           <div class="phonetics-intro"><strong>How to use this chart</strong><p>Select a sound card to hear its example word. The IPA symbol is a learning reference; browser speech voices pronounce the example word rather than an isolated phoneme.</p></div>
           <h3 class="phonetics-group-title">Vowel sounds</h3><div class="phonetics-grid" id="vowelPhoneticsGrid"></div>
           <h3 class="phonetics-group-title">Consonant sounds</h3><div class="phonetics-grid" id="consonantPhoneticsGrid"></div>
-          <div class="pronunciation-practice-card"><div class="pronunciation-practice-heading"><div><p class="section-label">GUIDED SPEAKING WORKOUT</p><h3>Pronunciation practice</h3><p>Complete 100 guided activities covering all major English vowel and consonant sounds, sound contrasts, word stress and fluent speech. Listen, practise slowly, then repeat at a natural pace.</p></div><span class="pronunciation-step-badge" id="pronunciationStepBadge">ACTIVITY 1 OF 100</span></div><div class="pronunciation-task"><span class="pronunciation-task-label">CURRENT PRACTICE</span><h4 id="pronunciationPracticeTitle">Practise clear vowel sounds</h4><p id="pronunciationPracticeGoal">Notice the difference between long and short vowel sounds.</p></div><div class="pronunciation-model-box"><span>MODEL WORDS / SENTENCE</span><p id="pronunciationTarget">Seed – sit – seat. Please read each word slowly and distinctly.</p><p class="pronunciation-coaching" id="pronunciationCoaching">Keep the long vowel steady. Make the short vowel brief and relaxed.</p></div><div class="pronunciation-practice-steps"><strong>How to practise</strong><ol><li>Listen to the model once without speaking.</li><li>Repeat slowly and focus on the target sound.</li><li>Repeat again at a natural pace.</li><li>Record your attempt and compare what you said with the model.</li></ol></div><div class="listening-controls"><button class="btn btn-teal" id="playPronunciationModel" type="button">▶ Hear model</button><button class="btn btn-light-outline" id="recordPronunciationAttempt" type="button">● Record my speech</button></div><label for="pronunciationSpeed">Model speed <select id="pronunciationSpeed"><option value="0.7">Slow · 0.7×</option><option value="0.85">Careful · 0.85×</option><option value="1" selected>Natural · 1×</option><option value="1.15">Brisk · 1.15×</option></select></label><div class="pronunciation-navigation"><button class="btn btn-light-outline" id="previousPronunciationActivity" type="button">← Previous activity</button><button class="btn btn-teal" id="nextPronunciationActivity" type="button">Next activity →</button></div><p id="pronunciationFeedback" class="speech-output" aria-live="polite">Listen to the model, then record yourself. Speech recognition availability depends on your browser.</p></div>
+          <div class="pronunciation-practice-card"><h3>Pronunciation practice</h3><p id="pronunciationTarget">The farmer measured the moisture in the soil.</p><div class="listening-controls"><button class="btn btn-teal" id="playPronunciationModel" type="button">▶ Hear model</button><button class="btn btn-light-outline" id="recordPronunciationAttempt" type="button">● Record my speech</button></div><label for="pronunciationSpeed">Model speed <select id="pronunciationSpeed"><option value="0.7">Slow · 0.7×</option><option value="0.85">Careful · 0.85×</option><option value="1" selected>Natural · 1×</option><option value="1.15">Brisk · 1.15×</option></select></label><p id="pronunciationFeedback" class="speech-output" aria-live="polite">Listen to the model, then record yourself. Speech recognition availability depends on your browser.</p></div>
         </section>
 
         <section class="ai-tutor-panel" id="aiTutorPanel" hidden aria-labelledby="aiTutorTitle">
@@ -642,8 +605,6 @@
   <script src="script.js"></script>
   <script src="language-resources.js"></script>
   <script src="practice-enhancements.js"></script>
-  <script type="module" src="language-feedback.js"></script>
-  <script src="speaking-writing-studio.js" defer></script>
   <script type="module" src="supabase-auth.js"></script>
   <script type="module" src="ai-tutor.js"></script>
 </body>
