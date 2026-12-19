@@ -77,10 +77,10 @@ const activities = {
   },
   vocabulary: {title:"Grammar & Vocabulary Centre",description:"Master English grammar and vocabulary through 500 progressive exercises covering core rules, sentence construction, academic language and writing.",tip:"Write your own answer, check the feedback, compare it with the model and revise your sentence.",items:[["Build a complete sentence","Arrange the words into a sentence with a subject and verb.","students / develop / communication skills","University students develop communication skills.","BEGINNER","The students develop communication skills."],["Present simple tense","Describe a regular academic routine.","Complete: The library ____ (open) at nine every morning.","The library opens at nine every morning.","BEGINNER","The library opens at nine every morning."],["Present continuous tense","Describe an activity happening now.","Complete: The students ____ (prepare) for the seminar now.","The students are preparing for the seminar now.","BEGINNER","The students are preparing for the seminar now."],["Past simple tense","Describe a completed event.","Complete: The research team ____ (collect) the samples yesterday.","The research team collected the samples yesterday.","BEGINNER","The research team collected the samples yesterday."],["Present perfect tense","Connect a past action with the present.","Complete: The students ____ (complete) the assignment.","The students have completed the assignment.","BEGINNER","The students have completed the assignment."],["Subject–verb agreement","Choose a verb that agrees with the subject.","Complete: Each of the students ____ a library card.","Each of the students has a library card.","BEGINNER","Each of the students has a library card."],["Articles: a, an and the","Choose articles according to sound and context.","Complete: She conducted ____ experiment in ____ laboratory.","She conducted an experiment in the laboratory.","BEGINNER","She conducted an experiment in the laboratory."],["Prepositions of time","Use the correct preposition with a time expression.","Complete: The workshop begins ____ Monday ____ 10 a.m.","The workshop begins on Monday at 10 a.m.","BEGINNER","The workshop begins on Monday at 10 a.m."],["Prepositions of place","Describe where something is located.","Complete: The journal is ____ the top shelf.","The journal is on the top shelf.","BEGINNER","The journal is on the top shelf."],["Pronouns and reference","Avoid unclear repetition by using a suitable pronoun.","Rewrite: Meera submitted the report. Meera checked the references.","Meera submitted the report and checked the references.","BEGINNER","Meera submitted the report and checked the references."],["Countable and uncountable nouns","Use quantifiers with nouns correctly.","Complete: We need ____ information and ____ useful references.","We need some information and a few useful references.","INTERMEDIATE","We need some information and a few useful references."],["Modal verbs","Express advice or obligation appropriately.","Give advice using should: Students ____ cite their sources.","Students should cite their sources.","INTERMEDIATE","Students should cite their sources."],["Comparative adjectives","Compare two methods accurately.","Complete: Digital access is ____ (convenient) than travelling to the library.","Digital access is more convenient than travelling to the library.","INTERMEDIATE","Digital access is more convenient than travelling to the library."],["Superlative adjectives","Identify the highest degree in a group.","Complete: This is ____ (useful) reference in the collection.","This is the most useful reference in the collection.","INTERMEDIATE","This is the most useful reference in the collection."],["Adverbs of frequency","Place an adverb naturally in a sentence.","Use usually: The students ____ consult the catalogue before borrowing.","The students usually consult the catalogue before borrowing.","INTERMEDIATE","The students usually consult the catalogue before borrowing."],["Conjunctions","Join ideas with a logical connector.","Join: The data were limited. The team reported the findings carefully.","Although the data were limited, the team reported the findings carefully.","INTERMEDIATE","Although the data were limited, the team reported the findings carefully."],["Cause and effect connectors","Show a clear relationship between cause and result.","Use therefore: The soil was deficient in nitrogen. The recommendation included nitrogen fertiliser.","The soil was deficient in nitrogen; therefore, the recommendation included nitrogen fertiliser.","INTERMEDIATE","The soil was deficient in nitrogen; therefore, the recommendation included nitrogen fertiliser."],["Conditional sentences","Write a first conditional sentence about a likely result.","Complete: If farmers test the soil, they ____ (make) better nutrient decisions.","If farmers test the soil, they will make better nutrient decisions.","INTERMEDIATE","If farmers test the soil, they will make better nutrient decisions."],["Passive voice","Focus on the action rather than the doer.","Change to passive: The researchers measured plant height.","Plant height was measured by the researchers.","INTERMEDIATE","Plant height was measured by the researchers."],["Reported speech","Report a statement accurately.","Change to reported speech: The teacher said, “The test begins at ten.”","The teacher said that the test began at ten.","INTERMEDIATE","The teacher said that the test began at ten."],["Relative clauses","Add relevant information using a relative pronoun.","Join: The student won the prize. She presented the best poster.","The student who presented the best poster won the prize.","INTERMEDIATE","The student who presented the best poster won the prize."],["Gerunds and infinitives","Choose the correct verb form after a common verb.","Complete: The students enjoy ____ (discuss) research findings.","The students enjoy discussing research findings.","INTERMEDIATE","The students enjoy discussing research findings."],["Subject–verb agreement with either/or","Make the verb agree with the nearer subject.","Complete: Either the teacher or the students ____ responsible for the display.","Either the teacher or the students are responsible for the display.","INTERMEDIATE","Either the teacher or the students are responsible for the display."],["Parallel structure","Keep items in a list grammatically balanced.","Improve: The course develops reading, writing and how to speak.","The course develops reading, writing and speaking skills.","INTERMEDIATE","The course develops reading, writing and speaking skills."],["Punctuation in a list","Use commas to separate items clearly.","Punctuate: The seminar covered soil health water conservation crop nutrition and climate resilience.","The seminar covered soil health, water conservation, crop nutrition and climate resilience.","BEGINNER","The seminar covered soil health, water conservation, crop nutrition and climate resilience."],["Capitalisation","Correct capital letters in names and titles.","Correct: the college of agriculture powarkheda is affiliated with jnkvv.","The College of Agriculture, Powarkheda, is affiliated with JNKVV.","BEGINNER","The College of Agriculture, Powarkheda, is affiliated with JNKVV."],["Commonly confused words","Choose the correct word for the meaning.","Complete: The students submitted ____ assignments on time (their/there).","The students submitted their assignments on time.","BEGINNER","The students submitted their assignments on time."],["Academic vocabulary: significant","Use a precise academic word in context.","Write a sentence using significant to describe a research result.","The treatment showed a significant increase in seed germination.","INTERMEDIATE","The treatment showed a significant increase in seed germination."],["Academic vocabulary: indicate","Use indicate to report evidence cautiously.","Write a sentence using indicate to describe what data show.","The results indicate that timely irrigation improved crop growth.","INTERMEDIATE","The results indicate that timely irrigation improved crop growth."],["Academic collocations","Combine words that commonly occur together.","Use conduct research in a complete sentence.","The students conducted research on water-use efficiency.","INTERMEDIATE","The students conducted research on water-use efficiency."],["Formal and informal language","Rewrite an informal statement in a formal style.","Rewrite: A lot of farmers got help from the new scheme.","Many farmers benefited from the newly introduced scheme.","INTERMEDIATE","Many farmers benefited from the newly introduced scheme."],["Precise word choice","Replace a vague word with a more precise academic word.","Improve: The experiment got good results.","The experiment produced promising results.","INTERMEDIATE","The experiment produced promising results."],["Word formation: nouns","Form a noun from an adjective or verb.","Complete: The ____ (develop) of digital resources supports learning.","The development of digital resources supports learning.","INTERMEDIATE","The development of digital resources supports learning."],["Word formation: adjectives","Choose an adjective formed from a noun.","Complete: The project promotes ____ (sustain) farming practices.","The project promotes sustainable farming practices.","INTERMEDIATE","The project promotes sustainable farming practices."],["Synonyms in context","Replace a repeated word with a suitable synonym.","Replace important: Digital literacy is important for research.","Digital literacy is essential for research.","INTERMEDIATE","Digital literacy is essential for research."],["Antonyms in context","Use an opposite word accurately.","Write a sentence using the opposite of scarce.","Water is abundant during the monsoon but scarce in summer.","INTERMEDIATE","Water is abundant during the monsoon but scarce in summer."],["Linking expressions","Organise a short explanation with sequence markers.","Write two sentences using first and finally to explain a study process.","First, collect representative soil samples. Finally, interpret the laboratory results.","INTERMEDIATE","First, collect representative soil samples. Finally, interpret the laboratory results."],["Paraphrasing","Express the same idea using different wording.","Paraphrase: Regular reading improves vocabulary.","Reading consistently helps learners expand their vocabulary.","ADVANCED","Reading consistently helps learners expand their vocabulary."],["Avoiding redundancy","Remove unnecessary repetition.","Improve: The final outcome was completely finished.","The task was completed.","INTERMEDIATE","The task was completed."],["Sentence variety","Combine short sentences into a fluent sentence.","Combine: The rainfall was low. The farmers used drip irrigation.","Because rainfall was low, the farmers used drip irrigation.","INTERMEDIATE","Because rainfall was low, the farmers used drip irrigation."],["Topic sentence","Write a clear opening sentence for a paragraph about library services.","Write one topic sentence introducing the value of digital library services.","Digital library services provide students with convenient access to academic information.","INTERMEDIATE","Digital library services provide students with convenient access to academic information."],["Supporting details","Add two relevant details to support a main idea.","Support this idea: Soil testing helps farmers manage nutrients.","Soil testing identifies nutrient deficiencies and helps farmers apply fertiliser according to crop needs.","INTERMEDIATE","Soil testing identifies nutrient deficiencies and helps farmers apply fertiliser according to crop needs."],["Concluding sentence","End a paragraph by reinforcing its main point.","Write a conclusion for a paragraph about water conservation.","Therefore, adopting efficient irrigation practices is essential for conserving water in agriculture.","INTERMEDIATE","Therefore, adopting efficient irrigation practices is essential for conserving water in agriculture."],["Email etiquette","Write a polite request in a formal email.","Draft one sentence asking a professor for feedback on your assignment.","I would be grateful if you could review my assignment and share your suggestions.","INTERMEDIATE","I would be grateful if you could review my assignment and share your suggestions."],["Research reporting verbs","Use a reporting verb to describe findings.","Write a sentence using demonstrate to report a research finding.","The findings demonstrate the value of timely nutrient management.","ADVANCED","The findings demonstrate the value of timely nutrient management."],["Hedging in academic writing","Avoid making an unsupported absolute claim.","Rewrite cautiously: This method always increases crop yield.","This method may increase crop yield under suitable conditions.","ADVANCED","This method may increase crop yield under suitable conditions."],["Citation and attribution language","Acknowledge a source in an academic sentence.","Write a sentence that attributes an idea to a source without inventing a citation.","The author explains that soil health depends on physical, chemical and biological properties.","ADVANCED","The author explains that soil health depends on physical, chemical and biological properties."],["Editing a run-on sentence","Separate two independent ideas correctly.","Correct: The seminar ended the participants asked questions.","The seminar ended, and the participants asked questions.","INTERMEDIATE","The seminar ended, and the participants asked questions."],["Editing a fragment","Turn an incomplete fragment into a complete sentence.","Correct: Because the students needed more information.","The students consulted the librarian because they needed more information.","INTERMEDIATE","The students consulted the librarian because they needed more information."],["Integrated grammar challenge","Write a sentence using a past-tense verb, a linking word and an academic term.","Describe a completed study using although and significant.","Although the study was brief, it produced significant findings.","ADVANCED","Although the study was brief, it produced significant findings."],["Future simple tense","Use will to describe a future action or prediction.","Complete: The students ____ (present) their project tomorrow.","The students will present their project tomorrow.","BEGINNER","The students will present their project tomorrow."],["Be going to","Use be going to for a planned future action.","Complete: The department ____ (organise) a workshop next week.","The department is going to organise a workshop next week.","BEGINNER","The department is going to organise a workshop next week."],["Past continuous tense","Describe an action that was in progress at a past time.","Complete: The researchers ____ (analyse) the data when the power failed.","The researchers were analysing the data when the power failed.","INTERMEDIATE","The researchers were analysing the data when the power failed."],["Past perfect tense","Show which of two past actions happened first.","Complete: The seminar started after the guests ____ (arrive).","The seminar started after the guests had arrived.","INTERMEDIATE","The seminar started after the guests had arrived."],["Future continuous tense","Describe an action that will be in progress in the future.","Complete: This time tomorrow, we ____ (attend) the training session.","This time tomorrow, we will be attending the training session.","INTERMEDIATE","This time tomorrow, we will be attending the training session."],["Present perfect continuous","Describe an action that began in the past and continues now.","Complete: She ____ (work) on the project for three months.","She has been working on the project for three months.","INTERMEDIATE","She has been working on the project for three months."],["Future perfect tense","Describe an action that will be completed before a future time.","Complete: By Friday, the team ____ (finish) the report.","By Friday, the team will have finished the report.","ADVANCED","By Friday, the team will have finished the report."],["Tense consistency","Keep the tense consistent unless the time changes.","Correct: The students collected the samples and analyse them.","The students collected the samples and analysed them.","INTERMEDIATE","The students collected the samples and analysed them."],["Irregular past-tense verbs","Use the correct past form of an irregular verb.","Complete: The students ____ (write) a summary of the lecture.","The students wrote a summary of the lecture.","BEGINNER","The students wrote a summary of the lecture."],["Do, does and did","Choose the correct auxiliary verb in a question.","Complete: ____ the library provide access to e-journals?","Does the library provide access to e-journals?","BEGINNER","Does the library provide access to e-journals?"],["Negative sentences","Form a correct negative sentence in the present simple.","Change to negative: The laboratory accepts late applications.","The laboratory does not accept late applications.","BEGINNER","The laboratory does not accept late applications."],["Question formation","Rearrange the words to form a correct question.","Arrange: where / the students / submit / their assignments / do","Where do the students submit their assignments?","BEGINNER","Where do the students submit their assignments?"],["Subject–verb agreement with either/or","Make the verb agree with the nearer subject in standard usage.","Complete: Either the librarian or the assistants ____ available today (is/are).","Either the librarian or the assistants are available today.","INTERMEDIATE","Either the librarian or the assistants are available today."],["Subject–verb agreement with neither/nor","Choose the verb that agrees with the nearer subject.","Complete: Neither the students nor the teacher ____ absent (is/are).","Neither the students nor the teacher is absent.","INTERMEDIATE","Neither the students nor the teacher is absent."],["Collective nouns","Choose a verb form suitable for the collective noun and intended meaning.","Complete: The research team ____ presenting its findings today.","The research team is presenting its findings today.","INTERMEDIATE","The research team is presenting its findings today."],["Uncountable nouns","Use uncountable nouns without an incorrect plural form.","Correct: The student collected many informations.","The student collected a lot of information.","BEGINNER","The student collected a lot of information."],["Quantifiers: much and many","Use much with uncountable nouns and many with countable plural nouns.","Complete: How ____ books and how ____ information do you need?","How many books and how much information do you need?","BEGINNER","How many books and how much information do you need?"],["Quantifiers: few and little","Choose few for countable nouns and little for uncountable nouns.","Complete: There are ____ references and ____ time left.","There are few references and little time left.","INTERMEDIATE","There are few references and little time left."],["Demonstrative determiners","Use this, that, these or those according to number and distance.","Complete: ____ reports on this desk need editing (these/this).","These reports on this desk need editing.","BEGINNER","These reports on this desk need editing."],["Possessive adjectives","Use a possessive adjective to show ownership.","Complete: Every student should bring ____ identity card.","Every student should bring their identity card.","BEGINNER","Every student should bring their identity card."],["Reflexive pronouns","Use a reflexive pronoun when the subject and object refer to the same person.","Complete: The researcher prepared the presentation ____ (herself/hers).","The researcher prepared the presentation herself.","INTERMEDIATE","The researcher prepared the presentation herself."],["Relative clauses: who","Use who to add information about a person.","Join: The scientist received an award. She developed the new variety.","The scientist who developed the new variety received an award.","INTERMEDIATE","The scientist who developed the new variety received an award."],["Relative clauses: which and that","Use which or that to refer to things in a defining clause.","Join: The method saves water. The method is widely used.","The method that saves water is widely used.","INTERMEDIATE","The method that saves water is widely used."],["Defining and non-defining clauses","Use commas around additional, non-essential information.","Punctuate: JNKVV which is located in Madhya Pradesh offers agricultural education.","JNKVV, which is located in Madhya Pradesh, offers agricultural education.","ADVANCED","JNKVV, which is located in Madhya Pradesh, offers agricultural education."],["Adjective order","Place common adjectives in a natural order before a noun.","Arrange: wooden / small / useful / box","A useful small wooden box is on the table.","INTERMEDIATE","A useful small wooden box is on the table."],["Adverbs of frequency","Place an adverb of frequency correctly in a sentence.","Rewrite using usually: The students visit the library after class.","The students usually visit the library after class.","BEGINNER","The students usually visit the library after class."],["Comparative adjectives","Use the comparative form to compare two things.","Complete: This reference book is ____ (useful) than the old edition.","This reference book is more useful than the old edition.","BEGINNER","This reference book is more useful than the old edition."],["Superlative adjectives","Use the superlative form to identify the highest degree.","Complete: This is the ____ (important) finding in the report.","This is the most important finding in the report.","BEGINNER","This is the most important finding in the report."],["Adjective or adverb","Choose an adjective to describe a noun and an adverb to describe a verb.","Correct: The students worked careful on the assignment.","The students worked carefully on the assignment.","INTERMEDIATE","The students worked carefully on the assignment."],["Modal verbs: can and could","Use can or could to express ability or polite requests.","Write a polite request asking to borrow a reference book.","Could I borrow this reference book, please?","BEGINNER","Could I borrow this reference book, please?"],["Modal verbs: must and have to","Express obligation with an appropriate modal form.","Complete: Students ____ follow the laboratory safety rules.","Students must follow the laboratory safety rules.","BEGINNER","Students must follow the laboratory safety rules."],["Modal verbs: should and ought to","Give advice using should or ought to.","Give advice to a student who wants to improve academic writing.","You should read regularly and revise your academic writing.","BEGINNER","You should read regularly and revise your academic writing."],["Modal verbs: may and might","Express possibility without claiming certainty.","Rewrite cautiously using might: The new method improves crop yield.","The new method might improve crop yield.","INTERMEDIATE","The new method might improve crop yield."],["First conditional","Use if + present simple and will + base verb for a real future possibility.","Complete: If it rains tomorrow, the field team ____ (postpone) the visit.","If it rains tomorrow, the field team will postpone the visit.","INTERMEDIATE","If it rains tomorrow, the field team will postpone the visit."],["Second conditional","Use the second conditional for an imaginary or unlikely situation.","Complete: If I ____ (have) more time, I would read another research paper.","If I had more time, I would read another research paper.","INTERMEDIATE","If I had more time, I would read another research paper."],["Third conditional","Use the third conditional to imagine a different past outcome.","Complete: If the team had checked the data, it ____ (avoid) the error.","If the team had checked the data, it would have avoided the error.","ADVANCED","If the team had checked the data, it would have avoided the error."],["Unless and if","Use unless to mean if not; avoid unnecessary double negatives.","Rewrite using unless: If you do not revise, you may repeat the same error.","Unless you revise, you may repeat the same error.","INTERMEDIATE","Unless you revise, you may repeat the same error."],["Passive voice: present","Form the present simple passive with am/is/are + past participle.","Change to passive: The laboratory stores the samples safely.","The samples are stored safely by the laboratory.","INTERMEDIATE","The samples are stored safely by the laboratory."],["Passive voice: past","Form the past simple passive with was/were + past participle.","Change to passive: The team published the results last year.","The results were published by the team last year.","INTERMEDIATE","The results were published by the team last year."],["Passive voice: present perfect","Form the present perfect passive with has/have been + past participle.","Change to passive: The researchers have completed the survey.","The survey has been completed by the researchers.","ADVANCED","The survey has been completed by the researchers."],["Reported speech: statements","Backshift tense appropriately when reporting a past statement.","Report: The student said, “I am preparing my assignment.”","The student said that they were preparing their assignment.","INTERMEDIATE","The student said that they were preparing their assignment."],["Reported speech: questions","Use statement word order when reporting a question.","Report: The teacher asked, “Have you completed the exercise?”","The teacher asked whether I had completed the exercise.","ADVANCED","The teacher asked whether I had completed the exercise."],["Gerunds and infinitives","Choose the gerund or infinitive after the main verb.","Complete: The students enjoy ____ (discuss) new ideas.","The students enjoy discussing new ideas.","INTERMEDIATE","The students enjoy discussing new ideas."],["Participial adjectives","Distinguish between adjectives ending in -ed and -ing.","Complete: The lecture was ____ (interest/interested).","The lecture was interesting.","BEGINNER","The lecture was interesting."],["Conjunctions: although and because","Use although for contrast and because for reason.","Join: The task was difficult. The students completed it.","Although the task was difficult, the students completed it.","INTERMEDIATE","Although the task was difficult, the students completed it."],["Conjunctions: despite and in spite of","Use despite or in spite of before a noun phrase or gerund.","Rewrite: Although it was raining, the field visit continued.","Despite the rain, the field visit continued.","ADVANCED","Despite the rain, the field visit continued."],["Punctuation: apostrophes","Use apostrophes correctly for contractions and possession.","Correct: The students books are on the librarians desk.","The students' books are on the librarian's desk.","BEGINNER","The students' books are on the librarian's desk."],["Punctuation: commas in lists","Separate items in a series with commas.","Punctuate: The course covers reading writing speaking and listening.","The course covers reading, writing, speaking and listening.","BEGINNER","The course covers reading, writing, speaking and listening."],["Punctuation: semicolons","Use a semicolon to join closely related independent clauses.","Join with a semicolon: The data were incomplete. The team repeated the survey.","The data were incomplete; the team repeated the survey.","ADVANCED","The data were incomplete; the team repeated the survey."],["Parallel structure","Keep items in a list in the same grammatical form.","Correct: The course aims to improve reading, writing and how students speak.","The course aims to improve reading, writing and speaking.","INTERMEDIATE","The course aims to improve reading, writing and speaking."],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 1","Complete the sentence with the correct form of the verb: The librarian ____ (arrange) the new books every morning.","The librarian arranges the new books every morning.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 2","Complete the sentence with the correct form of the verb: The students ____ (prepare) for the examination at the moment.","The students are preparing for the examination at the moment.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 3","Complete the sentence with the correct form of the verb: Our class ____ (visit) the research farm last Friday.","Our class visited the research farm last Friday.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 4","Complete the sentence with the correct form of the verb: I ____ (read) this journal for two hours.","I have been reading this journal for two hours.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 5","Complete the sentence with the correct form of the verb: The committee ____ (announce) the results already.","The committee has announced the results already.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 6","Complete the sentence with the correct form of the verb: They ____ (work) in the laboratory when the power failed.","They were working in the laboratory when the power failed.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 7","Complete the sentence with the correct form of the verb: By next week, she ____ (complete) the project.","By next week, she will have completed the project.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 8","Complete the sentence with the correct form of the verb: We usually ____ (discuss) new ideas after class.","We usually discuss new ideas after class.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 9","Complete the sentence with the correct form of the verb: Listen! The teacher ____ (explain) the new topic.","Listen! The teacher is explaining the new topic.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 10","Complete the sentence with the correct form of the verb: He ____ (submit) the assignment two days ago.","He submitted the assignment two days ago.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 11","Complete the sentence with the correct form of the verb: The rain ____ (stop) before the field visit began.","The rain had stopped before the field visit began.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 12","Complete the sentence with the correct form of the verb: At this time tomorrow, I ____ (attend) a workshop.","At this time tomorrow, I will be attending a workshop.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 13","Complete the sentence with the correct form of the verb: She ____ never ____ (use) this database before.","She has never used this database before.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 14","Complete the sentence with the correct form of the verb: When I entered, the students ____ (write) their answers.","When I entered, the students were writing their answers.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 15","Complete the sentence with the correct form of the verb: The university ____ (offer) this course since 2022.","The university has offered this course since 2022.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 16","Complete the sentence with the correct form of the verb: Water ____ (boil) at 100°C at standard atmospheric pressure.","Water boils at 100°C at standard atmospheric pressure.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 17","Complete the sentence with the correct form of the verb: The team ____ (collect) the samples tomorrow.","The team will collect the samples tomorrow.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 18","Complete the sentence with the correct form of the verb: By 5 p.m. yesterday, we ____ (finish) the survey.","By 5 p.m. yesterday, we had finished the survey.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 19","Complete the sentence with the correct form of the verb: She ____ (teach) English for five years now.","She has been teaching English for five years now.","BEGINNER"],["Tenses and time reference: Choose the correct tense","Choose the correct tense: 20","Complete the sentence with the correct form of the verb: The students ____ (not attend) class yesterday.","The students did not attend class yesterday.","BEGINNER"],["Future forms and future time clauses: Select a future form","Select a future form: 1","Complete using the appropriate future form: The seminar ____ (begin) at 10 a.m. tomorrow.","The seminar begins at 10 a.m. tomorrow.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 2","Complete using the appropriate future form: Look at those clouds; it ____ (rain).","Look at those clouds; it is going to rain.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 3","Complete using the appropriate future form: I think the students ____ (enjoy) the activity.","I think the students will enjoy the activity.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 4","Complete using the appropriate future form: We ____ (meet) the supervisor at 2 p.m.; the appointment is fixed.","We are meeting the supervisor at 2 p.m.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 5","Complete using the appropriate future form: By 2030, the college ____ (digitise) its archive.","By 2030, the college will have digitised its archive.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 6","Complete using the appropriate future form: This time next month, they ____ (travel) to the conference.","This time next month, they will be travelling to the conference.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 7","Complete using the appropriate future form: She ____ (study) medicine next year; she has already decided.","She is going to study medicine next year.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 8","Complete using the appropriate future form: The library ____ (close) at 5 p.m. on Saturdays.","The library closes at 5 p.m. on Saturdays.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 9","Complete using the appropriate future form: I ____ (call) you when I reach the campus.","I will call you when I reach the campus.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 10","Complete using the appropriate future form: Before the guests arrive, we ____ (prepare) the hall.","Before the guests arrive, we will have prepared the hall.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 11","Complete using the appropriate future form: The bus ____ (leave) at 7:30 tomorrow morning.","The bus leaves at 7:30 tomorrow morning.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 12","Complete using the appropriate future form: They ____ (launch) the new portal next week; the date is confirmed.","They are launching the new portal next week.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 13","Complete using the appropriate future form: Perhaps the weather ____ (improve) by afternoon.","Perhaps the weather will improve by afternoon.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 14","Complete using the appropriate future form: Be careful! You ____ (spill) the water.","Be careful! You are going to spill the water.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 15","Complete using the appropriate future form: At noon tomorrow, the researchers ____ (present) their findings.","At noon tomorrow, the researchers will be presenting their findings.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 16","Complete using the appropriate future form: By the end of this term, I ____ (read) six books.","By the end of this term, I will have read six books.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 17","Complete using the appropriate future form: When the lecture ____ (finish), we will have lunch.","When the lecture finishes, we will have lunch.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 18","Complete using the appropriate future form: The train ____ (arrive) at 6:15 according to the timetable.","The train arrives at 6:15 according to the timetable.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 19","Complete using the appropriate future form: I promise I ____ (send) the notes tonight.","I promise I will send the notes tonight.","INTERMEDIATE"],["Future forms and future time clauses: Select a future form","Select a future form: 20","Complete using the appropriate future form: They ____ (not complete) the work by Monday at this rate.","They will not have completed the work by Monday at this rate.","INTERMEDIATE"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 1","Select the correct verb form: Each student ____ a separate worksheet.","Each student has a separate worksheet.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 2","Select the correct verb form: The list of references ____ on the final page.","The list of references is on the final page.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 3","Select the correct verb form: Neither of the answers ____ correct.","Neither of the answers is correct.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 4","Select the correct verb form: A number of students ____ applied for the scholarship.","A number of students have applied for the scholarship.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 5","Select the correct verb form: The number of applications ____ increasing.","The number of applications is increasing.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 6","Select the correct verb form: The quality of these samples ____ excellent.","The quality of these samples is excellent.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 7","Select the correct verb form: Either the teacher or the students ____ responsible for the display.","Either the teacher or the students are responsible for the display.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 8","Select the correct verb form: Either the students or the teacher ____ responsible for the display.","Either the students or the teacher is responsible for the display.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 9","Select the correct verb form: Mathematics ____ an important subject.","Mathematics is an important subject.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 10","Select the correct verb form: The news ____ encouraging.","The news is encouraging.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 11","Select the correct verb form: My scissors ____ on the desk.","My scissors are on the desk.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 12","Select the correct verb form: The committee ____ submitted its report.","The committee has submitted its report.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 13","Select the correct verb form: Everyone ____ required to carry an identity card.","Everyone is required to carry an identity card.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 14","Select the correct verb form: The books, along with the catalogue, ____ available online.","The books, along with the catalogue, are available online.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 15","Select the correct verb form: One of the researchers ____ from Bhopal.","One of the researchers is from Bhopal.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 16","Select the correct verb form: Ten kilometres ____ a long distance to walk.","Ten kilometres is a long distance to walk.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 17","Select the correct verb form: The data ____ carefully analysed by the team.","The data were carefully analysed by the team.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 18","Select the correct verb form: There ____ several reasons for the delay.","There are several reasons for the delay.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 19","Select the correct verb form: The teacher, not the students, ____ responsible.","The teacher, not the students, is responsible.","BEGINNER"],["Subject–verb agreement: Choose the agreeing verb","Choose the agreeing verb: 20","Select the correct verb form: More than one applicant ____ requested clarification.","More than one applicant has requested clarification.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 1","Fill the blank with the most suitable article or determiner: She completed ____ interesting assignment.","She completed an interesting assignment.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 2","Fill the blank with the most suitable article or determiner: He studies at ____ university in Madhya Pradesh.","He studies at a university in Madhya Pradesh.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 3","Fill the blank with the most suitable article or determiner: Please close ____ door near the entrance.","Please close the door near the entrance.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 4","Fill the blank with the most suitable article or determiner: We need ____ information before making a decision.","We need some information before making a decision.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 5","Fill the blank with the most suitable article or determiner: There are ____ books on the top shelf.","There are a few books on the top shelf.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 6","Fill the blank with the most suitable article or determiner: There is ____ milk left in the refrigerator.","There is little milk left in the refrigerator.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 7","Fill the blank with the most suitable article or determiner: ____ students in this class use the digital library.","Many students in this class use the digital library.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 8","Fill the blank with the most suitable article or determiner: I have ____ time, so I can help you.","I have a little time, so I can help you.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 9","Fill the blank with the most suitable article or determiner: She is ____ honest researcher.","She is an honest researcher.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 10","Fill the blank with the most suitable article or determiner: He bought ____ one-way ticket.","He bought a one-way ticket.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 11","Fill the blank with the most suitable article or determiner: ____ sun rises in the east.","The sun rises in the east.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 12","Fill the blank with the most suitable article or determiner: We visited ____ Indian agricultural university.","We visited an Indian agricultural university.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 13","Fill the blank with the most suitable article or determiner: There is too ____ noise in this room.","There is too much noise in this room.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 14","Fill the blank with the most suitable article or determiner: How ____ applicants attended the interview?","How many applicants attended the interview?","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 15","Fill the blank with the most suitable article or determiner: How ____ water does this crop require?","How much water does this crop require?","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 16","Fill the blank with the most suitable article or determiner: I have read ____ of these two articles.","I have read both of these two articles.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 17","Fill the blank with the most suitable article or determiner: ____ of the two routes is suitable.","Neither of the two routes is suitable.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 18","Fill the blank with the most suitable article or determiner: She gave me ____ useful advice.","She gave me some useful advice.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 19","Fill the blank with the most suitable article or determiner: He is ____ first student to arrive.","He is the first student to arrive.","BEGINNER"],["Articles, determiners and quantifiers: Complete with an article or determiner","Complete with an article or determiner: 20","Fill the blank with the most suitable article or determiner: We have ____ equipment required for the experiment.","We have all the equipment required for the experiment.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 1","Complete or rewrite using the correct pronoun: Rina and ____ completed the project.","Rina and I completed the project.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 2","Complete or rewrite using the correct pronoun: The teacher spoke to Rahul and ____.","The teacher spoke to Rahul and me.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 3","Complete or rewrite using the correct pronoun: This notebook belongs to me; it is ____.","This notebook belongs to me; it is mine.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 4","Complete or rewrite using the correct pronoun: The students prepared the presentation by ____.","The students prepared the presentation by themselves.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 5","Complete or rewrite using the correct pronoun: The researcher ____ article was published received an award.","The researcher whose article was published received an award.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 6","Complete or rewrite using the correct pronoun: The person ____ called you is waiting outside.","The person who called you is waiting outside.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 7","Complete or rewrite using the correct pronoun: To ____ should I address the letter?","To whom should I address the letter?","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 8","Complete or rewrite using the correct pronoun: The two teams congratulated ____.","The two teams congratulated each other.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 9","Complete or rewrite using the correct pronoun: The dog wagged ____ tail.","The dog wagged its tail.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 10","Complete or rewrite using the correct pronoun: Someone has left ____ umbrella here.","Someone has left their umbrella here.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 11","Complete or rewrite using the correct pronoun: This is the student ____ won the debate.","This is the student who won the debate.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 12","Complete or rewrite using the correct pronoun: The book ____ I borrowed is useful.","The book that I borrowed is useful.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 13","Complete or rewrite using the correct pronoun: Please give the form to ____.","Please give the form to her.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 14","Complete or rewrite using the correct pronoun: We enjoyed ____ at the educational fair.","We enjoyed ourselves at the educational fair.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 15","Complete or rewrite using the correct pronoun: Neither answer is clear; please explain ____.","Neither answer is clear; please explain it.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 16","Complete or rewrite using the correct pronoun: The students said that the project was ____.","The students said that the project was theirs.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 17","Complete or rewrite using the correct pronoun: I met a scientist ____ works on climate change.","I met a scientist who works on climate change.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 18","Complete or rewrite using the correct pronoun: The college updated ____ website.","The college updated its website.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 19","Complete or rewrite using the correct pronoun: The children helped ____ with the activity.","The children helped one another with the activity.","BEGINNER"],["Pronouns and reference: Choose or correct the pronoun","Choose or correct the pronoun: 20","Complete or rewrite using the correct pronoun: Is this pen yours or ____?","Is this pen yours or mine?","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 1","Complete or correct the noun form: The plural of analysis is ____.","The plural of analysis is analyses.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 2","Complete or correct the noun form: The plural of criterion is ____.","The plural of criterion is criteria.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 3","Complete or correct the noun form: The plural of phenomenon is ____.","The plural of phenomenon is phenomena.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 4","Complete or correct the noun form: We need two ____ of information.","We need two pieces of information.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 5","Complete or correct the noun form: The laboratory purchased new ____.","The laboratory purchased new equipment.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 6","Complete or correct the noun form: The ____ are grazing in the field.","The cattle are grazing in the field.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 7","Complete or correct the noun form: She gave me three useful ____.","She gave me three useful suggestions.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 8","Complete or correct the noun form: The ____ of the building is impressive.","The architecture of the building is impressive.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 9","Complete or correct the noun form: The plural of thesis is ____.","The plural of thesis is theses.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 10","Complete or correct the noun form: The plural of medium is ____ in this context.","The plural of medium is media in this context.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 11","Complete or correct the noun form: I need a ____ of paper.","I need a sheet of paper.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 12","Complete or correct the noun form: The ____ have been checked for accuracy.","The data have been checked for accuracy.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 13","Complete or correct the noun form: There are several ____ in the library.","There are several shelves in the library.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 14","Complete or correct the noun form: The plural of child is ____.","The plural of child is children.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 15","Complete or correct the noun form: The plural of leaf is ____.","The plural of leaf is leaves.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 16","Complete or correct the noun form: The plural of syllabus is ____.","The plural of syllabus is syllabuses.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 17","Complete or correct the noun form: The plural of mouse is ____.","The plural of mouse is mice.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 18","Complete or correct the noun form: The plural of crisis is ____.","The plural of crisis is crises.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 19","Complete or correct the noun form: Use a countable expression: three ____ of advice.","Use a countable expression: three pieces of advice.","BEGINNER"],["Nouns, plurals and countability: Use the correct noun form","Use the correct noun form: 20","Complete or correct the noun form: Use the correct noun: The ____ of the results is important.","The accuracy of the results is important.","BEGINNER"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 1","Complete or improve the sentence: This is the ____ (interesting) chapter in the book.","This is the most interesting chapter in the book.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 2","Complete or improve the sentence: The new library is ____ (large) than the old one.","The new library is larger than the old one.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 3","Complete or improve the sentence: It was a ____ (wooden / small / useful) box.","It was a useful small wooden box.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 4","Complete or improve the sentence: She is an ____ (experience) teacher.","She is an experienced teacher.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 5","Complete or improve the sentence: The second experiment was ____ (successful) than the first.","The second experiment was more successful than the first.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 6","Complete or improve the sentence: This is the ____ (bad) result so far.","This is the worst result so far.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 7","Complete or improve the sentence: The blue file is ____ (thin) than the red file.","The blue file is thinner than the red file.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 8","Complete or improve the sentence: It was a ____ (beautiful / Indian / traditional) painting.","It was a beautiful traditional Indian painting.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 9","Complete or improve the sentence: The instructions are ____ (clear) enough to follow.","The instructions are clear enough to follow.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 10","Complete or improve the sentence: This route is ____ (safe) than the previous route.","This route is safer than the previous route.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 11","Complete or improve the sentence: The lecture was ____ (bore / bored / boring).","The lecture was boring.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 12","Complete or improve the sentence: The students were ____ (interest / interested / interesting) in the topic.","The students were interested in the topic.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 13","Complete or improve the sentence: This is a ____ (two-day) workshop.","This is a two-day workshop.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 14","Complete or improve the sentence: The ____ (main) reason was lack of time.","The main reason was lack of time.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 15","Complete or improve the sentence: The climate is ____ (suitable) for growing wheat.","The climate is suitable for growing wheat.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 16","Complete or improve the sentence: Her explanation was ____ (helpful) than mine.","Her explanation was more helpful than mine.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 17","Complete or improve the sentence: It was the ____ (far) village from the campus.","It was the farthest village from the campus.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 18","Complete or improve the sentence: The research question is ____ (specific) and measurable.","The research question is specific and measurable.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 19","Complete or improve the sentence: We need a ____ (high-quality) reference source.","We need a high-quality reference source.","INTERMEDIATE"],["Adjectives, comparison and adjective order: Use the correct adjective form","Use the correct adjective form: 20","Complete or improve the sentence: The new system is ____ (reliable) than the old one.","The new system is more reliable than the old one.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 1","Complete with the correct adverb or position: She ____ checks the catalogue before borrowing.","She always checks the catalogue before borrowing.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 2","Complete with the correct adverb or position: The students completed the task ____. (careful)","The students completed the task carefully.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 3","Complete with the correct adverb or position: He speaks English ____. (fluent)","He speaks English fluently.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 4","Complete with the correct adverb or position: The train arrived ____. (late)","The train arrived late.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 5","Complete with the correct adverb or position: The explanation was ____ clear.","The explanation was very clear.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 6","Complete with the correct adverb or position: They have ____ finished the assignment.","They have already finished the assignment.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 7","Complete with the correct adverb or position: I have ____ seen this journal before.","I have never seen this journal before.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 8","Complete with the correct adverb or position: She ____ visits the library on Fridays.","She often visits the library on Fridays.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 9","Complete with the correct adverb or position: The speaker explained the process ____. (simple)","The speaker explained the process simply.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 10","Complete with the correct adverb or position: The results were ____ presented.","The results were clearly presented.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 11","Complete with the correct adverb or position: He works ____ than before. (hard)","He works harder than before.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 12","Complete with the correct adverb or position: The students listened ____. (attentive)","The students listened attentively.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 13","Complete with the correct adverb or position: The bus came ____. (early)","The bus came early.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 14","Complete with the correct adverb or position: We should ____ verify online information.","We should always verify online information.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 15","Complete with the correct adverb or position: The experiment was ____ successful.","The experiment was highly successful.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 16","Complete with the correct adverb or position: She answered the question ____. (confident)","She answered the question confidently.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 17","Complete with the correct adverb or position: The team performed ____ well.","The team performed exceptionally well.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 18","Complete with the correct adverb or position: Please speak ____ so everyone can hear.","Please speak loudly so everyone can hear.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 19","Complete with the correct adverb or position: The library is ____ crowded in the afternoon.","The library is usually crowded in the afternoon.","INTERMEDIATE"],["Adverbs, degree and adverb placement: Choose the correct adverb","Choose the correct adverb: 20","Complete with the correct adverb or position: He ____ forgets to bring his notebook.","He rarely forgets to bring his notebook.","INTERMEDIATE"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 1","Complete with the appropriate preposition: The meeting starts ____ 9:30 a.m.","The meeting starts at 9:30 a.m.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 2","Complete with the appropriate preposition: The workshop will be held ____ Monday.","The workshop will be held on Monday.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 3","Complete with the appropriate preposition: She has worked here ____ 2021.","She has worked here since 2021.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 4","Complete with the appropriate preposition: They waited ____ two hours.","They waited for two hours.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 5","Complete with the appropriate preposition: The books are ____ the shelf.","The books are on the shelf.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 6","Complete with the appropriate preposition: The students are sitting ____ the classroom.","The students are sitting in the classroom.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 7","Complete with the appropriate preposition: The laboratory is ____ the library and the office.","The laboratory is between the library and the office.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 8","Complete with the appropriate preposition: The seminar was postponed ____ the heavy rain.","The seminar was postponed because of the heavy rain.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 9","Complete with the appropriate preposition: She is interested ____ agricultural research.","She is interested in agricultural research.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 10","Complete with the appropriate preposition: The result depends ____ the quality of the sample.","The result depends on the quality of the sample.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 11","Complete with the appropriate preposition: He is responsible ____ maintaining the records.","He is responsible for maintaining the records.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 12","Complete with the appropriate preposition: The students arrived ____ the campus early.","The students arrived at the campus early.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 13","Complete with the appropriate preposition: We discussed the issue ____ the meeting.","We discussed the issue during the meeting.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 14","Complete with the appropriate preposition: The article was written ____ a well-known scientist.","The article was written by a well-known scientist.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 15","Complete with the appropriate preposition: Please divide the class ____ four groups.","Please divide the class into four groups.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 16","Complete with the appropriate preposition: The students walked ____ the bridge.","The students walked across the bridge.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 17","Complete with the appropriate preposition: The library is open ____ 9 a.m. to 5 p.m.","The library is open from 9 a.m. to 5 p.m.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 18","Complete with the appropriate preposition: She is good ____ solving problems.","She is good at solving problems.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 19","Complete with the appropriate preposition: The report consists ____ five sections.","The report consists of five sections.","BEGINNER"],["Prepositions and prepositional phrases: Select the correct preposition","Select the correct preposition: 20","Complete with the appropriate preposition: He apologised ____ being late.","He apologised for being late.","BEGINNER"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 1","Choose a suitable conjunction or connector: ____ it was raining, the field visit continued.","Although it was raining, the field visit continued.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 2","Choose a suitable conjunction or connector: The team repeated the test ____ the first result was unclear.","The team repeated the test because the first result was unclear.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 3","Choose a suitable conjunction or connector: The data were incomplete; ____, the survey was repeated.","The data were incomplete; therefore, the survey was repeated.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 4","Choose a suitable conjunction or connector: She studied hard ____ she could pass the examination.","She studied hard so that she could pass the examination.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 5","Choose a suitable conjunction or connector: You can borrow the book ____ you return it on time.","You can borrow the book provided that you return it on time.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 6","Choose a suitable conjunction or connector: He was tired, ____ he completed the assignment.","He was tired, but he completed the assignment.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 7","Choose a suitable conjunction or connector: The lecture was informative ____ engaging.","The lecture was informative and engaging.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 8","Choose a suitable conjunction or connector: We will start ____ the resource person arrives.","We will start when the resource person arrives.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 9","Choose a suitable conjunction or connector: ____ you practise regularly, your confidence will improve.","If you practise regularly, your confidence will improve.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 10","Choose a suitable conjunction or connector: The students stayed inside ____ the weather was poor.","The students stayed inside because the weather was poor.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 11","Choose a suitable conjunction or connector: She likes both reading ____ writing.","She likes both reading and writing.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 12","Choose a suitable conjunction or connector: Neither the teacher ____ the students were late.","Neither the teacher nor the students were late.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 13","Choose a suitable conjunction or connector: He is not only intelligent ____ also hardworking.","He is not only intelligent but also hardworking.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 14","Choose a suitable conjunction or connector: I will attend the session ____ I have another appointment.","I will attend the session unless I have another appointment.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 15","Choose a suitable conjunction or connector: The crop failed ____ the rainfall was insufficient.","The crop failed because the rainfall was insufficient.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 16","Choose a suitable conjunction or connector: The method is inexpensive; ____, it is easy to use.","The method is inexpensive; moreover, it is easy to use.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 17","Choose a suitable conjunction or connector: The first option is quicker, ____ the second is more accurate.","The first option is quicker, whereas the second is more accurate.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 18","Choose a suitable conjunction or connector: She revised the draft ____ submitting it.","She revised the draft before submitting it.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 19","Choose a suitable conjunction or connector: The students took notes ____ the speaker was presenting.","The students took notes while the speaker was presenting.","INTERMEDIATE"],["Conjunctions and linking expressions: Connect ideas logically","Connect ideas logically: 20","Choose a suitable conjunction or connector: He missed the bus; ____ he reached late.","He missed the bus; consequently, he reached late.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 1","Complete with a suitable modal or semi-modal: Students ____ cite the sources they use.","Students must cite the sources they use.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 2","Complete with a suitable modal or semi-modal: You ____ consult your teacher if the instructions are unclear.","You should consult your teacher if the instructions are unclear.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 3","Complete with a suitable modal or semi-modal: ____ I borrow this reference book, please?","Could I borrow this reference book, please?","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 4","Complete with a suitable modal or semi-modal: It ____ rain later, so carry an umbrella.","It may rain later, so carry an umbrella.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 5","Complete with a suitable modal or semi-modal: When she was young, she ____ swim very well.","When she was young, she could swim very well.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 6","Complete with a suitable modal or semi-modal: You ____ not use a mobile phone during the examination.","You must not use a mobile phone during the examination.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 7","Complete with a suitable modal or semi-modal: We ____ finish the report today; the deadline is tomorrow.","We do not have to finish the report today; the deadline is tomorrow.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 8","Complete with a suitable modal or semi-modal: He ____ have forgotten the appointment.","He might have forgotten the appointment.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 9","Complete with a suitable modal or semi-modal: You ____ have checked the figures before submitting the report.","You should have checked the figures before submitting the report.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 10","Complete with a suitable modal or semi-modal: The laboratory ____ be kept clean at all times.","The laboratory must be kept clean at all times.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 11","Complete with a suitable modal or semi-modal: ____ you please explain this rule?","Would you please explain this rule?","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 12","Complete with a suitable modal or semi-modal: She ____ speak three languages fluently.","She can speak three languages fluently.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 13","Complete with a suitable modal or semi-modal: They ____ arrive late because of traffic.","They could arrive late because of traffic.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 14","Complete with a suitable modal or semi-modal: You ____ wear protective equipment in the laboratory.","You have to wear protective equipment in the laboratory.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 15","Complete with a suitable modal or semi-modal: He ____ be at home; the lights are on.","He must be at home; the lights are on.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 16","Complete with a suitable modal or semi-modal: I ____ rather read the printed edition.","I would rather read the printed edition.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 17","Complete with a suitable modal or semi-modal: ____ we begin the discussion?","Shall we begin the discussion?","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 18","Complete with a suitable modal or semi-modal: You ____ not worry; we have enough time.","You need not worry; we have enough time.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 19","Complete with a suitable modal or semi-modal: The application ____ be submitted online.","The application can be submitted online.","INTERMEDIATE"],["Modal verbs and semi-modals: Choose the appropriate modal","Choose the appropriate modal: 20","Complete with a suitable modal or semi-modal: She ____ have reached the station by now.","She should have reached the station by now.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 1","Use the correct verb form or conditional structure: If you heat ice, it ____ (melt).","If you heat ice, it melts.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 2","Use the correct verb form or conditional structure: If it rains tomorrow, we ____ (postpone) the visit.","If it rains tomorrow, we will postpone the visit.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 3","Use the correct verb form or conditional structure: If I ____ (have) more time, I would learn another language.","If I had more time, I would learn another language.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 4","Use the correct verb form or conditional structure: If they had left earlier, they ____ (catch) the train.","If they had left earlier, they would have caught the train.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 5","Use the correct verb form or conditional structure: Unless you revise, you ____ (not remember) the rules.","Unless you revise, you may not remember the rules.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 6","Use the correct verb form or conditional structure: If she studies regularly, she ____ (improve) her writing.","If she studies regularly, she will improve her writing.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 7","Use the correct verb form or conditional structure: If I were the class representative, I ____ (organise) a reading club.","If I were the class representative, I would organise a reading club.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 8","Use the correct verb form or conditional structure: If the team had checked the data, it ____ (avoid) the error.","If the team had checked the data, it would have avoided the error.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 9","Use the correct verb form or conditional structure: I wish I ____ (know) the answer.","I wish I knew the answer.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 10","Use the correct verb form or conditional structure: I wish I ____ (attend) the seminar yesterday.","I wish I had attended the seminar yesterday.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 11","Use the correct verb form or conditional structure: If water ____ (reach) the roots, plants can absorb it.","If water reaches the roots, plants can absorb it.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 12","Use the correct verb form or conditional structure: If you do not hurry, you ____ (miss) the bus.","If you do not hurry, you will miss the bus.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 13","Use the correct verb form or conditional structure: If he ____ (be) more careful, he would make fewer mistakes.","If he were more careful, he would make fewer mistakes.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 14","Use the correct verb form or conditional structure: If we had booked earlier, we ____ (get) better seats.","If we had booked earlier, we would have got better seats.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 15","Use the correct verb form or conditional structure: You can use the computer provided that you ____ (follow) the rules.","You can use the computer provided that you follow the rules.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 16","Use the correct verb form or conditional structure: Even if the task is difficult, I ____ (complete) it.","Even if the task is difficult, I will complete it.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 17","Use the correct verb form or conditional structure: I wish the library ____ (stay) open later.","I wish the library stayed open later.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 18","Use the correct verb form or conditional structure: If she had received the message, she ____ (reply).","If she had received the message, she would have replied.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 19","Use the correct verb form or conditional structure: Take an umbrella in case it ____ (rain).","Take an umbrella in case it rains.","INTERMEDIATE"],["Conditionals, unless and wish: Complete the conditional","Complete the conditional: 20","Use the correct verb form or conditional structure: If I had known about the workshop, I ____ (register).","If I had known about the workshop, I would have registered.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 1","Rewrite the sentence in the passive voice: The librarian issues the books.","The books are issued by the librarian.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 2","Rewrite the sentence in the passive voice: The team collected the samples.","The samples were collected by the team.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 3","Rewrite the sentence in the passive voice: The researchers are analysing the data.","The data are being analysed by the researchers.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 4","Rewrite the sentence in the passive voice: The committee has approved the proposal.","The proposal has been approved by the committee.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 5","Rewrite the sentence in the passive voice: The staff will announce the results tomorrow.","The results will be announced by the staff tomorrow.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 6","Rewrite the sentence in the passive voice: Someone stole the laptop.","The laptop was stolen.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 7","Rewrite the sentence in the passive voice: The students must follow the instructions.","The instructions must be followed by the students.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 8","Rewrite the sentence in the passive voice: The workers are repairing the road.","The road is being repaired by the workers.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 9","Rewrite the sentence in the passive voice: The university had published the report.","The report had been published by the university.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 10","Rewrite the sentence in the passive voice: They can solve the problem.","The problem can be solved.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 11","Rewrite the sentence in the passive voice: The teacher is checking the assignments.","The assignments are being checked by the teacher.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 12","Rewrite the sentence in the passive voice: The laboratory stores the chemicals safely.","The chemicals are stored safely by the laboratory.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 13","Rewrite the sentence in the passive voice: The team will complete the survey next week.","The survey will be completed by the team next week.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 14","Rewrite the sentence in the passive voice: The farmers have adopted the new method.","The new method has been adopted by the farmers.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 15","Rewrite the sentence in the passive voice: The college organised the seminar.","The seminar was organised by the college.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 16","Rewrite the sentence in the passive voice: They should protect the environment.","The environment should be protected.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 17","Rewrite the sentence in the passive voice: The editor corrected the manuscript.","The manuscript was corrected by the editor.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 18","Rewrite the sentence in the passive voice: The staff had cleaned the room before the event.","The room had been cleaned by the staff before the event.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 19","Rewrite the sentence in the passive voice: People speak English in many countries.","English is spoken in many countries.","INTERMEDIATE"],["Active and passive voice: Change active to passive","Change active to passive: 20","Rewrite the sentence in the passive voice: The technician repaired my computer.","My computer was repaired by the technician.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 1","Change the direct speech into reported speech: She said, “I am tired.”","She said that she was tired.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 2","Change the direct speech into reported speech: He said, “I will call you.”","He said that he would call me.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 3","Change the direct speech into reported speech: The teacher said, “The earth revolves around the sun.”","The teacher said that the earth revolves around the sun.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 4","Change the direct speech into reported speech: Ravi said, “I have finished my work.”","Ravi said that he had finished his work.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 5","Change the direct speech into reported speech: She asked, “Are you ready?”","She asked whether I was ready.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 6","Change the direct speech into reported speech: The teacher asked, “Where do you live?”","The teacher asked where I lived.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 7","Change the direct speech into reported speech: He said to me, “Please help me.”","He requested me to help him.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 8","Change the direct speech into reported speech: Mother said, “Do not waste water.”","Mother advised us not to waste water.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 9","Change the direct speech into reported speech: The officer said, “Submit the form today.”","The officer instructed us to submit the form that day.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 10","Change the direct speech into reported speech: She said, “What a beautiful painting!”","She exclaimed that it was a very beautiful painting.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 11","Change the direct speech into reported speech: He asked me, “Have you read this book?”","He asked me whether I had read that book.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 12","Change the direct speech into reported speech: The student said, “I can solve this question.”","The student said that they could solve that question.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 13","Change the direct speech into reported speech: She said, “I may visit tomorrow.”","She said that she might visit the following day.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 14","Change the direct speech into reported speech: He said, “I saw the principal yesterday.”","He said that he had seen the principal the previous day.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 15","Change the direct speech into reported speech: The teacher said, “Work hard.”","The teacher advised the students to work hard.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 16","Change the direct speech into reported speech: She asked him, “Why are you late?”","She asked him why he was late.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 17","Change the direct speech into reported speech: He said, “We are preparing for the event.”","He said that they were preparing for the event.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 18","Change the direct speech into reported speech: The doctor said, “Take this medicine twice a day.”","The doctor advised the patient to take that medicine twice a day.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 19","Change the direct speech into reported speech: They said, “We have been waiting for an hour.”","They said that they had been waiting for an hour.","INTERMEDIATE"],["Direct and indirect speech: Report the speech","Report the speech: 20","Change the direct speech into reported speech: She said to me, “Can you open the window?”","She asked me if I could open the window.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 1","Complete with a gerund, infinitive or participle: She enjoys ____ (read) research articles.","She enjoys reading research articles.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 2","Complete with a gerund, infinitive or participle: They decided ____ (participate) in the competition.","They decided to participate in the competition.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 3","Complete with a gerund, infinitive or participle: He avoided ____ (answer) the question.","He avoided answering the question.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 4","Complete with a gerund, infinitive or participle: We hope ____ (finish) the project soon.","We hope to finish the project soon.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 5","Complete with a gerund, infinitive or participle: I look forward to ____ (meet) the resource person.","I look forward to meeting the resource person.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 6","Complete with a gerund, infinitive or participle: The teacher made us ____ (rewrite) the paragraph.","The teacher made us rewrite the paragraph.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 7","Complete with a gerund, infinitive or participle: She is interested in ____ (learn) French.","She is interested in learning French.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 8","Complete with a gerund, infinitive or participle: Remember ____ (submit) your assignment by Friday.","Remember to submit your assignment by Friday.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 9","Complete with a gerund, infinitive or participle: I remember ____ (visit) this library as a child.","I remember visiting this library as a child.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 10","Complete with a gerund, infinitive or participle: The students stopped ____ (talk) when the lecture began.","The students stopped talking when the lecture began.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 11","Complete with a gerund, infinitive or participle: He stopped ____ (buy) a notebook on his way.","He stopped to buy a notebook on his way.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 12","Complete with a gerund, infinitive or participle: The report needs ____ (revise).","The report needs revising.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 13","Complete with a gerund, infinitive or participle: Having ____ (complete) the survey, the team analysed the data.","Having completed the survey, the team analysed the data.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 14","Complete with a gerund, infinitive or participle: The ____ (break) window was repaired.","The broken window was repaired.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 15","Complete with a gerund, infinitive or participle: The ____ (smile) child waved at us.","The smiling child waved at us.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 16","Complete with a gerund, infinitive or participle: She is used to ____ (work) under pressure.","She is used to working under pressure.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 17","Complete with a gerund, infinitive or participle: They used to ____ (play) football after school.","They used to play football after school.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 18","Complete with a gerund, infinitive or participle: It is important ____ (check) the references.","It is important to check the references.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 19","Complete with a gerund, infinitive or participle: He suggested ____ (organise) a workshop.","He suggested organising a workshop.","INTERMEDIATE"],["Gerunds, infinitives and participles: Choose the correct verb form","Choose the correct verb form: 20","Complete with a gerund, infinitive or participle: The students were made ____ (wait) outside.","The students were made to wait outside.","INTERMEDIATE"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 1","Choose a suitable relative word or clause connector: The woman ____ teaches us English is very kind.","The woman who teaches us English is very kind.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 2","Choose a suitable relative word or clause connector: This is the book ____ I borrowed yesterday.","This is the book that I borrowed yesterday.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 3","Choose a suitable relative word or clause connector: The student ____ project won the prize is absent.","The student whose project won the prize is absent.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 4","Choose a suitable relative word or clause connector: The college, ____ was established in 2016, has a growing library.","The college, which was established in 2016, has a growing library.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 5","Choose a suitable relative word or clause connector: I do not know ____ she is absent.","I do not know why she is absent.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 6","Choose a suitable relative word or clause connector: Tell me ____ you need help.","Tell me whether you need help.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 7","Choose a suitable relative word or clause connector: The place ____ we met was peaceful.","The place where we met was peaceful.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 8","Choose a suitable relative word or clause connector: The day ____ the results were declared was memorable.","The day when the results were declared was memorable.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 9","Choose a suitable relative word or clause connector: The reason ____ he resigned is unclear.","The reason why he resigned is unclear.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 10","Choose a suitable relative word or clause connector: I believe ____ regular practice improves fluency.","I believe that regular practice improves fluency.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 11","Choose a suitable relative word or clause connector: What she said ____ true.","What she said is true.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 12","Choose a suitable relative word or clause connector: The person to ____ I spoke was helpful.","The person to whom I spoke was helpful.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 13","Choose a suitable relative word or clause connector: The article ____ you recommended is useful.","The article that you recommended is useful.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 14","Choose a suitable relative word or clause connector: Students ____ practise daily improve steadily.","Students who practise daily improve steadily.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 15","Choose a suitable relative word or clause connector: The laboratory ____ equipment was upgraded is now modern.","The laboratory whose equipment was upgraded is now modern.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 16","Choose a suitable relative word or clause connector: I wonder ____ the library is open today.","I wonder whether the library is open today.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 17","Choose a suitable relative word or clause connector: The reason ____ the event was postponed was bad weather.","The reason that the event was postponed was bad weather.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 18","Choose a suitable relative word or clause connector: The researcher ____ we interviewed was knowledgeable.","The researcher whom we interviewed was knowledgeable.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 19","Choose a suitable relative word or clause connector: The book, ____ cover is blue, belongs to the department.","The book, whose cover is blue, belongs to the department.","ADVANCED"],["Relative clauses and noun clauses: Complete the clause","Complete the clause: 20","Choose a suitable relative word or clause connector: It is clear ____ the results need further analysis.","It is clear that the results need further analysis.","ADVANCED"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 1","Follow the instruction and rewrite: She is a student. (make a yes/no question)","Is she a student?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 2","Follow the instruction and rewrite: They completed the task. (make a yes/no question)","Did they complete the task?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 3","Follow the instruction and rewrite: The seminar starts at 11 a.m. (ask about the time)","When does the seminar start?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 4","Follow the instruction and rewrite: Ravi borrowed the book. (ask who borrowed it)","Who borrowed the book?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 5","Follow the instruction and rewrite: She goes to college by bus. (make a negative)","She does not go to college by bus.","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 6","Follow the instruction and rewrite: They have submitted the forms. (make a negative)","They have not submitted the forms.","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 7","Follow the instruction and rewrite: He can speak English. (make a negative)","He cannot speak English.","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 8","Follow the instruction and rewrite: You are ready, ____?","You are ready, aren't you?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 9","Follow the instruction and rewrite: She doesn't live here, ____?","She doesn't live here, does she?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 10","Follow the instruction and rewrite: Let's begin the activity, ____?","Let's begin the activity, shall we?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 11","Follow the instruction and rewrite: They have arrived, ____?","They have arrived, haven't they?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 12","Follow the instruction and rewrite: Open the window. (make a polite request)","Could you please open the window?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 13","Follow the instruction and rewrite: Where is the office? (make an indirect question beginning Could you tell me)","Could you tell me where the office is?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 14","Follow the instruction and rewrite: Why did she leave? (make an indirect question beginning Do you know)","Do you know why she left?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 15","Follow the instruction and rewrite: You should revise daily. (make a question tag)","You should revise daily, shouldn't you?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 16","Follow the instruction and rewrite: He was absent yesterday. (make a question tag)","He was absent yesterday, wasn't he?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 17","Follow the instruction and rewrite: Nobody called me. (make a question tag)","Nobody called me, did they?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 18","Follow the instruction and rewrite: Please submit your work. (make a polite request with would you mind)","Would you mind submitting your work, please?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 19","Follow the instruction and rewrite: The students are studying. (make a wh-question about what they are doing)","What are the students doing?","BEGINNER"],["Questions, negatives and question tags: Transform the sentence","Transform the sentence: 20","Follow the instruction and rewrite: She bought three books. (ask about the number)","How many books did she buy?","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 1","Rewrite with correct capitalisation and punctuation: where is the central library","Where is the central library?","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 2","Rewrite with correct capitalisation and punctuation: what an excellent presentation","What an excellent presentation!","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 3","Rewrite with correct capitalisation and punctuation: the meeting is on monday 12 january","The meeting is on Monday, 12 January.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 4","Rewrite with correct capitalisation and punctuation: the students books are on the table","The students' books are on the table.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 5","Rewrite with correct capitalisation and punctuation: the librarians office is upstairs","The librarian's office is upstairs.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 6","Rewrite with correct capitalisation and punctuation: we need pens paper folders and labels","We need pens, paper, folders and labels.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 7","Rewrite with correct capitalisation and punctuation: the teacher said please sit down","The teacher said, “Please sit down.”","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 8","Rewrite with correct capitalisation and punctuation: the data were incomplete the team repeated the survey","The data were incomplete, so the team repeated the survey.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 9","Rewrite with correct capitalisation and punctuation: the college is in powarkheda madhya pradesh","The college is in Powarkheda, Madhya Pradesh.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 10","Rewrite with correct capitalisation and punctuation: dr sharma teaches botany","Dr Sharma teaches botany.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 11","Rewrite with correct capitalisation and punctuation: the report which was published in 2025 is available","The report, which was published in 2025, is available.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 12","Rewrite with correct capitalisation and punctuation: after the lecture the students asked questions","After the lecture, the students asked questions.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 13","Rewrite with correct capitalisation and punctuation: the workshop covers reading writing speaking and listening","The workshop covers reading, writing, speaking and listening.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 14","Rewrite with correct capitalisation and punctuation: she asked are you ready","She asked, “Are you ready?”","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 15","Rewrite with correct capitalisation and punctuation: the library has three sections circulation reference and periodicals","The library has three sections: circulation, reference and periodicals.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 16","Rewrite with correct capitalisation and punctuation: the room was full we moved to the hall","The room was full; we moved to the hall.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 17","Rewrite with correct capitalisation and punctuation: my friend lives in bhopal","My friend lives in Bhopal.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 18","Rewrite with correct capitalisation and punctuation: i will attend the seminar tomorrow","I will attend the seminar tomorrow.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 19","Rewrite with correct capitalisation and punctuation: the students completed the task however they forgot to save the file","The students completed the task; however, they forgot to save the file.","BEGINNER"],["Punctuation, capitalisation and editing: Correct the punctuation","Correct the punctuation: 20","Rewrite with correct capitalisation and punctuation: dear professor please find my assignment attached","Dear Professor, please find my assignment attached.","BEGINNER"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 1","Complete or rewrite using accurate academic vocabulary: The ____ (develop) of digital skills is important.","The development of digital skills is important.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 2","Complete or rewrite using accurate academic vocabulary: Students should evaluate the ____ (reliable) of a source.","Students should evaluate the reliability of a source.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 3","Complete or rewrite using accurate academic vocabulary: The team communicated ____ (effective).","The team communicated effectively.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 4","Complete or rewrite using accurate academic vocabulary: The new policy is ____ (benefit) to students.","The new policy is beneficial to students.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 5","Complete or rewrite using accurate academic vocabulary: The report provides a clear ____ (explain).","The report provides a clear explanation.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 6","Complete or rewrite using accurate academic vocabulary: The experiment produced ____ (consist) results.","The experiment produced consistent results.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 7","Complete or rewrite using accurate academic vocabulary: The study aims to ____ (analysis) student reading habits.","The study aims to analyse student reading habits.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 8","Complete or rewrite using accurate academic vocabulary: The library offers ____ (access) to online journals.","The library offers access to online journals.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 9","Complete or rewrite using accurate academic vocabulary: The researchers ____ (collection) the data carefully.","The researchers collected the data carefully.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 10","Complete or rewrite using accurate academic vocabulary: The programme promotes ____ (environment) awareness.","The programme promotes environmental awareness.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 11","Complete or rewrite using accurate academic vocabulary: Use the collocation: ____ a conclusion.","The researchers drew a conclusion from the findings.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 12","Complete or rewrite using accurate academic vocabulary: Use the collocation: ____ an experiment.","The students conducted an experiment in the laboratory.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 13","Complete or rewrite using accurate academic vocabulary: Use the collocation: ____ attention.","Students should pay attention to the instructions.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 14","Complete or rewrite using accurate academic vocabulary: Use the collocation: ____ progress.","The learners made steady progress during the course.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 15","Complete or rewrite using accurate academic vocabulary: Use the collocation: ____ a deadline.","The team worked hard to meet the deadline.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 16","Complete or rewrite using accurate academic vocabulary: Replace 'a lot of' with a formal expression.","Many students participated in the academic workshop.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 17","Complete or rewrite using accurate academic vocabulary: Replace 'get better' with a formal verb.","Students can improve their academic writing through practice.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 18","Complete or rewrite using accurate academic vocabulary: Use 'indicate' in an academic sentence.","The findings indicate a positive relationship between practice and performance.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 19","Complete or rewrite using accurate academic vocabulary: Use 'significant' in a research sentence.","The study found a significant difference between the two groups.","INTERMEDIATE"],["Word formation, collocations and academic vocabulary: Improve vocabulary","Improve vocabulary: 20","Complete or rewrite using accurate academic vocabulary: Use 'relevant' in a sentence about sources.","The researcher selected relevant sources for the literature review.","INTERMEDIATE"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 1","Combine or rewrite while following the instruction: The students were tired. They completed the assignment. (combine using although)","Although the students were tired, they completed the assignment.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 2","Combine or rewrite while following the instruction: The rain stopped. The field visit began. (combine using when)","When the rain stopped, the field visit began.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 3","Combine or rewrite while following the instruction: The library was crowded. We studied in the reading room. (use so)","The library was crowded, so we studied in the reading room.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 4","Combine or rewrite while following the instruction: The student is intelligent. The student is hardworking. (avoid repetition)","The student is intelligent and hardworking.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 5","Combine or rewrite while following the instruction: She completed the report. She submitted it. (use after + -ing)","After completing the report, she submitted it.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 6","Combine or rewrite while following the instruction: The programme includes reading, to write and speaking. (make parallel)","The programme includes reading, writing and speaking.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 7","Combine or rewrite while following the instruction: The students want to learn English, improving vocabulary and to speak confidently. (make parallel)","The students want to learn English, improve vocabulary and speak confidently.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 8","Combine or rewrite while following the instruction: The method is cheap. It is effective. (combine with not only…but also)","The method is not only cheap but also effective.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 9","Combine or rewrite while following the instruction: He was ill. He attended the class. (use despite)","Despite being ill, he attended the class.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 10","Combine or rewrite while following the instruction: The student practises daily. The student improves fluency. (use if)","If the student practises daily, the student improves fluency.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 11","Combine or rewrite while following the instruction: The book is useful. I borrowed it yesterday. (use a relative clause)","The book that I borrowed yesterday is useful.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 12","Combine or rewrite while following the instruction: The team collected the data. The team analysed the data. (avoid repetition)","The team collected and analysed the data.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 13","Combine or rewrite while following the instruction: The task was difficult. We completed it. (use nevertheless)","The task was difficult; nevertheless, we completed it.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 14","Combine or rewrite while following the instruction: The students can improve. They practise regularly. (combine with by + -ing)","Students can improve by practising regularly.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 15","Combine or rewrite while following the instruction: The lecture was interesting. Everyone listened carefully. (use so…that)","The lecture was so interesting that everyone listened carefully.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 16","Combine or rewrite while following the instruction: The box is very heavy. I cannot lift it. (use too…to)","The box is too heavy for me to lift.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 17","Combine or rewrite while following the instruction: She is very experienced. She can lead the project. (use enough to)","She is experienced enough to lead the project.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 18","Combine or rewrite while following the instruction: The first report is longer than the second. (rewrite using not as…as)","The second report is not as long as the first.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 19","Combine or rewrite while following the instruction: The student completed the work carefully. (add an introductory participle clause: Having…)","Having reviewed the instructions, the student completed the work carefully.","ADVANCED"],["Sentence structure, transformations and parallelism: Transform the sentence","Transform the sentence: 20","Combine or rewrite while following the instruction: The college provides books. It provides journals. It provides digital resources. (combine concisely)","The college provides books, journals and digital resources.","ADVANCED"]]},
   agriculture: {
-    type: "ENGLISH FOR AGRICULTURE", title: "Practise agricultural communication",
-    instruction: "Open Learning Path 05 to practise farmer conversations, field notes, presentations, listening, advisory messages and research communication.",
-    prompt: "Practise explaining agricultural concepts clearly to farmers, classmates and professional audiences.",
-    model: "Clear agricultural communication combines accurate technical knowledge, plain language, careful listening and responsible field-based explanations."
+    type: "ENGLISH FOR AGRICULTURE", title: "Explain an agricultural concept",
+    instruction: "Practise explaining a familiar agricultural topic in two or three clear sentences.",
+    prompt: "Crop rotation means growing different crops in sequence on the same field. It can improve soil health and help manage pests.",
+    model: "Crop rotation means growing different crops in sequence on the same field. It can improve soil health and help manage pests."
   },
   career: {
     type: "ACADEMIC & CAREER SKILLS", title: "Prepare your interview introduction",
@@ -163,91 +163,6 @@ function buildGrammarVocabularyBank(){
  return out.slice(0,500);
 }
 
-// Learning Path 05: 100 distinct, topic-specific agricultural communication activities.
-// Each activity uses the same stable data shape: title, instruction, task, model, level, mode, key terms.
-function buildAgricultureActivities() {
-  const topics = [
-    {name:"Soil testing and sampling",focus:"representative soil sampling and interpretation of a soil-test report",problem:"a soil report indicates low available nitrogen",observation:"surface litter was removed and soil was collected from several representative points in a uniform plot",explain:"Soil testing helps identify important soil properties and available nutrients. A representative sample is collected from the field and analysed in a laboratory. The results can guide a fertiliser plan when considered with crop needs and local recommendations.",advice:"Collect a representative soil sample using a clean tool and the recommended depth. Label it with the field details and submit it to an authorised soil testing laboratory. Discuss the report before preparing a fertiliser plan.",result:"The soil-test report indicated low available nitrogen in the tested sample. The result should be considered with crop requirement and other soil properties before a nutrient recommendation is prepared.",terms:["soil","sample","nutrient","nitrogen","laboratory"]},
-    {name:"Irrigation scheduling",focus:"checking crop stage, soil moisture, rainfall and irrigation method",problem:"a vegetable crop is being irrigated on a fixed calendar schedule despite changing rainfall",observation:"soil moisture differed between the upper and lower parts of the plot",explain:"Irrigation scheduling means deciding when and how much water to apply. The decision should consider crop stage, soil type, soil moisture, recent rainfall and the irrigation system. A fixed schedule may not suit every field condition.",advice:"Before irrigating, check soil moisture and consider the crop growth stage, soil type and recent rainfall. Apply water according to crop need and local guidance, and check that water is distributed appropriately across the field.",result:"Soil-moisture observations varied across the plot. Irrigation timing should therefore be reviewed using crop stage, field variation and recent weather rather than relying only on a fixed calendar.",terms:["irrigation","water","soil moisture","crop stage","rainfall"]},
-    {name:"Crop rotation and diversification",focus:"planning a suitable crop sequence and explaining its potential benefits",problem:"a farmer has grown the same cereal crop repeatedly in one field",observation:"the field history shows the same crop was grown in successive seasons",explain:"Crop rotation means growing different crops in sequence on the same field. A suitable sequence can diversify production and may help manage some pests and soil-related concerns. The choice should consider local climate, soil, water and market conditions.",advice:"Review the field history and consider a locally suitable crop sequence. Include crops with different requirements where appropriate, and discuss the plan with an agricultural adviser before changing the rotation.",result:"The field history shows repeated cultivation of the same crop. A suitable diversified sequence could be evaluated, taking account of local conditions, crop requirements and market opportunities.",terms:["crop rotation","sequence","diversification","soil","crop"]},
-    {name:"Integrated pest management",focus:"monitoring, correct pest identification and suitable integrated control options",problem:"a farmer has noticed leaf damage but the pest has not yet been identified",observation:"irregular feeding damage was visible on leaves in a limited section of the plot",explain:"Integrated pest management combines regular monitoring, correct pest identification and suitable control measures. Cultural, mechanical and biological methods may be used where appropriate. A pesticide should not be the automatic first response.",advice:"Inspect the crop and identify the pest before choosing a control measure. Consider suitable cultural, mechanical or biological options. If a pesticide is recommended, use a registered product for the crop and target pest and follow its label.",result:"Leaf damage was observed in a limited part of the plot, but the pest has not been confirmed. Further inspection and identification are needed before a control measure is selected.",terms:["pest","monitoring","identification","integrated pest management","label"]},
-    {name:"Seed quality and treatment",focus:"germination, vigour, seed health, storage and safe treatment",problem:"a seed lot has uneven germination in a small preliminary test",observation:"some seeds germinated while others showed no visible emergence during the observation period",explain:"Seed quality includes characteristics such as genetic purity, physical cleanliness, germination and vigour. Storage conditions can affect seed quality. Any seed treatment should use a recommended product and follow the label and safety instructions.",advice:"Check the seed label, variety, lot details and germination information before sowing. Store seed under recommended dry conditions. Use seed treatment only when appropriate and follow the product label and required protective measures.",result:"The preliminary test showed uneven germination in the observed seed lot. The test conditions, sample size and seed storage history should be reviewed before drawing a conclusion about the lot.",terms:["seed","germination","vigour","storage","treatment"]},
-    {name:"Nutrient management",focus:"balanced nutrient supply, soil-test information and responsible fertiliser use",problem:"a farmer plans to apply additional fertiliser without checking the soil-test report",observation:"the fertiliser application record does not include a recent soil-test result",explain:"Nutrient management aims to supply crops with suitable nutrients in appropriate amounts and at the right time. Soil-test information, crop requirement and local recommendations should guide decisions. Applying more fertiliser than needed may increase costs and nutrient losses.",advice:"Review the soil-test report, crop requirement and previous fertiliser applications before deciding the rate. Seek local technical guidance and apply nutrients at suitable times and in the recommended manner.",result:"The available application record does not include a recent soil-test result. A nutrient plan should be reviewed using soil information, crop needs and local recommendations before further fertiliser is applied.",terms:["nutrient","fertiliser","soil test","crop requirement","application"]},
-    {name:"Post-harvest handling and storage",focus:"sorting, careful handling, hygiene, storage and timely transport",problem:"harvested vegetables are being placed in containers with damaged produce",observation:"some harvested vegetables showed bruising and damaged material was mixed with sound produce",explain:"Post-harvest handling includes the steps taken after harvest to maintain produce quality. Gentle handling, sorting, clean containers and suitable storage conditions can help reduce damage and losses. Requirements differ among commodities.",advice:"Handle harvested produce gently and separate damaged or diseased material. Use clean containers and storage conditions suitable for the commodity. Arrange transport promptly and avoid unnecessary exposure to heat or contamination.",result:"Bruising and mixed damaged produce were observed in the harvested lot. Sorting, careful handling and suitable clean containers should be considered to reduce further quality loss.",terms:["harvest","sorting","storage","quality","transport"]},
-    {name:"Livestock housing and welfare",focus:"ventilation, space, clean water, drainage, hygiene and animal comfort",problem:"a livestock shed has limited airflow and a wet floor near the water trough",observation:"the shed had restricted airflow and a wet patch around the drinking-water area",explain:"Suitable livestock housing should provide adequate space, ventilation, clean drinking water and protection from extreme weather. Good drainage and hygiene help maintain a suitable environment and reduce avoidable health risks.",advice:"Check ventilation, floor condition, drainage and access to clean drinking water. Keep the housing area clean and seek veterinary or livestock-extension guidance if animals show signs of illness or distress.",result:"Restricted airflow and a wet area near the water trough were observed. Ventilation, drainage and routine cleaning should be reviewed to improve the housing environment.",terms:["livestock","housing","ventilation","drainage","welfare"]},
-    {name:"Weather advisory and climate risk",focus:"interpreting official forecasts and communicating practical, cautious actions",problem:"an official forecast indicates a possibility of heavy rainfall in the area",observation:"cloud cover increased during the field visit and rainfall was forecast in the local bulletin",explain:"Weather advisories help farmers plan field operations using current forecasts and local information. Forecasts involve uncertainty, so farmers should follow official updates and consider crop stage, field drainage and safety before acting.",advice:"A chance of heavy rainfall has been forecast for the area. Please follow the latest official local weather updates, check field drainage and avoid field operations when conditions are unsafe.",result:"The local bulletin indicated a possibility of heavy rainfall. This is a forecast rather than a confirmed event; field planning should be updated as official information changes.",terms:["weather","forecast","rainfall","drainage","advisory"]},
-    {name:"Field experiment and research data",focus:"objectives, treatments, replication, observations, data presentation and limitations",problem:"a student group is comparing two treatments in a field trial",observation:"plant height and yield were recorded for each treatment using the same procedure",explain:"A field experiment compares treatments under defined conditions. Clear objectives, appropriate replication and consistent observations support reliable interpretation. Conclusions should reflect the design, data and limitations of the study.",advice:"State the objective, identify the treatments and record observations using the same procedure in each plot. Keep field notes complete and discuss the design and analysis with the course instructor.",result:"The trial compared two treatments and recorded plant height and yield using a consistent procedure. Any conclusion should be limited to the measured outcomes and the conditions of the experiment.",terms:["experiment","treatment","replication","observation","data"]}
-  ];
-
-  const modes = [
-    {label:"FARMER INTERVIEW & ROLE-PLAY",level:"BEGINNER",make:t=>({
-      title:`Interview a farmer about ${t.name.toLowerCase()}`,
-      instruction:"Role-play a respectful conversation. Ask at least three open questions before offering any explanation or suggestion.",
-      prompt:`A farmer is discussing ${t.name.toLowerCase()}. The situation is: ${t.problem}. Prepare three useful questions to understand the farmer's experience, field conditions and previous actions.`,
-      model:`Could you tell me when you first noticed this issue? Is it affecting the whole field or only a particular section? What practices or inputs have you used so far? May I record these details so we can discuss them with an agricultural adviser?`,
-    })},
-    {label:"PLAIN-LANGUAGE EXPLANATION",level:"BEGINNER",make:t=>({
-      title:`Explain ${t.name.toLowerCase()} in simple English`,
-      instruction:"Explain the concept to a farmer or school student. Define the idea, give a practical detail and avoid unexplained jargon.",
-      prompt:`Explain ${t.focus} to a person who is not familiar with the technical terms. Use two to four clear sentences.`,
-      model:t.explain,
-    })},
-    {label:"FIELD OBSERVATION & NOTE-TAKING",level:"INTERMEDIATE",make:t=>({
-      title:`Write a field observation: ${t.name}`,
-      instruction:"Write an objective field note. State what was seen, where it was seen and what still needs to be checked. Do not guess the cause.",
-      prompt:`Use this observation: ${t.observation}. Write a concise field note that separates direct observation from interpretation.`,
-      model:`Field observation: ${t.observation.charAt(0).toUpperCase()+t.observation.slice(1)}. The observation should be recorded with the date and plot location. The cause, extent or practical effect should be confirmed through further assessment where necessary.`,
-    })},
-    {label:"PRESENTATION & PUBLIC SPEAKING",level:"INTERMEDIATE",make:t=>({
-      title:`Give a short presentation on ${t.name.toLowerCase()}`,
-      instruction:"Prepare a 45–60 second presentation with an opening, two key points and a brief conclusion. Speak at a steady pace.",
-      prompt:`Present the topic “${t.name}”. Explain why it matters in agricultural practice and include this focus: ${t.focus}.`,
-      model:`Good morning everyone. Today I will briefly discuss ${t.name.toLowerCase()}. This topic is important because it influences practical decisions on the farm. The key points are to understand the field conditions, use reliable information and follow locally suitable recommendations. In conclusion, careful planning and accurate communication support better agricultural decisions.`,
-    })},
-    {label:"GROUP DISCUSSION & DEBATE",level:"INTERMEDIATE",make:t=>({
-      title:`Contribute to a group discussion on ${t.name.toLowerCase()}`,
-      instruction:"State your position, support it with two reasons and acknowledge one limitation or alternative view.",
-      prompt:`Discuss how students and farmers should approach ${t.name.toLowerCase()}. Consider practical benefits, costs or limitations and local conditions.`,
-      model:`I believe ${t.name.toLowerCase()} should be considered using evidence and local conditions. It can support better farm decisions when the relevant information is accurate and the practice is suitable. However, cost, access to resources and farmers' experience also matter. The most appropriate approach should be selected after considering these factors.`,
-    })},
-    {label:"LISTENING & SPOKEN RESPONSE",level:"BEGINNER",make:t=>({
-      title:`Listen and summarise: ${t.name}`,
-      instruction:"Select “Listen to task”, listen carefully and then summarise the main message in your own words. Replay if needed.",
-      prompt:`Listen to this message and summarise it: ${t.explain}`,
-      model:`The main message is that ${t.name.toLowerCase()} requires careful attention to field conditions and reliable information. Decisions should be based on the evidence available and suitable local guidance.`,
-    })},
-    {label:"EXTENSION ADVISORY & FARMER MESSAGE",level:"INTERMEDIATE",make:t=>({
-      title:`Prepare a farmer advisory on ${t.name.toLowerCase()}`,
-      instruction:"Write a short, practical advisory in respectful language. Include a clear action and avoid making unsupported guarantees.",
-      prompt:`Prepare a farmer-facing advisory about ${t.name.toLowerCase()}. Situation: ${t.problem}. Give practical, cautious guidance in three to five sentences.`,
-      model:t.advice,
-    })},
-    {label:"RESEARCH & DATA COMMUNICATION",level:"ADVANCED",make:t=>({
-      title:`Communicate a research result: ${t.name}`,
-      instruction:"Report the finding accurately. Distinguish the recorded result from its possible explanation and mention a limitation where relevant.",
-      prompt:`Prepare a short research update about ${t.name.toLowerCase()}. Use this information: ${t.result}. Do not claim more than the evidence supports.`,
-      model:t.result+" The interpretation should remain limited to the available observations and study conditions; further evidence may be required before generalising the finding.",
-    })},
-    {label:"PROFESSIONAL COMMUNICATION",level:"INTERMEDIATE",make:t=>({
-      title:`Write a professional update about ${t.name.toLowerCase()}`,
-      instruction:"Write a polite message to an instructor, extension officer or project supervisor. Include the issue, available information and a clear request or next step.",
-      prompt:`Write a short professional email or message to your instructor about this situation: ${t.problem}. Ask for guidance on the next appropriate step.`,
-      model:`Subject: Guidance requested on ${t.name.toLowerCase()}\n\nDear Sir/Madam,\n\nDuring the practical work, we noted that ${t.problem}. We have recorded the available observations and would appreciate your guidance on the appropriate next step. We will avoid making a recommendation until the relevant information has been checked.\n\nThank you.`,
-    })},
-    {label:"FIELD REPORT & ACTION PLAN",level:"ADVANCED",make:t=>({
-      title:`Prepare a field report and action plan: ${t.name}`,
-      instruction:"Organise your response under purpose, observation, interpretation and next action. Use concise, factual language.",
-      prompt:`Prepare a short field report based on this situation: ${t.problem}. Include the observation, what it may mean and two responsible follow-up actions.`,
-      model:`Purpose: To document the issue related to ${t.name.toLowerCase()}.\nObservation: ${t.observation.charAt(0).toUpperCase()+t.observation.slice(1)}.\nInterpretation: The available information is not sufficient to confirm the cause or decide on a final recommendation.\nNext actions: Record the date and location, collect any additional required information, and consult the instructor or authorised agricultural adviser before taking action.`,
-    })}
-  ];
-
-  return modes.flatMap(mode => topics.map(topic => {
-    const task = mode.make(topic);
-    return [task.title, task.instruction, task.prompt, task.model, mode.level, mode.label, topic.terms];
-  }));
-}
-
 const learningModules = {
   speaking: {title:"Speaking & Conversation",description:"Develop confidence in everyday conversations, classroom discussions and group communication.",tip:"Speak in complete sentences. Record your own ideas in the notes box, then say them aloud.",items:[
     ["Introduce yourself confidently","Prepare a 45-second introduction including your name, course, interests and goals.","Hello, my name is ____. I am studying agriculture. I am interested in learning new things and contributing to my community.","Hello! My name is ____. I am a student of agriculture. My interests include learning, teamwork and communication.","BEGINNER"],
@@ -263,7 +178,38 @@ const learningModules = {
     ["Summarise a short talk","Listen and summarise the speaker's message in two sentences.","Climate-smart agriculture aims to improve productivity, strengthen resilience and reduce environmental impacts through suitable practices.","Climate-smart agriculture improves productivity and resilience while reducing environmental impacts.","ADVANCED"]]},
   pronunciation: {title:"Pronunciation & Fluency Lab",description:"Build accurate English pronunciation through 100 guided activities covering vowel sounds, consonants, sound contrasts, syllables, stress, rhythm and fluent speech.",tip:"Listen first, practise slowly, repeat at a natural pace and record yourself. Focus on one sound or skill at a time; clarity matters more than speed.",items:[["Vowel focus: Long /iː/","Hold the vowel steadily; do not shorten it.","see – seat – seed – green – field. The green seeds need clean water.","Keep the tongue high and the lips relaxed; sustain the vowel before the final consonant.","BEGINNER"],["Vowel focus: Short /ɪ/","Keep the vowel short and relaxed; contrast it with /iː/.","AG-ri-cul-ture, ir-ri-GA-tion, FER-ti-lis-er. Agriculture depends on careful irrigation and balanced fertiliser use.","Agriculture has four syllables with primary stress on AG. Irrigation has primary stress on GA. Fertiliser has primary stress on FER, not TI. Keep unstressed syllables lighter.","BEGINNER"],["Vowel focus: / e /","Practise the open-mid front vowel in common words.","bed – pen – ten – fresh – ready. Ten fresh plants are ready.","Keep the vowel brief; avoid adding an extra glide.","BEGINNER"],["Vowel focus: / æ /","Open the mouth wider for the vowel in these words.","cat – cap – map – sample – planting. The farmer has a sample.","Lower the jaw more than for /e/ and keep the sound short.","BEGINNER"],["Vowel focus: / ɑː /","Practise the open back vowel in a clear, steady way.","calm – farm – start – large – harvest. The farm starts harvest early.","Open the mouth comfortably and sustain the vowel.","BEGINNER"],["Vowel focus: / ɒ /","Practise the short rounded vowel, especially in British English models.","hot – crop – lot – plot – problem. The crop needs a lot of water.","Round the lips lightly and keep the vowel short.","BEGINNER"],["Vowel focus: / ɔː /","Contrast the longer rounded vowel with short /ɒ/.","saw – soil – water – small – all. We saw small plots near the wall.","Round the lips gently and hold the vowel without adding a new syllable.","BEGINNER"],["Vowel focus: / ʊ /","Keep this vowel short; do not confuse it with /uː/.","book – good – put – wood – foot. Put the book on the wooden shelf.","Use relaxed lips and a short sound.","BEGINNER"],["Vowel focus: / uː /","Hold the long rounded vowel clearly.","food – root – fruit – blue – improve. Good roots improve fruit quality.","Round the lips and sustain the vowel smoothly.","BEGINNER"],["Vowel focus: / ʌ /","Practise the central short vowel in stressed words.","sun – soil – much – young – under. Young plants need sunlight.","Keep the jaw relaxed; do not round the lips.","BEGINNER"],["Vowel focus: / ɜː /","Practise the long central vowel in stressed syllables.","bird – learn – first – research – service. Learn the first research result.","Keep the tongue central and sustain the vowel; the r is not strongly pronounced in non-rhotic English.","BEGINNER"],["Vowel focus: / ə / schwa","Find the weak unstressed vowel in longer words.","about – support – supply – banana – ago. We support farmers.","Make the unstressed syllable light and short; do not stress every syllable.","BEGINNER"],["Vowel focus: / eɪ /","Glide smoothly from the first vowel toward the second.","day – rain – save – train – drainage. Rain may save the crop.","Begin with /e/ and glide naturally; avoid separating it into two syllables.","BEGINNER"],["Vowel focus: / aɪ /","Practise the diphthong in stressed syllables.","time – rice – dry – climate – climate-smart. Timely rain helps rice.","Move smoothly from an open vowel toward a higher front position.","BEGINNER"],["Vowel focus: / ɔɪ /","Practise the glide without inserting a pause.","soil – choice – voice – point – avoid. Choose a soil test.","Start rounded and move toward the /ɪ/ position in one syllable.","BEGINNER"],["Vowel focus: / aʊ /","Move smoothly through the diphthong.","now – brown – drought – amount – allow. Drought can reduce the amount of water.","Begin open and finish with rounded lips; keep it one syllable.","BEGINNER"],["Vowel focus: / əʊ / or /oʊ/","Practise the English long glide in these words.","go – grow – show – control – low. Grow crops in rows.","Start with a mid-back vowel and glide smoothly; follow your chosen English accent.","BEGINNER"],["Vowel focus: /ɪə/","Practise the centring diphthong in words where it occurs in British English.","near – clear – year – appear – career. The results are clear this year.","Move gently toward the central vowel; pronunciation varies by accent.","BEGINNER"],["Vowel focus: / eə/","Practise the centring diphthong in common British English words.","care – share – prepare – compare – area. Prepare and compare the samples.","Keep the vowel sequence smooth; many accents pronounce these words differently.","BEGINNER"],["Vowel focus: /ʊə/","Recognise this centring diphthong and compare accent variation.","cure – secure – during – rural (accent varies). Ensure the crop is secure.","Use a consistent model accent; many speakers use a different vowel sequence here.","BEGINNER"],["Consonant focus: /p/","Practise the p sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","pen – crop – plant – apply. We use clear sounds when we explain our work.","Close both lips, release a small puff of air, and avoid adding a vowel after the sound.","BEGINNER"],["Consonant focus: /b/","Practise the b sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","book – soil – labour – balanced. We use clear sounds when we explain our work.","Bring both lips together and use your voice as you release them.","BEGINNER"],["Consonant focus: /t/","Practise the t sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","tea – test – water – nutrient. We use clear sounds when we explain our work.","Touch the tongue tip near the ridge behind the upper teeth, then release cleanly.","BEGINNER"],["Consonant focus: /d/","Practise the d sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","day – dry – seed – field. We use clear sounds when we explain our work.","Use the same tongue position as /t/, but switch the voice on.","BEGINNER"],["Consonant focus: /k/","Practise the k sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","crop – key – chemical – careful. We use clear sounds when we explain our work.","Raise the back of the tongue to the soft palate and release without an extra vowel.","BEGINNER"],["Consonant focus: /g/","Practise the g sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","go – green – irrigation – agriculture. We use clear sounds when we explain our work.","Use the back of the tongue and voice the release; keep it distinct from /k/.","BEGINNER"],["Consonant focus: /f/","Practise the f sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","farm – field – fertiliser – fresh. We use clear sounds when we explain our work.","Place the upper teeth lightly on the lower lip and let air pass continuously.","BEGINNER"],["Consonant focus: /v/","Practise the v sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","value – water – variety – improve. We use clear sounds when we explain our work.","Keep the same lip-and-teeth position as /f/, but vibrate the vocal folds.","BEGINNER"],["Consonant focus: /θ/","Practise the th, voiceless sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","think – thin – method – healthy. We use clear sounds when we explain our work.","Place the tongue lightly between or just behind the teeth and let air pass without voicing.","BEGINNER"],["Consonant focus: /ð/","Practise the th, voiced sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","this – that – they – weather. We use clear sounds when we explain our work.","Use the same tongue position as /θ/, but add voice.","BEGINNER"],["Consonant focus: /s/","Practise the s sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","seed – soil – sample – sustainable. We use clear sounds when we explain our work.","Keep the tongue close to the ridge without touching; let a narrow stream of air pass.","INTERMEDIATE"],["Consonant focus: /z/","Practise the z sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","zinc – zero – disease – use. We use clear sounds when we explain our work.","Make the /s/ position voiced; feel vibration in the throat.","INTERMEDIATE"],["Consonant focus: /ʃ/","Practise the sh sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","ship – fresh – soil? (avoid) – should – irrigation?. We use clear sounds when we explain our work.","Round the lips slightly and direct air over the blade of the tongue.","INTERMEDIATE"],["Consonant focus: /ʒ/","Practise the zh sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","measure – vision – usual – decision. We use clear sounds when we explain our work.","Use a voiced version of the sound in ‘sh’; keep it smooth.","INTERMEDIATE"],["Consonant focus: /tʃ/","Practise the ch sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","check – change – research – agriculture. We use clear sounds when we explain our work.","Begin with a brief stop and release into the ‘sh’ sound.","INTERMEDIATE"],["Consonant focus: /dʒ/","Practise the j sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","job – germ – manage – knowledge. We use clear sounds when we explain our work.","Voice the stop-and-friction sequence; do not insert a vowel.","INTERMEDIATE"],["Consonant focus: /m/","Practise the m sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","ship – fresh – should – shallow – pressure. She should check the fresh sample.","Close the lips and let the sound resonate through the nose.","INTERMEDIATE"],["Consonant focus: /n/","Practise the n sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","nutrient – green – rain – condition. We use clear sounds when we explain our work.","Touch the tongue tip to the ridge and let the sound continue through the nose.","INTERMEDIATE"],["Consonant focus: /ŋ/","Practise the ng sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","sing – growing – planting – farming. We use clear sounds when we explain our work.","Keep the back of the tongue raised; do not add a final /g/ after ‘sing’.","INTERMEDIATE"],["Consonant focus: /h/","Practise the h sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","healthy – harvest – high – help. We use clear sounds when we explain our work.","Let air pass gently through the open vocal tract; avoid making it harsh.","INTERMEDIATE"],["Consonant focus: /l/","Practise the l sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","leaf – soil – balanced – field. We use clear sounds when we explain our work.","Touch the tongue tip to the ridge and let air flow around the sides.","INTERMEDIATE"],["Consonant focus: /r/","Practise the r sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","rain – root – research – crop. We use clear sounds when we explain our work.","In English, keep the tongue from tapping the roof; use a smooth approximant.","INTERMEDIATE"],["Consonant focus: /w/","Practise the w sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","water – wheat – we – away. We use clear sounds when we explain our work.","Round the lips briefly, then move into the next vowel without friction.","INTERMEDIATE"],["Consonant focus: /j/","Practise the y sound at the beginning, middle or end of words. Keep it distinct from similar sounds.","yes – yield – use – young. We use clear sounds when we explain our work.","Raise the front of the tongue toward the hard palate and glide into the vowel.","INTERMEDIATE"],["Contrast /p/ and /b/","Hear the difference between a voiceless and voiced lip sound.","pat – bat; pack – back; pear – bear. Pack the bags before the field visit.","Feel throat vibration for /b/; /p/ is voiceless and usually has a stronger puff at the start.","INTERMEDIATE"],["Contrast /t/ and /d/","Practise the tongue-tip contrast in short pairs.","ten – den; tie – die; two – do. The team will do the test.","Voice /d/ and keep /t/ voiceless; release both sounds cleanly.","INTERMEDIATE"],["Contrast /k/ and /g/","Practise the back-of-mouth voiceless and voiced sounds.","coat – goat; came – game; curl – girl. The crop grew well.","Keep the tongue position similar and change whether the sound is voiced.","INTERMEDIATE"],["Contrast /f/ and /v/","Practise the difference between air-only and voiced lip-teeth sounds.","fan – van; fine – vine; safe – save. Save water on the farm.","Keep the upper teeth near the lower lip; add voice only for /v/.","INTERMEDIATE"],["Contrast /θ/ and /ð/","Practise both English ‘th’ sounds.","thin – then; thought – though; three – these. These three methods work.","Place the tongue lightly at the teeth; switch voicing on for /ð/.","INTERMEDIATE"],["Contrast /s/ and /ʃ/","Keep the hissing sounds separate.","sip – ship; see – she; mass – mash. She checks the soil sample.","For /ʃ/, move the tongue slightly farther back and round the lips a little.","INTERMEDIATE"],["Contrast /tʃ/ and /dʒ/","Practise the voiceless and voiced affricates.","cheap – jeep; choke – joke; batch – badge. The judge checked the batch.","Use voice for /dʒ/ and keep the release smooth.","INTERMEDIATE"],["Contrast /l/ and /r/","Practise the two sounds without substituting one for the other.","light – right; glass – grass; collect – correct. Correct labels help the lab.","For /l/, touch the tongue tip to the ridge; for English /r/, do not make that contact.","INTERMEDIATE"],["Contrast /w/ and /v/","Avoid replacing one sound with the other.","west – vest; wine – vine; wet – vet. We value water.","/w/ begins with rounded lips and no friction; /v/ uses the lower lip and upper teeth.","INTERMEDIATE"],["Contrast /n/ and /ŋ/","Notice where the tongue makes each nasal sound.","sin – sing; ran – rang; thin – thing. The plants are growing.","Use the tongue tip for /n/ and the back of the tongue for /ŋ/.","INTERMEDIATE"],["Final consonants: /t/ and /d/","Make word endings audible without adding an extra vowel.","plant – planned; seat – seed; wet – wed. The seed was planted.","Finish the word with the consonant; do not add ‘uh’ after the final sound.","INTERMEDIATE"],["Final consonants: /s/ and /z/","Practise clear plural and verb endings.","plots – seeds – roots – leaves. The farmer checks the plots.","Keep /s/ voiceless and /z/ voiced; pronounce the ending rather than dropping it.","INTERMEDIATE"],["Final consonants: /k/ and /g/","Practise clear stops at the ends of words.","back – bag; pick – pig; crop – log. Pick a healthy crop.","Close the sound firmly at the end; do not release an extra syllable.","INTERMEDIATE"],["Consonant clusters: /pl/ and /pr/","Move directly from the first consonant into /l/ or /r/.","plant – plan – practice – prepare. Prepare the planting plan.","Do not insert a vowel between the two consonants.","INTERMEDIATE"],["Consonant clusters: /str/ and /spr/","Practise three-consonant beginnings clearly.","strong – structure – stream – spread. Strong roots support the plant.","Build the cluster smoothly; avoid breaking it into separate syllables.","INTERMEDIATE"],["Consonant clusters: /sk/ and /st/","Keep both consonants in the opening cluster.","school – skill – study – stable. Students study soil structure.","Start with /s/ and move immediately into the next consonant.","INTERMEDIATE"],["Consonant clusters: /tr/ and /dr/","Practise the initial consonant combinations.","tree – trial – drip – drain. Drip irrigation reduces water loss.","Move directly from the stop into /r/ without an inserted vowel.","INTERMEDIATE"],["Consonant clusters: /fl/ and /fr/","Practise the /l/ and /r/ transitions after /f/.","flower – flow – fresh – fruit. Fresh fruit is available.","Keep the /f/ continuous and link directly into the next consonant.","INTERMEDIATE"],["Consonant clusters: /ks/ and /gz/","Practise consonant sequences inside and at the ends of words.","text – next – example – exact. Read the next example.","Finish each consonant in sequence without adding an extra vowel.","INTERMEDIATE"],["Silent letters","Notice letters that are written but not pronounced.","know – write – wheat – honest – listen. Write the word ‘wheat’ clearly.","Follow the spoken form rather than trying to pronounce every written letter.","INTERMEDIATE"],["Syllable counting","Clap or tap each syllable, then say the word naturally.","ag-ri-cul-ture (4); ir-ri-ga-tion (4); fer-ti-lis-er (4); bio-di-ver-si-ty (5).","Count vowel beats, then identify the stressed syllable; do not give every syllable equal weight.","INTERMEDIATE"],["Primary word stress","Make the primary stressed syllable clearer and stronger.","AG-ri-culture; IR-ri-gate; ir-ri-GA-tion; FER-ti-lis-er; sus-TAIN-able.","Stress is prominence, not shouting. Keep the other syllables lighter.","INTERMEDIATE"],["Noun and verb stress","Notice how stress can change with word class.","RE-cord (noun) – re-CORD (verb); PRE-sent (noun) – pre-SENT (verb).","Listen for the stress shift and keep the vowel quality natural.","INTERMEDIATE"],["Compound word stress","Practise stress in common compound nouns.","GREENhouse; SOIL test; WATER supply; CROP rotation; FIELD work.","In many compound nouns, the first element carries stronger stress; learn common exceptions individually.","INTERMEDIATE"],["Sentence stress","Emphasise the key information words in a sentence.","Farmers NEED reliable WATER for healthy CROPS. The soil TEST guides fertiliser USE.","Stress content words and let articles, prepositions and auxiliary verbs remain lighter.","INTERMEDIATE"],["Weak forms","Practise reduced function words in connected speech.","A cup of water; the results are in the report; we can use the method.","Keep grammar words light in normal speech, but make them clear when emphasis is needed.","INTERMEDIATE"],["Linking consonant to vowel","Link final consonants smoothly to the next word.","check_it again; take_a sample; plant_in rows. Take a sample from the field.","Let the final consonant connect to the following vowel without inserting a pause.","ADVANCED"],["Linking vowel to vowel","Use a gentle glide between adjacent vowel sounds.","go_and see; grow_it well; we_are ready. We are ready to begin.","Avoid a sudden break; use a natural /w/ or /j/ glide where it occurs in your accent.","ADVANCED"],["Intonation: statements","Use a calm falling tone at the end of a complete statement.","The experiment was conducted in the college field. The results were recorded carefully.","Let the pitch fall gently on the final important word.","ADVANCED"],["Intonation: yes/no questions","Use a natural rising contour when appropriate.","Did you complete the soil test? Have the samples arrived?","Allow the pitch to rise toward the end without making the whole question sound exaggerated.","ADVANCED"],["Intonation: wh-questions","Use a clear question contour for information questions.","Where was the sample collected? Why did the crop yield increase?","Keep the question word clear and usually let the pitch fall at the end.","ADVANCED"],["Pause and thought groups","Pause at meaningful boundaries rather than after every word.","After soil testing / the farmer selected a suitable fertiliser / for the crop.","Pause briefly at the slashes and keep each phrase connected.","ADVANCED"],["Minimal-pair review 1","Review vowel contrasts in short, meaningful pairs.","sheep – ship; seat – sit; fool – full; pool – pull.","Listen for vowel length and quality; do not rely on spelling.","ADVANCED"],["Minimal-pair review 2","Review front-vowel contrasts.","pen – pan; bed – bad; men – man; said – sad.","Open the jaw more for /æ/ than for /e/.","ADVANCED"],["Minimal-pair review 3","Review diphthong contrasts.","late – light; coat – cowed; soil – sail; day – die.","Move smoothly through each diphthong and keep the contrast audible.","ADVANCED"],["Minimal-pair review 4","Review consonant contrasts.","fan – van; sip – zip; thin – tin; then – den.","Focus on the one consonant that changes the word.","ADVANCED"],["Minimal-pair review 5","Review consonant place and manner contrasts.","rice – lice; west – vest; cheap – jeep; sing – sin.","Keep tongue and lip placement deliberate for each pair.","ADVANCED"],["Agricultural vocabulary drill","Apply vowel and consonant clarity to familiar technical words.","agriculture – irrigation – fertiliser – cultivation – machinery.","Say each word in syllables, identify its stress, then use it in a sentence.","ADVANCED"],["Academic vocabulary drill","Practise longer academic words with accurate stress.","experiment – methodology – analysis – significant – sustainable.","Mark the stressed syllable mentally before speaking; keep weak syllables light.","ADVANCED"],["Numbers and measurements","Pronounce figures and units clearly in an agricultural context.","15 litres; 2.5 hectares; 30 kilograms; 5 millimetres of rainfall.","Separate number groups clearly and pronounce the unit completely.","ADVANCED"],["Read a short technical sentence","Combine vowel, consonant and stress practice.","Efficient irrigation improves water-use efficiency and supports healthy crop growth.","Keep technical words clear, stress the main content words and avoid rushing.","ADVANCED"],["Read a research sentence","Combine consonant clusters and academic rhythm.","The research project compared three crop varieties under controlled field conditions.","Pronounce the clusters in ‘project’, ‘compared’ and ‘crop’ without inserting vowels.","ADVANCED"],["Read a farmer advisory","Use clear, friendly pronunciation for practical advice.","Please test the soil before applying fertiliser, and follow the recommended dose.","Keep the instruction calm and clear; make the final consonants audible.","ADVANCED"],["Read a presentation opening","Practise a clear opening with natural pauses.","Good morning. Today, I will present our findings on water management in crop production.","Pause after the greeting and stress the main topic words.","ADVANCED"],["Read a paragraph aloud","Maintain consistent pronunciation across connected sentences.","Healthy soil supports strong root growth. Balanced nutrients help crops develop. Regular monitoring can improve farm decisions.","Keep a steady pace and link words naturally while preserving clear endings.","ADVANCED"],["Explain a process","Use sequence words with clear consonants and sentence stress.","First, collect a soil sample. Next, send it for testing. Finally, use the results to plan nutrient application.","Give each sequence word a clear beginning and pause briefly between steps.","ADVANCED"],["Describe a chart","Speak clearly while explaining a visual result.","The chart shows a gradual increase in crop yield across the three treatments.","Stress the comparison words and pronounce the final consonants.","ADVANCED"],["Fluency: 30-second response","Speak for 30 seconds using a clear pace and accurate key sounds.","Explain one way farmers can conserve water. Include drip irrigation, mulching and careful scheduling.","Plan three points, pause between them and focus on intelligibility rather than speed.","ADVANCED"],["Fluency: 60-second response","Speak for one minute while maintaining natural rhythm.","Describe how soil testing can support sustainable crop production.","Use an opening, two supporting points and a conclusion; monitor word stress and sentence endings.","ADVANCED"],["Self-correction and review","Identify one sound to improve and repeat the same sentence.","Farmers use efficient irrigation to conserve water and improve crop productivity.","Record once, choose one sound to refine, then record again and compare; do not judge accent identity.","ADVANCED"],["Vowel contrast: /ʊ/ and /uː/","Compare the short vowel with the long rounded vowel.","full – fool; pull – pool; look – Luke. Look at the pool near the school.","Keep /ʊ/ short and relaxed; sustain /uː/ with rounded lips.","ADVANCED"],["Vowel contrast: /ʌ/ and /ɑː/","Practise the difference between the central short vowel and the long open vowel.","cut – cart; luck – lark; much – march. The farm has much to do.","Keep /ʌ/ central and short; open the mouth more for /ɑː/.","ADVANCED"],["Vowel contrast: /e/ and /æ/","Practise two front vowels that can be difficult to distinguish.","pen – pan; bed – bad; men – man. The man has a pen.","Lower the jaw more for /æ/ and keep /e/ closer and shorter.","ADVANCED"],["Vowel contrast: /ɒ/ and /ɔː/","Compare short and long rounded vowels in a British English model.","cot – caught; not – naught; stock – stalk. The stock is stored safely.","Keep /ɒ/ short; lengthen /ɔː/. These vowels merge in some accents.","ADVANCED"],["Consonant endings: /m/, /n/ and /ŋ/","Practise three nasal endings without adding a vowel.","sum – sun – sung; ram – ran – rang. The young farmer is learning.","Close the lips for /m/, use the tongue tip for /n/ and the back of the tongue for /ŋ/.","ADVANCED"],["Final fluency check: all sound groups","Read the passage, then record it at a comfortable pace.","Healthy young farmers learn to grow green crops, check soil quality, measure rainfall and choose efficient irrigation methods.","Apply accurate vowels, clear consonants, word stress and meaningful pauses; aim for understandable speech, not imitation of a particular accent.","ADVANCED"]]},
   vocabulary: {title:"Grammar & Vocabulary Centre",description:"Master English grammar and vocabulary through 500 progressive exercises, from sentence basics to advanced academic writing.",tip:"Attempt each task first. Check your answer, review highlighted differences and compare it with the suggested model.",items:buildGrammarVocabularyBank()},
-  agriculture: {title:"English for Agriculture",description:"Build practical English for crop production, soil and water management, plant protection, livestock, field observations, research and farmer communication.",tip:"Choose the audience and purpose first. Use accurate agricultural terms, explain them clearly, separate observations from assumptions and check technical advice against reliable local sources.",items:buildAgricultureActivities()},
+  agriculture: {title:"English for Agriculture",description:"Build practical English for crop production, soil and water management, plant protection, livestock, field observations, research and farmer communication.",tip:"Use accurate agricultural terms, explain them in plain language and support each point with a field-based example. Distinguish what you observed from what you infer.",items:[
+    ["Introduce a crop to a farmer", "Describe the crop, its growing season and one important use in clear language.", "Explain wheat to a farmer who is new to the crop. Include its season and one use.", "Wheat is an important rabi cereal crop. It is generally sown in the cooler months and harvested in spring. Its grain is used to make flour and other food products.", "BEGINNER"],
+    ["Explain soil texture", "Explain how sand, silt and clay affect soil texture and water movement.", "A field has sandy soil. Explain one feature and one management consideration.", "Sandy soil has relatively large particles and drains quickly. Adding organic matter can improve its water-holding capacity.", "BEGINNER"],
+    ["Describe a soil sample", "Give clear steps for collecting a representative soil sample.", "Explain how a student should collect a soil sample from a uniform field area.", "Remove surface litter, collect soil from several spots at the recommended depth using a clean tool, mix the samples thoroughly and submit a labelled composite sample for testing.", "BEGINNER"],
+    ["Interpret a soil-test result", "Explain a soil-test result without making unsupported recommendations.", "A soil report shows low available nitrogen. Explain what this means and what should happen next.", "The result indicates low available nitrogen in the tested soil. The fertiliser plan should be prepared using the soil report, crop requirement and local recommendations.", "INTERMEDIATE"],
+    ["Explain soil pH", "Describe what soil pH indicates and why it matters.", "Explain the meaning of soil pH to a first-year agriculture student.", "Soil pH indicates how acidic or alkaline the soil is. It influences nutrient availability and microbial activity, so it should be considered when planning soil management.", "BEGINNER"],
+    ["Compare irrigation methods", "Compare drip and surface irrigation using a practical advantage of each.", "A farmer grows vegetables where water is limited. Compare drip irrigation with surface irrigation.", "Drip irrigation supplies water near the plant roots and can reduce evaporation and runoff when properly managed. Surface irrigation may be simpler to operate but can lose more water if the field is not levelled and managed well.", "INTERMEDIATE"],
+    ["Prepare an irrigation advisory", "Give a responsible irrigation message based on crop stage and field conditions.", "Write a short advisory reminding farmers to check soil moisture before irrigating.", "Before irrigating, check soil moisture and consider the crop growth stage, soil type and recent rainfall. Apply water according to crop need and local advisory recommendations.", "INTERMEDIATE"],
+    ["Explain crop rotation", "Explain how crop sequence can support soil and crop health.", "Describe one possible benefit of including a legume in a crop rotation.", "Including a suitable legume in a crop rotation can contribute biologically fixed nitrogen and diversify the cropping sequence. The choice should also consider local climate, soil and market needs.", "BEGINNER"],
+    ["Describe integrated pest management", "Explain IPM as a combination of monitoring and suitable control measures.", "Explain integrated pest management to a farmer without suggesting that spraying is always the first step.", "Integrated pest management begins with regular field monitoring and correct pest identification. Farmers can use cultural, mechanical and biological methods, and apply a recommended pesticide only when needed and according to the label.", "INTERMEDIATE"],
+    ["Report a pest observation", "Record a field observation accurately, including location and extent.", "You observed leaf damage in a small part of a soybean field. Write a factual field note without guessing the cause.", "Field note: Leaf damage was observed in the north-west section of the soybean plot. The affected area appeared limited during the visit. Pest identification and the extent of damage require further inspection.", "INTERMEDIATE"],
+    ["Explain nutrient management", "Describe why balanced nutrient management is important.", "Explain why applying more fertiliser than recommended may not improve crop performance.", "Crop growth depends on balanced nutrient availability. Applying fertiliser beyond crop need may increase costs and nutrient losses, so rates should follow soil-test results and recommended practice.", "INTERMEDIATE"],
+    ["Describe seed quality", "Explain two characteristics of good-quality seed.", "Describe two features a student should check when discussing seed quality.", "Good-quality seed should be true to type, healthy and have suitable germination and vigour. Seed should also be clean and stored under recommended conditions.", "BEGINNER"],
+    ["Explain seed treatment safely", "Describe the purpose of seed treatment and refer to label directions.", "Explain seed treatment to a classmate and include one safety point.", "Seed treatment may protect seed or young seedlings from specified seed- and soil-borne problems. Use only a recommended product, follow its label and wear the required protective equipment.", "INTERMEDIATE"],
+    ["Describe a field experiment", "Explain the objective, treatments and observations in a simple field trial.", "A trial compares two irrigation schedules. Describe what the students should record.", "The trial compares crop response under two irrigation schedules. Students should record the plot details, irrigation dates and amounts, crop growth observations and yield using the same method for each treatment.", "INTERMEDIATE"],
+    ["Present a research result carefully", "Report a finding without claiming more than the data support.", "Treatment A yielded more than Treatment B in one field trial. Write a cautious result statement.", "In this field trial, Treatment A recorded a higher yield than Treatment B. Further trials across locations or seasons may be needed to assess how consistently the result occurs.", "ADVANCED"],
+    ["Describe a crop growth stage", "Use observable features to describe a crop growth stage.", "Describe a wheat crop at the tillering stage using simple technical language.", "At the tillering stage, the wheat plant develops additional shoots from the base. The number and vigour of tillers can be recorded during crop monitoring.", "BEGINNER"],
+    ["Explain weed management", "Describe why timely weed management matters.", "Explain how weeds can affect a crop and mention an appropriate integrated approach.", "Weeds compete with crops for light, water, nutrients and space. Weed management may combine crop rotation, timely interculture, mulching and recommended herbicide use where appropriate.", "INTERMEDIATE"],
+    ["Communicate a weather advisory", "Write a short, cautious message based on a weather alert.", "A forecast indicates a chance of heavy rainfall. Write a practical message asking farmers to follow official local updates.", "A chance of heavy rainfall has been forecast. Please follow the latest official local weather advisory, check field drainage and avoid unnecessary field operations during unsafe conditions.", "INTERMEDIATE"],
+    ["Explain climate-smart agriculture", "Describe practices that can support productivity and resilience.", "Give two examples of climate-smart practices and explain their purpose.", "Climate-smart agriculture aims to support productivity, adaptation and sustainable resource use. Examples include efficient irrigation, suitable crop diversification, soil-cover practices and locally appropriate weather-based planning.", "ADVANCED"],
+    ["Describe post-harvest handling", "Explain how careful handling can reduce post-harvest losses.", "Write a short explanation of why produce should be sorted and stored appropriately after harvest.", "After harvest, produce should be handled carefully, sorted to remove damaged material and stored under suitable conditions. Clean containers and timely transport can help maintain quality and reduce losses.", "BEGINNER"],
+    ["Explain safe pesticide use", "Communicate essential pesticide safety principles.", "Write a brief safety reminder for a farmer using a registered crop-protection product.", "Use only a product recommended for the crop and target pest. Read and follow the label, wear the specified protective equipment, observe the waiting period and dispose of containers as directed by local rules.", "ADVANCED"],
+    ["Describe farm machinery", "Explain the purpose of a farm implement and one operating consideration.", "Describe the use of a seed drill and mention one point to check before operation.", "A seed drill places seed at a relatively uniform depth and spacing. Before operation, check the machine settings, seed flow and field condition, and follow the operator's safety instructions.", "BEGINNER"],
+    ["Explain livestock housing", "Describe how housing supports animal welfare and management.", "Explain two features of suitable livestock housing.", "Suitable livestock housing provides ventilation, adequate space, clean drinking water and protection from extreme weather. Floors and drainage should support hygiene and reduce injury risk.", "BEGINNER"],
+    ["Write a farm visit observation", "Prepare a concise, factual note after a field visit.", "Write a short observation about a demonstration plot where mulch is being used.", "During the field visit, mulch was observed between crop rows in the demonstration plot. The practice appeared intended to conserve soil moisture and suppress weeds. Its effect should be assessed through continued observation.", "INTERMEDIATE"],
+    ["Prepare an extension message", "Convert a technical recommendation into clear farmer-friendly language.", "Explain the value of soil testing to a farmer in three or four sentences.", "Soil testing helps identify the nutrient status and other important properties of your soil. It can guide a fertiliser plan for your crop. Collect and submit a proper soil sample, then discuss the report with an authorised agricultural adviser.", "INTERMEDIATE"],
+    ["Ask a farmer diagnostic questions", "Use respectful questions to understand a field problem before suggesting a solution.", "A farmer reports yellowing leaves. Write three questions you would ask before offering advice.", "When did the yellowing begin? Is it affecting older leaves, younger leaves or the whole plant? Is the problem present across the field or only in patches? These details can help guide further diagnosis.", "ADVANCED"],
+    ["Explain a demonstration result", "Describe what was demonstrated and what participants should observe.", "A field demonstration compares mulched and unmulched plots. Explain what students should compare.", "Students should compare soil moisture, weed growth and crop condition in the mulched and unmulched plots. They should record observations using the same method and avoid drawing conclusions from a single observation.", "INTERMEDIATE"],
+    ["Write a short field report", "Organise a field report using objective, method, observation and conclusion.", "Prepare a brief report outline for a visit to a vegetable demonstration unit.", "The visit aimed to observe vegetable production practices. Students inspected the crop layout, irrigation system and plant health. Observations were recorded in a field notebook. The visit provided practical exposure to crop management, while further monitoring would be required to evaluate performance.", "ADVANCED"],
+    ["Explain a graph in a presentation", "Describe the trend shown in a chart and avoid unsupported causal claims.", "A chart shows plant height increasing over four weeks. Explain the trend in two sentences.", "The chart shows a steady increase in plant height over the four-week observation period. The trend describes the recorded growth, but additional information is needed to explain its cause.", "ADVANCED"],
+    ["Prepare a farmer-facing research summary", "Summarise a research finding in accessible language and state its practical limitation.", "Summarise a study that found improved water-use efficiency under a tested irrigation schedule.", "The study found that the tested irrigation schedule used water more efficiently under the trial conditions. Farmers should consider their crop, soil, water availability and local recommendations before applying the schedule on their own fields.", "ADVANCED"],
+  ]},
   career: {title:"Academic & Career Skills Centre",description:"Prepare for seminars, presentations, interviews, research communication and professional interactions.",tip:"Keep your message structured: opening, two or three key points and a clear closing statement.",items:[
     ["Prepare a seminar opening","Introduce your seminar topic and explain why it matters.","Open a short seminar on sustainable agriculture.","Good morning everyone. Today I will discuss sustainable agriculture and its role in improving productivity while conserving natural resources.","BEGINNER"],
     ["Answer an interview question","Answer the question: What are your strengths as a student?","Mention two strengths and support one with an example.","My strengths include curiosity and teamwork. I enjoy learning new concepts and working with others to complete tasks.","BEGINNER"],
@@ -314,7 +260,7 @@ function renderLearningModuleItem() {
   $("#moduleScreenEyebrow").textContent=`LEARNING PATH ${String(["speaking","listening","pronunciation","vocabulary","agriculture","career","writing","discussion","assessment","ai-tutor"].indexOf(activeLearningModule)+1).padStart(2,"0")}`;
   $("#moduleScreenTitle").textContent=module.title; $("#moduleScreenDescription").textContent=module.description;
   $("#moduleActivityCounter").textContent=`ACTIVITY ${activeModuleItem+1} OF ${module.items.length}`;
-  $("#moduleActivityType").textContent=activeLearningModule==="agriculture"?"FIELD COMMUNICATION PRACTICE":"GUIDED LEARNING";
+  $("#moduleActivityType").textContent="GUIDED LEARNING";
   $("#moduleActivityLabel").textContent=module.title.toUpperCase();
   $("#moduleActivityLevel").textContent=item[4]; $("#moduleActivityTitle").textContent=item[0];
   $("#moduleActivityInstruction").textContent=item[1]; $("#modulePromptLabel").textContent="YOUR LEARNING TASK";
@@ -359,219 +305,52 @@ function renderLearningModuleItem() {
 }
 
 
-// Dedicated agriculture communication workshop: 100 activities across ten practical formats.
+// Dedicated agriculture practice: one authentic field task, one response area and one feedback panel.
 function renderAgricultureWorkshop(item){
   const lesson=$(".module-lesson-card");
   if(!lesson)return;
   lesson.querySelectorAll(":scope > *").forEach(el=>{el.hidden=true;});
-  const previous=lesson.querySelector("#agricultureWorkshop");
-  if(previous)previous.remove();
-
-  const host=document.createElement("section");
-  host.id="agricultureWorkshop";
-  host.className="agriculture-workshop";
+  const previous=lesson.querySelector("#agricultureWorkshop"); if(previous)previous.remove();
+  const host=document.createElement("section");host.id="agricultureWorkshop";host.className="agriculture-workshop";
   if(!document.getElementById("agricultureWorkshopStyles")){
-    const style=document.createElement("style");
-    style.id="agricultureWorkshopStyles";
-    style.textContent=`
-      .agriculture-workshop{display:grid;gap:14px;margin:18px 0}
-      .agri-card{background:#fff;border:1px solid #dce7e4;border-radius:13px;padding:18px}
-      .agri-card h3{margin:0 0 9px;color:#173b52;font-size:17px}
-      .agri-card p{line-height:1.65}
-      .agri-task{background:#eff8f5;border-left:4px solid #159d91;padding:13px;border-radius:8px;margin:12px 0}
-      .agri-answer{width:100%;min-height:150px;box-sizing:border-box;border:1px solid #cbd9d7;border-radius:9px;padding:12px;font:inherit;line-height:1.6}
-      .agri-meta,.agri-actions{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:10px}
-      .agri-actions button{margin:0}
-      .agri-feedback{background:#f5faf8}
-      .agri-model{background:#edf8f3;border-left:4px solid #159d91;border-radius:8px;padding:13px;margin-top:12px;white-space:pre-line}
-      .agri-tag{display:inline-block;background:#edf3f5;border-radius:18px;padding:5px 10px;font-size:12px;margin:3px;color:#365564}
-      .agri-note{font-size:12px;color:#637680}
-      .agri-good{color:#176b4c;font-weight:600}
-      .agri-word{display:inline-block;border:1px solid #d4dfdf;border-radius:18px;padding:5px 9px;margin:3px;background:#f7fafb;color:#40515e;font-size:12px}
-      .agri-word.used{background:#e2f5ee;border-color:#50aa88;color:#17684e}
-      .agri-status{font-size:13px;color:#176b4c;font-weight:600}
-      .agri-meter{height:7px;background:#e8efee;border-radius:10px;overflow:hidden;margin:8px 0}
-      .agri-meter span{display:block;height:100%;width:0;background:#159d91;transition:width .2s}
-      .agri-feedback mark{background:#fff0c2;padding:1px 3px;border-radius:3px}
-    `;
+    const style=document.createElement("style");style.id="agricultureWorkshopStyles";
+    style.textContent=`.agriculture-workshop{display:grid;gap:14px;margin:18px 0}.agri-card{background:#fff;border:1px solid #dce7e4;border-radius:13px;padding:18px}.agri-card h3{margin:0 0 9px;color:#173b52;font-size:17px}.agri-card p{line-height:1.65}.agri-task{background:#eff8f5;border-left:4px solid #159d91;padding:13px;border-radius:8px}.agri-answer{width:100%;min-height:145px;box-sizing:border-box;border:1px solid #cbd9d7;border-radius:9px;padding:12px;font:inherit;line-height:1.6}.agri-meta,.agri-actions{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:10px}.agri-actions button{margin:0}.agri-feedback{background:#f5faf8}.agri-model{background:#edf8f3;border-left:4px solid #159d91;border-radius:8px;padding:13px;margin-top:12px}.agri-tag{display:inline-block;background:#edf3f5;border-radius:18px;padding:5px 10px;font-size:12px;margin:3px;color:#365564}.agri-note{font-size:12px;color:#637680}.agri-good{color:#176b4c;font-weight:600}.agri-alert{color:#8a5b10;font-weight:600}`;
     document.head.appendChild(style);
   }
-
-  const model=String(item[3]||"");
-  const prompt=String(item[2]||"");
-  const instruction=String(item[1]||"");
-  const mode=String(item[5]||"FIELD COMMUNICATION");
-  const keywords=Array.isArray(item[6])?item[6]:[];
-  const activityNo=activeModuleItem+1;
-  const keywordHtml=keywords.map(word=>`<span class="agri-word" data-word="${escapeHtml(String(word).toLowerCase())}">${escapeHtml(word)} · ○</span>`).join("");
-
+  const model=item[3]||"", prompt=item[2]||"", instruction=item[1]||"";
   host.innerHTML=`
-    <section class="agri-card">
-      <div class="agri-meta"><span class="agri-tag">${escapeHtml(mode)}</span><span class="agri-tag">${escapeHtml(item[4]||"PRACTICE")}</span></div>
-      <h3>Understand the communication task</h3>
-      <p>${escapeHtml(instruction)}</p>
-      <div class="agri-task"><strong>Your task</strong><p>${escapeHtml(prompt)}</p></div>
-      <p class="agri-note">Think about your audience: a farmer, classmate, extension worker, instructor or research audience. Use clear language and avoid unsupported technical claims.</p>
-      <div class="agri-actions">
-        <button type="button" class="btn btn-light-outline" id="agriListenTask">▶ Listen to task</button>
-        <button type="button" class="btn btn-light-outline" id="agriHint">Show a response structure</button>
-      </div>
-      <p id="agriHintText" class="agri-task" hidden></p>
-    </section>
-    <section class="agri-card">
-      <h3>Prepare your response</h3>
-      <p>Type your answer or use the microphone to create a speech-to-text draft. Review the transcript before checking it.</p>
-      <div class="agri-meta"><strong>Useful technical terms</strong><span id="agriWords">0 words</span><span id="agriChars">0 characters</span></div>
-      <div id="agriKeywords">${keywordHtml}</div>
-      <label for="agriAnswer">Your response</label>
-      <textarea id="agriAnswer" class="agri-answer" placeholder="Write or dictate your response here..."></textarea>
-      <div class="agri-meter"><span id="agriMeterBar"></span></div>
-      <div class="agri-actions">
-        <button type="button" class="btn btn-teal" id="agriStartSpeech">● Start speaking</button>
-        <button type="button" class="btn btn-light-outline" id="agriStopSpeech" disabled>■ Stop</button>
-        <button type="button" class="btn btn-light-outline" id="agriListenModel">▶ Listen to model</button>
-      </div>
-      <p id="agriSpeechStatus" class="agri-note" role="status">Microphone is off. You can type your answer instead.</p>
-      <p class="agri-note">Speech recognition depends on browser support and microphone permission. Audio is not uploaded by this practice activity.</p>
-      <div class="agri-actions"><button type="button" class="btn btn-teal" id="agriCheck">Check my response</button></div>
-    </section>
-    <section class="agri-card agri-feedback">
-      <h3>Review and improve</h3>
-      <div id="agriFeedback" aria-live="polite">Your writing and task-completion feedback will appear here after you check your response.</div>
-      <div id="agriModel" class="agri-model" hidden><strong>Suggested model response</strong><p id="agriModelText"></p><p class="agri-note">This is one possible model. Other responses may also be correct when they are accurate, relevant and clearly expressed.</p></div>
-    </section>
-    <section class="agri-card">
-      <h3>Save your learning</h3>
-      <p class="agri-note">Your response is saved in this browser on this device. It is not submitted to a teacher or automatically shared with the college.</p>
-      <div class="agri-actions"><button type="button" class="btn btn-teal" id="agriSave">Save my response</button><span id="agriSaveStatus" class="agri-note" role="status"></span></div>
-    </section>`;
+    <section class="agri-card"><div class="agri-meta"><span class="agri-tag">FIELD & PROFESSIONAL COMMUNICATION</span><span class="agri-tag">${escapeHtml(item[4]||"PRACTICE")}</span></div><h3>Understand the agricultural task</h3><p>${escapeHtml(instruction)}</p><div class="agri-task"><strong>Your task</strong><p>${escapeHtml(prompt)}</p></div><p class="agri-note">Think about the audience: a farmer, classmate, extension worker or research audience. Use only information supported by the task.</p><button type="button" class="btn btn-light-outline" id="agriHint">Show a writing hint</button><p id="agriHintText" class="agri-task" hidden></p></section>
+    <section class="agri-card"><h3>Write your field-based response</h3><p>Write in your own words. Include relevant technical terms and explain them clearly.</p><label for="agriAnswer">Your response</label><textarea id="agriAnswer" class="agri-answer" placeholder="Write your explanation, field note or advisory here..."></textarea><div class="agri-meta"><span id="agriWords">0 words</span><span id="agriChars">0 characters</span></div><div class="agri-actions"><button type="button" class="btn btn-teal" id="agriCheck">Check my response</button><button type="button" class="btn btn-light-outline" id="agriListen">▶ Listen to model answer</button></div></section>
+    <section class="agri-card agri-feedback"><h3>Review and improve</h3><div id="agriFeedback" aria-live="polite">Your feedback will appear here after you check your response.</div><div id="agriModel" class="agri-model" hidden><strong>Suggested model response</strong><p id="agriModelText"></p><p class="agri-note">This is one suitable model. Other answers may also be correct if they are accurate, relevant and clearly written.</p></div></section>
+    <section class="agri-card"><h3>Save your learning</h3><p class="agri-note">Your practice is saved locally in this browser. It is not submitted to a teacher.</p><div class="agri-actions"><button type="button" class="btn btn-teal" id="agriSave">Save my response</button><span id="agriSaveStatus" class="agri-note" role="status"></span></div></section>`;
   lesson.appendChild(host);
-
-  const answer=host.querySelector("#agriAnswer");
-  const feedback=host.querySelector("#agriFeedback");
-  const modelBox=host.querySelector("#agriModel");
-  const status=host.querySelector("#agriSpeechStatus");
-  let recognition=null;
-
-  const update=()=>{
-    const value=answer.value.trim();
-    const words=value?value.split(/\s+/).filter(Boolean):[];
-    host.querySelector("#agriWords").textContent=`${words.length} words`;
-    host.querySelector("#agriChars").textContent=`${answer.value.length} characters`;
-    const used=keywords.filter(word=>new RegExp(`(^|[^a-z])${String(word).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}([^a-z]|$)`,"i").test(value));
-    host.querySelectorAll(".agri-word").forEach(chip=>{
-      const found=used.some(word=>word.toLowerCase()===chip.dataset.word);
-      chip.classList.toggle("used",found);
-      chip.textContent=`${chip.dataset.word} · ${found?"✓":"○"}`;
-    });
-    host.querySelector("#agriMeterBar").style.width=`${Math.min(100,Math.round(words.length/Math.max(45,mode.includes("PRESENTATION")?100:55)*100))}%`;
-  };
+  const answer=host.querySelector("#agriAnswer"), feedback=host.querySelector("#agriFeedback"), modelBox=host.querySelector("#agriModel");
+  const update=()=>{const v=answer.value.trim();host.querySelector("#agriWords").textContent=`${v?v.split(/\s+/).length:0} words`;host.querySelector("#agriChars").textContent=`${answer.value.length} characters`;};
   answer.addEventListener("input",update);
-
-  host.querySelector("#agriHint").addEventListener("click",()=>{
-    const hint=host.querySelector("#agriHintText");
-    hint.hidden=!hint.hidden;
-    hint.textContent=mode.includes("INTERVIEW")
-      ?"Open with a polite question. Ask about the situation, timing and previous actions. Listen carefully before suggesting a next step."
-      :mode.includes("OBSERVATION")
-        ?"Use: Date/location → what you directly observed → where or how much → what needs further checking. Do not present a guess as a confirmed cause."
-        :mode.includes("PRESENTATION")
-          ?"Use: Greeting and topic → why it matters → two key points or examples → cautious conclusion → invite questions."
-          :mode.includes("DISCUSSION")
-            ?"Use: Your position → reason one → reason two or example → acknowledge another view → short conclusion."
-            :mode.includes("LISTENING")
-              ?"Listen for the main idea first. Note two supporting details, then summarise the message in your own words."
-              :mode.includes("REPORT")
-                ?"Use headings: Purpose, Observation, Interpretation and Next action. Keep facts separate from recommendations."
-                :"Use: Main point → explanation in plain language → practical example or action → any important limitation or safety point.";
-  });
-
-  host.querySelector("#agriListenTask").addEventListener("click",()=>speak(prompt,`agriculture-task-${activityNo}`));
-  host.querySelector("#agriListenModel").addEventListener("click",()=>speak(model,`agriculture-model-${activityNo}`));
-
-  host.querySelector("#agriStartSpeech").addEventListener("click",()=>{
-    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){status.textContent="Speech recognition is not available in this browser. Please type your response or try a current version of Chrome or Edge.";return;}
-    try{
-      recognition=new SR();
-      recognition.lang="en-IN";
-      recognition.continuous=true;
-      recognition.interimResults=true;
-      status.textContent="Listening… Speak clearly. Select Stop when you finish.";
-      host.querySelector("#agriStartSpeech").disabled=true;
-      host.querySelector("#agriStopSpeech").disabled=false;
-      recognition.onresult=event=>{
-        let transcript="";
-        for(let i=0;i<event.results.length;i++) transcript+=event.results[i][0].transcript+" ";
-        answer.value=transcript.trim();
-        update();
-      };
-      recognition.onerror=event=>{status.textContent=`Microphone issue: ${event.error}. Check permission and try again.`;};
-      recognition.onend=()=>{
-        host.querySelector("#agriStartSpeech").disabled=false;
-        host.querySelector("#agriStopSpeech").disabled=true;
-        if(status.textContent.startsWith("Listening"))status.textContent="Speech capture stopped. Review and edit your transcript before checking it.";
-      };
-      recognition.start();
-    }catch(error){
-      status.textContent="Could not start the microphone. Check browser permission or type your answer.";
-      host.querySelector("#agriStartSpeech").disabled=false;
-      host.querySelector("#agriStopSpeech").disabled=true;
-    }
-  });
-  host.querySelector("#agriStopSpeech").addEventListener("click",()=>{
-    try{recognition?.stop();}catch{}
-    host.querySelector("#agriStartSpeech").disabled=false;
-    host.querySelector("#agriStopSpeech").disabled=true;
-  });
-
+  host.querySelector("#agriHint").addEventListener("click",()=>{const h=host.querySelector("#agriHintText");h.hidden=!h.hidden;h.textContent=`Suggested structure: ${instruction} Start with the main point, add one or two accurate details, then explain the practical importance. Avoid inventing measurements or recommendations.`;});
+  host.querySelector("#agriListen").addEventListener("click",()=>speak(model,"en-GB"));
   host.querySelector("#agriCheck").addEventListener("click",()=>{
     const value=answer.value.trim();
-    if(!value){
-      feedback.innerHTML="<p>Please write or dictate your response first, then check it.</p>";
-      modelBox.hidden=true;
-      return;
-    }
-    const words=value.split(/\s+/).filter(Boolean);
-    const sentences=value.split(/[.!?]+/).map(x=>x.trim()).filter(Boolean);
-    const lower=value.toLowerCase();
-    const used=keywords.filter(word=>new RegExp(`(^|[^a-z])${String(word).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}([^a-z]|$)`,"i").test(value));
-    const missing=keywords.filter(word=>!used.includes(word));
-    const startsCapital=/^[A-Z]/.test(value);
-    const endsPunctuation=/[.!?]$/.test(value);
-    const repeatedWords=lower.match(/\b([a-z]{3,})\s+\1\b/g)||[];
-    const modelTokens=(model.toLowerCase().match(/[a-z][a-z'-]*/g)||[]);
-    const responseTokens=(lower.match(/[a-z][a-z'-]*/g)||[]);
-    const responseSet=new Set(responseTokens);
-    const overlap=modelTokens.filter(word=>responseSet.has(word)).length;
-    const similarity=modelTokens.length?Math.round(overlap/modelTokens.length*100):0;
-    const notes=[
-      startsCapital?"✓ Starts with a capital letter.":"Start with a capital letter.",
-      endsPunctuation?"✓ Ends with suitable punctuation.":"Add suitable ending punctuation.",
-      sentences.length>=2?"✓ Develops the idea in more than one sentence.":"Consider adding a supporting sentence where the task requires an explanation.",
-      words.length>=25?"✓ Provides a developed response.":words.length>=10?"✓ Includes a useful starting response; add detail if needed.":"Add more detail so the audience can understand your point.",
-      used.length?`✓ Relevant terms included: ${used.join(", ")}.`:"Include relevant agricultural terms where they fit naturally.",
-      repeatedWords.length?`Review repeated words: ${[...new Set(repeatedWords)].join(", ")}.`:"No obvious immediately repeated words detected.",
-      `Model vocabulary overlap: approximately ${similarity}%. This is a comparison aid, not a correctness score.`
-    ];
-    if(missing.length)notes.push(`Terms to consider if relevant: ${missing.join(", ")}.`);
-    feedback.innerHTML=`<p class="agri-good">Your response has been reviewed.</p><ul>${notes.map(note=>`<li>${escapeHtml(note)}</li>`).join("")}</ul><p class="agri-note">The checker reviews basic writing features and relevant vocabulary. It cannot reliably verify every grammar choice, agricultural fact or alternative correct answer. Confirm technical recommendations with your course material, instructor or an authorised agricultural source.</p>`;
-    host.querySelector("#agriModelText").textContent=model;
-    modelBox.hidden=false;
-    markPractice(`agriculture-${activityNo}-checked`);
+    if(!value){feedback.innerHTML='<p class="agri-alert">Write your response first, then check it.</p>';modelBox.hidden=true;return;}
+    const words=value.split(/\s+/).filter(Boolean), sentences=value.split(/[.!?]+/).map(x=>x.trim()).filter(Boolean);
+    const modelWords=model.toLowerCase().match(/[a-z][a-z'-]*/g)||[];
+    const responseWords=value.toLowerCase().match(/[a-z][a-z'-]*/g)||[];
+    const overlap=new Set(responseWords.filter(w=>modelWords.includes(w)));
+    const hasCapital=/^[A-Z]/.test(value), hasEndPunctuation=/[.!?]$/.test(value);
+    const relevantTerms=(prompt.match(/\b(?:soil|crop|irrigation|water|nutrient|fertiliser|fertilizer|pest|seed|field|farmer|yield|weather|livestock|research|harvest|weed|plant|sample|mulch|rotation|drainage|treatment|observation|management)\b/gi)||[]);
+    const usedTerms=[...new Set(relevantTerms.filter(t=>new RegExp(`\\b${t}\\b`,`i`).test(value)))];
+    const points=[];
+    points.push(hasCapital?"Begins with a capital letter.":"Start the response with a capital letter.");
+    points.push(hasEndPunctuation?"Ends with suitable punctuation.":"Add a full stop or other suitable ending punctuation.");
+    points.push(sentences.length>=2?"Uses more than one sentence to develop the explanation.":"Consider adding a supporting detail or practical example.");
+    points.push(usedTerms.length?`Relevant agricultural terms detected: ${usedTerms.join(", ")}.`:"Check that you have included the key agricultural terms required by the task.");
+    points.push(words.length<20?"Add more detail where the task asks for an explanation.":words.length>130?"Review for concision; remove repeated ideas.":"Response length is suitable for a short practice task.");
+    feedback.innerHTML=`<p class="agri-good">Response review completed</p><ul>${points.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul><p class="agri-note">This is a guided writing checklist, not an expert verification of scientific facts. Check technical recommendations against your course material or an authorised agricultural source.</p>`;
+    host.querySelector("#agriModelText").textContent=model;modelBox.hidden=false;
   });
-
   host.querySelector("#agriSave").addEventListener("click",()=>{
-    try{
-      const key="jnkvv-agriculture-practice-v2";
-      const saved=JSON.parse(localStorage.getItem(key)||"[]");
-      saved.push({activityNo,title:item[0],mode,response:answer.value,savedAt:new Date().toISOString()});
-      localStorage.setItem(key,JSON.stringify(saved));
-      host.querySelector("#agriSaveStatus").textContent="Saved on this device.";
-      markPractice(`agriculture-${activityNo}-saved`);
-    }catch(error){
-      host.querySelector("#agriSaveStatus").textContent="Browser storage is unavailable. Copy your response before leaving.";
-    }
+    try{const key="jnkvv-agriculture-practice";const saved=JSON.parse(localStorage.getItem(key)||"[]");saved.push({activity:item[0],response:answer.value,savedAt:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(saved));host.querySelector("#agriSaveStatus").textContent="Saved on this device.";}
+    catch(e){host.querySelector("#agriSaveStatus").textContent="Browser storage is unavailable. Copy your response before leaving.";}
   });
 }
 
@@ -704,91 +483,1482 @@ function renderVocabularyWorkshop(item){
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 
-
-
-// Ten extended, topic-based reading comprehension lessons for Learning Path 05.
-const AGRICULTURE_READING_LIBRARY = [
-{title:"1. Soil Health and Soil Testing",level:"B1",focus:"Understand why representative soil sampling and laboratory interpretation matter.",vocab:["soil profile","representative sample","nutrient status","pH","soil amendment"],text:"Healthy soil is the foundation of productive and resilient farming. It provides physical support for roots, stores and supplies water, and contains nutrients that plants need for growth. However, soil properties can vary across a single field because of differences in slope, drainage, past cropping and management. For this reason, a farmer should not collect one handful of soil from an unusual spot and treat it as representative of the whole field. A sampling plan should identify the area to be tested and use clean tools and suitable sampling depth. Samples from different management areas may need to be kept separate. Each sample should be labelled clearly and sent to a recognised laboratory. A soil-test report may include pH, organic carbon and available nutrients. These results must be interpreted in relation to the crop, season, field history and locally approved recommendations. Students interviewing farmers should ask how the sample was collected, when it was taken and which field it represents. They should explain the report in simple language and avoid recommending fertiliser from a single number without considering the full context.",question:"Why is it important to collect a representative soil sample?",questions:[{q:"Which factor can cause soil properties to vary within one field?",o:["Slope and drainage","The colour of a tractor","The farmer's age","The market price only"],a:0,e:"Slope and drainage can influence soil conditions across a field."},{q:"What should be done with samples from clearly different management areas?",o:["Mix them without recording","Keep them separate when the sampling plan requires it","Discard them","Add fertiliser before testing"],a:1,e:"Separate areas may need separate samples so their results are not confused."},{q:"What information may appear in a soil-test report?",o:["pH and available nutrients","A guaranteed yield","The future market price","The exact rainfall next year"],a:0,e:"Soil reports commonly include pH, organic carbon and available nutrients."},{q:"What should guide interpretation of a soil report?",o:["One number alone","Crop, season, field history and local recommendations","A neighbour's guess","A general social-media post"],a:1,e:"Interpretation requires the full crop and field context."}]},
-{title:"2. Irrigation Scheduling and Water Conservation",level:"B1",focus:"Read for the factors that influence when and how much to irrigate.",vocab:["irrigation scheduling","soil moisture","crop stage","water-use efficiency","drip irrigation"],text:"Water is essential for crop growth, but both shortage and excessive application can reduce productivity. Irrigation scheduling is the process of deciding when and how much water a crop needs. The decision should consider crop stage, soil texture, root depth, recent rainfall, weather conditions and the availability of water. A young crop, a flowering crop and a crop nearing maturity may have different water requirements. Farmers can observe soil moisture in the root zone and monitor the crop for signs of stress, while using locally recommended methods and tools where available. Applying water according to a fixed calendar may waste water if rain has already occurred or if the soil is still sufficiently moist. Drip irrigation can deliver water close to plant roots and may improve water-use efficiency when the system is properly designed and maintained. However, filters, pipes and emitters need regular inspection. Students discussing irrigation with farmers should ask which method is used, how uniform the water distribution is and where dry patches appear. They should record observations before suggesting changes and should not promise a particular yield increase without evidence.",question:"Which field and weather conditions should be considered when scheduling irrigation?",questions:[{q:"What does irrigation scheduling mean?",o:["Deciding when and how much to irrigate","Applying water every day regardless of need","Measuring crop price","Harvesting at night"],a:0,e:"Scheduling matches water application to crop and field requirements."},{q:"Which crop stage may have a different water requirement?",o:["Flowering","Only storage","Only transport","None of the stages"],a:0,e:"Water needs can change during crop development, including flowering."},{q:"Why can a fixed irrigation calendar be inefficient?",o:["It ignores rainfall and current soil moisture","It always improves efficiency","It measures soil pH","It prevents all weeds"],a:0,e:"Recent rain and soil moisture affect whether irrigation is needed."},{q:"What maintenance may drip irrigation require?",o:["Inspection of filters, pipes and emitters","Painting every leaf","Removing all soil","Changing crop variety weekly"],a:0,e:"Blockages and leaks can affect system performance."}]},
-{title:"3. Crop Rotation and Diversification",level:"B1",focus:"Identify the agronomic and farm-management reasons for planning crop sequences.",vocab:["crop rotation","legume","soil fertility","pest cycle","diversification"],text:"Crop rotation is the planned sequence of different crops grown on the same field over successive seasons. A well-designed rotation can help manage certain pests and diseases, improve the use of soil nutrients and distribute farm work across the year. Including a legume may contribute biologically fixed nitrogen to the farming system, although the benefit depends on the species, biomass, soil conditions and management. Rotation can also help farmers diversify income and reduce dependence on one crop. Nevertheless, there is no universal rotation that suits every farm. Soil type, rainfall, irrigation access, local climate, labour, machinery, market demand and the availability of seed all influence the choice. A farmer may prefer a crop that has a reliable market but lack the water needed to grow it successfully. Before discussing a rotation plan, an agricultural student should ask about the field's cropping history and the farmer's priorities. The student should compare possible sequences with local recommendations and explain both potential benefits and practical limitations. A realistic plan is one that is agronomically suitable and manageable for the household.",question:"Why should crop rotation plans consider both field conditions and the farmer's resources?",questions:[{q:"What is crop rotation?",o:["A planned sequence of crops across seasons","Growing one crop forever","Changing the farm boundary","Storing harvested grain"],a:0,e:"Rotation means changing the crop sequence over time on the same field."},{q:"Which crop group can contribute biologically fixed nitrogen?",o:["Legumes","All weeds","Only root vegetables","All cereals equally"],a:0,e:"Legumes can fix atmospheric nitrogen through symbiosis with suitable bacteria."},{q:"Which is a practical factor in choosing a rotation?",o:["Water availability and market demand","The colour of the farmer's house","A random guess","The number of road signs"],a:0,e:"A rotation must be practical for the farm's resources and market."},{q:"Does one rotation suit every farm?",o:["Yes, always","No, local conditions differ","Only on large farms","Only in winter"],a:1,e:"Climate, soil, water, labour and markets differ between farms."}]},
-{title:"4. Integrated Pest Management",level:"B1",focus:"Distinguish monitoring and identification from the selection of control measures.",vocab:["integrated pest management","economic threshold","biological control","monitoring","pesticide label"],text:"Integrated pest management (IPM) is an approach that combines different methods to keep pest damage at an acceptable level while reducing unnecessary risks to people, animals and the environment. The first step is regular field monitoring. A farmer or field worker observes the crop, checks affected plants and records the extent and pattern of damage. Correct identification is important because insects, diseases, nutrient deficiencies and weather injury can sometimes produce similar symptoms. Depending on the crop and pest, management may include cultural practices, resistant varieties, physical or mechanical methods and biological control. Chemical pesticides may be considered when justified by monitoring and locally approved guidance. If a pesticide is used, the product must be registered for the intended use and applied according to its label, including safety precautions, protective equipment and waiting periods. Students should never diagnose a crop problem from a photograph alone or recommend an unverified product. They should describe what was observed, ask when symptoms began and refer uncertain cases to a qualified agricultural adviser. Clear communication helps farmers make informed and safer decisions.",question:"Why should a crop problem be identified correctly before a control measure is selected?",questions:[{q:"What is the first step in an IPM approach?",o:["Regular monitoring","Spraying immediately","Harvesting the whole field","Ignoring symptoms"],a:0,e:"Monitoring provides evidence about the pest and the extent of damage."},{q:"Why can symptoms alone be misleading?",o:["Different problems can look similar","All symptoms mean the same pest","Symptoms never change","Photographs always provide a diagnosis"],a:0,e:"Pests, diseases, nutrient deficiencies and weather injury can resemble one another."},{q:"Which is an example of a non-chemical method?",o:["Biological control","Unlabelled pesticide use","Increasing the dose without advice","Mixing unknown products"],a:0,e:"Biological control is one component of IPM."},{q:"What should be followed when a pesticide is used?",o:["The registered product label and safety instructions","A neighbour's guess","An online rumour","No safety guidance"],a:0,e:"Label directions and authorised guidance are essential for safe use."}]},
-{title:"5. Seed Quality and Germination Testing",level:"B1",focus:"Understand seed-lot identity, storage and the limits of a germination test.",vocab:["seed lot","germination","seed vigour","purity","storage conditions"],text:"Good seed is an important starting point for crop establishment. Farmers and seed users should check the identity of the variety, seed-lot information, label details, packaging condition and recommended storage conditions. Germination is the process by which a viable seed develops into a seedling under suitable conditions. A germination test estimates the percentage of seeds that produce normal seedlings under the test conditions. The result is useful, but it does not guarantee that every seed will emerge in the field. Field emergence is also affected by soil moisture, temperature, sowing depth, seedbed condition, pests and diseases. Seed vigour refers to the potential for rapid and uniform emergence under a range of conditions, and it is not exactly the same as germination percentage. Seeds should be stored in conditions appropriate to the species and packaging, with protection from excess moisture, heat and pests. Students explaining seed quality should use simple examples and clarify the difference between laboratory test results and field performance. They should encourage farmers to follow certified seed information and locally recommended testing procedures.",question:"How is a laboratory germination result different from actual field emergence?",questions:[{q:"What does a germination test estimate?",o:["The percentage producing normal seedlings under test conditions","The future selling price","The total rainfall","The exact field yield"],a:0,e:"A germination test estimates normal seedling production under specified conditions."},{q:"Which factor can affect field emergence?",o:["Soil moisture and sowing depth","The colour of the seed packet only","The farmer's name","The market location"],a:0,e:"Field conditions influence whether seeds emerge successfully."},{q:"Is seed vigour identical to germination percentage?",o:["Yes","No, they describe related but different qualities","Only for pulses","Only after harvest"],a:1,e:"Vigour concerns performance and uniformity across conditions, not just germination."},{q:"What should be protected during seed storage?",o:["Seeds from excess moisture, heat and pests","Seeds from all light forever","Seeds from labels","Seeds from counting"],a:0,e:"Suitable storage helps preserve seed quality."}]},
-{title:"6. Balanced Nutrient Management",level:"B2",focus:"Read how soil information, crop demand and application practices work together.",vocab:["nutrient management","deficiency","organic matter","nutrient-use efficiency","application rate"],text:"Plants require essential nutrients to complete their life cycle, but the amount and timing of nutrient supply must match crop demand and soil conditions. Balanced nutrient management begins with an understanding of the field, including soil-test information, previous crops, organic matter and earlier fertiliser or manure applications. A visible symptom may suggest a nutrient deficiency, but similar symptoms can result from waterlogging, root damage, disease or other stresses. Therefore, diagnosis should use more than one source of evidence. Nutrients can be supplied through mineral fertilisers, organic materials and other locally recommended sources. The choice depends on nutrient content, availability, cost, timing and the needs of the crop. Applying more fertiliser than required does not necessarily increase yield; it can raise production costs and contribute to nutrient losses. Placement, timing and method of application influence nutrient-use efficiency. Agricultural students should explain the difference between a soil-test result and a fertiliser recommendation. The final recommendation should follow locally approved guidance and account for crop, soil and environmental conditions. Accurate records of products, rates and dates help farmers review decisions in later seasons.",question:"Why should nutrient recommendations be based on several sources of information rather than a symptom alone?",questions:[{q:"What should balanced nutrient management consider?",o:["Soil tests, crop demand and previous applications","Only leaf colour","Only fertiliser price","Only the date"],a:0,e:"Nutrient decisions should consider soil and crop information together."},{q:"Why might a visible symptom not prove a nutrient deficiency?",o:["Other stresses can produce similar symptoms","All symptoms are always nutrient-related","Symptoms cannot be observed","Soil never affects plants"],a:0,e:"Waterlogging, root damage and disease can cause similar signs."},{q:"What can excessive fertiliser application cause?",o:["Higher costs and nutrient losses","Guaranteed higher yield","No environmental effect","Permanent soil improvement"],a:0,e:"More fertiliser is not automatically better and may increase losses."},{q:"Why keep application records?",o:["To review decisions in later seasons","To replace soil testing forever","To predict exact market prices","To avoid crop monitoring"],a:0,e:"Records help evaluate nutrient management over time."}]},
-{title:"7. Post-Harvest Handling and Storage",level:"B1",focus:"Follow the steps that help preserve produce quality after harvest.",vocab:["post-harvest loss","grading","sorting","storage hygiene","supply chain"],text:"The work of producing a crop does not end when it is harvested. Handling, sorting, packaging, storage and transport all influence the quantity and quality of produce that reaches consumers. Mechanical injury can occur when produce is dropped, compressed or handled roughly. Damaged or diseased material may need to be separated to reduce the risk of further deterioration. Clean containers and suitable storage conditions help maintain quality, but the correct temperature and humidity depend on the commodity. For example, storage practices suitable for one crop may not be suitable for another. Delays between harvest and cooling or transport can also increase losses for perishable produce. Farmers can reduce avoidable damage by planning labour, using appropriate containers and coordinating transport. Students assessing post-harvest practices should observe where losses occur and ask how produce is harvested, graded, packed and stored. They should record the type and extent of damage rather than assuming a single cause. Recommendations should be practical, commodity-specific and consistent with local facilities and market requirements.",question:"Which stages after harvest can influence the quality of produce?",questions:[{q:"When does post-harvest management begin?",o:["After the crop is harvested","Only at the retail shop","Before seed sowing only","After the product is eaten"],a:0,e:"Post-harvest handling begins at harvest and continues through storage and transport."},{q:"Why should damaged produce be sorted?",o:["To reduce the risk of further deterioration","To increase the weight","To change the variety","To avoid cleaning containers"],a:0,e:"Separating damaged material can help protect the remaining produce."},{q:"Are storage conditions identical for all crops?",o:["Yes","No, they depend on the commodity","Only for exported crops","Only in winter"],a:1,e:"Different commodities require different storage conditions."},{q:"What should students record during an assessment?",o:["Where and what type of loss occurs","Only the farmer's opinion","A guessed cause","Only the vehicle colour"],a:0,e:"Observations should describe the location and nature of the loss."}]},
-{title:"8. Livestock Housing, Hygiene and Welfare",level:"B2",focus:"Identify housing features that support animal comfort, health and safe management.",vocab:["ventilation","drainage","animal welfare","biosecurity","veterinary care"],text:"Livestock housing should provide animals with a reasonably clean, safe and comfortable environment. Important features include adequate space, ventilation, drainage, access to clean drinking water and protection from extreme weather. Poor ventilation can allow heat and moisture to build up, while wet and dirty floors may increase hygiene problems. Housing design should take account of the species, age, production system and local climate. Daily observation is also important. Changes in feeding, movement, behaviour or general condition may indicate that an animal needs attention, but these signs should not be treated as a confirmed diagnosis by an unqualified person. Clean equipment, suitable waste management and controlled movement of animals can support biosecurity. Farmers should seek veterinary advice when animals show signs of illness, injury or distress. Students conducting a farm visit should ask permission before entering animal areas, observe calmly and record factual information. Their role is to communicate observations and refer health concerns to qualified professionals, not to prescribe treatment.",question:"Which housing and management features can support livestock welfare and hygiene?",questions:[{q:"Which feature helps remove excess heat and moisture?",o:["Adequate ventilation","Closed drainage","Overcrowding","Dirty bedding"],a:0,e:"Ventilation supports air movement and helps manage heat and moisture."},{q:"Why is clean drinking water important?",o:["It supports animal health and normal functioning","It replaces all feed","It prevents every disease","It removes the need for housing"],a:0,e:"Access to clean water is a basic livestock requirement."},{q:"What should students do if they observe signs of illness?",o:["Refer the concern to a veterinarian or qualified adviser","Prescribe medicine immediately","Ignore the animal","Share an unverified diagnosis"],a:0,e:"Health concerns should be assessed by qualified professionals."},{q:"What is biosecurity intended to support?",o:["Reducing the introduction and spread of disease","Increasing overcrowding","Stopping ventilation","Avoiding observation"],a:0,e:"Biosecurity practices reduce disease risks in livestock systems."}]},
-{title:"9. Weather Information and Climate-Smart Decisions",level:"B2",focus:"Distinguish observed weather, forecasts and longer-term climate patterns.",vocab:["weather forecast","climate variability","advisory","rainfall distribution","contingency plan"],text:"Weather information can help farmers plan field operations, but it must be communicated carefully. Weather describes atmospheric conditions over a short period, whereas climate refers to patterns observed over much longer periods. A forecast is an estimate based on available observations and models; it is not a guarantee that a particular event will occur at a specific place. Farmers should therefore check updated bulletins from authorised meteorological and agricultural sources. The usefulness of rainfall information depends not only on the total amount but also on its timing, intensity and distribution. A heavy shower may create runoff or waterlogging, while a long dry period may affect crop establishment. Climate-smart decisions can include conserving soil moisture, maintaining drainage, choosing suitable sowing windows and preparing contingency plans. These options must be adapted to local conditions and crop requirements. Students preparing an advisory should state the area and forecast period, identify the source and date, use clear language and explain uncertainty. They should avoid alarming statements or presenting a possibility as a certainty. A good advisory helps farmers consider options while encouraging them to follow the latest official update.",question:"How should a student communicate a forecast responsibly to farmers?",questions:[{q:"What is the difference between weather and climate?",o:["Weather is short-term; climate describes longer-term patterns","They are exactly the same","Climate changes every hour","Weather describes only rainfall"],a:0,e:"Weather concerns short-term conditions; climate describes longer-term patterns."},{q:"Is a forecast a guarantee?",o:["Yes, always","No, it is an estimate based on available information","Only during summer","Only for one village"],a:1,e:"Forecasts involve uncertainty and may change as information is updated."},{q:"Why does rainfall distribution matter?",o:["Timing and intensity affect field conditions","Only annual totals matter","It determines seed colour","It has no relation to crops"],a:0,e:"Rainfall timing and intensity influence runoff, moisture and waterlogging."},{q:"What should an advisory include?",o:["Area, forecast period, source and date","An unsupported promise","Only a warning symbol","A personal guess"],a:0,e:"Clear advisories identify their location, time period and information source."}]},
-{title:"10. Field Experiments and Research Communication",level:"B2",focus:"Understand objectives, treatments, observations, evidence and limitations in a field study.",vocab:["research objective","treatment","replication","observation","interpretation"],text:"A field experiment is designed to answer a specific research question under defined conditions. Before starting, researchers identify the objective, select treatments and decide which variables will be measured. A sound design considers how plots are arranged, whether treatments are replicated and how observations will be recorded. Replication helps researchers understand variation and reduces the risk of drawing conclusions from a single plot. Field notes should include dates, crop stage, management operations, weather events and any unusual observations. Data should be checked for missing values and recording errors before analysis. When results are presented, researchers should distinguish measured findings from possible explanations. For example, a treatment may be associated with a higher average yield in a particular trial, but the result does not automatically prove that the same response will occur in every location or season. Limitations such as soil variation, sample size and trial duration should be acknowledged. Students communicating research to farmers should explain the practical meaning of the findings without exaggerating them. Clear charts, familiar units and plain-language summaries can make evidence easier to understand while preserving scientific accuracy.",question:"Why should research communication distinguish measured findings from possible explanations?",questions:[{q:"What should researchers identify before starting a field experiment?",o:["The objective and treatments","The final conclusion only","The market price next year","The colour of the report"],a:0,e:"The research question and treatments guide the design."},{q:"Why is replication useful?",o:["It helps account for variation","It guarantees the preferred result","It removes the need for data","It changes the crop variety"],a:0,e:"Replication provides information about variability and strengthens interpretation."},{q:"What should be recorded in field notes?",o:["Dates, crop stage and management operations","Only the researcher's name","Only final yield","Only the weather forecast"],a:0,e:"Detailed field notes provide context for interpreting results."},{q:"Why should limitations be acknowledged?",o:["They show where findings may not apply","They make the study useless","They replace the results","They guarantee universal results"],a:0,e:"Limitations help readers understand the scope and transferability of findings."}]}
-];
-
-function ensureAgricultureReadingLibraryUI() {
-  const passage = $("#moduleReadingPassage");
-  if (!passage || $("#agricultureReadingLibrarySelect")) return;
-  const nav = document.createElement("div"); nav.id = "agricultureReadingLibraryNav"; nav.className = "agri-reading-library-nav";
-  nav.innerHTML = `<label for="agricultureReadingLibrarySelect"><strong>Reading collection · 10 comprehensive passages</strong><select id="agricultureReadingLibrarySelect">${AGRICULTURE_READING_LIBRARY.map((r,i)=>`<option value="${i}">${escapeHtml(r.title)} · ${r.level}</option>`).join("")}</select></label><p class="agri-reading-library-focus" id="agricultureReadingLibraryFocus"></p>`;
-  passage.insertAdjacentElement("beforebegin", nav);
-  const quiz = document.createElement("section"); quiz.id="agricultureReadingQuiz"; quiz.className="agri-reading-quiz";
-  const support = $("#agricultureReadingSupport");
-  (support || passage).insertAdjacentElement("afterend", quiz);
-  if (!document.getElementById("agriReadingLibraryStyles")) { const st=document.createElement("style"); st.id="agriReadingLibraryStyles"; st.textContent=`.agri-reading-library-nav{margin:12px 0;padding:12px 14px;border:1px solid #d7e9e5;border-radius:10px;background:#f4fbf9}.agri-reading-library-nav label{display:grid;gap:8px;color:#173b52}.agri-reading-library-nav select{width:100%;padding:10px;border:1px solid #cbded9;border-radius:7px;background:#fff;color:#183746}.agri-reading-library-focus{margin:8px 0 0;color:#53666d;font-size:13px;line-height:1.5}.agri-reading-quiz{margin:16px 0;padding:15px;border:1px solid #dce8e5;border-radius:10px;background:#fbfdfc}.agri-reading-quiz h3{margin:0 0 10px}.agri-reading-quiz .agri-q{padding:10px 0;border-top:1px solid #e4eeeb}.agri-reading-quiz .agri-q p{font-weight:600;margin:0 0 8px}.agri-reading-quiz label{display:flex;gap:8px;align-items:flex-start;margin:7px 0;font-weight:400}.agri-reading-quiz button{margin-top:10px}.agri-reading-quiz .agri-quiz-feedback{font-weight:600;margin-top:10px}`; document.head.appendChild(st); }
-  $("#agricultureReadingLibrarySelect").addEventListener("change",()=>renderAgricultureReadingLesson(Number($("#agricultureReadingLibrarySelect").value)));
-}
-function renderAgricultureReadingLesson(index) {
-  const lesson=AGRICULTURE_READING_LIBRARY[Math.max(0,Math.min(index,AGRICULTURE_READING_LIBRARY.length-1))]; if(!lesson)return;
-  const passage=$("#moduleReadingPassage"); if(passage) passage.textContent=lesson.text;
-  const heading=$("#moduleReadingHeading"); if(heading) heading.textContent=`Read: ${lesson.title.replace(/^\\d+\\. /,"")}`;
-  const focus=$("#agricultureReadingLibraryFocus"); if(focus) focus.textContent=`${lesson.level} · ${lesson.focus}`;
-  const support=$("#agricultureReadingSupport"); if(support){const vocab=support.querySelector(".agri-reading-vocab"); if(vocab) vocab.innerHTML=`<strong>Key agricultural vocabulary</strong><div>${lesson.vocab.map(v=>`<span class="agri-word">${escapeHtml(v)}</span>`).join("")}</div>`; const tip=support.querySelector(".agri-reading-focus"); if(tip) tip.innerHTML=`<strong>Read actively:</strong> ${escapeHtml(lesson.focus)} Identify the main idea, supporting details and practical implications.`;}
-  const q=$("#moduleComprehensionQuestion"); if(q) q.textContent=lesson.question;
-  const answer=$("#moduleComprehensionAnswer"); if(answer) answer.value="";
-  const fb=$("#moduleComprehensionFeedback"); if(fb) fb.textContent="Write your answer in your own words, then select Check answer.";
-  const quiz=$("#agricultureReadingQuiz"); if(quiz){quiz.innerHTML=`<h3>Comprehension check · 4 questions</h3><p>Choose the best answer for each question.</p>${lesson.questions.map((q,i)=>`<div class="agri-q"><p>${i+1}. ${escapeHtml(q.q)}</p>${q.o.map((o,j)=>`<label><input type="radio" name="agriReadQ${i}" value="${j}"><span>${escapeHtml(o)}</span></label>`).join("")}<p class="agri-q-explain" id="agriReadExplain${i}" hidden></p></div>`).join("")}<button class="btn btn-teal" type="button" id="checkAgricultureReadingQuiz">Check reading answers</button><p class="agri-quiz-feedback" id="agriReadingQuizFeedback" aria-live="polite">Answer all four questions and check your score.</p>`; $("#checkAgricultureReadingQuiz").onclick=()=>{let score=0,answered=0;lesson.questions.forEach((q,i)=>{const chosen=quiz.querySelector(`input[name="agriReadQ${i}"]:checked`);const exp=$("#agriReadExplain"+i);if(chosen){answered++;const correct=Number(chosen.value)===q.a;if(correct)score++;exp.hidden=false;exp.textContent=(correct?"Correct. ":"Review. ")+q.e;}else{exp.hidden=false;exp.textContent="Please answer this question. "+q.e;}});$("#agriReadingQuizFeedback").textContent=`Your score: ${score}/${lesson.questions.length}. ${score===lesson.questions.length?"Excellent comprehension!":"Review the explanations and try again."}`;markPractice(`agriculture-reading-${index}-quiz`);};}
-  const read=$("#moduleReadAloud"); if(read) read.onclick=()=>speak(lesson.text,`agriculture-reading-${index}`);
-}
-
-// Topic-aware reading passages for Learning Path 05. These support the task currently open.
-function buildAgricultureReading(item) {
-  const title = String(item?.[0] || "Agricultural communication");
-  const task = String(item?.[2] || "");
-  const model = String(item?.[3] || "");
-  const key = title.toLowerCase();
-  let context = "Agricultural communication helps students, farmers and professionals exchange accurate information and make informed field decisions. A useful message identifies the situation, explains relevant technical information in plain English and makes clear what is known and what still needs to be checked.";
-  if (key.includes("soil testing") || key.includes("soil sample")) {
-    context = "A farmer interview about soil testing should begin with listening, not immediate advice. Ask when and where the sample was collected, which part of the field it represents, whether a clean tool was used, and how the sample was labelled. A representative sample is important because the laboratory can analyse only the material it receives. The report may describe soil properties and available nutrients, but its interpretation should also consider the crop, field history and local recommendations. Students should record the farmer's answers accurately and avoid prescribing fertiliser from one isolated result.";
-  } else if (key.includes("irrigation")) {
-    context = "An irrigation discussion should consider crop stage, soil type, soil moisture, recent rainfall and the irrigation method. A fixed calendar may not reflect changing field conditions. Students can ask the farmer how irrigation decisions are made, which parts of the field dry first and whether water reaches the crop uniformly. Observations should be recorded before suggesting a change, and local crop guidance should inform the final decision.";
-  } else if (key.includes("crop rotation") || key.includes("diversification")) {
-    context = "A conversation about crop rotation should explore the field's cropping history, soil and water conditions, available labour, local climate and market opportunities. Growing the same crop repeatedly may create management challenges, but no single rotation suits every farm. Students should ask which crops were grown in previous seasons and what constraints the farmer faces. Any proposed sequence should be evaluated against local recommendations and the farmer's resources.";
-  } else if (key.includes("pest") || key.includes("plant protection")) {
-    context = "When a farmer reports crop damage, the first step is careful observation and correct identification. Leaf symptoms alone may not confirm which pest or disease is responsible. Ask when the damage began, how widely it has spread and whether insects or other signs are visible. Integrated pest management uses monitoring and suitable cultural, mechanical, biological and, where justified, registered chemical options. Product labels and authorised local advice must be followed.";
-  } else if (key.includes("seed")) {
-    context = "A discussion about seed quality can cover the variety, seed lot, label information, storage conditions and germination test. Uneven emergence may have several possible causes, so students should not draw a conclusion from a small observation alone. Ask how the seed was stored and how the test was conducted. Explain technical terms such as germination and vigour in simple language, and follow approved guidance for any seed treatment.";
-  } else if (key.includes("nutrient") || key.includes("fertiliser")) {
-    context = "Responsible nutrient management considers soil-test information, crop requirement, previous applications and local recommendations. Applying more fertiliser does not automatically improve crop performance and may increase cost or nutrient loss. Students should ask what was applied, how much, when and on what basis the decision was made. A clear explanation distinguishes the information in a soil report from the final nutrient recommendation.";
-  } else if (key.includes("post-harvest") || key.includes("storage")) {
-    context = "Post-harvest communication focuses on handling produce carefully, sorting damaged material, maintaining cleanliness and choosing storage and transport conditions suitable for the commodity. Students should ask where damage occurs, how produce is packed and how long it remains before transport. The report should describe visible evidence and avoid assuming a cause without checking handling and storage conditions.";
-  } else if (key.includes("livestock") || key.includes("housing")) {
-    context = "A discussion about livestock housing should cover ventilation, space, drainage, clean drinking water, hygiene and animal comfort. Students should ask the farmer to describe the housing conditions and identify where a problem has been observed. They should record facts respectfully and refer signs of illness or distress to a veterinarian or qualified livestock adviser rather than attempting a diagnosis.";
-  } else if (key.includes("weather") || key.includes("climate")) {
-    context = "Weather advisories should communicate the forecast clearly while acknowledging uncertainty. Students should distinguish an official forecast from weather already observed in the field. A useful message identifies the area and forecast period, encourages farmers to follow updated official bulletins and mentions practical considerations such as drainage and field safety. Avoid presenting a possibility as a certainty.";
-  } else if (key.includes("experiment") || key.includes("research") || key.includes("data")) {
-    context = "Research communication should explain the study objective, treatments, observations and limitations in a way that the audience can understand. Students should report what was measured and what the data show, then distinguish those findings from possible explanations. Replication, consistent procedures and complete field notes support interpretation. Conclusions should not extend beyond the design, data and conditions of the study.";
+// Learning Path 05: six CEFR bands, five original agriculture readings per band.
+const agricultureReadingCollection = [
+  {
+    "level": "A1",
+    "title": "A Healthy Field",
+    "objective": "Identify simple signs of healthy soil.",
+    "passage": "A healthy field helps crops grow. Good soil holds water and gives plants nutrients. A farmer checks the field before planting. The farmer looks at the soil colour and texture. The farmer also checks whether water stays on the surface. A soil sample can be sent to a laboratory. The report gives information about the soil. The farmer can use this information to plan the crop. Healthy soil needs care throughout the year.",
+    "vocabulary": [
+      "soil — the top layer of earth where plants grow",
+      "nutrient — a substance plants need to grow",
+      "texture — how soil feels",
+      "sample — a small amount taken for testing",
+      "laboratory — a place where tests are done"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain why healthy soil matters for crops.",
+          "Give instructions for building a farm shed.",
+          "Describe how to sell vegetables.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage connects healthy soil with crop growth."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "A farmer checks soil colour and texture.",
+          "A farmer checks the price of tractors.",
+          "A farmer checks the colour of the sky only.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage names colour and texture as simple checks."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "A soil test can help a farmer plan.",
+          "Soil never needs care.",
+          "All fields have exactly the same soil.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The test report provides information for planning."
+      }
+    ]
+  },
+  {
+    "level": "A1",
+    "title": "Saving Water on the Farm",
+    "objective": "Recognise simple ways to reduce water waste.",
+    "passage": "Plants need water to grow, but farms should not waste it. A farmer can water plants early in the morning. The farmer can use a drip pipe to send water near the roots. Dry leaves or straw can cover the soil. This cover is called mulch. It helps the soil stay wet for longer. The farmer should check the field before watering again. Saving water helps the farm during dry days.",
+    "vocabulary": [
+      "drip irrigation — water delivered slowly near plant roots",
+      "root — the part of a plant that takes up water",
+      "mulch — material placed on soil to cover it",
+      "dry — without enough water",
+      "save — to use less and avoid waste"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Show simple ways farmers can save water.",
+          "Explain how to repair a tractor engine.",
+          "Describe how milk is processed.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage gives practical water-saving actions."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Mulch helps soil stay wet longer.",
+          "Mulch makes soil disappear.",
+          "Mulch replaces sunlight.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage explains the purpose of mulch."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Checking the field can prevent unnecessary watering.",
+          "Plants should never receive water.",
+          "Water use cannot be changed.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The farmer is advised to check before watering again."
+      }
+    ]
+  },
+  {
+    "level": "A1",
+    "title": "Choosing Good Seeds",
+    "objective": "Understand basic features of healthy seeds.",
+    "passage": "A farmer needs good seeds before planting. Healthy seeds are clean and free from insects. They should not be broken or damaged. A farmer can test a few seeds before sowing a large field. The seeds are placed on a moist cloth. After some days, the farmer counts the seeds that grow. This is a simple germination test. Good seed quality helps farmers get a healthy crop.",
+    "vocabulary": [
+      "seed — the part used to grow a new plant",
+      "sow — to put seeds in the soil",
+      "germination — the start of a seed growing",
+      "moist — slightly wet",
+      "quality — how good or suitable something is"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Describe how a farmer can check seed quality.",
+          "Explain how to harvest fish.",
+          "List ways to paint a farm building.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage explains seed inspection and a simple test."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Seeds are placed on a moist cloth.",
+          "Seeds are placed in hot oil.",
+          "Seeds are kept in a freezer for a year.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage gives the steps of a simple germination test."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Testing a small number of seeds can guide a larger sowing decision.",
+          "Every seed will always grow.",
+          "Damaged seeds are always best.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The test helps estimate whether seeds will grow."
+      }
+    ]
+  },
+  {
+    "level": "A1",
+    "title": "Keeping Crops Safe from Pests",
+    "objective": "Identify basic pest monitoring and safe action.",
+    "passage": "Insects can damage crops. A farmer should walk through the field and look at the leaves. Small holes may show insect damage. The farmer can count insects on some plants. This is called field monitoring. The farmer should ask an agriculture expert before using a pesticide. The label gives important safety instructions. The farmer must wear protective clothing. Safe pest control protects people, crops and the environment.",
+    "vocabulary": [
+      "pest — an organism that damages crops",
+      "damage — harm or injury",
+      "monitoring — checking something regularly",
+      "pesticide — a product used to control pests",
+      "protective clothing — clothes worn for safety"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain how a farmer can notice and manage pest problems safely.",
+          "Describe how to make a seed bed.",
+          "Explain how to pack fruit for sale.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage focuses on monitoring and safe pest control."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "A farmer looks for holes in leaves.",
+          "A farmer ignores the plants.",
+          "A farmer checks only the road.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "Leaf holes are given as a sign of possible insect damage."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Expert advice and label instructions are important before pesticide use.",
+          "Pesticides are safe in any amount.",
+          "Protective clothing is unnecessary.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage stresses expert guidance and safety instructions."
+      }
+    ]
+  },
+  {
+    "level": "A1",
+    "title": "Storing Harvested Grain",
+    "objective": "Learn simple steps that protect stored grain.",
+    "passage": "Farmers must store grain carefully after harvest. Grain should be dry before it is stored. Wet grain can develop mould. The storage room should be clean and dry. Bags should be kept away from water on the floor. The farmer should check the grain regularly for insects. Good storage reduces food loss. It also helps farmers keep grain safe until it is sold or used.",
+    "vocabulary": [
+      "harvest — crops collected from the field",
+      "grain — seeds such as wheat or rice used as food",
+      "mould — a fungus that can grow on damp food",
+      "storage — keeping something for later use",
+      "loss — an amount that is wasted or missing"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain how careful storage protects grain.",
+          "Describe how to irrigate a vegetable nursery.",
+          "Explain how to breed cattle.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage gives basic ways to prevent grain loss."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Grain should be dry before storage.",
+          "Grain should be kept wet.",
+          "Grain should be placed in dirty rooms.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "Dry grain is less likely to develop mould."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Regular checking helps farmers notice storage problems.",
+          "Stored grain never changes.",
+          "A storage room should be wet.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage recommends regular inspection."
+      }
+    ]
+  },
+  {
+    "level": "A2",
+    "title": "Why Farmers Test Their Soil",
+    "objective": "Explain how soil test results support crop planning.",
+    "passage": "Before sowing a crop, a farmer should learn about the condition of the field. Soil testing provides useful information about soil reaction (pH) and the nutrients available to plants. A representative sample is important because one handful from an unusual corner may not describe the whole field. The farmer can collect small portions from several places, mix them in a clean container and send the sample to a recognised laboratory. The report should be read with advice about the crop and season. It can help the farmer avoid unnecessary fertiliser use and plan balanced nutrient management.",
+    "vocabulary": [
+      "representative — showing the typical condition of a larger area",
+      "soil reaction (pH) — a measure of how acidic or alkaline soil is",
+      "available nutrient — a nutrient that plants can take up",
+      "balanced — having suitable amounts of different parts",
+      "unnecessary — not needed"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Show how soil testing can guide crop and nutrient planning.",
+          "Explain how to operate a harvesting machine.",
+          "Describe how to market dairy products.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage explains sampling, laboratory analysis and use of results."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Small portions from several places are mixed.",
+          "Only soil from a roadside is collected.",
+          "Samples are mixed with fertiliser before testing.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage describes collecting a representative sample."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "A report should be interpreted in relation to the crop and season.",
+          "A single number gives every answer.",
+          "All fields need the same fertiliser plan.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage warns against using a result without context."
+      }
+    ]
+  },
+  {
+    "level": "A2",
+    "title": "Planning Irrigation for a Vegetable Crop",
+    "objective": "Understand how observation supports timely irrigation.",
+    "passage": "Vegetable crops need a suitable amount of water at different stages of growth. Watering every field on the same day may waste water because soil types and weather conditions differ. A farmer can check soil moisture near the root zone and observe the crop for signs of water stress. Drip irrigation delivers water close to the plants and can reduce losses from evaporation. Mulching also slows the loss of moisture from the soil surface. The farmer should inspect pipes for leaks and adjust the schedule after rainfall. These small steps make irrigation more efficient.",
+    "vocabulary": [
+      "root zone — the soil area where most roots grow",
+      "soil moisture — water present in soil",
+      "water stress — a condition caused by insufficient water",
+      "evaporation — change of water into vapour",
+      "efficient — achieving a result with little waste"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain how farmers can make vegetable irrigation more efficient.",
+          "Describe how to grade harvested wheat.",
+          "Explain how to select a dairy breed.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage links observation, irrigation methods and schedule adjustment."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "The farmer should inspect pipes for leaks.",
+          "The farmer should block every pipe.",
+          "The farmer should ignore rainfall.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "Leak inspection is listed as a practical step."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Irrigation needs may change with soil, crop stage and weather.",
+          "Every field always needs the same schedule.",
+          "Rainfall has no effect on irrigation.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage explains why a fixed schedule may waste water."
+      }
+    ]
+  },
+  {
+    "level": "A2",
+    "title": "Seed Germination and Nursery Care",
+    "objective": "Describe a basic germination test and early seedling care.",
+    "passage": "A germination test helps a farmer estimate how many seeds are likely to produce seedlings. The farmer places a known number of seeds between moist sheets of paper and keeps them in a suitable place. After the recommended period, the farmer counts the seeds that have produced healthy shoots and roots. The result is expressed as a percentage. In a nursery, seedlings need clean growing media, enough light and careful watering. Too much water can reduce air around the roots and encourage disease. Strong seedlings are more likely to establish well after transplanting.",
+    "vocabulary": [
+      "germination percentage — the share of tested seeds that sprout",
+      "seedling — a young plant grown from a seed",
+      "growing medium — material in which plants are raised",
+      "transplanting — moving a young plant to its growing place",
+      "establish — begin growing successfully in a new place"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain how germination testing and nursery care support crop establishment.",
+          "Describe how to calculate milk fat.",
+          "Explain how to repair a pump.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage covers seed testing and care of young plants."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "The farmer counts seeds that produce shoots and roots.",
+          "The farmer counts only the empty seed packets.",
+          "The farmer counts leaves on mature trees.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The count is used to calculate germination percentage."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Overwatering can harm roots by reducing air around them.",
+          "Seedlings need to remain under water.",
+          "Light is never needed in a nursery.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage identifies excess water as a possible problem."
+      }
+    ]
+  },
+  {
+    "level": "A2",
+    "title": "Integrated Pest Management on a Farm",
+    "objective": "Recognise prevention, monitoring and informed pest control.",
+    "passage": "Integrated pest management, or IPM, combines several methods to keep crop damage at an acceptable level. Farmers can begin with prevention, such as using healthy seed, suitable crop varieties and field sanitation. Regular monitoring helps them identify pests and beneficial insects. They can use mechanical methods or biological control where appropriate. A pesticide may be considered only when needed and in accordance with approved recommendations. The product label must be followed, including the dose, protective equipment and waiting period before harvest. IPM aims to protect crops while reducing risks to people and the environment.",
+    "vocabulary": [
+      "integrated pest management — combining methods to manage pests",
+      "field sanitation — keeping the field free from crop waste and pest shelters",
+      "beneficial insect — an insect that helps crops, for example by eating pests",
+      "biological control — using natural enemies to manage pests",
+      "waiting period — required time between pesticide use and harvest"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain how IPM combines prevention, monitoring and control.",
+          "Describe how to store irrigation water.",
+          "Explain how to select a tractor.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage presents IPM as a combination of methods."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Monitoring includes looking for pests and beneficial insects.",
+          "Monitoring means spraying every day.",
+          "Monitoring means avoiding the field.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage specifically recommends regular monitoring."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Pesticide decisions should follow approved advice and label directions.",
+          "Any dose can be used if pests are present.",
+          "The waiting period can be ignored.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage stresses safe, approved use."
+      }
+    ]
+  },
+  {
+    "level": "A2",
+    "title": "Safe Handling after Harvest",
+    "objective": "Explain how sorting, drying and storage reduce losses.",
+    "passage": "After harvesting, crops need careful handling to maintain quality. Farmers should remove damaged or diseased produce and separate items according to size or maturity when required by the market. Grain must be dried to a safe moisture level before storage. Clean containers and dry storage rooms help prevent contamination. Vegetables and fruits may need shade and gentle handling because bruising reduces their quality. Farmers should check stored produce regularly and keep records of quantity and condition. Good post-harvest practices reduce losses and help produce reach buyers in better condition.",
+    "vocabulary": [
+      "post-harvest — the period after a crop is collected",
+      "sort — to separate items into groups",
+      "moisture level — the amount of water present",
+      "contamination — unwanted material or organisms entering a product",
+      "bruising — damage caused by pressure or impact"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Describe practices that maintain produce quality after harvest.",
+          "Explain how to prepare a field for sowing.",
+          "Describe how to vaccinate poultry.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage explains sorting, drying, handling and storage."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Damaged produce should be removed.",
+          "Damaged produce should always be mixed with healthy produce.",
+          "Produce should be stored in wet containers.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "Sorting helps protect the quality of the remaining produce."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Gentle handling and suitable storage help produce reach buyers in good condition.",
+          "Bruising improves fruit quality.",
+          "Storage checks are unnecessary.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage connects handling and storage with market quality."
+      }
+    ]
+  },
+  {
+    "level": "B1",
+    "title": "Representative Soil Sampling and Interpretation",
+    "objective": "Understand why sampling design and context matter.",
+    "passage": "A soil-test result is useful only when the sample represents the area being managed. Soil properties may change with slope, drainage, previous crops and fertiliser history. A field should therefore be divided into reasonably uniform management areas before sampling. The sampler collects several cores at a consistent depth, avoids unusual spots such as manure heaps and field edges, and combines the cores in a clean bucket. The sample is labelled with the field identity and crop information before it is sent to a laboratory. Results such as pH, organic carbon and available nutrients must be interpreted alongside crop requirements, season and local recommendations. A fertiliser decision based on one isolated value may be misleading.",
+    "vocabulary": [
+      "management area — a part of a field managed under similar conditions",
+      "soil core — a narrow column of soil collected at a set depth",
+      "organic carbon — carbon contained in soil organic matter",
+      "isolated value — a single result considered without wider context",
+      "misleading — likely to create an incorrect impression"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain why representative sampling and contextual interpretation are essential.",
+          "Describe how to construct a farm pond.",
+          "Explain how to market seed online.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage links sampling quality with reliable interpretation."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Several cores are collected at a consistent depth.",
+          "Only the field edge is sampled.",
+          "Different management areas are always mixed together.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "Consistent sampling improves representativeness."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "A fertiliser decision should consider crop needs and local recommendations.",
+          "A single laboratory number is always sufficient.",
+          "Field history is irrelevant.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage says results need agricultural context."
+      }
+    ]
+  },
+  {
+    "level": "B1",
+    "title": "Scheduling Irrigation from Crop and Soil Signals",
+    "objective": "Use crop observations and soil moisture to guide irrigation.",
+    "passage": "Irrigation scheduling is the process of deciding when and how much water to apply. A calendar can provide a starting point, but it cannot account for every change in rainfall, temperature, soil texture or crop development. Farmers can inspect moisture in the root zone, observe leaf condition and use suitable measuring tools where available. During flowering or fruit development, some crops are particularly sensitive to water shortage. Applying water beyond the soil's capacity can cause runoff, nutrient movement and poor aeration. A practical schedule combines field observation, weather information and knowledge of the crop's critical growth stages. Records of irrigation and rainfall help farmers improve later decisions.",
+    "vocabulary": [
+      "irrigation scheduling — planning the timing and amount of water",
+      "soil texture — the proportion of sand, silt and clay",
+      "critical growth stage — a stage when conditions strongly affect yield",
+      "runoff — water flowing over the soil surface",
+      "aeration — movement of air through soil"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain why irrigation decisions should respond to field conditions rather than a calendar alone.",
+          "Describe how to grade cotton fibre.",
+          "Explain how to prepare a dairy ration.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage advocates combining observations, weather and crop stage."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Excess irrigation can cause runoff and poor aeration.",
+          "Excess irrigation always improves roots.",
+          "Water cannot move nutrients.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage lists runoff and nutrient movement as risks."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Keeping records can improve future irrigation decisions.",
+          "Records have no value after irrigation.",
+          "Rainfall should never be recorded.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The final sentence links records with better planning."
+      }
+    ]
+  },
+  {
+    "level": "B1",
+    "title": "Evaluating Seed Quality before Sowing",
+    "objective": "Interpret germination results and recognise other seed-quality factors.",
+    "passage": "Seed quality includes more than the ability to germinate. A useful assessment considers physical purity, germination, seed health and, where relevant, vigour. A germination test estimates the proportion of seeds producing normal seedlings under suitable conditions. However, a high germination percentage does not guarantee uniform field emergence if the seedbed is too dry, too deep or affected by soil crusting. Farmers should obtain seed from reliable sources, check the label and storage date, and use the recommended seed rate. Keeping a record of the seed lot and test result makes it easier to compare performance between seasons and report problems to the supplier.",
+    "vocabulary": [
+      "physical purity — the proportion of the seed lot that is the intended seed",
+      "vigour — the ability of seed to perform strongly under field conditions",
+      "normal seedling — a seedling with structures needed for further growth",
+      "emergence — appearance of a seedling above the soil surface",
+      "seed lot — a defined quantity of seed handled as one batch"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain why seed quality assessment should include more than germination percentage.",
+          "Describe how to prune fruit trees.",
+          "Explain how to build a storage silo.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage distinguishes laboratory germination from field performance."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "A dry or crusted seedbed can affect field emergence.",
+          "A high germination result guarantees field success.",
+          "Seed labels are not useful.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage explains that field conditions also influence emergence."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Records help compare seed performance across seasons.",
+          "Seed-lot records should be discarded.",
+          "All seed lots perform identically.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage recommends keeping records for comparison and follow-up."
+      }
+    ]
+  },
+  {
+    "level": "B1",
+    "title": "Monitoring Pests and Choosing Control Measures",
+    "objective": "Apply monitoring thresholds and choose proportionate responses.",
+    "passage": "Effective pest management begins with correct identification and regular field scouting. Farmers should examine representative plants, record pest numbers and note crop growth stage and damage. The presence of an insect does not automatically mean that treatment is necessary; some insects are beneficial, and low pest populations may not threaten economic yield. Where locally recommended thresholds are available, they help determine when action is justified. Cultural, mechanical and biological methods can reduce pest pressure. If a pesticide is required, the product must be approved for the crop and pest, and application directions and safety intervals must be followed. Monitoring after treatment shows whether the measure worked.",
+    "vocabulary": [
+      "field scouting — systematic inspection of crops for pests and damage",
+      "economic threshold — pest level at which action is justified to prevent economic loss",
+      "pest pressure — the level of pest activity affecting a crop",
+      "cultural control — crop-management practices that reduce pests",
+      "safety interval — required time or restriction associated with safe pesticide use"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain how field monitoring helps farmers decide whether control is necessary.",
+          "Describe how to calculate seed moisture.",
+          "Explain how to design a farm building.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage emphasises identification, monitoring and justified action."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Some insects may be beneficial.",
+          "Every insect is harmful.",
+          "Pest numbers do not need to be recorded.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage distinguishes pests from beneficial insects."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Post-treatment monitoring helps evaluate whether control worked.",
+          "Treatment success can be assumed without checking.",
+          "Monitoring should stop before treatment.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage recommends checking results after action."
+      }
+    ]
+  },
+  {
+    "level": "B1",
+    "title": "Maintaining Quality in the Grain Supply Chain",
+    "objective": "Connect drying, storage and records with grain quality.",
+    "passage": "Grain quality can deteriorate between harvest and sale if moisture, temperature and pests are not managed. Grain harvested at high moisture should be dried using a method suitable for the crop and local facilities. Excessive heat may damage grain, while incomplete drying can encourage mould and insect activity. Storage structures should be clean, protected from rain and inspected for leakage. Bags or bulk grain should be arranged to allow inspection and safe handling. Farmers can record drying dates, moisture readings, storage treatments and stock movement. These records support traceability and help identify where quality losses occurred. Quality management therefore continues well beyond the day of harvest.",
+    "vocabulary": [
+      "supply chain — stages through which a product moves from farm to buyer",
+      "deteriorate — become worse in quality",
+      "traceability — ability to follow a product and its history",
+      "stock movement — changes in the quantity stored or moved",
+      "bulk storage — storing a large quantity together"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain why grain quality management must continue after harvest.",
+          "Describe how to prepare compost tea.",
+          "Explain how to select a pump.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage follows grain quality through drying, storage and sale."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Incomplete drying can encourage mould and insects.",
+          "Wet grain is always safe to store.",
+          "High heat cannot affect grain.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage identifies risks from both incomplete drying and excessive heat."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Records can help locate where quality losses occurred.",
+          "Records are unrelated to quality.",
+          "Storage history cannot be traced.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage explains how records support traceability."
+      }
+    ]
+  },
+  {
+    "level": "B2",
+    "title": "Soil Health as a System of Physical, Chemical and Biological Processes",
+    "objective": "Analyse soil health as an interacting system.",
+    "passage": "Soil health is not represented by a single laboratory measurement. It emerges from interactions among physical structure, chemical fertility and biological activity. Stable aggregates support pore spaces through which water and air move, while organic matter contributes to nutrient cycling and can improve water retention. Soil pH influences the availability of several nutrients, but its interpretation depends on crop tolerance and local conditions. A field assessment should combine laboratory results with observations of infiltration, compaction, rooting and residue management. Repeated measurements are more informative than a one-time snapshot because weather and management alter soil conditions. The purpose of assessment is not simply to label soil as good or poor, but to identify constraints and select practices that can be evaluated over time.",
+    "vocabulary": [
+      "aggregate — a group of soil particles bound together",
+      "pore space — gaps between soil particles",
+      "nutrient cycling — movement and reuse of nutrients in an ecosystem",
+      "infiltration — entry of water into soil",
+      "snapshot — a single observation at one point in time"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Present soil health as an interacting system rather than one test value.",
+          "Explain how to calculate a market price.",
+          "Describe the history of a crop variety.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage integrates physical, chemical and biological indicators."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Repeated measurements provide more information than a single snapshot.",
+          "One measurement describes every future condition.",
+          "Weather has no effect on soil.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage highlights change over time."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Assessment should identify constraints and guide practices that can be evaluated.",
+          "Assessment should only assign a label.",
+          "Management should be selected without observation.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The final sentence describes an action-oriented purpose."
+      }
+    ]
+  },
+  {
+    "level": "B2",
+    "title": "Balancing Water Productivity and Crop Performance",
+    "objective": "Evaluate irrigation efficiency alongside crop needs.",
+    "passage": "Improving irrigation efficiency does not simply mean applying the smallest possible volume of water. The objective is to deliver water at the right time and in a quantity that supports crop performance while limiting avoidable losses. Drip systems can reduce evaporation from wetted soil surfaces and allow precise application, yet their performance depends on filtration, pressure regulation, maintenance and suitable design. Scheduling based on crop evapotranspiration, soil-water status and rainfall forecasts can improve decisions, provided the information is interpreted correctly. Water stress at sensitive growth stages may reduce yield or quality, whereas excessive application can leach nutrients below the root zone. Farmers should therefore compare water use with yield, quality and operating costs rather than judging success by water volume alone.",
+    "vocabulary": [
+      "water productivity — output produced per unit of water used",
+      "evapotranspiration — water loss through evaporation and plant transpiration",
+      "filtration — removal of particles from water",
+      "leach — move dissolved substances downward with water",
+      "operating cost — expense of running a system"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Evaluate irrigation by considering crop output and water use together.",
+          "Explain how to identify a plant disease in a laboratory.",
+          "Describe the process of seed certification.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage defines efficiency in relation to crop performance and resource use."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Drip-system performance depends on maintenance and design.",
+          "Drip systems never require maintenance.",
+          "Pressure has no effect on system performance.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage names filtration, pressure and design as factors."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "A low water volume alone is not enough to judge irrigation success.",
+          "The lowest volume always gives the highest yield.",
+          "Crop quality is unrelated to water.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The conclusion recommends comparing several performance measures."
+      }
+    ]
+  },
+  {
+    "level": "B2",
+    "title": "Seed Systems, Genetic Purity and Field Establishment",
+    "objective": "Connect seed-lot identity, purity and establishment outcomes.",
+    "passage": "Reliable crop establishment depends on seed quality and the conditions into which seed is placed. Genetic and physical purity help ensure that a seed lot corresponds to the variety stated on its label and contains limited inert matter or other seeds. Germination testing provides a standard estimate under controlled conditions, whereas field emergence also reflects sowing depth, soil moisture, temperature and seedbed structure. Seed treatment may protect against specified seed- or soil-borne organisms, but it must be selected and handled according to approved guidance. Maintaining lot identity from purchase through storage and sowing supports traceability. When a stand is uneven, records can help distinguish seed-related problems from field conditions or machinery calibration.",
+    "vocabulary": [
+      "genetic purity — consistency with the identity of the stated variety",
+      "inert matter — material in a seed lot that is not seed",
+      "controlled conditions — conditions kept within defined limits",
+      "seedbed — prepared soil in which seeds are sown",
+      "calibration — adjustment of equipment to deliver an accurate setting"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain how seed-lot quality and field conditions jointly affect establishment.",
+          "Describe how to prune a mature orchard.",
+          "Explain how to classify livestock breeds.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage distinguishes seed quality tests from field emergence."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Field emergence is influenced by sowing depth and soil moisture.",
+          "Field emergence depends only on the seed label.",
+          "Machinery settings cannot affect sowing.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage lists field and equipment factors."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Records help investigate whether poor stands came from seed or field factors.",
+          "Records cannot help diagnose uneven stands.",
+          "All uneven stands have one cause.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage explains the diagnostic value of traceability and records."
+      }
+    ]
+  },
+  {
+    "level": "B2",
+    "title": "Integrated Pest Management and Resistance Prevention",
+    "objective": "Assess how varied control methods reduce reliance on pesticides.",
+    "passage": "Integrated pest management is most effective when it is treated as a decision process rather than a fixed list of products. Identification and monitoring establish whether a pest is present at a level that threatens the crop. Preventive measures, resistant varieties, crop rotation, sanitation and conservation of natural enemies can reduce the likelihood of outbreaks. If chemical control becomes necessary, rotating modes of action according to current recommendations can help delay resistance, while correct timing and coverage improve effectiveness. Repeated use of the same active ingredient may select for resistant individuals. Evaluation after intervention is essential: farmers should record pest levels, crop response and any non-target effects before deciding on further action.",
+    "vocabulary": [
+      "mode of action — the way a pesticide affects a target organism",
+      "resistance — inherited ability to survive a control measure",
+      "natural enemy — organism that suppresses a pest population",
+      "non-target effect — impact on organisms other than the intended pest",
+      "intervention — action taken to change a situation"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain IPM as an adaptive decision process that can reduce resistance risk.",
+          "Describe how to calculate irrigation depth.",
+          "Explain how to grade harvested potatoes.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage integrates prevention, monitoring, treatment and evaluation."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Repeated use of one active ingredient can select for resistance.",
+          "Repeated use always prevents resistance.",
+          "Resistance is unrelated to selection.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage explains selection pressure from repeated use."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Farmers should evaluate pest levels and non-target effects after action.",
+          "Evaluation is unnecessary once a product is applied.",
+          "Only product cost should be recorded.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage identifies several post-intervention measures."
+      }
+    ]
+  },
+  {
+    "level": "B2",
+    "title": "Post-Harvest Losses, Quality Standards and Market Access",
+    "objective": "Analyse how handling and quality management affect market outcomes.",
+    "passage": "Post-harvest loss includes more than visible spoilage; it may involve reduced weight, nutritional value, appearance or market grade. The appropriate intervention depends on the commodity and the point in the supply chain where loss occurs. Field heat removal, careful sorting, suitable packaging and temperature management can protect perishable produce, while grain requires attention to moisture, sanitation and pest control. Quality standards also influence buyer acceptance, so farmers need to understand grading criteria and maintain consistent records. Investments in storage or cooling should be assessed against expected reduction in losses, operating costs and reliable access to markets. A technically effective practice may have limited value if farmers cannot maintain it or reach buyers who reward improved quality.",
+    "vocabulary": [
+      "perishable — likely to spoil quickly",
+      "field heat — heat retained by produce after harvest",
+      "commodity — an agricultural product bought and sold",
+      "grading criteria — standards used to classify product quality",
+      "market access — ability to reach buyers and sell produce"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Analyse how post-harvest practices influence quality and market access.",
+          "Describe how to measure plant height.",
+          "Explain how to prepare a seed treatment solution.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage links commodity-specific handling with market outcomes."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "The right intervention depends on the commodity and supply-chain stage.",
+          "Every crop needs identical storage.",
+          "Market requirements never matter.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage stresses crop- and stage-specific decisions."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "A practice must be maintainable and connected to a market to be valuable.",
+          "Technical performance alone guarantees success.",
+          "Operating costs can be ignored.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The final lines identify practical and economic conditions for adoption."
+      }
+    ]
+  },
+  {
+    "level": "C1",
+    "title": "Interpreting Soil Indicators for Long-Term Land Management",
+    "objective": "Synthesize soil indicators while recognising limits of measurement.",
+    "passage": "Soil assessment becomes meaningful when indicators are interpreted as evidence within a management history, rather than as isolated targets. Bulk density, aggregate stability and infiltration describe aspects of physical functioning, while pH, electrical conductivity and nutrient availability reveal chemical constraints. Biological indicators, including earthworm activity and microbial processes, can add insight into decomposition and nutrient cycling, although their interpretation is sensitive to season and sampling method. No single indicator captures the resilience of a soil system. Comparisons should therefore use consistent protocols, representative sampling locations and records of tillage, residue return, irrigation and amendments. A trend across several seasons may reveal gradual improvement or emerging degradation that a single test would conceal. Management recommendations should state both the evidence and its uncertainty, then identify which outcomes will be monitored to judge whether the intervention is effective.",
+    "vocabulary": [
+      "bulk density — dry soil mass per unit volume",
+      "aggregate stability — ability of soil aggregates to resist breakdown",
+      "electrical conductivity — indicator commonly used to assess soluble salts",
+      "amendment — material added to soil to improve its properties",
+      "uncertainty — limits in how precisely a result is known"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Synthesize how multiple soil indicators and management records inform long-term decisions.",
+          "Explain how to design a retail advertisement.",
+          "Describe the history of agricultural machinery.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage argues for integrated, repeated and contextual soil assessment."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Biological indicators can be sensitive to season and sampling method.",
+          "Biological indicators are unaffected by sampling.",
+          "One indicator captures all soil functions.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage explicitly qualifies interpretation of biological indicators."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Recommendations should disclose evidence and uncertainty and define monitoring outcomes.",
+          "Recommendations should hide uncertainty.",
+          "Interventions need no follow-up.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The conclusion calls for transparent evidence and evaluation."
+      }
+    ]
+  },
+  {
+    "level": "C1",
+    "title": "Water Allocation under Variable Climate Conditions",
+    "objective": "Evaluate irrigation decisions under uncertainty and competing demands.",
+    "passage": "In regions where rainfall is increasingly variable, irrigation planning must reconcile crop water requirements with uncertain supply. Seasonal allocation based solely on historical averages can underestimate the risk of dry spells, while excessive precaution may reserve water inefficiently. A more defensible approach combines short-term weather forecasts, soil-water observations, crop-stage sensitivity and an explicit assessment of water availability. Deficit irrigation may be appropriate for selected crops or growth stages, but it should not be presented as universally beneficial: the effect on yield, quality and subsequent recovery varies by species and environment. Transparent communication is equally important when several users share a source. Explaining the assumptions behind a schedule, documenting changes and agreeing on priority rules can reduce conflict while preserving flexibility as conditions evolve.",
+    "vocabulary": [
+      "allocation — distribution of a limited resource",
+      "deficit irrigation — deliberate application below full crop water requirement",
+      "crop-stage sensitivity — degree to which a growth stage is affected by stress",
+      "assumption — condition accepted for planning or analysis",
+      "priority rule — agreed principle for deciding what receives preference"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Evaluate a flexible, evidence-based approach to irrigation under variable supply.",
+          "Describe how to classify soil colour.",
+          "Explain how to construct a greenhouse frame.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage weighs forecast uncertainty, crop response and shared water governance."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Deficit irrigation effects vary by crop and environment.",
+          "Deficit irrigation benefits every crop equally.",
+          "Yield and quality never change under water stress.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage cautions against universal claims."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Documented assumptions and agreed priorities can reduce conflict among water users.",
+          "Communication is irrelevant to shared water sources.",
+          "Schedules should never be revised.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage links transparent rules with cooperation and flexibility."
+      }
+    ]
+  },
+  {
+    "level": "C1",
+    "title": "Seed Quality Assurance from Production to Establishment",
+    "objective": "Examine quality assurance as a traceable chain of decisions.",
+    "passage": "Seed quality assurance is a chain extending from varietal identity and field inspection to processing, storage, testing and distribution. A laboratory germination result is informative, but it cannot independently establish genetic identity, freedom from all pathogens or likely performance in every field environment. Sampling must be appropriate to the lot, and test conditions must be documented so that results can be interpreted and compared. Storage temperature and moisture influence viability over time, making the date and conditions of storage relevant to a test certificate. At farm level, seed rate, placement and soil conditions influence establishment. When performance falls below expectation, traceable lot numbers and sowing records allow investigators to examine the whole chain instead of attributing failure prematurely to one factor.",
+    "vocabulary": [
+      "varietal identity — confirmation of the named crop variety",
+      "viability — capacity of a seed to remain alive and germinate",
+      "test certificate — documented report of a sample’s test results",
+      "lot number — identifier assigned to a defined seed batch",
+      "prematurely — before sufficient evidence is available"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Examine seed quality assurance as a traceable process from production to field establishment.",
+          "Explain how to plan a farmer meeting.",
+          "Describe the construction of a grain market.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage presents seed quality as a chain of linked controls."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "A germination result cannot establish every aspect of seed quality.",
+          "Germination alone proves varietal identity.",
+          "Laboratory tests predict every field condition.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage distinguishes what germination testing can and cannot show."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Traceable records help investigate the full chain when establishment is poor.",
+          "Failure should always be blamed on storage.",
+          "Lot numbers have no diagnostic value.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The conclusion advocates evidence-based investigation across stages."
+      }
+    ]
+  },
+  {
+    "level": "C1",
+    "title": "Resistance Management as an Evolutionary Challenge",
+    "objective": "Explain selection pressure and the need for coordinated pest management.",
+    "passage": "Pesticide resistance is an evolutionary response to repeated selection, not simply a sudden failure of a product. Within a pest population, individuals may differ in susceptibility; repeated exposure to the same mode of action can allow less susceptible individuals to contribute disproportionately to later generations. Resistance management therefore requires more than changing a brand name. It involves correct pest identification, threshold-based intervention, rotation of effective modes of action where advised, non-chemical tactics and careful application. The strategy must be adapted to local resistance patterns and current regulatory guidance. Monitoring after treatment can reveal control failure, but suspected resistance should be distinguished from poor timing, inadequate coverage, incorrect diagnosis or equipment problems before conclusions are drawn.",
+    "vocabulary": [
+      "selection pressure — condition that favours some individuals over others",
+      "susceptibility — degree to which an organism is affected by a control agent",
+      "generation — group of organisms born around the same period",
+      "regulatory guidance — official rules and recommendations",
+      "diagnosis — identification of the cause of a problem"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Explain resistance as an evolutionary process and outline coordinated management responses.",
+          "Describe how to improve the colour of fruit.",
+          "Explain how to calculate farm wages.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage explains selection and integrates chemical and non-chemical responses."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Changing a brand name does not necessarily change the mode of action.",
+          "Every brand has a different mode of action.",
+          "Resistance is caused only by weather.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage distinguishes brand names from modes of action."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Control failure should be investigated before it is attributed to resistance.",
+          "Every failed treatment proves resistance.",
+          "Equipment and timing cannot affect control.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage lists alternative explanations for poor control."
+      }
+    ]
+  },
+  {
+    "level": "C1",
+    "title": "Designing Post-Harvest Systems around Commodity Biology",
+    "objective": "Relate commodity characteristics to handling and investment choices.",
+    "passage": "A post-harvest system should be designed around the biological and physical characteristics of the commodity, not around equipment availability alone. Respiring produce continues to generate heat and may lose water; the rate of deterioration is affected by maturity, temperature, humidity and mechanical injury. Grain, by contrast, requires moisture management and protection against insects and fungi during storage. Cooling, packaging, ventilation and transport are therefore complementary interventions whose value depends on the commodity and marketing route. A cost-benefit assessment should include capital expenditure, energy reliability, labour, maintenance, expected loss reduction and the price premium realistically available. System design is strongest when technical performance, farmer capacity and buyer requirements are considered together.",
+    "vocabulary": [
+      "respiration — biological process that releases energy and heat",
+      "mechanical injury — physical damage caused by impact or pressure",
+      "humidity — amount of water vapour in the air",
+      "capital expenditure — money spent on long-term assets",
+      "price premium — additional price paid for a higher-quality product"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Relate post-harvest system design to commodity biology and economic feasibility.",
+          "Describe how to identify a weed seedling.",
+          "Explain how to prepare a field map.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage integrates biological requirements with practical investment criteria."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Cooling and packaging are complementary interventions.",
+          "Cooling always replaces packaging.",
+          "All commodities need identical systems.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage describes several interventions as complementary."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "A system must fit farmer capacity and buyer requirements as well as technical needs.",
+          "Technical performance alone is sufficient.",
+          "Maintenance and energy can be ignored.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The final sentence gives a multi-dimensional design principle."
+      }
+    ]
+  },
+  {
+    "level": "C2",
+    "title": "Soil Health Metrics: From Measurement to Defensible Inference",
+    "objective": "Critically evaluate what soil indicators can and cannot establish.",
+    "passage": "The proliferation of soil-health metrics has expanded the capacity to describe land condition, but it has also created a risk of confusing measurement with inference. An indicator is informative only insofar as its relationship to a defined soil function is understood, its sampling protocol is reproducible and its sensitivity to management can be distinguished from seasonal variation. For example, an observed change in organic carbon may reflect altered inputs, erosion, sampling depth or analytical variation; attributing it to a single intervention without a suitable comparison would overstate the evidence. Composite indices can aid communication, yet aggregation may conceal trade-offs among infiltration, nutrient retention, biological activity and salinity. Robust assessment therefore combines disaggregated indicators, explicit reference conditions and longitudinal evidence. Recommendations should distinguish measured outcomes from causal claims, disclose uncertainty and specify the additional observations required to test competing explanations.",
+    "vocabulary": [
+      "inference — conclusion drawn from evidence",
+      "reproducible — capable of being repeated with consistent results",
+      "composite index — combined score derived from several indicators",
+      "disaggregated — separated into component measures",
+      "causal claim — statement that one factor produced a particular outcome"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Critically evaluate the distinction between measuring soil indicators and drawing causal conclusions.",
+          "Explain how to write a simple farm notice.",
+          "Describe how to prepare a nursery bed.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage interrogates indicator validity, aggregation and causal inference."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "A composite index may conceal trade-offs among soil functions.",
+          "A composite index always reveals every trade-off.",
+          "Aggregation cannot affect interpretation.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage explicitly warns about information hidden by aggregation."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Recommendations should separate observed outcomes from causal claims.",
+          "A measured change automatically proves causation.",
+          "Uncertainty should be omitted.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The conclusion calls for calibrated claims and further testing."
+      }
+    ]
+  },
+  {
+    "level": "C2",
+    "title": "Climate-Risk Irrigation: Robust Decisions under Deep Uncertainty",
+    "objective": "Synthesize adaptive water planning with risk, equity and evidence.",
+    "passage": "Irrigation strategy under deep climate uncertainty cannot be reduced to selecting the forecast with the highest apparent precision. Forecasts are conditional estimates, and their usefulness depends on lead time, spatial resolution and the decision being considered. A robust plan may combine probabilistic outlooks with soil-water monitoring, crop sensitivity, reservoir status and contingency thresholds that trigger revision. Such a plan should also distinguish agronomic optimisation from allocation policy: a technically efficient schedule may distribute scarcity inequitably if access, infrastructure and bargaining power differ among users. Scenario analysis can expose vulnerabilities, but scenarios are not predictions and should not be presented as such. The strongest communication makes assumptions visible, explains residual uncertainty, identifies who bears the consequences of error and defines how decisions will be updated as evidence changes.",
+    "vocabulary": [
+      "deep uncertainty — situation where probabilities or outcomes are not reliably known",
+      "lead time — interval between a forecast and the event",
+      "contingency threshold — condition that triggers a planned response",
+      "scenario analysis — examination of plausible alternative futures",
+      "residual uncertainty — uncertainty that remains after analysis"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Synthesize the technical and governance dimensions of irrigation planning under deep uncertainty.",
+          "Explain how to clean a farm tool.",
+          "Describe how to label seed packets.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage distinguishes forecast use, adaptive planning and equitable allocation."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Scenarios should not be presented as predictions.",
+          "Scenarios guarantee a future outcome.",
+          "Forecasts are always exact.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage explicitly distinguishes scenarios from predictions."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "A robust plan must consider who bears the consequences of error.",
+          "Only technical efficiency matters.",
+          "Allocation effects are unrelated to irrigation planning.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage integrates equity into risk communication."
+      }
+    ]
+  },
+  {
+    "level": "C2",
+    "title": "Seed-System Integrity and the Limits of Certification",
+    "objective": "Critically assess certification, testing and real-world seed performance.",
+    "passage": "Certification is an important assurance mechanism, but it should not be mistaken for a guarantee of identical performance across environments. Standards define specified attributes and procedures; they cannot eliminate every source of variation arising after testing, including storage conditions, transport damage, seedbed constraints or weather extremes. A certificate is therefore best interpreted as evidence that a defined lot met stated criteria at a particular point in the chain. Its evidentiary value depends on sampling integrity, laboratory competence, documentation and traceability. Farmers and advisers should combine certification information with local adaptation data, planting recommendations and post-sowing observation. Where a complaint arises, preserving lot identity and records is essential to distinguish a conformity issue from subsequent handling or field-management effects. This distinction protects both the credibility of assurance systems and the fairness of accountability.",
+    "vocabulary": [
+      "assurance mechanism — process intended to provide confidence in quality",
+      "conformity — meeting specified requirements",
+      "sampling integrity — reliability of how a sample represents a lot",
+      "evidentiary value — usefulness as support for a conclusion",
+      "accountability — responsibility for actions and outcomes"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Critically assess what certification establishes and what it cannot guarantee.",
+          "Describe how to irrigate a lawn.",
+          "Explain how to prepare a field demonstration poster.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage frames certification as time- and criteria-specific evidence."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "A certificate relates to a defined lot at a particular point in the chain.",
+          "A certificate guarantees identical field performance everywhere.",
+          "Certification removes the influence of storage.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage states the limits of certification."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Traceability helps distinguish conformity issues from later handling or field effects.",
+          "Records are unnecessary when complaints arise.",
+          "All failures must be assigned to the seed producer.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The passage advocates fair, evidence-based accountability."
+      }
+    ]
+  },
+  {
+    "level": "C2",
+    "title": "Pest Management, Ecological Interactions and Resistance Governance",
+    "objective": "Evaluate pest control as an ecological and institutional problem.",
+    "passage": "The sustainability of pest management depends on recognising that control actions alter ecological relationships as well as target populations. Broad-spectrum interventions may suppress a pest rapidly while also disrupting natural enemies, pollinators or other organisms that contribute to system stability. Repeated selection can shift population susceptibility, while movement of pests and products across landscapes complicates local management. Consequently, resistance stewardship requires coordinated monitoring, credible diagnostic services, access to diverse tactics and adherence to evolving regulatory advice. Thresholds are decision aids rather than universal constants; their relevance depends on crop value, growth stage, market tolerance and the reliability of monitoring. Effective advisory communication must therefore explain not only which action is recommended, but why the evidence supports it, what trade-offs are anticipated and which observations would justify revising the recommendation.",
+    "vocabulary": [
+      "broad-spectrum — affecting a wide range of organisms",
+      "natural enemy — organism that reduces a pest population",
+      "resistance stewardship — coordinated practices to preserve control effectiveness",
+      "threshold — level used to guide a decision",
+      "trade-off — gain in one area accompanied by a cost in another"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Evaluate pest management as an ecological, evolutionary and governance challenge.",
+          "Explain how to measure a field boundary.",
+          "Describe how to prepare a seedling tray.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage integrates ecological effects, resistance and advisory systems."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Threshold relevance depends on crop and decision context.",
+          "One threshold applies universally.",
+          "Market tolerance cannot affect decisions.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage qualifies thresholds according to context."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Advisers should explain evidence, trade-offs and conditions for revising advice.",
+          "Advisers should give instructions without reasons.",
+          "Recommendations should never change.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The conclusion describes transparent, adaptive communication."
+      }
+    ]
+  },
+  {
+    "level": "C2",
+    "title": "Post-Harvest Value Chains and the Distribution of Quality Gains",
+    "objective": "Analyse how technical improvements translate—or fail to translate—into farmer value.",
+    "passage": "Post-harvest innovation is often justified by aggregate reductions in loss, yet the distribution of benefits deserves equal scrutiny. Improved cooling, storage or grading may raise product quality, but farmers capture value only when contracts, market access, bargaining arrangements and price signals reward that improvement. Where infrastructure is unreliable or volumes are insufficient, capital-intensive systems can create high fixed costs without a dependable return. Conversely, low-cost practices may deliver substantial gains when they address the dominant source of loss at the relevant stage. Evaluation should therefore trace physical quality, quantity, cost and price through the chain, while asking who finances the intervention and who receives the premium. A credible development proposal makes these assumptions explicit and tests commercial feasibility alongside technical efficacy.",
+    "vocabulary": [
+      "value chain — linked activities that move a product from producer to consumer",
+      "aggregate reduction — overall decrease considered across a system",
+      "fixed cost — expense that does not vary directly with output",
+      "bargaining arrangement — way parties negotiate terms",
+      "technical efficacy — ability of a method to achieve its technical purpose"
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of this passage?",
+        "options": [
+          "Analyse why technical post-harvest improvements do not automatically create value for farmers.",
+          "Describe how to prepare a farm diary.",
+          "Explain how to select a crop for a kitchen garden.",
+          "To describe an unrelated activity"
+        ],
+        "answer": 0,
+        "explain": "The passage distinguishes system-level quality gains from distribution of economic benefits."
+      },
+      {
+        "q": "Which detail is stated in the passage?",
+        "options": [
+          "Farmers benefit only if market arrangements reward quality improvements.",
+          "Every quality improvement guarantees a higher farm price.",
+          "Contracts have no effect on returns.",
+          "The passage gives no practical details"
+        ],
+        "answer": 0,
+        "explain": "The passage links captured value to market conditions."
+      },
+      {
+        "q": "What can the reader reasonably conclude?",
+        "options": [
+          "Commercial feasibility should be tested alongside technical efficacy.",
+          "Technical efficacy is the only criterion.",
+          "Fixed costs need not be considered.",
+          "The topic has no effect on farm decisions"
+        ],
+        "answer": 0,
+        "explain": "The conclusion calls for combined technical and commercial evaluation."
+      }
+    ]
   }
-  return `${context}\n\nReading task: ${task}\n\nCommunication model: ${model}`;
-}
-
-function agricultureComprehensionQuestion(item) {
-  const title = String(item?.[0] || "").toLowerCase();
-  if (title.includes("soil testing") || title.includes("soil sample")) return "Which details should a student ask the farmer about before discussing a soil-test result?";
-  if (title.includes("irrigation")) return "Name two field conditions that should be considered before deciding when to irrigate.";
-  if (title.includes("crop rotation") || title.includes("diversification")) return "Why should a crop sequence be planned according to local conditions and the farmer's resources?";
-  if (title.includes("pest") || title.includes("plant protection")) return "Why should crop damage be inspected and the pest identified before selecting a control measure?";
-  if (title.includes("seed")) return "What information should be checked before drawing a conclusion about seed quality?";
-  if (title.includes("nutrient") || title.includes("fertiliser")) return "Which sources of information should guide a responsible nutrient-management decision?";
-  if (title.includes("post-harvest") || title.includes("storage")) return "Mention two practices that can help maintain produce quality after harvest.";
-  if (title.includes("livestock") || title.includes("housing")) return "Which housing conditions should be checked to support livestock comfort and welfare?";
-  if (title.includes("weather") || title.includes("climate")) return "How should a student communicate a weather forecast without presenting uncertainty as certainty?";
-  if (title.includes("experiment") || title.includes("research") || title.includes("data")) return "How can a student distinguish a recorded research finding from its possible explanation?";
-  return "What information should be collected before explaining this agricultural issue or suggesting a next step?";
+];
+let activeAgricultureReadingIndex = 0;
+function renderAgricultureReadingCollection() {
+  const host = $("#moduleReadingPassage");
+  if (!host) return;
+  const panel = host.closest(".module-reading-card") || host.parentElement;
+  let controls = $("#agricultureReadingCollection");
+  if (!controls) {
+    controls = document.createElement("section"); controls.id = "agricultureReadingCollection"; controls.className = "agriculture-reading-collection";
+    controls.style.cssText = "margin:18px 0;padding:16px;border:1px solid #d6e7e3;border-radius:12px;background:#f3fbf9";
+    const label = document.createElement("label"); label.htmlFor = "agricultureReadingSelect"; label.textContent = "Reading collection · 30 comprehensive passages"; label.style.cssText = "display:block;font-weight:700;margin-bottom:9px;color:#174b50";
+    const select = document.createElement("select"); select.id = "agricultureReadingSelect"; select.style.cssText = "width:100%;padding:11px;border:1px solid #cbdad7;border-radius:8px;background:white";
+    const levelInfo = document.createElement("p"); levelInfo.id = "agricultureReadingLevelInfo"; levelInfo.style.cssText = "margin:9px 0 0;color:#52666b;font-size:.92rem";
+    controls.append(label,select,levelInfo);
+    host.parentElement.insertBefore(controls,host);
+    select.addEventListener("change",()=>{activeAgricultureReadingIndex=Number(select.value)||0;renderAgricultureReadingCollection();});
+  }
+  const select = $("#agricultureReadingSelect");
+  if (select.options.length !== agricultureReadingCollection.length) {
+    select.innerHTML = "";
+    agricultureReadingCollection.forEach((entry,index)=>{const option=document.createElement("option");option.value=String(index);option.textContent=`${entry.level} · ${entry.title}`;select.append(option);});
+  }
+  activeAgricultureReadingIndex=Math.max(0,Math.min(activeAgricultureReadingIndex,agricultureReadingCollection.length-1));
+  select.value=String(activeAgricultureReadingIndex);
+  const entry=agricultureReadingCollection[activeAgricultureReadingIndex];
+  const info=$("#agricultureReadingLevelInfo"); if(info)info.textContent=`${entry.level} · ${entry.objective} · Passage ${activeAgricultureReadingIndex%5+1} of 5 at this level.`;
+  const heading=$("#moduleReadingHeading"); if(heading)heading.textContent=`Read: ${entry.title}`;
+  host.textContent=entry.passage;
+  let extra=$("#agricultureReadingExtras");
+  if(!extra){extra=document.createElement("div");extra.id="agricultureReadingExtras";extra.style.cssText="margin:16px 0;padding:14px;border:1px solid #e0e9e7;border-radius:10px;background:#fff";host.insertAdjacentElement("afterend",extra);}
+  const vocab=entry.vocabulary.map(v=>`<li>${escapeHtml(v)}</li>`).join("");
+  const questions=entry.questions.map((q,qi)=>`<fieldset style="border:0;border-top:1px solid #e6ecea;padding:12px 0;margin:10px 0"><legend style="font-weight:650;padding:0 0 7px">${qi+1}. ${escapeHtml(q.q)}</legend>${q.options.map((o,oi)=>`<label style="display:block;margin:7px 0"><input type="radio" name="agriReadQ${qi}" value="${oi}"> ${String.fromCharCode(65+oi)}. ${escapeHtml(o)}</label>`).join("")}<div id="agriReadFeedback${qi}" aria-live="polite" style="font-size:.9rem;margin-top:5px"></div></fieldset>`).join("");
+  extra.innerHTML=`<div style="margin-bottom:14px"><strong>Key agricultural vocabulary</strong><ul style="margin:8px 0 0;padding-left:22px">${vocab}</ul></div><div><strong>Check your understanding</strong>${questions}<button type="button" id="agriReadCheck" class="primary-btn" style="padding:10px 16px;border:0;border-radius:7px;cursor:pointer">Check answers</button><span id="agriReadScore" aria-live="polite" style="margin-left:12px;font-weight:650"></span></div>`;
+  $("#agriReadCheck")?.addEventListener("click",()=>{let score=0;entry.questions.forEach((q,qi)=>{const chosen=extra.querySelector(`input[name="agriReadQ${qi}"]:checked`);const feedback=$("#agriReadFeedback"+qi);if(chosen&&Number(chosen.value)===q.answer){score++;feedback.textContent="Correct. "+q.explain;feedback.style.color="#13734b";}else{feedback.textContent=(chosen?"Not quite. ":"Please select an answer. ")+q.explain;feedback.style.color="#9a5b18";}});const out=$("#agriReadScore");if(out)out.textContent=`Score: ${score}/${entry.questions.length}`;markPractice(`reading-agriculture-${entry.level}-${activeAgricultureReadingIndex+1}`);});
 }
 
 // Reading and comprehension are integrated into every dedicated learning path.
@@ -796,90 +1966,47 @@ function renderModuleReading(module, item) {
   const title = item[0];
   const task = item[2];
   const model = item[3];
+  if (activeLearningModule === "agriculture") {
+    renderAgricultureReadingCollection();
+    const answer = $("#moduleComprehensionAnswer"); if (answer) answer.value = "";
+    const question = $("#moduleComprehensionQuestion"); if (question) question.textContent = "In your own words, summarise the main agricultural lesson and explain one practical implication for a farmer.";
+    const feedback = $("#moduleComprehensionFeedback"); if (feedback) feedback.textContent = "Write a short summary using evidence from the passage, then select Check answer.";
+    const check = $("#checkModuleComprehension"); if (check) check.onclick = () => {
+      const value=(answer?.value||"").trim();
+      if(value.split(/\s+/).filter(Boolean).length<12){if(feedback)feedback.textContent="Please write at least 12 words so you can explain the main idea clearly.";return;}
+      if(feedback)feedback.textContent="Thank you. Review whether your summary identifies the main idea, includes an accurate detail and explains its practical significance. The multiple-choice score above checks factual understanding; this written response is a self-review.";
+      markPractice(`reading-agriculture-written-${activeAgricultureReadingIndex+1}`);
+    };
+    const readButton=$("#moduleReadAloud"); if(readButton)readButton.onclick=()=>speak(agricultureReadingCollection[activeAgricultureReadingIndex].passage,`reading-agriculture-${activeAgricultureReadingIndex+1}`);
+    renderSavedModuleAnnotations();
+    const selectedLabel=$("#annotationSelectedText"); const passageNode=$("#moduleReadingPassage");
+    if(passageNode&&selectedLabel)passageNode.onmouseup=passageNode.ontouchend=()=>{const selected=window.getSelection()?.toString().trim()||"";if(selected)selectedLabel.textContent=`Selected: “${selected}”`;};
+    return;
+  }
   const passages = {
     speaking: `Effective speaking is an important skill in academic and professional life. A clear speaker organises ideas, uses complete sentences and listens respectfully to others. In a classroom or field visit, asking a polite question and explaining an idea with a relevant example helps communication become more useful. ${model}`,
     listening: `Good listeners focus on the speaker's main message before noting individual details. They listen for important words, instructions, examples and relationships such as cause and effect. Listening to a message more than once can help learners check their understanding and prepare an accurate response. ${model}`,
     pronunciation: `Clear pronunciation helps a listener understand a message without unnecessary effort. Speakers can improve by noticing syllables, word stress, vowel and consonant sounds, and pauses between meaningful groups of words. Reading a sentence slowly first and then at a natural pace can build clarity and fluency. ${model}`,
     vocabulary: `Strong grammar and vocabulary help learners express ideas accurately. A useful way to learn a new word is to understand its meaning, notice how it is used in a sentence and then create an original example. Editing a sentence for tense, word choice and logical connections makes communication clearer. ${model}`,
-    agriculture: `Agricultural communication connects scientific knowledge with practical decisions in the field. Students and professionals need to explain crops, soil, water management and research findings in language that farmers and other audiences can understand. A technical term becomes more useful when it is supported by a simple explanation and a practical example. ${model}`,
     career: `Academic and professional communication requires preparation, clarity and respect for the audience. A good presentation has a clear opening, organised key points and a concise conclusion. In interviews, seminars and professional emails, specific examples and polite language help communicate ideas with confidence. ${model}`
   };
-  if (activeLearningModule === "agriculture" && !document.getElementById("agricultureReadingSupportStyles")) {
-    const style = document.createElement("style");
-    style.id = "agricultureReadingSupportStyles";
-    style.textContent = ".agri-reading-support{margin:10px 0 16px;padding:13px 15px;border:1px solid #dcebe6;border-radius:10px;background:#f5fbf8}.agri-reading-vocab strong{display:block;margin-bottom:7px;color:#173b52}.agri-reading-focus{margin:10px 0 0;font-size:13px;line-height:1.55;color:#53666d}";
-    document.head.appendChild(style);
-  }
-  const passage = activeLearningModule === "agriculture"
-    ? buildAgricultureReading(item)
-    : (passages[activeLearningModule] || `${task} ${model}`);
-  const passageEl = $("#moduleReadingPassage");
-  if (passageEl) passageEl.textContent = passage;
-
-  // Add topic-specific vocabulary and an active-reading cue without changing the existing page layout.
-  if (activeLearningModule === "agriculture" && passageEl) {
-    let support = $("#agricultureReadingSupport");
-    if (!support) {
-      support = document.createElement("div");
-      support.id = "agricultureReadingSupport";
-      support.className = "agri-reading-support";
-      passageEl.insertAdjacentElement("afterend", support);
-    }
-    const terms = Array.isArray(item[6]) ? item[6] : [];
-    support.innerHTML = `<div class="agri-reading-vocab"><strong>Key agricultural vocabulary</strong><div>${terms.map(term => `<span class="agri-word">${escapeHtml(term)}</span>`).join("")}</div></div><p class="agri-reading-focus"><strong>Read actively:</strong> Identify the main issue, the information that must be collected, and the next responsible action. Separate observed facts from assumptions or advice.</p>`;
-  } else {
-    $("#agricultureReadingSupport")?.remove();
-  }
-  if (activeLearningModule === "agriculture") {
-    ensureAgricultureReadingLibraryUI();
-    renderAgricultureReadingLesson(Number($("#agricultureReadingLibrarySelect")?.value || 0));
-  } else {
-    $("#agricultureReadingLibraryNav")?.remove();
-    $("#agricultureReadingQuiz")?.remove();
-  }
-  const heading = $("#moduleReadingHeading");
-  if (heading && activeLearningModule !== "agriculture") heading.textContent = `Read: ${title}`;
-  const question = $("#moduleComprehensionQuestion");
-  if (question && activeLearningModule !== "agriculture") question.textContent = activeLearningModule === "pronunciation"
-      ? "Name two features that help make spoken English clear."
-      : activeLearningModule === "vocabulary"
-        ? "What are two ways to improve the accuracy of a sentence?"
-        : activeLearningModule === "listening"
-          ? "What should a listener identify before noting smaller details?"
-          : activeLearningModule === "career"
-            ? "What are the three parts of a well-organised presentation?"
-            : "Mention two habits that make communication effective.";
+  const passage = passages[activeLearningModule] || `${task} ${model}`;
+  const passageEl = $("#moduleReadingPassage"); if (passageEl) passageEl.textContent = passage;
+  const heading = $("#moduleReadingHeading"); if (heading) heading.textContent = `Read: ${title}`;
+  const question = $("#moduleComprehensionQuestion"); if (question) question.textContent = activeLearningModule === "pronunciation" ? "Name two features that help make spoken English clear." : activeLearningModule === "vocabulary" ? "What are two ways to improve the accuracy of a sentence?" : activeLearningModule === "listening" ? "What should a listener identify before noting smaller details?" : activeLearningModule === "career" ? "What are the three parts of a well-organised presentation?" : "Mention two habits that make communication effective.";
   const answer = $("#moduleComprehensionAnswer"); if (answer) answer.value = "";
   const feedback = $("#moduleComprehensionFeedback"); if (feedback) feedback.textContent = "Write your answer, then select Check answer.";
-  const check = $("#checkModuleComprehension");
-  if (check) check.onclick = () => {
-    const value = (answer?.value || "").trim();
-    if (value.length < 8) { feedback.textContent = "Please write a complete answer (at least a few words)."; return; }
-    const selectedReading = activeLearningModule === "agriculture"
-      ? AGRICULTURE_READING_LIBRARY[Number($("#agricultureReadingLibrarySelect")?.value || 0)]
-      : null;
-    const terms = activeLearningModule === "agriculture"
-      ? [...(selectedReading?.vocab || []), "farmer", "field", "record", "observation", "local", "report", "sample", "evidence"]
-      : ({
-          speaking: ["complete sentences", "listen", "question", "example"],
-          listening: ["main message", "main idea", "central message"],
-          pronunciation: ["stress", "syllables", "sounds", "pauses", "vowel", "consonant"],
-          vocabulary: ["word", "tense", "editing", "sentence", "example"],
-          career: ["opening", "key points", "conclusion"]
-        }[activeLearningModule] || []);
-    const hits = terms.filter(term => value.toLowerCase().includes(term));
-    feedback.textContent = hits.length ? `Good effort! Your answer includes ${hits.length} relevant idea(s). Compare it with the passage and improve it if needed.` : "Please review the passage and add one or two key ideas from it. Then check again.";
+  const check = $("#checkModuleComprehension"); if (check) check.onclick = () => {
+    const value=(answer?.value||"").trim(); if(value.length<8){if(feedback)feedback.textContent="Please write a complete answer (at least a few words).";return;}
+    const terms={speaking:["complete sentences","listen","question","example"],listening:["main message","main idea","central message"],pronunciation:["stress","syllables","sounds","pauses","vowel","consonant"],vocabulary:["word","tense","editing","sentence","example"],career:["opening","key points","conclusion"]}[activeLearningModule]||[];
+    const hits=terms.filter(term=>value.toLowerCase().includes(term));
+    if(feedback)feedback.textContent=hits.length?`Good effort! Your answer includes ${hits.length} relevant idea(s). Compare it with the passage and improve it if needed.`:"Please review the passage and add one or two key ideas from it. Then check again.";
     markPractice(`reading-${activeLearningModule}`);
   };
-  const readButton = $("#moduleReadAloud");
-  if (readButton && activeLearningModule !== "agriculture") readButton.onclick = () => speak(passage, `reading-${activeLearningModule}`);
+  const readButton=$("#moduleReadAloud"); if(readButton)readButton.onclick=()=>speak(passage,`reading-${activeLearningModule}`);
   renderSavedModuleAnnotations();
-  const selectedLabel = $("#annotationSelectedText");
-  const passageNode = $("#moduleReadingPassage");
-  if (passageNode && selectedLabel) passageNode.onmouseup = passageNode.ontouchend = () => {
-    const selected = window.getSelection()?.toString().trim() || "";
-    if (selected) selectedLabel.textContent = `Selected: “${selected}”`;
-  };
+  const selectedLabel=$("#annotationSelectedText"); const passageNode=$("#moduleReadingPassage");
+  if(passageNode&&selectedLabel)passageNode.onmouseup=passageNode.ontouchend=()=>{const selected=window.getSelection()?.toString().trim()||"";if(selected)selectedLabel.textContent=`Selected: “${selected}”`;};
 }
 
 // Stage 2: curated listening and IPA-based pronunciation practice.
