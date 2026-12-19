@@ -1662,3 +1662,21 @@ body.learning-module-open .site-footer { display:none; }
 .listening-answer-option{display:flex;align-items:flex-start;gap:.5rem;margin:.65rem 0;line-height:1.5;cursor:pointer}
 .listening-answer-option input{margin-top:.25rem;accent-color:#168b8b}
 #listeningItemCounter{font-weight:700}
+
+/* Learning Path 03: expanded guided pronunciation practice */
+.pronunciation-practice-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.pronunciation-practice-heading .section-label{margin:0 0 5px;color:#168f87;font-size:.68rem;font-weight:800;letter-spacing:.09em}
+.pronunciation-practice-heading>div>p:last-child{margin-top:7px;max-width:680px}
+.pronunciation-step-badge{padding:8px 11px;border-radius:999px;background:#e5f5f2;color:#147e77;font-size:.68rem;font-weight:800;letter-spacing:.05em}
+.pronunciation-task{padding:15px 17px;border:1px solid #dce9ef;border-radius:11px;background:#f8fbfd}
+.pronunciation-task-label,.pronunciation-model-box>span{display:block;color:#16877f;font-size:.65rem;font-weight:800;letter-spacing:.09em;margin-bottom:7px}
+.pronunciation-task h4{margin:0 0 6px;color:#173554;font:800 1.05rem Manrope,sans-serif}
+.pronunciation-model-box{padding:16px 18px;border-left:4px solid #159b91;border-radius:9px;background:#eef8f6}
+.pronunciation-model-box p{color:#29445b;font-size:1rem;line-height:1.8}
+.pronunciation-model-box .pronunciation-coaching{margin-top:9px;padding-top:9px;border-top:1px solid #d6e9e5;font-size:.88rem;color:#58717e}
+.pronunciation-practice-steps{padding:14px 17px;border:1px solid #e1e9ef;border-radius:10px;background:#fff;color:#40596e}
+.pronunciation-practice-steps strong{color:#173554}
+.pronunciation-practice-steps ol{margin:8px 0 0;padding-left:21px;line-height:1.8}
+.pronunciation-navigation{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px;border-top:1px solid #e7edf1}
+.pronunciation-navigation button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:640px){.pronunciation-navigation button{flex:1 1 100%}.pronunciation-practice-heading{display:grid}}
