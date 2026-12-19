@@ -604,32 +604,8 @@
   </script>
   <script src="script.js"></script>
   <script src="language-resources.js"></script>
-  <script src="audio-learning.js"></script>
+  <script src="practice-enhancements.js"></script>
   <script type="module" src="supabase-auth.js"></script>
   <script type="module" src="ai-tutor.js"></script>
-
-  <!-- Shared text-to-speech learning panel: reads any text entered or selected by the student. -->
-  <aside class="jnkvv-audio-tool" id="jnkvvAudioTool" aria-label="Listen to text" aria-expanded="false">
-    <button class="jnkvv-audio-toggle" id="jnkvvAudioToggle" type="button" aria-controls="jnkvvAudioPanel" aria-expanded="false">🔊 Listen to any text</button>
-    <div class="jnkvv-audio-panel" id="jnkvvAudioPanel" hidden>
-      <div class="jnkvv-audio-panel-head"><div><strong>Listen &amp; practise</strong><small>Paste or select English text to hear it aloud.</small></div><button type="button" class="jnkvv-audio-close" id="jnkvvAudioClose" aria-label="Close audio player">×</button></div>
-      <label for="jnkvvAudioText">Text to read aloud</label>
-      <textarea id="jnkvvAudioText" rows="4" placeholder="Type or paste a word, sentence, paragraph, your own answer or corrected answer here..."></textarea>
-      <div class="jnkvv-audio-options">
-        <label>Voice<select id="jnkvvAudioVoice"><option value="">Default English voice</option></select></label>
-        <label>Speed<select id="jnkvvAudioRate"><option value="0.65">0.65× Very slow</option><option value="0.8">0.8× Slow</option><option value="0.9">0.9× Careful</option><option value="1" selected>1× Normal</option><option value="1.15">1.15×</option><option value="1.3">1.3× Fast</option></select></label>
-      </div>
-      <div class="jnkvv-audio-actions">
-        <button type="button" class="btn btn-teal" id="jnkvvAudioPlay">▶ Listen</button>
-        <button type="button" class="btn btn-light-outline" id="jnkvvAudioPause" disabled>Ⅱ Pause</button>
-        <button type="button" class="btn btn-light-outline" id="jnkvvAudioResume" disabled>▶ Resume</button>
-        <button type="button" class="btn btn-light-outline" id="jnkvvAudioStop" disabled>■ Stop</button>
-        <button type="button" class="btn btn-light-outline" id="jnkvvAudioSelection">Listen to selected text</button>
-      </div>
-      <p class="jnkvv-audio-status" id="jnkvvAudioStatus" role="status" aria-live="polite">Ready. Select text on the page or type it above.</p>
-      <p class="jnkvv-audio-note">Audio uses English voices available on this device. Voice options may differ between Chrome, Edge, Windows and mobile devices.</p>
-    </div>
-  </aside>
-
 </body>
 </html>

@@ -1593,21 +1593,21 @@ body.learning-module-open .site-footer { display:none; }
 .saved-vocabulary{margin-top:18px;padding-top:16px;border-top:1px solid #e7eef1}.saved-vocabulary-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}.saved-vocabulary-heading strong{color:#173554;font-size:14px}.saved-vocabulary-heading p{margin:4px 0 0;color:#71808e;font-size:12px}.saved-vocabulary-heading>span{color:#168c91;font-size:12px;font-weight:800;white-space:nowrap}.saved-flashcards-list{display:grid;gap:8px;max-height:220px;overflow:auto}.saved-flashcard-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e6edf0;border-radius:10px;background:#fbfdfe}.saved-flashcard-row>div{display:grid;gap:3px}.saved-flashcard-row strong{color:#173554;font-size:13px}.saved-flashcard-row span{color:#71808e;font-size:11px}
 
 
-/* Shared JNKVV text-to-speech learning tool */
-.jnkvv-audio-tool{position:fixed;right:18px;bottom:18px;z-index:9998;font-family:inherit}
-.jnkvv-audio-toggle{border:0;border-radius:999px;background:#159f98;color:#fff;padding:13px 19px;font:800 13px inherit;box-shadow:0 8px 25px rgba(16,43,78,.2);cursor:pointer}
-.jnkvv-audio-panel{width:min(440px,calc(100vw - 28px));max-height:min(78vh,680px);overflow:auto;background:#fff;border:1px solid #d9e6e8;border-radius:16px;padding:18px;box-shadow:0 18px 55px rgba(16,43,78,.22);margin-bottom:10px}
-.jnkvv-audio-panel[hidden]{display:none!important}
-.jnkvv-audio-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
-.jnkvv-audio-panel-head strong{display:block;color:#173554;font-size:17px}
-.jnkvv-audio-panel-head small{display:block;color:#718092;margin-top:4px;line-height:1.45}
-.jnkvv-audio-close{border:0;background:#eef5f5;border-radius:50%;width:32px;height:32px;font-size:22px;cursor:pointer;color:#173554}
-.jnkvv-audio-panel>label,.jnkvv-audio-options label{display:grid;gap:6px;color:#29445b;font-size:12px;font-weight:800;margin:10px 0}
-.jnkvv-audio-panel textarea,.jnkvv-audio-options select{width:100%;box-sizing:border-box;border:1px solid #cbd8e3;border-radius:10px;padding:11px 12px;font:inherit;color:#243e56;background:#fff}
-.jnkvv-audio-panel textarea{min-height:100px;resize:vertical;line-height:1.55}
-.jnkvv-audio-options{display:grid;grid-template-columns:1fr 130px;gap:10px}
-.jnkvv-audio-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.jnkvv-audio-actions .btn{font-size:12px;padding:10px 13px}
-.jnkvv-audio-status{background:#f2f7f9;border-radius:9px;padding:10px 12px;color:#40596e;font-size:12px;line-height:1.5;margin:12px 0 0}
-.jnkvv-audio-note{color:#778697;font-size:10px;line-height:1.5;margin:8px 0 0}
-@media(max-width:600px){.jnkvv-audio-tool{right:10px;bottom:10px}.jnkvv-audio-panel{padding:14px}.jnkvv-audio-options{grid-template-columns:1fr}.jnkvv-audio-toggle{padding:11px 15px}}
+/* JNKVV expanded practice studio enhancements */
+.practice-enhancement{margin-top:18px;padding:clamp(16px,2.5vw,24px);border:1px solid #d9e6e8;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(24,55,77,.045)}
+.practice-enhancement h3{margin:0 0 8px;color:#173554}.practice-enhancement p{line-height:1.65}
+.practice-enhancement .pe-muted{color:#657584;font-size:.92rem}
+.pe-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+.pe-toolbar label{display:grid;gap:5px;font-weight:650;color:#29445b}
+.pe-toolbar select,.pe-answer,.pe-writing-input{border:1px solid #cbd8dc;border-radius:10px;padding:10px 12px;background:#fff;color:#243c52;font:inherit}
+.pe-paragraph{padding:16px 18px;border-left:4px solid #169b91;border-radius:10px;background:#f1f8f8;line-height:1.85;color:#263e53}
+.pe-question{padding:13px 0;border-bottom:1px solid #e8eef0}.pe-question:last-child{border-bottom:0}
+.pe-options{display:grid;gap:8px;margin-top:9px}.pe-options button{text-align:left;border:1px solid #d4e0e3;background:#fff;border-radius:9px;padding:10px 12px;color:#243c52;cursor:pointer}.pe-options button:hover{border-color:#169b91;background:#f3fbfa}.pe-options button[aria-pressed="true"]{border-color:#169b91;background:#e9f7f4}
+.pe-feedback{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f3f7fa;color:#29445b;line-height:1.6}.pe-feedback.success{background:#eaf7f0;color:#216b4a}.pe-feedback.error{background:#fff2ed;color:#984a35}
+.pe-error{color:#a53c31;text-decoration:underline wavy #d76b5d 1.5px;text-underline-offset:3px;font-weight:700}.pe-correct{color:#18764d;font-weight:700}
+.pe-correction-list{display:grid;gap:8px;margin-top:12px}.pe-correction-list li{line-height:1.55}
+.pe-recording{display:flex;align-items:center;gap:8px;font-weight:700;color:#a34b35}.pe-recording:before{content:"";width:9px;height:9px;border-radius:50%;background:#d34d43;display:inline-block;box-shadow:0 0 0 4px #fbe8e5}
+.pe-transcript{width:100%;min-height:110px;padding:13px;border:1px solid #cbd8dc;border-radius:10px;background:#fbfdfd;line-height:1.6;white-space:pre-wrap}
+.pe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pe-score{font-size:1.2rem;font-weight:800;color:#168e85}
+@media(max-width:700px){.pe-grid{grid-template-columns:1fr}.pe-toolbar>*{width:100%}}
