@@ -1654,8 +1654,11 @@ body.learning-module-open .site-footer { display:none; }
 #peSpeakingCoach .pe-model-box .pe-muted{margin:.25rem 0}
 #peSpeakingCoach .pe-model-box button{margin-top:.2rem}
 
-/* Stage 3 task navigation visibility */
-#peSpeakingCoach .pe-task-navigation{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
-#peSpeakingCoach .pe-task-count{font-weight:700;color:#176f70;padding:8px 12px;background:#eaf7f5;border-radius:8px}
-#peSpeakingCoach .pe-model-box{margin:14px 0;padding:16px;border:1px solid #dce8e8;border-radius:12px;background:#f7fbfb}
-#peSpeakingCoach .pe-toolbar button{min-height:42px}
+/* Learning Path 02: full-passage listening and comprehension */
+.listening-comprehension-card{margin-top:1.2rem;padding:1.2rem;border:1px solid #d7e5e8;border-radius:14px;background:#fff}
+.listening-comprehension-card h3{margin-top:0}
+.listening-question{margin:1rem 0;padding:1rem;border:1px solid #dce6e8;border-radius:10px}
+.listening-question legend{font-weight:700;padding:0 .25rem}
+.listening-answer-option{display:flex;align-items:flex-start;gap:.5rem;margin:.65rem 0;line-height:1.5;cursor:pointer}
+.listening-answer-option input{margin-top:.25rem;accent-color:#168b8b}
+#listeningItemCounter{font-weight:700}
