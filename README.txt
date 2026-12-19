@@ -1,13 +1,16 @@
-JNKVV Virtual Language Laboratory – Learning Path 05 update
+JNKVV Virtual Language Laboratory – Learning Path 05
+Reading & Comprehension expansion
 
 This package contains the updated full JavaScript file as script.js.
 
+Added: a selectable collection of 10 comprehensive agriculture reading passages. Each passage includes a reading focus, key vocabulary, one written comprehension prompt, and four multiple-choice questions with explanations and a score. Existing read-aloud, text highlighting, saved annotations, agriculture communication activities and other learning modules are retained.
+
 Update steps:
-1. Download and extract this ZIP file.
-2. Open your GitHub repository for the JNKVV Virtual Language Laboratory.
+1. Extract this ZIP file.
+2. Open your GitHub repository.
 3. Locate the existing root-level script.js file.
-4. Replace it with the script.js from this package. Do not add it as a second differently named script file.
-5. Commit the change and wait for Netlify to finish deploying.
+4. Replace it with this package's script.js. Do not upload it as a second differently named JavaScript file.
+5. Commit the change and wait for Netlify deployment.
 6. Refresh the website with Ctrl + F5.
 
-The update makes the Reading & Comprehension passage topic-aware for Learning Path 05, adds topic vocabulary and a reading-focus cue, asks a topic-specific comprehension question, and checks answers against relevant agricultural terms. Existing reading aloud, highlighting, annotations and agriculture practice activities are retained.
+Keep a backup of your current script.js before replacing it.
