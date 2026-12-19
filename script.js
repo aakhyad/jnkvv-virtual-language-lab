@@ -186,8 +186,11 @@ function closeLearningModule() {
   history.replaceState(null,"", "#learning"); window.scrollTo({top:0,behavior:"smooth"});
 }
 function renderLearningModuleItem() {
-  const module=learningModules[activeLearningModule]; if(!module) return;
+  const module=learningModules[activeLearningModule];
+  if(!module || !Array.isArray(module.items) || module.items.length===0) return;
+  activeModuleItem=Math.max(0,Math.min(activeModuleItem,module.items.length-1));
   const item=module.items[activeModuleItem];
+  if(!item) return;
   $("#moduleScreenEyebrow").textContent=`LEARNING PATH ${String(["speaking","listening","pronunciation","vocabulary","agriculture","career","writing","discussion","assessment","ai-tutor"].indexOf(activeLearningModule)+1).padStart(2,"0")}`;
   $("#moduleScreenTitle").textContent=module.title; $("#moduleScreenDescription").textContent=module.description;
   $("#moduleActivityCounter").textContent=`ACTIVITY ${activeModuleItem+1} OF ${module.items.length}`;
@@ -243,7 +246,7 @@ function renderVocabularyWorkshop(item){
   host.id="vocabularyWorkshop";host.className="vocabulary-workshop";
   if(!document.getElementById("vocabWorkshopStyles")){
     const style=document.createElement("style");style.id="vocabWorkshopStyles";
-    style.textContent=`.vocabulary-workshop{display:grid;gap:16px;margin:20px 0}.vocab-step-card{border:1px solid #dce6e5;border-radius:14px;padding:20px;background:#fff}.vocab-step-card h3{margin:0 0 10px;color:#183b54}.vocab-step-card p{line-height:1.65}.vocab-task-line{background:#eff9f6;border-left:4px solid #159d91;padding:14px;border-radius:8px;margin:12px 0}.vocab-chip-row,.vocab-action-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.vocab-chip{border:1px solid #d4dfdf;border-radius:20px;padding:6px 11px;font-size:13px;color:#40515e;background:#f7fafb}.vocab-chip.used{background:#e2f5ee;border-color:#50aa88;color:#17684e}.vocab-step-card textarea{width:100%;box-sizing:border-box;margin:8px 0 5px;padding:13px;border:1px solid #ccd9d9;border-radius:9px;font:inherit;min-height:105px}.vocab-meta{display:flex;justify-content:space-between;color:#647783;font-size:12px}.vocab-hint{padding:10px 13px;background:#fff8e8;border-radius:8px}.vocab-record-status{font-weight:700;color:#167c72;margin:12px 0}.vocab-meter{height:9px;background:#e7eeee;border-radius:20px;overflow:hidden;margin:8px 0 14px}.vocab-meter span{display:block;width:0;height:100%;background:#159d91;transition:width .08s}.vocab-feedback-card{background:#f7fbfa}.vocab-feedback-card li{margin:6px 0}.vocab-corrected{margin-top:14px;padding:14px;border-left:4px solid #159d91;background:#edf8f5;border-radius:8px}.vocab-note{font-size:12px;color:#657782}.vocab-action-row button{margin:0}@media(max-width:600px){.vocab-step-card{padding:14px}.vocab-meta{gap:8px;flex-wrap:wrap}}`;
+    style.textContent=`.vocabulary-workshop{display:grid;gap:16px;margin:20px 0}.vocab-step-card{border:1px solid #dce6e5;border-radius:14px;padding:20px;background:#fff}.vocab-step-card h3{margin:0 0 10px;color:#183b54}.vocab-step-card p{line-height:1.65}.vocab-task-line{background:#eff9f6;border-left:4px solid #159d91;padding:14px;border-radius:8px;margin:12px 0}.vocab-chip-row,.vocab-action-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.vocab-chip{border:1px solid #d4dfdf;border-radius:20px;padding:6px 11px;font-size:13px;color:#40515e;background:#f7fafb}.vocab-chip.used{background:#e2f5ee;border-color:#50aa88;color:#17684e}.vocab-step-card textarea{width:100%;box-sizing:border-box;margin:8px 0 5px;padding:13px;border:1px solid #ccd9d9;border-radius:9px;font:inherit;min-height:105px}.vocab-meta{display:flex;justify-content:space-between;color:#647783;font-size:12px}.vocab-hint{padding:10px 13px;background:#fff8e8;border-radius:8px}.vocab-record-status{font-weight:700;color:#167c72;margin:12px 0}.vocab-meter{height:9px;background:#e7eeee;border-radius:20px;overflow:hidden;margin:8px 0 14px}.vocab-meter span{display:block;width:0;height:100%;background:#159d91;transition:width .08s}.vocab-feedback-card{background:#f7fbfa}.vocab-feedback-card li{margin:6px 0}.vocab-corrected{margin-top:14px;padding:14px;border-left:4px solid #159d91;background:#edf8f5;border-radius:8px}.vocab-wrong-word{background:#ffe0e0;color:#a32020;text-decoration:line-through;border-radius:3px;padding:1px 3px}.vocab-right-word{background:#d9f5e5;color:#116b3a;border-radius:3px;padding:1px 3px}.vocab-diff-line{display:block;line-height:1.9;overflow-wrap:anywhere}.vocab-compare-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:8px 0}.vocab-compare-legend i{font-style:normal;padding:2px 5px;border-radius:3px}.vocab-note{font-size:12px;color:#657782}.vocab-action-row button{margin:0}@media(max-width:600px){.vocab-step-card{padding:14px}.vocab-meta{gap:8px;flex-wrap:wrap}}`;
     document.head.appendChild(style);
   }
   const target=item[2]||"", model=item[3]||"";
@@ -294,7 +297,33 @@ function renderVocabularyWorkshop(item){
     notes.push(wordsCount>=5?"✓ Your response has a complete amount of information.":"• Add more information so your answer is complete.");
     notes.push(exact?"✓ Your answer matches the suggested model.":"• Your wording differs from the model. Compare the grammar and meaning; different correct wording is possible.");
     panel.innerHTML=`<strong>${exact?"Model answer matched":"Review your answer"}</strong><ul>${notes.map(n=>`<li>${escapeHtml(n)}</li>`).join("")}</ul><p><strong>Target words used:</strong> ${used.length?used.map(escapeHtml).join(", "):"No target words detected yet."}</p><p><strong>Important:</strong> This checker verifies basic writing features and compares your response with a model. It cannot reliably judge every grammar rule or every valid alternative sentence.</p>`;
-    host.querySelector("#vocabModelAnswer").textContent=model;corrected.hidden=false;
+    // Highlight differences from the model so learners can compare wording visually.
+    // Red = words in the learner response that differ; green = suggested model wording.
+    const tokenize=value=>value.match(/[A-Za-z0-9’'-]+|[^\sA-Za-z0-9’'-]/g)||[];
+    const learnerTokens=tokenize(text), modelTokens=tokenize(model);
+    const dp=Array.from({length:learnerTokens.length+1},()=>Array(modelTokens.length+1).fill(0));
+    for(let a=learnerTokens.length-1;a>=0;a--){
+      for(let b=modelTokens.length-1;b>=0;b--){
+        dp[a][b]=learnerTokens[a].toLowerCase()===modelTokens[b].toLowerCase()?dp[a+1][b+1]+1:Math.max(dp[a+1][b],dp[a][b+1]);
+      }
+    }
+    const learnerDiff=[],modelDiff=[];let a=0,b=0;
+    while(a<learnerTokens.length||b<modelTokens.length){
+      if(a<learnerTokens.length&&b<modelTokens.length&&learnerTokens[a].toLowerCase()===modelTokens[b].toLowerCase()){
+        learnerDiff.push(escapeHtml(learnerTokens[a]));modelDiff.push(escapeHtml(modelTokens[b]));a++;b++;
+      }else if(a<learnerTokens.length&&(b>=modelTokens.length||dp[a+1][b]>=dp[a][b+1])){
+        learnerDiff.push(`<mark class="vocab-wrong-word">${escapeHtml(learnerTokens[a])}</mark>`);a++;
+      }else{
+        modelDiff.push(`<mark class="vocab-right-word">${escapeHtml(modelTokens[b])}</mark>`);b++;
+      }
+    }
+    corrected.hidden=false;
+    corrected.innerHTML=`<h4>${exact?"Excellent! Your answer matches the model.":"Compare your answer with the suggested correction"}</h4>
+      <div class="vocab-compare-legend"><span><i class="vocab-wrong-word">Red</i> = wording to review</span><span><i class="vocab-right-word">Green</i> = suggested wording</span></div>
+      <p><strong>Your answer:</strong><br><span class="vocab-diff-line">${learnerDiff.join(" ")}</span></p>
+      <p><strong>Suggested correct answer:</strong><br><span class="vocab-diff-line">${modelDiff.join(" ")}</span></p>
+      <p class="vocab-note">Highlights show differences from this model, not necessarily errors. Another sentence may also be grammatically correct if it answers the task.</p>
+      <p><strong>Learn from the correction:</strong> Notice the word order, verb form and vocabulary. Rewrite your answer using the feedback.</p>`;
   });
   host.querySelector("#vocabSave").addEventListener("click",()=>{
     const payload={activity:item[0],answer:answer.value,transcript:host.querySelector("#vocabTranscript").value,savedAt:new Date().toISOString()};
