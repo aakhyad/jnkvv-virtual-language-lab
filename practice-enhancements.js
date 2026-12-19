@@ -96,8 +96,10 @@
     const task=make('div','pe-model-box');task.append(make('h4','','1. Understand today’s task'));
     const taskText=make('p','',prompt());task.append(taskText);
     const taskNav=make('div','pe-toolbar pe-task-navigation');
+    const previousTask=make('button','btn btn-light-outline','← Previous task');previousTask.type='button';
     const nextTask=make('button','btn btn-teal','Next task →');nextTask.type='button';
-    const taskCount=make('span','pe-task-count',`Task 1 of ${speakingTasks.length}`);taskNav.append(nextTask,taskCount);task.append(taskNav);
+    const taskCount=make('span','pe-task-count',`Task 1 of ${speakingTasks.length}`);
+    taskNav.append(previousTask,nextTask,taskCount);task.append(taskNav);
     const example=make('div','pe-model-box');example.append(make('h4','','2. Study this example response'));
     const modelText=make('p','', '');
     function refreshTask(){
@@ -111,6 +113,11 @@
       feedback.textContent='Your feedback will appear here after you review your answer.';
       status.textContent='New task ready. Read the question and plan your ideas.';
     }
+    previousTask.addEventListener('click',()=>{
+      taskIndex=(taskIndex-1+speakingTasks.length)%speakingTasks.length;
+      try{localStorage.setItem('jnkvv_stage3_last_task',String(taskIndex));}catch(_){}
+      refreshTask();
+    });
     nextTask.addEventListener('click',()=>{
       taskIndex=(taskIndex+1)%speakingTasks.length;
       try{localStorage.setItem('jnkvv_stage3_last_task',String(taskIndex));}catch(_){}
