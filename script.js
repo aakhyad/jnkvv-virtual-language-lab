@@ -211,7 +211,7 @@ function renderLearningModuleItem() {
   const lessonCard = $(".module-lesson-card");
   if (listeningPanel) listeningPanel.hidden = activeLearningModule !== "listening";
   if (phoneticsPanel) phoneticsPanel.hidden = activeLearningModule !== "pronunciation";
-  if (stage3Panel) stage3Panel.hidden = !["speaking","vocabulary","writing","discussion"].includes(activeLearningModule);
+  if (stage3Panel) stage3Panel.hidden = !["speaking","writing","discussion"].includes(activeLearningModule);
   if (stage4Panel) stage4Panel.hidden = activeLearningModule !== "assessment";
   if (aiTutorPanel) aiTutorPanel.hidden = activeLearningModule !== "ai-tutor";
   if (readingPanel) readingPanel.hidden = !["agriculture","career"].includes(activeLearningModule);
