@@ -187,6 +187,13 @@ function closeLearningModule() {
 }
 function renderLearningModuleItem() {
   const module=learningModules[activeLearningModule]; if(!module) return;
+  // Present 100 evenly distributed activities from the complete practice bank.
+  if(activeLearningModule==="vocabulary" && module.items.length>100 && !module.__student100Set){
+    const source=module.items.slice();
+    module.items=Array.from({length:100},(_,n)=>source[Math.floor(n*source.length/100)]);
+    module.__student100Set=true;
+    activeModuleItem=0;
+  }
   const item=module.items[activeModuleItem];
   $("#moduleScreenEyebrow").textContent=`LEARNING PATH ${String(["speaking","listening","pronunciation","vocabulary","agriculture","career","writing","discussion","assessment","ai-tutor"].indexOf(activeLearningModule)+1).padStart(2,"0")}`;
   $("#moduleScreenTitle").textContent=module.title; $("#moduleScreenDescription").textContent=module.description;
@@ -243,7 +250,7 @@ function renderVocabularyWorkshop(item){
   host.id="vocabularyWorkshop";host.className="vocabulary-workshop";
   if(!document.getElementById("vocabWorkshopStyles")){
     const style=document.createElement("style");style.id="vocabWorkshopStyles";
-    style.textContent=`.vocabulary-workshop{display:grid;gap:16px;margin:20px 0}.vocab-step-card{border:1px solid #dce6e5;border-radius:14px;padding:20px;background:#fff}.vocab-step-card h3{margin:0 0 10px;color:#183b54}.vocab-step-card p{line-height:1.65}.vocab-task-line{background:#eff9f6;border-left:4px solid #159d91;padding:14px;border-radius:8px;margin:12px 0}.vocab-chip-row,.vocab-action-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.vocab-chip{border:1px solid #d4dfdf;border-radius:20px;padding:6px 11px;font-size:13px;color:#40515e;background:#f7fafb}.vocab-chip.used{background:#e2f5ee;border-color:#50aa88;color:#17684e}.vocab-step-card textarea{width:100%;box-sizing:border-box;margin:8px 0 5px;padding:13px;border:1px solid #ccd9d9;border-radius:9px;font:inherit;min-height:105px}.vocab-meta{display:flex;justify-content:space-between;color:#647783;font-size:12px}.vocab-hint{padding:10px 13px;background:#fff8e8;border-radius:8px}.vocab-record-status{font-weight:700;color:#167c72;margin:12px 0}.vocab-meter{height:9px;background:#e7eeee;border-radius:20px;overflow:hidden;margin:8px 0 14px}.vocab-meter span{display:block;width:0;height:100%;background:#159d91;transition:width .08s}.vocab-feedback-card{background:#f7fbfa}.vocab-feedback-card li{margin:6px 0}.vocab-corrected{margin-top:14px;padding:14px;border-left:4px solid #159d91;background:#edf8f5;border-radius:8px}.vocab-note{font-size:12px;color:#657782}.vocab-action-row button{margin:0}@media(max-width:600px){.vocab-step-card{padding:14px}.vocab-meta{gap:8px;flex-wrap:wrap}}`;
+    style.textContent=`.vocabulary-workshop{display:grid;gap:16px;margin:20px 0}.vocab-step-card{border:1px solid #dce6e5;border-radius:14px;padding:20px;background:#fff}.vocab-step-card h3{margin:0 0 10px;color:#183b54}.vocab-step-card p{line-height:1.65}.vocab-task-line{background:#eff9f6;border-left:4px solid #159d91;padding:14px;border-radius:8px;margin:12px 0}.vocab-chip-row,.vocab-action-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.vocab-chip{border:1px solid #d4dfdf;border-radius:20px;padding:6px 11px;font-size:13px;color:#40515e;background:#f7fafb}.vocab-chip.used{background:#e2f5ee;border-color:#50aa88;color:#17684e}.vocab-step-card textarea{width:100%;box-sizing:border-box;margin:8px 0 5px;padding:13px;border:1px solid #ccd9d9;border-radius:9px;font:inherit;min-height:105px}.vocab-meta{display:flex;justify-content:space-between;color:#647783;font-size:12px}.vocab-hint{padding:10px 13px;background:#fff8e8;border-radius:8px}.vocab-record-status{font-weight:700;color:#167c72;margin:12px 0}.vocab-meter{height:9px;background:#e7eeee;border-radius:20px;overflow:hidden;margin:8px 0 14px}.vocab-meter span{display:block;width:0;height:100%;background:#159d91;transition:width .08s}.vocab-feedback-card{background:#f7fbfa}.vocab-feedback-card li{margin:6px 0}.vocab-corrected{margin-top:14px;padding:14px;border-left:4px solid #159d91;background:#edf8f5;border-radius:8px}.vocab-wrong-word{background:#ffe0e0;color:#a32020;text-decoration:line-through;border-radius:3px;padding:1px 3px}.vocab-right-word{background:#d9f5e5;color:#116b3a;border-radius:3px;padding:1px 3px}.vocab-diff-line{display:block;line-height:1.9;overflow-wrap:anywhere}.vocab-compare-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:8px 0}.vocab-compare-legend i{font-style:normal;padding:2px 5px;border-radius:3px}.vocab-note{font-size:12px;color:#657782}.vocab-action-row button{margin:0}@media(max-width:600px){.vocab-step-card{padding:14px}.vocab-meta{gap:8px;flex-wrap:wrap}}`;
     document.head.appendChild(style);
   }
   const target=item[2]||"", model=item[3]||"";
@@ -252,23 +259,27 @@ function renderVocabularyWorkshop(item){
     <div class="vocab-step-card"><h3>Step 1 · Understand the task</h3><p>${escapeHtml(item[1]||"Read the instruction and prepare your answer.")}</p><div class="vocab-task-line"><strong>Your task:</strong> ${escapeHtml(target)}</div>
       <button type="button" class="btn btn-light-outline" id="vocabHint">Show a hint</button><p id="vocabHintText" class="vocab-hint" hidden></p>
     </div>
-    <div class="vocab-step-card"><h3>Step 2 · Write your answer</h3><p>Write your own sentence or short response. Use the target words where relevant.</p>
+    <div class="vocab-step-card"><h3>Step 2 · Write your answer</h3><p>Type your answer in the writing box below. Then select “Check my answer” to see feedback and a suggested correct answer immediately.</p>
       <div class="vocab-chip-row" id="vocabTargetChips">${words.map(w=>`<span class="vocab-chip" data-word="${escapeHtml(w.toLowerCase())}">${escapeHtml(w)} <b>○</b></span>`).join("")}</div>
       <label for="vocabAnswer">Your written response</label><textarea id="vocabAnswer" rows="5" placeholder="Write your answer here..."></textarea>
       <div class="vocab-meta"><span id="vocabWordCount">0 words</span><span id="vocabCharacterCount">0 characters</span></div>
-      <div class="vocab-action-row"><button type="button" class="btn btn-teal" id="vocabCheck">Check my answer</button><button type="button" class="btn btn-light-outline" id="vocabListen">▶ Listen to my answer</button></div>
+      <div class="vocab-action-row"><button type="button" class="btn btn-teal" id="vocabCheck">✓ Check my answer</button><button type="button" class="btn btn-light-outline" id="vocabListen">▶ Listen to my answer</button></div>
+      <div class="vocab-feedback-card" id="vocabFeedback" aria-live="polite" style="margin-top:14px;padding:14px;border:1px solid #dce8e6;border-radius:10px;background:#f7fbfa">
+        <strong>How do I know if my answer is correct?</strong>
+        <p>1. Write your answer in the box above.</p>
+        <p>2. Select <strong>Check my answer</strong>.</p>
+        <p>3. The system will show writing checks, possible grammar issues and a suggested correct answer below.</p>
+      </div>
+      <div class="vocab-corrected" id="vocabCorrected" hidden><h4>Suggested correct answer</h4><p id="vocabModelAnswer"></p><p class="vocab-note">This is one suggested model. Other grammatically correct answers may also be acceptable.</p></div>
     </div>
-    <div class="vocab-step-card"><h3>Step 3 · Speaking and recording</h3><p>Record your answer, listen to it and review the speech-to-text transcript. Microphone features depend on browser support.</p>
+    <div class="vocab-step-card"><h3>Optional · Speaking and recording</h3><p>Record your answer, listen to it and review the speech-to-text transcript. Microphone features depend on browser support.</p>
       <div class="vocab-record-status" id="vocabRecordStatus" role="status">Ready · Microphone not active</div><div class="vocab-meter"><span id="vocabMeterBar"></span></div>
       <div class="vocab-action-row"><button type="button" class="btn btn-teal" id="vocabRecord">● Start recording</button><button type="button" class="btn btn-light-outline" id="vocabStop" disabled>■ Stop</button><span id="vocabTimer">00:00</span></div>
       <audio id="vocabPlayback" controls hidden></audio>
       <label for="vocabTranscript">Speech-to-text transcript</label><textarea id="vocabTranscript" rows="3" placeholder="Your recognised speech will appear here..." readonly></textarea>
       <p class="vocab-note">Audio is processed in this browser. It is not sent to a teacher or uploaded to the college server.</p>
     </div>
-    <div class="vocab-step-card vocab-feedback-card"><h3>Step 4 · Understand and improve</h3><div id="vocabFeedback" aria-live="polite">Your grammar and writing feedback will appear here after you check your answer.</div>
-      <div class="vocab-corrected" id="vocabCorrected" hidden><h4>Suggested model answer</h4><p id="vocabModelAnswer"></p><p class="vocab-note">This is a suggested model, not the only possible correct answer. Your own wording may also be correct.</p></div>
-    </div>
-    <div class="vocab-step-card"><h3>Step 5 · Review and save your practice</h3><p>Read the feedback, compare your answer with the suggested model, make improvements, and save your work on this device.</p>
+    <div class="vocab-step-card"><h3>Step 4 · Review and save your practice</h3><p>Read the feedback, compare your answer with the suggested model, make improvements, and save your work on this device.</p>
       <div class="vocab-action-row"><button type="button" class="btn btn-teal" id="vocabSave">Save my practice</button></div><p id="vocabSaveStatus" class="vocab-note" role="status"></p>
     </div>`;
   const prompt=lesson.querySelector(".prompt-card");
@@ -285,16 +296,67 @@ function renderVocabularyWorkshop(item){
   host.querySelector("#vocabListen").addEventListener("click",()=>speak(answer.value,"grammar-vocabulary-answer"));
   host.querySelector("#vocabCheck").addEventListener("click",()=>{
     const text=answer.value.trim(), panel=host.querySelector("#vocabFeedback"), corrected=host.querySelector("#vocabCorrected");
-    if(!text){panel.innerHTML="<p>Please write an answer before checking.</p>";corrected.hidden=true;return;}
-    const wordsCount=text.split(/\s+/).length, startsCap=/^[A-Z]/.test(text), endsPunct=/[.!?]$/.test(text), modelNorm=model.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim(), textNorm=text.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
-    const exact=textNorm===modelNorm, used=words.filter(w=>new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}([^a-z]|$)`,"i").test(text));
-    const notes=[];
-    notes.push(startsCap?"✓ Starts with a capital letter.":"• Start the sentence with a capital letter.");
-    notes.push(endsPunct?"✓ Ends with suitable punctuation.":"• Add a full stop, question mark or other suitable ending punctuation.");
-    notes.push(wordsCount>=5?"✓ Your response has a complete amount of information.":"• Add more information so your answer is complete.");
-    notes.push(exact?"✓ Your answer matches the suggested model.":"• Your wording differs from the model. Compare the grammar and meaning; different correct wording is possible.");
-    panel.innerHTML=`<strong>${exact?"Model answer matched":"Review your answer"}</strong><ul>${notes.map(n=>`<li>${escapeHtml(n)}</li>`).join("")}</ul><p><strong>Target words used:</strong> ${used.length?used.map(escapeHtml).join(", "):"No target words detected yet."}</p><p><strong>Important:</strong> This checker verifies basic writing features and compares your response with a model. It cannot reliably judge every grammar rule or every valid alternative sentence.</p>`;
-    host.querySelector("#vocabModelAnswer").textContent=model;corrected.hidden=false;
+    if(!text){panel.innerHTML="<p>Please write an answer first, then select <strong>Check my answer</strong>.</p>";corrected.hidden=true;return;}
+    const norm=v=>v.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9']+/g," ").replace(/\s+/g," ").trim();
+    const exact=norm(text)===norm(model);
+    const startsCap=/^[A-Z]/.test(text), endsPunct=/[.!?]"?$/.test(text);
+    const wordsCount=(text.match(/\b[\w'-]+\b/g)||[]).length;
+    const checks=[
+      {ok:startsCap,title:"Capital letter",detail:startsCap?"Begins with a capital letter.":"Begin with a capital letter."},
+      {ok:endsPunct,title:"End punctuation",detail:endsPunct?"Has ending punctuation.":"Add suitable ending punctuation."},
+      {ok:wordsCount>=5,title:"Completeness",detail:wordsCount>=5?"Contains a developed response.":"Check whether you have fully answered the task."}
+    ];
+    const rules=[
+      [/\b(he|she|it|each|every|everyone|somebody|nobody)\s+(go|do|have|write|read|study|work|need|want|provide|help|make|use|say|show|give|take|play|try|carry)\b/i,"Check subject–verb agreement. With he, she, it, each and everyone in the present simple, the verb often takes -s or -es."],
+      [/\b(they|we|you|students|researchers|farmers)\s+(is|was|has)\b/i,"Check agreement: plural subjects usually take are, were or have."],
+      [/\b(i|you|we|they)\s+(am|is|was|has)\b/i,"Check whether the verb form agrees with the subject."],
+      [/\bdid\s+\w+(ed|went|wrote|came|saw|made|took|gave|had|was|were)\b/i,"After did in a question or negative, use the base form of the main verb."],
+      [/\bmore\s+(easier|better|worse|taller|faster|shorter)|\bmost\s+(easiest|best|worst|tallest|fastest)\b/i,"Avoid double comparatives or superlatives."],
+      [/\b(informations|advices|equipments|furnitures|researches)\b/i,"This noun is usually uncountable in standard academic English: information, advice, equipment, furniture or research."],
+      [/\b(an)\s+(university|user|European|one)\b/i,"Use 'a' before a consonant sound, as in university or user."],
+      [/\b(a)\s+(honest|hour|heir)\b/i,"Use 'an' before a vowel sound, as in honest or hour."],
+      [/\b(discussed about|returned back|more better|repeat again)\b/i,"This expression may be redundant or use an unnecessary preposition."],
+      [/\bprefer\s+\w+\s+than\b/i,"The usual pattern is 'prefer X to Y'."],
+      [/\bsince\s+\d+\s+(minutes?|hours?|days?|weeks?|months?|years?)\b/i,"Use 'for' with a duration and 'since' with a starting point."]
+    ];
+    const detected=rules.filter(([re])=>re.test(text)).map(([,msg])=>msg);
+    const targetWords=(target.match(/[A-Za-z][A-Za-z'-]*/g)||[]).filter((w,i,a)=>a.findIndex(x=>x.toLowerCase()===w.toLowerCase())===i).filter(w=>w.length>2).slice(0,8);
+    const used=targetWords.filter(w=>new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}([^a-z]|$)`,"i").test(text));
+    const missing=targetWords.filter(w=>!used.includes(w));
+    const verdict=exact?"Excellent — your answer matches the model.":detected.length?"Review recommended — possible grammar issues found.":"Good attempt — compare your answer with the model.";
+    const summary=exact?"You have reproduced the suggested answer accurately.":detected.length?"Review the points below, then compare your answer with the suggested model.":"No listed common error pattern was detected. This does not guarantee that every grammar point is correct.";
+    panel.innerHTML=`<strong>${escapeHtml(verdict)}</strong><p>${escapeHtml(summary)}</p><h4>Writing checklist</h4><ul>${checks.map(c=>`<li>${c.ok?"✓":"•"} <strong>${escapeHtml(c.title)}:</strong> ${escapeHtml(c.detail)}</li>`).join("")}</ul>${detected.length?`<h4>Possible grammar points to review</h4><ul>${detected.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>`:"<p>✓ No listed common grammar pattern was detected. Check meaning, word order and task requirements too.</p>"}<p><strong>Target words detected:</strong> ${used.length?used.map(escapeHtml).join(", "):"No target words detected."}${missing.length?`<br><strong>Not detected:</strong> ${missing.map(escapeHtml).join(", ")}`:""}</p><p><strong>Response length:</strong> ${wordsCount} words.</p><p class="vocab-note">This automatic checker identifies selected common patterns and compares your response with a suggested model. It is not a full AI grammar examiner; other correctly worded answers may also be acceptable.</p>`;
+    // Compare the learner's wording with the suggested model and visibly mark differences.
+    // Red marks words present only in the learner answer; green marks words in the model.
+    const tokenize=value=>value.match(/[A-Za-z0-9’'-]+|[^\sA-Za-z0-9’'-]/g)||[];
+    const learnerTokens=tokenize(text), modelTokens=tokenize(model);
+    const rows=learnerTokens.length+1, cols=modelTokens.length+1;
+    const dp=Array.from({length:rows},()=>Array(cols).fill(0));
+    for(let a=learnerTokens.length-1;a>=0;a--){
+      for(let b=modelTokens.length-1;b>=0;b--){
+        dp[a][b]=learnerTokens[a].toLowerCase()===modelTokens[b].toLowerCase()
+          ?dp[a+1][b+1]+1:Math.max(dp[a+1][b],dp[a][b+1]);
+      }
+    }
+    const learnerDiff=[], modelDiff=[];
+    let a=0,b=0;
+    while(a<learnerTokens.length||b<modelTokens.length){
+      if(a<learnerTokens.length&&b<modelTokens.length&&learnerTokens[a].toLowerCase()===modelTokens[b].toLowerCase()){
+        learnerDiff.push(escapeHtml(learnerTokens[a]));modelDiff.push(escapeHtml(modelTokens[b]));a++;b++;
+      }else if(a<learnerTokens.length&&(b>=modelTokens.length||dp[a+1][b]>=dp[a][b+1])){
+        learnerDiff.push(`<mark class="vocab-wrong-word">${escapeHtml(learnerTokens[a])}</mark>`);a++;
+      }else{
+        modelDiff.push(`<mark class="vocab-right-word">${escapeHtml(modelTokens[b])}</mark>`);b++;
+      }
+    }
+    corrected.hidden=false;
+    corrected.innerHTML=`<h4>${exact?"Excellent! Your answer matches the model.":"Compare your answer with the suggested correction"}</h4>
+      <div class="vocab-compare-legend"><span><i class="vocab-wrong-word">Red</i> = wording to review</span><span><i class="vocab-right-word">Green</i> = suggested wording</span></div>
+      <p><strong>Your answer:</strong><br><span class="vocab-diff-line">${learnerDiff.join(" ")}</span></p>
+      <p><strong>Suggested correct answer:</strong><br><span class="vocab-diff-line">${modelDiff.join(" ")}</span></p>
+      <p class="vocab-note">Red and green show differences from this model answer. A different sentence is not automatically wrong if it is grammatically correct and answers the task.</p>
+      <p><strong>Learn from the correction:</strong> Read the suggested sentence aloud, notice the word order and verb form, then rewrite your own answer.</p>`;
+
   });
   host.querySelector("#vocabSave").addEventListener("click",()=>{
     const payload={activity:item[0],answer:answer.value,transcript:host.querySelector("#vocabTranscript").value,savedAt:new Date().toISOString()};
