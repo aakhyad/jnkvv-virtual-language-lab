@@ -1,0 +1,26 @@
+JNKVV SHARED TEXT-TO-SPEECH UPDATE
+
+Files in this package:
+- index.html (replace existing)
+- style.css (replace existing)
+- audio-learning.js (add new at repository root)
+- INSTALL-INSTRUCTIONS.txt
+
+What it adds:
+- A shared “Listen to any text” player available across the website.
+- Students can type/paste their own response, paragraph, vocabulary item, or corrected answer and listen.
+- Students can select text already displayed on the page and choose “Listen to selected text”.
+- Play, pause, resume, stop, voice selection and adjustable speed.
+- Uses browser/device speech voices; no API key or Supabase change is required.
+
+Installation:
+1. Back up the current GitHub files.
+2. Replace index.html and style.css in the repository root.
+3. Add audio-learning.js to the repository root.
+4. Commit the three website files together.
+5. Wait for Netlify to publish, then press Ctrl+Shift+R.
+
+Do not replace supabase-auth.js, supabase-config.js, SQL files, or the supabase folder.
+
+Limitations:
+Voice availability and accent depend on the browser and operating system. This is text-to-speech, not a pronunciation-scoring service.
