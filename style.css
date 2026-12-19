@@ -1653,3 +1653,9 @@ body.learning-module-open .site-footer { display:none; }
 #peSpeakingCoach .pe-model-box .pe-toolbar{align-items:center}
 #peSpeakingCoach .pe-model-box .pe-muted{margin:.25rem 0}
 #peSpeakingCoach .pe-model-box button{margin-top:.2rem}
+
+/* Stage 3 task navigation visibility */
+#peSpeakingCoach .pe-task-navigation{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+#peSpeakingCoach .pe-task-count{font-weight:700;color:#176f70;padding:8px 12px;background:#eaf7f5;border-radius:8px}
+#peSpeakingCoach .pe-model-box{margin:14px 0;padding:16px;border:1px solid #dce8e8;border-radius:12px;background:#f7fbfb}
+#peSpeakingCoach .pe-toolbar button{min-height:42px}
