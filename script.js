@@ -1958,7 +1958,36 @@ function renderAgricultureReadingCollection() {
   const vocab=entry.vocabulary.map(v=>`<li>${escapeHtml(v)}</li>`).join("");
   const questions=entry.questions.map((q,qi)=>`<fieldset style="border:0;border-top:1px solid #e6ecea;padding:12px 0;margin:10px 0"><legend style="font-weight:650;padding:0 0 7px">${qi+1}. ${escapeHtml(q.q)}</legend>${q.options.map((o,oi)=>`<label style="display:block;margin:7px 0"><input type="radio" name="agriReadQ${qi}" value="${oi}"> ${String.fromCharCode(65+oi)}. ${escapeHtml(o)}</label>`).join("")}<div id="agriReadFeedback${qi}" aria-live="polite" style="font-size:.9rem;margin-top:5px"></div></fieldset>`).join("");
   extra.innerHTML=`<div style="margin-bottom:14px"><strong>Key agricultural vocabulary</strong><ul style="margin:8px 0 0;padding-left:22px">${vocab}</ul></div><div><strong>Check your understanding</strong>${questions}<button type="button" id="agriReadCheck" class="primary-btn" style="padding:10px 16px;border:0;border-radius:7px;cursor:pointer">Check answers</button><span id="agriReadScore" aria-live="polite" style="margin-left:12px;font-weight:650"></span></div>`;
-  $("#agriReadCheck")?.addEventListener("click",()=>{let score=0;entry.questions.forEach((q,qi)=>{const chosen=extra.querySelector(`input[name="agriReadQ${qi}"]:checked`);const feedback=$("#agriReadFeedback"+qi);if(chosen&&Number(chosen.value)===q.answer){score++;feedback.textContent="Correct. "+q.explain;feedback.style.color="#13734b";}else{feedback.textContent=(chosen?"Not quite. ":"Please select an answer. ")+q.explain;feedback.style.color="#9a5b18";}});const out=$("#agriReadScore");if(out)out.textContent=`Score: ${score}/${entry.questions.length}`;markPractice(`reading-agriculture-${entry.level}-${activeAgricultureReadingIndex+1}`);});
+  $("#agriReadCheck")?.addEventListener("click",()=>{
+    let score=0;
+    entry.questions.forEach((q,qi)=>{
+      const chosen=extra.querySelector(`input[name="agriReadQ${qi}"]:checked`);
+      const feedback=$("#agriReadFeedback"+qi);
+      const chosenIndex=chosen?Number(chosen.value):-1;
+      const isCorrect=chosenIndex===q.answer;
+      const correctText=q.options[q.answer];
+      if(isCorrect) score++;
+      const labels=[...extra.querySelectorAll(`input[name="agriReadQ${qi}"]`)].map(input=>input.closest("label"));
+      labels.forEach((label,oi)=>{
+        label.style.padding="6px 8px";
+        label.style.borderRadius="6px";
+        label.style.background=oi===q.answer?"#e8f6ee":oi===chosenIndex?"#fff0ef":"transparent";
+        label.style.color=oi===q.answer?"#12643f":oi===chosenIndex?"#a12d27":"";
+        label.style.fontWeight=(oi===q.answer||oi===chosenIndex)?"650":"400";
+      });
+      if(feedback){
+        const yourText=chosen?chosen.parentElement.textContent.trim().replace(/^[A-D]\.\s*/,""):"Not answered";
+        feedback.textContent=`${isCorrect?"✓ Correct.":"✗ Incorrect."} Your answer: ${yourText}. Correct answer: ${String.fromCharCode(65+q.answer)}. ${correctText}. Explanation: ${q.explain||q.explanation||"Review the passage to confirm the correct detail."}`;
+        feedback.style.color=isCorrect?"#13734b":"#a12d27";
+        feedback.style.background=isCorrect?"#f0faf3":"#fff5f4";
+        feedback.style.padding="8px 10px";
+        feedback.style.borderRadius="6px";
+      }
+    });
+    const out=$("#agriReadScore");
+    if(out)out.textContent=`Your score: ${score}/${entry.questions.length} · ${Math.round(score/entry.questions.length*100)}%`;
+    markPractice(`reading-agriculture-${entry.level}-${activeAgricultureReadingIndex+1}`);
+  });
 }
 
 // Reading and comprehension are integrated into every dedicated learning path.
@@ -2040,15 +2069,35 @@ function renderListeningLab(){
        const input=document.createElement("input");input.type="radio";input.name=`listening-q-${i}`;input.value=String(j);
        label.append(input,document.createTextNode(" "+option));field.append(label);
      });
+     const qFeedback=document.createElement("div");qFeedback.id=`listeningQuestionFeedback${i}`;qFeedback.className="listening-question-feedback";qFeedback.setAttribute("aria-live","polite");qFeedback.style.cssText="margin:8px 0;padding:8px 10px;border-radius:6px;font-size:.92rem";
+     field.append(qFeedback);
      host.append(field);
    });
    const submit=document.createElement("button");submit.type="button";submit.className="btn btn-teal";submit.textContent="Check my answers";
    const result=document.createElement("p");result.id="listeningQuizResult";result.className="speech-output";result.setAttribute("aria-live","polite");
    submit.addEventListener("click",()=>{
      let score=0,answered=0;
-     item.questions.forEach((q,i)=>{const selected=host.querySelector(`input[name="listening-q-${i}"]:checked`);if(selected){answered++;if(Number(selected.value)===q.answer)score++;}});
-     if(answered<5){result.textContent=`Please answer all five questions. You have answered ${answered} of 5.`;return;}
-     result.textContent=`Your score: ${score}/5. ${score===5?"Excellent listening!":score>=3?"Good effort. Replay the passage and review the details.":"Please listen again, show the transcript after your attempt, and try once more."}`;
+     item.questions.forEach((q,i)=>{
+       const selected=host.querySelector(`input[name="listening-q-${i}"]:checked`);
+       const selectedIndex=selected?Number(selected.value):-1;
+       const correct=selectedIndex===q.answer;
+       const qFeedback=host.querySelector(`#listeningQuestionFeedback${i}`);
+       if(selected)answered++;
+       if(correct)score++;
+       [...host.querySelectorAll(`input[name="listening-q-${i}"]`)].forEach((input,j)=>{
+         const label=input.closest("label");
+         if(label){label.style.display="block";label.style.padding="5px 8px";label.style.borderRadius="6px";label.style.background=j===q.answer?"#e8f6ee":j===selectedIndex?"#fff0ef":"transparent";label.style.color=j===q.answer?"#12643f":j===selectedIndex?"#a12d27":"";}
+       });
+       if(qFeedback){
+         const chosenText=selected?q.options[selectedIndex]:"Not answered";
+         const correctText=q.options[q.answer];
+         qFeedback.textContent=`${correct?"✓ Correct.":"✗ Incorrect."} Your answer: ${chosenText}. Correct answer: ${String.fromCharCode(65+q.answer)}. ${correctText}. Explanation: ${q.explain||q.explanation||"Review the listening passage and identify the supporting detail."}`;
+         qFeedback.style.background=correct?"#f0faf3":"#fff5f4";
+         qFeedback.style.color=correct?"#13734b":"#a12d27";
+       }
+     });
+     if(answered<item.questions.length){result.textContent=`You answered ${answered} of ${item.questions.length}. Unanswered questions are also shown with their correct answers and explanations.`;}
+     result.textContent+=` Your score: ${score}/${item.questions.length}. ${score===item.questions.length?"Excellent listening!":score>=Math.ceil(item.questions.length*.6)?"Good effort. Review the explanations to strengthen your understanding.":"Please listen again, review each explanation and try once more."}`;
      markPractice("listening-comprehension");
    });
    host.append(submit,result);
@@ -2194,7 +2243,7 @@ function resetStage4Assessment(){["stage4TestArea","stage4PaperPreview"].forEach
 function stage4Prepare(){const pool=stage4SelectedQuestions();if(!pool.length){$("#stage4BuilderFeedback").textContent="No questions match these settings. Choose All levels or another assessment area.";return null;}const count=Math.min(Number($("#stage4QuestionCount").value)||10,pool.length);return stage4Shuffle(pool).slice(0,count);}
 function stage4RenderQuestion(){const q=stage4CurrentQuestions[stage4CurrentIndex];if(!q)return;$("#stage4QuestionCounter").textContent=`QUESTION ${stage4CurrentIndex+1} OF ${stage4CurrentQuestions.length}`;$("#stage4ProgressBar").style.width=`${(stage4CurrentIndex/stage4CurrentQuestions.length)*100}%`;$("#stage4QuestionText").textContent=q.q;$("#stage4Options").innerHTML="";$("#stage4AnswerFeedback").textContent="Select one answer.";$("#stage4NextQuestion").disabled=true;$("#stage4NextQuestion").hidden=stage4CurrentIndex===stage4CurrentQuestions.length-1;$("#stage4FinishTest").hidden=stage4CurrentIndex!==stage4CurrentQuestions.length-1;q.o.forEach((option,i)=>{const b=document.createElement("button");b.type="button";b.className="stage4-option";b.textContent=String.fromCharCode(65+i)+". "+option;b.addEventListener("click",()=>{if(stage4Answers[stage4CurrentIndex]!==undefined)return;stage4Answers[stage4CurrentIndex]=i;$("#stage4AnswerFeedback").textContent=(i===q.a?"Correct. ":"Not quite. ")+q.e;$("#stage4Options").querySelectorAll("button").forEach((x,n)=>{x.disabled=true;if(n===q.a)x.classList.add("correct");else if(n===i)x.classList.add("incorrect");});$("#stage4NextQuestion").disabled=false;});$("#stage4Options").appendChild(b);});}
 function stage4StartTest(){const qs=stage4Prepare();if(!qs)return;stage4CurrentQuestions=qs;stage4CurrentIndex=0;stage4Answers=[];$("#stage4PaperPreview").hidden=true;$("#stage4TestArea").hidden=false;$("#stage4TestMeta").textContent=`${$("#stage4Level").value} · ${$("#stage4Skill").selectedOptions[0].textContent} · Suggested time: ${$("#stage4Duration").value} minutes`;$("#stage4Result").hidden=true;stage4RenderQuestion();$("#stage4BuilderFeedback").textContent="Your online practice test is ready.";$("#stage4TestArea").scrollIntoView({behavior:"smooth",block:"start"});}
-function stage4FinishTest(){const correct=stage4CurrentQuestions.reduce((n,q,i)=>n+(stage4Answers[i]===q.a?1:0),0),total=stage4CurrentQuestions.length,result=$("#stage4Result");result.hidden=false;result.innerHTML="";const h=document.createElement("h3");h.textContent=`Your score: ${correct} / ${total}`;const p=document.createElement("p");p.textContent=`Accuracy: ${Math.round(correct/total*100)}%. Review the explanations below.`;result.append(h,p);stage4CurrentQuestions.forEach((q,i)=>{const row=document.createElement("div");row.className="stage4-review-row";const title=document.createElement("strong");title.textContent=`${i+1}. ${q.q}`;const answer=document.createElement("p");answer.textContent=`Your answer: ${stage4Answers[i]===undefined?"Not answered":q.o[stage4Answers[i]]} · Correct answer: ${q.o[q.a]}`;const explain=document.createElement("small");explain.textContent=q.e;row.append(title,answer,explain);result.appendChild(row);});$("#stage4ProgressBar").style.width="100%";$("#stage4QuestionCounter").textContent="TEST COMPLETED";$("#stage4NextQuestion").hidden=true;$("#stage4FinishTest").hidden=true;result.scrollIntoView({behavior:"smooth",block:"start"});}
+function stage4FinishTest(){const correct=stage4CurrentQuestions.reduce((n,q,i)=>n+(stage4Answers[i]===q.a?1:0),0),total=stage4CurrentQuestions.length,result=$("#stage4Result");result.hidden=false;result.innerHTML="";const h=document.createElement("h3");h.textContent=`Your score: ${correct} / ${total}`;const p=document.createElement("p");p.textContent=`Accuracy: ${Math.round(correct/total*100)}%. Review the explanations below.`;result.append(h,p);stage4CurrentQuestions.forEach((q,i)=>{const row=document.createElement("div");row.className="stage4-review-row";const title=document.createElement("strong");title.textContent=`${i+1}. ${q.q}`;const answer=document.createElement("p");const wasCorrect=stage4Answers[i]===q.a;answer.textContent=`${wasCorrect?"✓ Correct":"✗ Incorrect"} · Your answer: ${stage4Answers[i]===undefined?"Not answered":q.o[stage4Answers[i]]} · Correct answer: ${q.o[q.a]}`;const explain=document.createElement("small");explain.textContent=q.e;row.append(title,answer,explain);result.appendChild(row);});$("#stage4ProgressBar").style.width="100%";$("#stage4QuestionCounter").textContent="TEST COMPLETED";$("#stage4NextQuestion").hidden=true;$("#stage4FinishTest").hidden=true;result.scrollIntoView({behavior:"smooth",block:"start"});}
 function stage4MakePaper(){const qs=stage4Prepare();if(!qs)return;stage4PaperQuestions=qs;$("#stage4TestArea").hidden=true;$("#stage4PaperPreview").hidden=false;const root=$("#stage4PaperQuestions");root.innerHTML="";const title=document.createElement("h3");title.textContent=$("#stage4PaperTitle").value.trim()||"English Language Practice Assessment";const meta=document.createElement("p");meta.textContent=`Level: ${$("#stage4Level").value} · Duration: ${$("#stage4Duration").value} minutes · Total questions: ${qs.length}`;root.append(title,meta);qs.forEach((q,i)=>{const block=document.createElement("div");block.className="stage4-paper-question";const prompt=document.createElement("p");prompt.textContent=`${i+1}. ${q.q}`;block.appendChild(prompt);q.o.forEach((o,n)=>{const opt=document.createElement("p");opt.textContent=`${String.fromCharCode(65+n)}. ${o}`;block.appendChild(opt);});root.appendChild(block);});$("#stage4PaperPreview").scrollIntoView({behavior:"smooth",block:"start"});$("#stage4BuilderFeedback").textContent="Paper prepared. Use Print question paper or Print answer key.";}
 function stage4Print(kind){if(!stage4PaperQuestions.length)return;const rawTitle=$("#stage4PaperTitle").value.trim()||"English Language Practice Assessment",title=rawTitle.replace(/[&<>\"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch])),isKey=kind==="key",rows=stage4PaperQuestions.map((q,i)=>isKey?`<section><b>${i+1}. ${q.q}</b><p>Answer: ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}</p><p>${q.e}</p></section>`:`<section><b>${i+1}. ${q.q}</b>${q.o.map((o,n)=>`<p>${String.fromCharCode(65+n)}. ${o}</p>`).join("")}</section>`).join("");const w=window.open("","_blank");if(!w){$("#stage4BuilderFeedback").textContent="The browser blocked the print window. Allow pop-ups for this website and try again.";return;}w.document.write(`<!doctype html><html><head><title>${isKey?"Answer Key":"Question Paper"}</title><meta charset="utf-8"><style>body{font:14px Arial,sans-serif;color:#111;max-width:800px;margin:32px auto;padding:0 24px}h1,h2{text-align:center}p{line-height:1.5}.meta{border-bottom:1px solid #555;padding-bottom:12px}.student{margin:20px 0 28px}section{margin:18px 0;break-inside:avoid}section p{margin:6px 0 6px 20px}@media print{body{margin:15mm auto}}</style></head><body><h1>Jawaharlal Nehru Krishi Vishwa Vidyalaya, Jabalpur</h1><h2>${title} – ${isKey?"ANSWER KEY":"QUESTION PAPER"}</h2><p class="meta">Level: ${$("#stage4Level").value} | Duration: ${$("#stage4Duration").value} minutes | Questions: ${stage4PaperQuestions.length}</p>${isKey?"":"<div class=student>Name: ____________________ &nbsp; Roll No.: ______________ &nbsp; Date: __________</div>"}${rows}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
 $("#stage4GenerateTest")?.addEventListener("click",stage4StartTest);$("#stage4GeneratePaper")?.addEventListener("click",stage4MakePaper);$("#stage4NextQuestion")?.addEventListener("click",()=>{if(stage4CurrentIndex<stage4CurrentQuestions.length-1){stage4CurrentIndex++;stage4RenderQuestion();}});$("#stage4FinishTest")?.addEventListener("click",stage4FinishTest);$("#stage4PrintPaper")?.addEventListener("click",()=>stage4Print("paper"));$("#stage4PrintKey")?.addEventListener("click",()=>stage4Print("key"));
@@ -2412,8 +2461,16 @@ function renderQuestion(){
 }
 function chooseAnswer(i){if(selectedAnswer!==null)return;const q=questions[questionIndex];selectedAnswer=i;
   $$('.answer-option').forEach((b,n)=>{b.disabled=true;if(n===q.answer)b.classList.add('correct');if(n===i&&i!==q.answer)b.classList.add('wrong');});
-  if(i===q.answer){levelCorrect++;mastery.completed=levelCorrect;mastery.used=[...(mastery.used||[]),q.q];$('#feedback').textContent=`Correct! ${q.explanation} ${levelCorrect}/5 correct in this level.`;$('#nextQuestion').disabled=false;}
-  else{$('#feedback').textContent=`Not correct yet. ${q.explanation} Please try a new question at this level.`;$('#nextQuestion').disabled=false;}
+  if(i===q.answer){
+    levelCorrect++;mastery.completed=levelCorrect;mastery.used=[...(mastery.used||[]),q.q];
+    $('#feedback').textContent=`✓ Correct! Your answer: ${q.options[i]}. Explanation: ${q.explanation} ${levelCorrect}/5 correct in this level.`;
+    $('#feedback').classList.add('is-correct');
+    $('#nextQuestion').disabled=false;
+  } else {
+    $('#feedback').textContent=`✗ Incorrect. Your answer: ${q.options[i]}. Correct answer: ${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}. Explanation: ${q.explanation} You can review this point before moving to the next question.`;
+    $('#feedback').classList.add('is-wrong');
+    $('#nextQuestion').disabled=false;
+  }
   saveMastery();
 }
 $('#nextQuestion')?.addEventListener('click',()=>{
@@ -2477,7 +2534,10 @@ function answerQuickCheck(index) {
   if(correct)quickCheckScore++;
   $$(".quick-check-option").forEach((button,i)=>{button.disabled=true;if(i===question.answer)button.classList.add("correct");if(i===index&&!correct)button.classList.add("wrong");});
   const feedback=$("#quickCheckFeedback");
-  if(feedback){feedback.className=`quick-check-feedback ${correct?"is-correct":"is-wrong"}`;feedback.textContent=`${correct?"Correct! ":"Not quite. "}${question.explanation}`;}
+  if(feedback){
+    feedback.className=`quick-check-feedback ${correct?"is-correct":"is-wrong"}`;
+    feedback.textContent=`${correct?"✓ Correct.":"✗ Incorrect."} Your answer: ${question.options[index]}. Correct answer: ${String.fromCharCode(65+question.answer)}. ${question.options[question.answer]}. Explanation: ${question.explanation}`;
+  }
   const score=$("#quickCheckScore");if(score)score.textContent=`Score: ${quickCheckScore} / ${quickCheckQuestions.length}`;
   const next=$("#quickCheckNext");if(next)next.disabled=false;
   markPractice("quick-check");

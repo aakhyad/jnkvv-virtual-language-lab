@@ -1,16 +1,19 @@
-JNKVV Virtual Language Laboratory – Learning Path 05
-Reading & Comprehension expansion
+JNKVV Virtual Language Laboratory - Learning Path 05
+Student Answer Feedback Update
 
-This package contains the updated full JavaScript file as script.js.
+This package contains the updated script.js.
 
-Added: a selectable collection of 10 comprehensive agriculture reading passages. Each passage includes a reading focus, key vocabulary, one written comprehension prompt, and four multiple-choice questions with explanations and a score. Existing read-aloud, text highlighting, saved annotations, agriculture communication activities and other learning modules are retained.
+Feedback improvements:
+- Agriculture Reading & Comprehension (all 30 CEFR passages): displays selected answer, correct answer, correct/incorrect status, and explanation for every question, including unanswered questions.
+- Listening comprehension: displays correct answer and explanation question by question after checking.
+- Grammar/Vocabulary mastery quiz: displays the learner's answer, correct answer, and explanation for both correct and incorrect responses.
+- Daily Quick Check: displays learner's answer, correct answer, and explanation.
+- Stage 4 assessment review: labels each response as correct or incorrect and displays the correct answer and explanation.
 
-Update steps:
-1. Extract this ZIP file.
-2. Open your GitHub repository.
-3. Locate the existing root-level script.js file.
-4. Replace it with this package's script.js. Do not upload it as a second differently named JavaScript file.
-5. Commit the change and wait for Netlify deployment.
-6. Refresh the website with Ctrl + F5.
+Installation:
+1. Back up your current script.js.
+2. Replace the root-level script.js in your GitHub repository with this file.
+3. Commit the change and wait for Netlify to deploy.
+4. Refresh the website with Ctrl + F5.
 
-Keep a backup of your current script.js before replacing it.
+Keep your existing HTML and CSS unchanged for this update. If your project uses a different script filename or multiple script files, verify the script reference in index.html before replacing.
