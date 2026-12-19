@@ -1612,20 +1612,5 @@ body.learning-module-open .site-footer { display:none; }
 .pe-score{font-size:1.2rem;font-weight:800;color:#168e85}
 @media(max-width:700px){.pe-grid{grid-template-columns:1fr}.pe-toolbar>*{width:100%}}
 
-/* Speaking & Writing Practice Studio — dedicated first learning-module activity */
-.speaking-writing-studio{display:grid;gap:13px;margin-top:28px}
-.speaking-writing-studio .studio-task-heading{padding:15px 17px;background:#f1f8f7;border:1px solid #dcefeb;border-radius:12px}
-.speaking-writing-studio .studio-option-number{display:inline-block;color:#168f86;font-size:.68rem;font-weight:850;letter-spacing:.11em;margin-bottom:5px}
-.speaking-writing-studio .studio-task-heading h3{margin:0 0 5px;color:#173554;font:800 1.12rem Manrope,sans-serif}
-.speaking-writing-studio .studio-task-heading p{margin:0;color:#687b8c;font-size:.9rem;line-height:1.55}
-.speaking-writing-studio textarea{min-height:112px;line-height:1.65}
-.speaking-writing-studio .studio-divider{height:1px;background:#e5edf2;margin:10px 0}
-.module-recording-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.module-recording-actions span{font-size:.82rem;color:#62768a}
-.module-recording-meter{font-size:.82rem;font-weight:700;color:#1b8079;background:#eff8f7;border-radius:8px;padding:9px 12px;width:max-content;max-width:100%}
-.module-feedback-panel{padding:15px;background:#f7fafc;border:1px solid #dce6ed;border-radius:10px;line-height:1.65;color:#334c63}
-.module-feedback-panel .feedback-original{background:#fff;padding:10px;border-radius:7px}
-.module-feedback-panel .feedback-corrected{background:#eaf7ef;border-left:3px solid #26965a;padding:11px;margin:10px 0}
-.module-feedback-panel .feedback-error-message{color:#9b3c35}
-#moduleRecordedAudio{width:100%;margin-top:8px}
-@media(max-width:640px){.module-recording-actions>*{width:100%}.module-recording-actions span{width:100%}.speaking-writing-studio .module-actions>*{width:100%}}
+/* Speaking & Writing Practice Studio */
+.speaking-writing-studio{display:grid;gap:18px;margin-top:18px}.studio-option{border:1px solid var(--border-color,#dce5e8);border-radius:16px;padding:20px;background:#fff}.studio-option h3{margin:3px 0 7px;color:#173b50}.studio-option>p:not(.studio-option-kicker){color:#647582;margin:0 0 14px}.studio-option-kicker{font-size:.76rem;font-weight:800;letter-spacing:.09em;color:#168f86;margin:0}.studio-option label{display:block;font-weight:700;margin:12px 0 7px}.studio-option textarea{width:100%;min-height:110px;border:1px solid #cbd8dc;border-radius:10px;padding:12px;font:inherit;resize:vertical}.module-recording-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.module-recording-actions [role=status]{font-size:.9rem;color:#526674}.module-recording-timer{font-variant-numeric:tabular-nums;font-weight:700;color:#31546a;margin:12px 0}.improve-steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.improve-steps span{background:#edf7f5;color:#176e69;border-radius:20px;padding:7px 11px;font-size:.86rem}.module-model-answer{margin-top:14px;padding:15px;background:#f0f8f7;border-left:4px solid #168f86;border-radius:10px}.module-model-answer h4{margin:0 0 8px}.module-model-answer p{line-height:1.65;margin:0 0 8px}.module-feedback-panel{margin-top:14px}.module-next-row{margin-top:18px}@media(max-width:640px){.studio-option{padding:15px}.module-recording-actions{align-items:stretch}.module-recording-actions button{width:100%}}
