@@ -287,9 +287,26 @@
           <h2 id="moduleActivityTitle">Introduce yourself</h2>
           <p class="activity-instruction" id="moduleActivityInstruction">Read the prompt and practise aloud.</p>
           <div class="prompt-card"><span id="modulePromptLabel">YOUR PRACTICE TASK</span><p id="moduleActivityPrompt"></p></div>
-          <div class="module-response-area"><label for="moduleWrittenResponse">Your notes / written response</label><textarea id="moduleWrittenResponse" rows="4" placeholder="Write your response here to practise..." ></textarea><p class="privacy-note">Your written practice stays in this browser unless you submit it through a connected learning feature.</p></div>
-          <div class="studio-actions module-actions"><button class="btn btn-teal" id="moduleStartSpeaking" type="button">● Start speaking</button><button class="btn btn-light-outline" id="moduleHearModel" type="button">▶ Hear model</button><button class="btn btn-light-outline" id="moduleNextActivity" type="button">Next activity →</button></div>
-          <div class="speech-output" id="moduleSpeechOutput" aria-live="polite">Your speaking feedback will appear here.</div>
+          <div class="module-response-area speaking-writing-studio">
+            <div class="studio-task-heading"><span class="studio-option-number">OPTION 1</span><h3>Write your answer</h3><p>Write your response in your own words. You can check it and listen to it.</p></div>
+            <label for="moduleWrittenResponse">Your written answer</label>
+            <textarea id="moduleWrittenResponse" rows="5" placeholder="Write your introduction here. Include your name, course, interests, educational background and future goals..."></textarea>
+            <div class="studio-actions module-actions"><button class="btn btn-teal" id="moduleWrittenReview" type="button">Check my writing</button><button class="btn btn-light-outline" id="moduleListenWriting" type="button">▶ Listen to my writing</button></div>
+            <div class="module-feedback-panel" id="moduleWrittenCorrection" hidden aria-live="polite"></div>
+            <div class="studio-divider"></div>
+            <div class="studio-task-heading"><span class="studio-option-number">OPTION 2</span><h3>Speak your answer</h3><p>Click below and speak your introduction using your microphone.</p></div>
+            <div class="module-recording-actions"><button class="btn btn-teal" id="moduleStartSpeaking" type="button">● Start speaking</button><button class="btn btn-light-outline" id="moduleStopSpeaking" type="button" disabled>■ Stop recording</button><span id="moduleRecordingStatus" role="status">Microphone is not active.</span></div>
+            <div class="module-recording-meter" id="moduleRecordingTimer">Recording time: 00:00</div>
+            <label for="moduleSpeechTranscript">Your speech transcript</label>
+            <textarea id="moduleSpeechTranscript" rows="4" placeholder="Your recognised speech will appear here. You can edit it before checking..."></textarea>
+            <div class="studio-actions module-actions"><button class="btn btn-light-outline" id="modulePlayRecording" type="button" disabled>▶ Play my recording</button><button class="btn btn-teal" id="moduleReviewSpeech" type="button">Check my speaking</button><button class="btn btn-light-outline" id="moduleListenTranscript" type="button">▶ Listen to transcript</button></div>
+            <audio id="moduleRecordedAudio" controls hidden></audio>
+            <div class="module-feedback-panel" id="moduleSpeechCorrection" hidden aria-live="polite"></div>
+            <div class="studio-divider"></div>
+            <div class="studio-task-heading"><span class="studio-option-number">OPTION 3</span><h3>Learn from a model answer</h3><p>Listen to a sample answer, notice its structure and practise again.</p></div>
+            <div class="studio-actions module-actions"><button class="btn btn-light-outline" id="moduleHearModel" type="button">▶ Listen to sample answer</button><button class="btn btn-light-outline" id="moduleNextActivity" type="button">Next activity →</button></div>
+            <div class="speech-output" id="moduleSpeechOutput" aria-live="polite">Your practice guidance and feedback will appear here.</div>
+          </div>
         </article>
         <section class="stage3-panel" id="stage3PracticePanel" hidden aria-label="Interactive speaking, grammar, writing and discussion activities">
           <div class="stage2-panel-heading"><div><p class="section-label">STAGE 3 • ACTIVE LANGUAGE PRACTICE</p><h2 id="stage3PanelTitle">Interactive Practice Studio</h2><p id="stage3PanelIntro">Practise, review and improve your communication skills.</p></div><span class="stage2-tag">PRACTISE • APPLY • REFLECT</span></div>
@@ -605,6 +622,7 @@
   <script src="script.js"></script>
   <script src="language-resources.js"></script>
   <script src="practice-enhancements.js"></script>
+  <script type="module" src="language-feedback.js"></script>
   <script type="module" src="supabase-auth.js"></script>
   <script type="module" src="ai-tutor.js"></script>
 </body>

@@ -45,7 +45,9 @@ $("stage3WritingReview")?.addEventListener("click",()=>reviewText($("stage3Writi
 $("stage3DiscussionReview")?.addEventListener("click",()=>reviewText($("stage3DiscussionNotes")?.value,$("stage3DiscussionCorrection"),"Group discussion","Improve spoken-discussion notes, clarity, relevance and respectful academic expression."));
 window.addEventListener("lab:speech-transcript",event=>{
   const d=event.detail||{}; const transcript=cleanText(d.transcript); if(!transcript)return;
-  if(d.source==="pronunciation"){
+  if(d.source==="module-speaking"){
+    reviewText(transcript,$("moduleSpeechCorrection"),"Speaking transcript","Review the learner's spoken English transcript for grammar, vocabulary, sentence completeness and clarity. Distinguish possible speech-recognition errors from language errors. Do not claim phoneme-level pronunciation scoring.");
+  }else if(d.source==="pronunciation"){
     reviewText(transcript,$("pronunciationCorrection"),"Pronunciation transcript",`Target sentence: ${d.target||"not supplied"}. Compare the transcript with the target and point out likely word differences. Do not claim phoneme-level scoring.`);
   }else{
     reviewText(transcript,$("stage3SpeakingCorrection"),"Speaking transcript","Correct the learner's spoken English transcript. Distinguish likely speech-recognition errors from grammar errors where possible.");
