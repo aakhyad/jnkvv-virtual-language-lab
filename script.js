@@ -187,6 +187,13 @@ function closeLearningModule() {
 }
 function renderLearningModuleItem() {
   const module=learningModules[activeLearningModule]; if(!module) return;
+  // Present 100 evenly distributed activities from the complete practice bank.
+  if(activeLearningModule==="vocabulary" && module.items.length>100 && !module.__student100Set){
+    const source=module.items.slice();
+    module.items=Array.from({length:100},(_,n)=>source[Math.floor(n*source.length/100)]);
+    module.__student100Set=true;
+    activeModuleItem=0;
+  }
   const item=module.items[activeModuleItem];
   $("#moduleScreenEyebrow").textContent=`LEARNING PATH ${String(["speaking","listening","pronunciation","vocabulary","agriculture","career","writing","discussion","assessment","ai-tutor"].indexOf(activeLearningModule)+1).padStart(2,"0")}`;
   $("#moduleScreenTitle").textContent=module.title; $("#moduleScreenDescription").textContent=module.description;
@@ -265,7 +272,7 @@ function renderVocabularyWorkshop(item){
       <label for="vocabTranscript">Speech-to-text transcript</label><textarea id="vocabTranscript" rows="3" placeholder="Your recognised speech will appear here..." readonly></textarea>
       <p class="vocab-note">Audio is processed in this browser. It is not sent to a teacher or uploaded to the college server.</p>
     </div>
-    <div class="vocab-step-card vocab-feedback-card"><h3>Step 4 · Understand and improve</h3><div id="vocabFeedback" aria-live="polite">Your grammar and writing feedback will appear here after you check your answer.</div>
+    <div class="vocab-step-card vocab-feedback-card"><h3>Step 4 · Understand and improve</h3><div id="vocabFeedback" aria-live="polite">The system checks basic writing features, flags selected common grammar patterns and shows a suggested answer for comparison.</div>
       <div class="vocab-corrected" id="vocabCorrected" hidden><h4>Suggested model answer</h4><p id="vocabModelAnswer"></p><p class="vocab-note">This is a suggested model, not the only possible correct answer. Your own wording may also be correct.</p></div>
     </div>
     <div class="vocab-step-card"><h3>Step 5 · Review and save your practice</h3><p>Read the feedback, compare your answer with the suggested model, make improvements, and save your work on this device.</p>
@@ -285,16 +292,39 @@ function renderVocabularyWorkshop(item){
   host.querySelector("#vocabListen").addEventListener("click",()=>speak(answer.value,"grammar-vocabulary-answer"));
   host.querySelector("#vocabCheck").addEventListener("click",()=>{
     const text=answer.value.trim(), panel=host.querySelector("#vocabFeedback"), corrected=host.querySelector("#vocabCorrected");
-    if(!text){panel.innerHTML="<p>Please write an answer before checking.</p>";corrected.hidden=true;return;}
-    const wordsCount=text.split(/\s+/).length, startsCap=/^[A-Z]/.test(text), endsPunct=/[.!?]$/.test(text), modelNorm=model.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim(), textNorm=text.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
-    const exact=textNorm===modelNorm, used=words.filter(w=>new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}([^a-z]|$)`,"i").test(text));
-    const notes=[];
-    notes.push(startsCap?"✓ Starts with a capital letter.":"• Start the sentence with a capital letter.");
-    notes.push(endsPunct?"✓ Ends with suitable punctuation.":"• Add a full stop, question mark or other suitable ending punctuation.");
-    notes.push(wordsCount>=5?"✓ Your response has a complete amount of information.":"• Add more information so your answer is complete.");
-    notes.push(exact?"✓ Your answer matches the suggested model.":"• Your wording differs from the model. Compare the grammar and meaning; different correct wording is possible.");
-    panel.innerHTML=`<strong>${exact?"Model answer matched":"Review your answer"}</strong><ul>${notes.map(n=>`<li>${escapeHtml(n)}</li>`).join("")}</ul><p><strong>Target words used:</strong> ${used.length?used.map(escapeHtml).join(", "):"No target words detected yet."}</p><p><strong>Important:</strong> This checker verifies basic writing features and compares your response with a model. It cannot reliably judge every grammar rule or every valid alternative sentence.</p>`;
-    host.querySelector("#vocabModelAnswer").textContent=model;corrected.hidden=false;
+    if(!text){panel.innerHTML="<p>Please write an answer first, then select <strong>Check my answer</strong>.</p>";corrected.hidden=true;return;}
+    const norm=v=>v.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9']+/g," ").replace(/\s+/g," ").trim();
+    const exact=norm(text)===norm(model);
+    const startsCap=/^[A-Z]/.test(text), endsPunct=/[.!?]"?$/.test(text);
+    const wordsCount=(text.match(/\b[\w'-]+\b/g)||[]).length;
+    const checks=[
+      {ok:startsCap,title:"Capital letter",detail:startsCap?"Begins with a capital letter.":"Begin with a capital letter."},
+      {ok:endsPunct,title:"End punctuation",detail:endsPunct?"Has ending punctuation.":"Add suitable ending punctuation."},
+      {ok:wordsCount>=5,title:"Completeness",detail:wordsCount>=5?"Contains a developed response.":"Check whether you have fully answered the task."}
+    ];
+    const rules=[
+      [/\b(he|she|it|each|every|everyone|somebody|nobody)\s+(go|do|have|write|read|study|work|need|want|provide|help|make|use|say|show|give|take|play|try|carry)\b/i,"Check subject–verb agreement. With he, she, it, each and everyone in the present simple, the verb often takes -s or -es."],
+      [/\b(they|we|you|students|researchers|farmers)\s+(is|was|has)\b/i,"Check agreement: plural subjects usually take are, were or have."],
+      [/\b(i|you|we|they)\s+(am|is|was|has)\b/i,"Check whether the verb form agrees with the subject."],
+      [/\bdid\s+\w+(ed|went|wrote|came|saw|made|took|gave|had|was|were)\b/i,"After did in a question or negative, use the base form of the main verb."],
+      [/\bmore\s+(easier|better|worse|taller|faster|shorter)|\bmost\s+(easiest|best|worst|tallest|fastest)\b/i,"Avoid double comparatives or superlatives."],
+      [/\b(informations|advices|equipments|furnitures|researches)\b/i,"This noun is usually uncountable in standard academic English: information, advice, equipment, furniture or research."],
+      [/\b(an)\s+(university|user|European|one)\b/i,"Use 'a' before a consonant sound, as in university or user."],
+      [/\b(a)\s+(honest|hour|heir)\b/i,"Use 'an' before a vowel sound, as in honest or hour."],
+      [/\b(discussed about|returned back|more better|repeat again)\b/i,"This expression may be redundant or use an unnecessary preposition."],
+      [/\bprefer\s+\w+\s+than\b/i,"The usual pattern is 'prefer X to Y'."],
+      [/\bsince\s+\d+\s+(minutes?|hours?|days?|weeks?|months?|years?)\b/i,"Use 'for' with a duration and 'since' with a starting point."]
+    ];
+    const detected=rules.filter(([re])=>re.test(text)).map(([,msg])=>msg);
+    const targetWords=(target.match(/[A-Za-z][A-Za-z'-]*/g)||[]).filter((w,i,a)=>a.findIndex(x=>x.toLowerCase()===w.toLowerCase())===i).filter(w=>w.length>2).slice(0,8);
+    const used=targetWords.filter(w=>new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}([^a-z]|$)`,"i").test(text));
+    const missing=targetWords.filter(w=>!used.includes(w));
+    const verdict=exact?"Excellent — your answer matches the model.":detected.length?"Review recommended — possible grammar issues found.":"Good attempt — compare your answer with the model.";
+    const summary=exact?"You have reproduced the suggested answer accurately.":detected.length?"Review the points below, then compare your answer with the suggested model.":"No listed common error pattern was detected. This does not guarantee that every grammar point is correct.";
+    panel.innerHTML=`<strong>${escapeHtml(verdict)}</strong><p>${escapeHtml(summary)}</p><h4>Writing checklist</h4><ul>${checks.map(c=>`<li>${c.ok?"✓":"•"} <strong>${escapeHtml(c.title)}:</strong> ${escapeHtml(c.detail)}</li>`).join("")}</ul>${detected.length?`<h4>Possible grammar points to review</h4><ul>${detected.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>`:"<p>✓ No listed common grammar pattern was detected. Check meaning, word order and task requirements too.</p>"}<p><strong>Target words detected:</strong> ${used.length?used.map(escapeHtml).join(", "):"No target words detected."}${missing.length?`<br><strong>Not detected:</strong> ${missing.map(escapeHtml).join(", ")}`:""}</p><p><strong>Response length:</strong> ${wordsCount} words.</p><p class="vocab-note">This automatic checker identifies selected common patterns and compares your response with a suggested model. It is not a full AI grammar examiner; other correctly worded answers may also be acceptable.</p>`;
+    host.querySelector("#vocabModelAnswer").textContent=model;
+    corrected.hidden=false;
+    corrected.querySelector("h4").textContent=exact?"Correct answer — model matched":"Suggested correct answer / model";
   });
   host.querySelector("#vocabSave").addEventListener("click",()=>{
     const payload={activity:item[0],answer:answer.value,transcript:host.querySelector("#vocabTranscript").value,savedAt:new Date().toISOString()};
