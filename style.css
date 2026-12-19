@@ -1614,3 +1614,12 @@ body.learning-module-open .site-footer { display:none; }
 
 /* Speaking & Writing Practice Studio */
 .speaking-writing-studio{display:grid;gap:18px;margin-top:18px}.studio-option{border:1px solid var(--border-color,#dce5e8);border-radius:16px;padding:20px;background:#fff}.studio-option h3{margin:3px 0 7px;color:#173b50}.studio-option>p:not(.studio-option-kicker){color:#647582;margin:0 0 14px}.studio-option-kicker{font-size:.76rem;font-weight:800;letter-spacing:.09em;color:#168f86;margin:0}.studio-option label{display:block;font-weight:700;margin:12px 0 7px}.studio-option textarea{width:100%;min-height:110px;border:1px solid #cbd8dc;border-radius:10px;padding:12px;font:inherit;resize:vertical}.module-recording-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.module-recording-actions [role=status]{font-size:.9rem;color:#526674}.module-recording-timer{font-variant-numeric:tabular-nums;font-weight:700;color:#31546a;margin:12px 0}.improve-steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.improve-steps span{background:#edf7f5;color:#176e69;border-radius:20px;padding:7px 11px;font-size:.86rem}.module-model-answer{margin-top:14px;padding:15px;background:#f0f8f7;border-left:4px solid #168f86;border-radius:10px}.module-model-answer h4{margin:0 0 8px}.module-model-answer p{line-height:1.65;margin:0 0 8px}.module-feedback-panel{margin-top:14px}.module-next-row{margin-top:18px}@media(max-width:640px){.studio-option{padding:15px}.module-recording-actions{align-items:stretch}.module-recording-actions button{width:100%}}
+
+
+/* Training-first speaking and writing lesson */
+.studio-learn-first .studio-training-card{margin:1rem 0;padding:1rem;border:1px solid rgba(20,75,95,.16);border-radius:14px;background:rgba(235,247,248,.55)}
+.studio-training-card h4{margin:.1rem 0 .55rem;color:var(--navy,#17324d)}
+.studio-training-card p{margin:.35rem 0 .8rem}
+.studio-model-paragraph{padding:1rem;margin:.7rem 0 1rem;border-left:4px solid var(--teal,#168b8b);border-radius:8px;background:#fff;line-height:1.8;color:#243746}
+#moduleTrainingReadStatus{font-size:.9rem;color:var(--text-muted,#526575)}
+#moduleTrainingReadFeedback{margin-top:.8rem}

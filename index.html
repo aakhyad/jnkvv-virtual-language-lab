@@ -288,7 +288,28 @@
           <p class="activity-instruction" id="moduleActivityInstruction">Read the prompt and practise aloud.</p>
           <div class="prompt-card"><span id="modulePromptLabel">YOUR PRACTICE TASK</span><p id="moduleActivityPrompt"></p></div>
           <div class="speaking-writing-studio">
-            <section class="studio-option"><p class="studio-option-kicker">OPTION 1</p><h3>Write your answer</h3><p>Write your response in your own words. Then check it and listen to it.</p>
+            <section class="studio-option studio-learn-first"><p class="studio-option-kicker">OPTION 1</p><h3>Learn first, then write your answer</h3>
+              <div class="studio-training-card">
+                <h4>Step 1 · Learn from an example</h4>
+                <p>Read this sample introduction. Notice how the sentences are arranged and how the speaker talks about education, interests and goals.</p>
+                <div class="studio-model-paragraph" id="moduleTrainingSample">Good morning. My name is Ananya Sharma. I am a first-year B.Sc. Agriculture student. I completed my higher secondary education in the science stream. I enjoy reading, learning about new technologies and working with others. I am especially interested in sustainable agriculture. My future goal is to become an agricultural professional and help farmers adopt useful and sustainable farming practices. Thank you.</div>
+                <button class="btn btn-light-outline" id="moduleListenTrainingSample" type="button">▶ Listen to the example</button>
+              </div>
+              <div class="studio-training-card">
+                <h4>Step 2 · Read the example aloud</h4>
+                <p>Listen once, then read the paragraph aloud using your microphone. Compare your transcript with the sample. This checks the words recognised by speech-to-text; it is not a phoneme-level pronunciation score.</p>
+                <div class="module-recording-actions"><button class="btn btn-teal" id="moduleStartTrainingRead" type="button">● Start reading</button><button class="btn btn-light-outline" id="moduleStopTrainingRead" type="button" disabled>■ Stop</button><span id="moduleTrainingReadStatus" role="status">Ready when you are.</span></div>
+                <label for="moduleTrainingReadTranscript">Your reading transcript</label><textarea id="moduleTrainingReadTranscript" rows="3" placeholder="Your recognised reading will appear here..."></textarea>
+                <div class="studio-actions module-actions"><button class="btn btn-light-outline" id="moduleCompareTrainingRead" type="button">Compare with example</button><button class="btn btn-light-outline" id="moduleListenTrainingRead" type="button">▶ Listen to my transcript</button></div>
+                <div id="moduleTrainingReadFeedback" class="module-feedback-panel" hidden aria-live="polite"></div>
+              </div>
+              <div class="studio-training-card">
+                <h4>Step 3 · Now complete your task</h4>
+                <p>Use the example as a guide, but write about yourself. Do not copy the sample. Include your own details and goals.</p>
+                <label for="moduleWrittenResponse">Your written answer</label><textarea id="moduleWrittenResponse" rows="5" placeholder="Now introduce yourself. Include your name, course, interests, educational background and future goals..."></textarea>
+                <div class="studio-actions module-actions"><button class="btn btn-teal" id="moduleWrittenReview" type="button">Check my writing</button><button class="btn btn-light-outline" id="moduleListenWriting" type="button">▶ Listen to my writing</button></div>
+                <div class="module-feedback-panel" id="moduleWrittenCorrection" hidden aria-live="polite"></div>
+              </div>
               <label for="moduleWrittenResponse">Your written answer</label><textarea id="moduleWrittenResponse" rows="5" placeholder="Write your introduction here. Include your name, course, interests, educational background and future goals..."></textarea>
               <div class="studio-actions module-actions"><button class="btn btn-teal" id="moduleWrittenReview" type="button">Check my writing</button><button class="btn btn-light-outline" id="moduleListenWriting" type="button">▶ Listen to my writing</button></div>
               <div class="module-feedback-panel" id="moduleWrittenCorrection" hidden aria-live="polite"></div>

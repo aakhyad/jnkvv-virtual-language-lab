@@ -766,4 +766,43 @@ $("#quickCheckNext")?.addEventListener("click",()=>{
 $$('#quick-resources [data-practice]').forEach(link=>link.addEventListener("click",()=>{
   const key=link.dataset.practice;if(activities[key])renderActivity(key);
 }));
+
+// Training-first reading practice in Speaking & Writing Practice Studio.
+let moduleTrainingRecognition = null;
+$("#moduleListenTrainingSample")?.addEventListener("click",()=>speak($("#moduleTrainingSample")?.textContent||"","module-training-sample"));
+$("#moduleListenTrainingRead")?.addEventListener("click",()=>speak($("#moduleTrainingReadTranscript")?.value||"","module-training-read"));
+$("#moduleStartTrainingRead")?.addEventListener("click",()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const status=$("#moduleTrainingReadStatus"), transcript=$("#moduleTrainingReadTranscript");
+  if(!SR){status.textContent="Speech recognition is unavailable. Try Chrome or Edge, or read the paragraph aloud without recording.";return;}
+  try{
+    moduleTrainingRecognition=new SR(); moduleTrainingRecognition.lang="en-IN";
+    moduleTrainingRecognition.continuous=true; moduleTrainingRecognition.interimResults=true;
+    transcript.value=""; status.textContent="Listening… Read the sample paragraph aloud.";
+    $("#moduleStartTrainingRead").disabled=true; $("#moduleStopTrainingRead").disabled=false;
+    moduleTrainingRecognition.onresult=event=>{
+      let text="";
+      for(let i=0;i<event.results.length;i++) text+=event.results[i][0].transcript+" ";
+      transcript.value=text.trim();
+    };
+    moduleTrainingRecognition.onerror=event=>{status.textContent=`Microphone issue: ${event.error}. Check permission and try again.`;};
+    moduleTrainingRecognition.onend=()=>{$("#moduleStartTrainingRead").disabled=false;$("#moduleStopTrainingRead").disabled=true;if(status.textContent.startsWith("Listening"))status.textContent="Reading captured. Compare your transcript with the sample.";};
+    moduleTrainingRecognition.start();
+  }catch(error){status.textContent="Could not start the microphone. Check browser permission.";$("#moduleStartTrainingRead").disabled=false;$("#moduleStopTrainingRead").disabled=true;}
+});
+$("#moduleStopTrainingRead")?.addEventListener("click",()=>{try{moduleTrainingRecognition?.stop();}catch{}});
+$("#moduleCompareTrainingRead")?.addEventListener("click",()=>{
+  const sample=($("#moduleTrainingSample")?.textContent||"").trim(), spoken=($("#moduleTrainingReadTranscript")?.value||"").trim(), panel=$("#moduleTrainingReadFeedback");
+  if(!panel)return;
+  if(!spoken){panel.textContent="Please read the sample aloud first.";panel.hidden=false;return;}
+  const norm=s=>s.toLowerCase().replace(/[^a-z0-9\\s']/g," ").replace(/\\s+/g," ").trim();
+  const expected=norm(sample).split(" "), actual=norm(spoken).split(" ");
+  const matched=expected.filter(word=>actual.includes(word)).length, pct=Math.round(matched/Math.max(expected.length,1)*100);
+  const missing=[...new Set(expected.filter(word=>!actual.includes(word)))];
+  panel.innerHTML=`<h4>Reading comparison</h4><p><strong>Approximate word match: ${pct}%</strong></p><p>Words not recognised: ${missing.length?missing.slice(0,20).join(", "):"No major differences detected."}</p><p class="feedback-meta">Speech recognition can mishear words because of accent, noise or microphone quality. This is a reading practice aid, not a pronunciation grade. Listen again and try once more.</p>`;
+  panel.hidden=false;
+});
+$("#moduleListenWriting")?.addEventListener("click",()=>speak($("#moduleWrittenResponse")?.value||"","module-writing-answer"));
+$("#moduleListenImproved")?.addEventListener("click",()=>speak($("#moduleWrittenCorrection .feedback-corrected")?.textContent||$("#moduleSpeechCorrection .feedback-corrected")?.textContent||"Please check your writing or speaking first to get an improved answer.","module-improved-answer"));
+$("#moduleRetryPractice")?.addEventListener("click",()=>{$("#moduleWrittenResponse").value="";$("#moduleSpeechTranscript").value="";$("#moduleWrittenCorrection").hidden=true;$("#moduleSpeechCorrection").hidden=true;$("#moduleSpeechOutput").textContent="Try the activity again. Use the example as a guide and express your own ideas.";});
 renderQuickCheck();
