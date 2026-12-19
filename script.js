@@ -2011,11 +2011,30 @@ function renderCareerReadingCollection() {
     const passageLabel=document.createElement("label");passageLabel.htmlFor="careerReadingSelect";passageLabel.textContent="Choose a reading topic";passageLabel.style.cssText="display:block;font-weight:700;margin-bottom:7px;color:#174b50";
     const select=document.createElement("select");select.id="careerReadingSelect";select.style.cssText="width:100%;padding:11px;border:1px solid #cbdad7;border-radius:8px;background:white";
     const info=document.createElement("p");info.id="careerReadingLevelInfo";info.style.cssText="margin:9px 0 0;color:#52666b;font-size:.92rem";
-    controls.append(label,levelSelect,passageLabel,select,info);host.parentElement.insertBefore(controls,host);
+    controls.append(label,levelSelect,passageLabel,select,info);
+    const libraryHeading=document.createElement("div");libraryHeading.id="careerReadingLibraryHeading";
+    libraryHeading.style.cssText="margin:20px 0 12px;padding:18px 18px 14px;border:1px solid #cfe4df;border-radius:12px;background:linear-gradient(120deg,#f0faf7,#f7fbff)";
+    libraryHeading.innerHTML='<div style="font-size:.72rem;letter-spacing:.14em;font-weight:800;color:#168b80;text-transform:uppercase">Independent learning section</div><h2 style="margin:6px 0;color:#173b4b;font-size:1.35rem">Reading &amp; Comprehension Library</h2><p style="margin:0;color:#52666b">60 comprehensive reading lessons · 10 lessons at each CEFR level · Separate from the 10 Practical Activities.</p>';
+    const indexPanel=document.createElement("div");indexPanel.id="careerReadingIndex";indexPanel.style.cssText="margin:12px 0 18px;padding:14px;border:1px solid #dce8e5;border-radius:10px;background:#fff";
+    indexPanel.innerHTML='<strong style="display:block;margin-bottom:10px">Browse all 60 reading lessons by level</strong>';
+    const levelGroups=[["A1","Beginner"],["A2","Elementary"],["B1","Intermediate"],["B2","Upper Intermediate"],["C1","Advanced"],["C2","Proficient"]];
+    levelGroups.forEach(([level,name])=>{const details=document.createElement("details");details.open=level==="A1";details.style.cssText="border-top:1px solid #e6eeeb;padding:9px 0";
+      const summary=document.createElement("summary");summary.style.cssText="cursor:pointer;font-weight:700;color:#174b50";summary.textContent=`${level} – ${name} · 10 lessons`;details.append(summary);
+      const list=document.createElement("div");list.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:7px;margin:10px 0 4px";
+      careerReadingCollection.filter(entry=>entry.level===level).forEach(entry=>{const idx=careerReadingCollection.indexOf(entry);const btn=document.createElement("button");btn.type="button";btn.textContent=entry.title;btn.style.cssText="text-align:left;padding:9px 10px;border:1px solid #dbe7e4;border-radius:7px;background:#f8fbfa;color:#24434b;cursor:pointer;font-size:.9rem";
+        btn.addEventListener("click",()=>{activeCareerReadingIndex=idx;activeCareerReadingLevel=level;renderCareerReadingCollection();host.scrollIntoView({behavior:"smooth",block:"start"});});list.append(btn);});
+      details.append(list);indexPanel.append(details);
+    });
+    host.parentElement.insertBefore(libraryHeading,controls);host.parentElement.insertBefore(controls,host);host.parentElement.insertBefore(indexPanel,host);
     levelSelect.addEventListener("change",()=>{activeCareerReadingLevel=levelSelect.value;const first=careerReadingCollection.findIndex(entry=>activeCareerReadingLevel==="ALL"||entry.level===activeCareerReadingLevel);activeCareerReadingIndex=Math.max(0,first);renderCareerReadingCollection();});
     select.addEventListener("change",()=>{activeCareerReadingIndex=Number(select.value)||0;activeCareerReadingLevel=careerReadingCollection[activeCareerReadingIndex].level;renderCareerReadingCollection();});
   }
   const levelSelect=$("#careerReadingLevelSelect"),select=$("#careerReadingSelect");
+  const libraryHeading=$("#careerReadingLibraryHeading"),indexPanel=$("#careerReadingIndex");
+  if(libraryHeading)libraryHeading.querySelector("p").textContent="60 comprehensive reading lessons · 10 lessons at each CEFR level · Separate from the 10 Practical Activities.";
+  if(indexPanel){
+    indexPanel.querySelectorAll("details").forEach(details=>{const summary=details.querySelector("summary");const level=summary?.textContent.slice(0,2);details.open=level===activeCareerReadingLevel||(activeCareerReadingLevel==="ALL"&&level==="A1");});
+  }
   const current=careerReadingCollection[activeCareerReadingIndex]||careerReadingCollection[0];
   if(levelSelect)levelSelect.value=activeCareerReadingLevel;
   const visibleEntries=careerReadingCollection.map((entry,index)=>({entry,index})).filter(({entry})=>activeCareerReadingLevel==="ALL"||entry.level===activeCareerReadingLevel);
@@ -2033,8 +2052,16 @@ function renderCareerReadingCollection() {
   let extra=$("#careerReadingExtras");
   if(!extra){extra=document.createElement("div");extra.id="careerReadingExtras";extra.style.cssText="margin:16px 0;padding:14px;border:1px solid #e0e9e7;border-radius:10px;background:#fff";host.insertAdjacentElement("afterend",extra);}
   const vocab=entry.vocabulary.map(v=>`<li>${escapeHtml(v)}</li>`).join("");
+  const videoResources=[
+    {match:/email|request|thank-you/i,items:[["Carnegie Mellon University – Writing Professional and Effective Emails","https://sites.google.com/andrew.cmu.edu/gcc/videos"],["University of Connecticut – Cover Letters & Professional Writing videos","https://careerondemand.uconn.edu/"]]},
+    {match:/interview|career|portfolio|strengths|internship|job advertisement/i,items:[["University of Connecticut – Interviewing and Career Development videos","https://careerondemand.uconn.edu/"],["Hanover College – Career and Interviewing video resources","https://careercenter.hanover.edu/careerrelatedvideos.php"]]},
+    {match:/poster|research findings|research chart|abstract|method|limitations|evidence|conference/i,items:[["NC State University – Communicating Research and Research Posters","https://sites.google.com/ncsu.edu/ccee-professional-development/communicating-research"],["UC San Diego – Research Communications Learning Library","https://researchcommunications.ucsd.edu/learning-library/index.html"]]},
+    {match:/slide|presentation|seminar|speaker|audience|discussion|question|moderating|group/i,items:[["University of Cambridge – Presenting & Communicating video resources","https://www.rdp.cam.ac.uk/online-resources/presenting-communicating"],["Iowa University – Presentation and Slide Design video resources","https://students.tippie.uiowa.edu/tippie-resources/frank-business-communication-center/communications-resources/presentations"]]}
+  ];
+  const matchedResources=videoResources.find(resource=>resource.match.test(entry.title))?.items||[["UC San Diego – Research Communications Learning Library","https://researchcommunications.ucsd.edu/learning-library/index.html"]];
+  const videoBox=`<section style="margin:14px 0;padding:12px 14px;border:1px solid #d9e8e4;border-radius:9px;background:#f5fbf9"><strong>Watch &amp; learn – trusted university resources</strong><p style="margin:5px 0 8px;color:#52666b;font-size:.9rem">Optional videos and learning resources related to this lesson. Links open the institution's resource page.</p><ul style="margin:0;padding-left:20px">${matchedResources.map(([label,url])=>`<li style="margin:6px 0"><a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a></li>`).join("")}</ul></section>`;
   const questions=entry.questions.map((q,qi)=>`<fieldset style="border:0;border-top:1px solid #e6ecea;padding:12px 0;margin:10px 0"><legend style="font-weight:650;padding:0 0 7px">${qi+1}. ${escapeHtml(q.q)}</legend>${q.options.map((o,oi)=>`<label style="display:block;margin:7px 0;padding:6px 8px;border-radius:6px"><input type="radio" name="careerReadQ${qi}" value="${oi}"> ${String.fromCharCode(65+oi)}. ${escapeHtml(o)}</label>`).join("")}<div id="careerReadFeedback${qi}" aria-live="polite" style="font-size:.92rem;margin-top:7px"></div></fieldset>`).join("");
-  extra.innerHTML=`<div style="margin-bottom:14px"><strong>Key professional vocabulary</strong><ul style="margin:8px 0 0;padding-left:22px">${vocab}</ul></div><div><strong>Check your understanding</strong><p style="font-size:.9rem;color:#52666b">Select one answer for each question, then click “Check answers” to see your result, the correct answer and an explanation.</p>${questions}<button type="button" id="careerReadCheck" class="primary-btn" style="padding:10px 16px;border:0;border-radius:7px;cursor:pointer">Check answers</button><span id="careerReadScore" aria-live="polite" style="display:block;margin-top:10px;font-weight:700"></span></div>`;
+  extra.innerHTML=`${videoBox}<div style="margin-bottom:14px"><strong>Key professional vocabulary</strong><ul style="margin:8px 0 0;padding-left:22px">${vocab}</ul></div><div><strong>Check your understanding</strong><p style="font-size:.9rem;color:#52666b">Select one answer for each question, then click “Check answers” to see your result, the correct answer and an explanation.</p>${questions}<button type="button" id="careerReadCheck" class="primary-btn" style="padding:10px 16px;border:0;border-radius:7px;cursor:pointer">Check answers</button><span id="careerReadScore" aria-live="polite" style="display:block;margin-top:10px;font-weight:700"></span></div>`;
   $("#careerReadCheck")?.addEventListener("click",()=>{
     let score=0;
     entry.questions.forEach((q,qi)=>{
