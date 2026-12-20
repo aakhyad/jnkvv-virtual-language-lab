@@ -1,18 +1,8 @@
-JNKVV Virtual Language Laboratory – Learning Path 06
-Academic & Career Skills Centre
+JNKVV Virtual Language Laboratory – Learning Path 06 script update
 
-This JavaScript replacement includes:
-1. A separate Practical Activities index listing all 10 activities with direct navigation.
-2. A separate Reading & Comprehension Library with 60 reading lessons (10 each at A1, A2, B1, B2, C1 and C2).
-3. Working Start speaking controls for the career activity screen using browser speech recognition, with transcript insertion into the response box and microphone permission/error guidance.
-4. Hear the model playback for the selected activity.
+Replace the existing root-level script.js in your GitHub repository with this script.js.
+Do not rename it. Keep index.html, style.css and other project files unchanged for this update.
 
-INSTALLATION
-- Back up the current root-level script.js.
-- Extract this ZIP and replace the repository root-level script.js with the included script.js.
-- Keep the existing HTML and CSS unchanged.
-- Commit the change to the GitHub branch deployed by Netlify.
-- Open the site over HTTPS, allow microphone permission when prompted, then refresh with Ctrl+F5.
+This update adds the writing review panel directly inside Learning Path 06 – Academic & Career Skills Centre, hides the redundant activity CEFR pill in that path, and preserves the existing module and reading-library code.
 
-NOTE
-Speech recognition depends on browser support and microphone permissions. Use an up-to-date Google Chrome or Microsoft Edge browser over HTTPS.
+The writing review is a rule-based practice aid for selected common grammar and punctuation patterns. It is not a complete grammar checker and does not verify meaning or factual accuracy.
