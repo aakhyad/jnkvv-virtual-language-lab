@@ -1,8 +1,3 @@
-JNKVV Virtual Language Laboratory – Learning Path 06 script update
+Replace the root-level script.js in your GitHub repository with this file. Commit to main and wait for Netlify deployment. Hard refresh the site with Ctrl+F5.
 
-Replace the existing root-level script.js in your GitHub repository with this script.js.
-Do not rename it. Keep index.html, style.css and other project files unchanged for this update.
-
-This update adds the writing review panel directly inside Learning Path 06 – Academic & Career Skills Centre, hides the redundant activity CEFR pill in that path, and preserves the existing module and reading-library code.
-
-The writing review is a rule-based practice aid for selected common grammar and punctuation patterns. It is not a complete grammar checker and does not verify meaning or factual accuracy.
+This version contains 50 practical activities sequenced from basic to advanced, including applications, notices, circulars, office memoranda/orders, purchase requisitions/orders, work orders, professional correspondence, academic writing, research writing and career communication.
