@@ -345,45 +345,38 @@
 
         <section id="liveGroupDiscussionCentre" class="stage3-subpanel" aria-labelledby="liveGdTitle" style="margin-top:20px;border:1px solid #cfe2de;border-radius:14px;padding:18px;background:#f4faf8">
           <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
-            <div><p class="section-label">ADDITIONAL FEATURE · LIVE COLLABORATION</p><h3 id="liveGdTitle">Live Group Discussion Centre</h3><p>Practise English with fellow students in small, moderated audio/video discussion rooms.</p></div>
+            <div><p class="section-label">ADDITIONAL FEATURE · LIVE COLLABORATION</p><h3 id="liveGdTitle">Live Group Discussion Centre</h3><p>Practise English in small student-led or teacher-led video discussions.</p></div>
             <span class="stage3-tag">UP TO 5 PARTICIPANTS</span>
           </div>
+          <div class="stage3-prompt" style="margin:12px 0"><strong>Room process:</strong> Create a room and share its code. Students request access; the host approves them before they enter the Jitsi meeting.</div>
           <div id="liveGdSetup" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
-            <label>Your display name<input id="liveGdName" maxlength="40" placeholder="Enter your name" autocomplete="name"></label>
-            <label>Discussion topic<input id="liveGdTopic" maxlength="120" placeholder="e.g. Should universities make internships compulsory?"></label>
-            <label>Schedule (optional)<input id="liveGdSchedule" type="datetime-local"></label>
-            <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
-              <button class="btn btn-teal" id="liveGdCreate" type="button">Create a room</button>
-            </div>
-            <label>Room code<input id="liveGdCode" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code"></label>
-            <div style="display:flex;gap:8px;align-items:end"><button class="btn btn-light-outline" id="liveGdJoin" type="button">Join a room</button></div>
+            <label for="liveGdName">Your display name<input id="liveGdName" maxlength="60" placeholder="Enter your name" autocomplete="name"></label>
+            <label for="liveGdTopic">Discussion topic<select id="liveGdTopic"><option value="">Choose a topic</option><option>Should universities make internships compulsory?</option><option>Is artificial intelligence helpful in education?</option><option>How can students improve communication skills?</option><option>Climate change and student responsibility</option><option>Social media: benefits and challenges</option><option>Research and innovation for Viksit Bharat</option><option>Online learning versus classroom learning</option><option>Women in science and leadership</option><option>Choose my own topic</option></select></label>
+            <label for="liveGdCustomTopic">Your own topic<input id="liveGdCustomTopic" maxlength="160" placeholder="Optional custom topic"></label>
+            <label for="liveGdSchedule">Schedule (optional)<input id="liveGdSchedule" type="datetime-local"></label>
+            <label for="liveGdDuration">Meeting duration<select id="liveGdDuration"><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option></select></label>
+            <label for="liveGdCapacity">Maximum participants<select id="liveGdCapacity"><option value="4">4 participants</option><option value="5" selected>5 participants</option></select></label>
+            <label for="liveGdDifficulty">Difficulty<select id="liveGdDifficulty"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></label>
+            <label for="liveGdRoomType">Room type<select id="liveGdRoomType"><option value="student">Student-led</option><option value="teacher">Teacher-led</option></select></label>
+            <div style="display:flex;align-items:end"><button class="btn btn-teal" id="liveGdCreate" type="button">Create discussion room</button></div>
           </div>
-          <p id="liveGdStatus" class="speech-output" role="status" aria-live="polite">Create a room or enter a room code. Your browser will ask permission before using the camera and microphone.</p>
-          <div id="liveGdRoom" hidden>
+          <div style="display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin-top:12px">
+            <label for="liveGdCode" style="flex:1;min-width:210px">Room code<input id="liveGdCode" maxlength="6" placeholder="Enter 6-character code"></label>
+            <button class="btn btn-light-outline" id="liveGdJoin" type="button">Request to join</button>
+          </div>
+          <p id="liveGdStatus" class="speech-output" role="status" aria-live="polite">Create a room or request to join with a room code. Jitsi opens after approval.</p>
+          <div id="liveGdRoom" hidden style="margin-top:14px">
             <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
-              <div><strong>Room code: <span id="liveGdRoomCode"></span></strong><p id="liveGdRoomTopic" style="margin:4px 0"></p><small id="liveGdRoomSchedule"></small></div>
+              <div><strong>Room code: <span id="liveGdRoomCode"></span></strong><p id="liveGdRoomTopic" style="margin:4px 0"></p><small id="liveGdRoomSchedule"></small><p><small id="liveGdParticipants">Approved participants: 1</small></p><div id="liveGdParticipantList"></div></div>
               <div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn btn-light-outline" id="liveGdCopyCode" type="button">Copy room code</button><button class="btn btn-light-outline" id="liveGdLeave" type="button">Leave room</button></div>
             </div>
-            <div id="liveGdWaiting" class="stage3-prompt" hidden>Waiting for the room host to approve your request.</div>
             <div id="liveGdApprovals" class="stage3-prompt" hidden><strong>Participant requests</strong><div id="liveGdPendingList"></div></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
-              <button class="btn btn-teal" id="liveGdStartMedia" type="button" disabled>Start camera & microphone</button>
-              <button class="btn btn-light-outline" id="liveGdMute" type="button" disabled>Mute microphone</button>
-              <button class="btn btn-light-outline" id="liveGdCamera" type="button" disabled>Turn camera off</button>
-              <button class="btn btn-light-outline" id="liveGdHand" type="button" disabled>Raise hand</button>
-            </div>
-            <div id="liveGdVideos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px"></div>
-            <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px">
-              <input id="liveGdChatInput" maxlength="500" placeholder="Write a message to the group…" disabled>
-              <button class="btn btn-light-outline" id="liveGdSendChat" type="button" disabled>Send</button>
-            </div>
-            <div id="liveGdChat" aria-live="polite" style="max-height:180px;overflow:auto;margin-top:8px;padding:8px;border:1px solid #dce7e4;border-radius:8px;background:#fff"></div>
-            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px">
-              <div><small id="liveGdParticipants">Participants: 1 / 5</small><div id="liveGdParticipantList" style="font-size:.82rem;color:#53696e;margin-top:4px"></div></div>
-              <button class="btn btn-light-outline" id="liveGdReport" type="button">Download session summary</button>
-            </div>
+            <button class="btn btn-teal" id="liveGdStartJitsi" type="button" style="margin:12px 0">Join Jitsi Meeting</button>
+            <button class="btn btn-light-outline" id="liveGdLeaveMeeting" type="button" hidden>Leave Jitsi Meeting</button>
+            <div id="liveGdJitsiMount" style="width:100%;min-height:420px;border-radius:10px;overflow:hidden;background:#102f3b"></div>
+            <button class="btn btn-light-outline" id="liveGdReport" type="button" style="margin-top:10px">Download session summary</button>
           </div>
-          <p style="font-size:.82rem;color:#65777b;margin:12px 0 0">Privacy: audio/video is peer-to-peer after room signalling. Use a private room code and do not share sensitive information. Room access is controlled by the room host; institutional teacher-only permissions require role-based policies to be configured.</p>
+          <p style="font-size:.82rem;color:#65777b;margin:12px 0 0">Video meetings are provided by the public Jitsi service (meet.jit.si). Do not discuss sensitive personal information. This pilot room-code approval flow uses Supabase Realtime broadcast and is not a substitute for server-enforced institutional access control. Configure authenticated membership and database policies before college-wide use.</p>
         </section>
 
         <section class="stage4-panel" id="stage4AssessmentPanel" hidden aria-labelledby="stage4AssessmentTitle">
@@ -680,7 +673,8 @@
   <script src="script.js?v=lp06-50-fix-20261220"></script>
   <script src="language-resources.js"></script>
   <script src="practice-enhancements.js"></script>
-  <script type="module" src="live-discussion.js"></script>
+  <script src="https://meet.jit.si/external_api.js"></script>
+<script type="module" src="live-discussion.js"></script>
   <script type="module" src="supabase-auth.js"></script>
   <script type="module" src="ai-tutor.js"></script>
 </body>
