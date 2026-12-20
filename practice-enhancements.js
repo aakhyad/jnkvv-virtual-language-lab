@@ -104,16 +104,135 @@
     next.addEventListener('click',()=>choose(currentIndex+1));previous.addEventListener('click',()=>choose(currentIndex-1));select.addEventListener('change',()=>choose(0));choose(0);
   }
   function buildReadingErrorPanel(){
-    const host=$('#stage3WritingPanel'); if(!host || $('#peProofreadingLab')) return;
-    const panel=make('section','practice-enhancement');panel.id='peProofreadingLab';panel.append(make('h3','', 'Proofreading challenge'));
-    panel.append(make('p','pe-muted','Read the paragraph, find the language errors and compare your corrections with the answer key.'));
-    const prompt=make('div','pe-paragraph','Farmers uses modern technologies to improve agricultural production. Soil testing help farmers identify nutrient deficiencies. Many farmers does not follow the recommended fertiliser application methods. This practices can reduce crop productivity.');
-    const answer=make('textarea','pe-writing-input');answer.rows=4;answer.style.width='100%';answer.placeholder='Write the corrected paragraph here...';
-    const check=make('button','btn btn-teal','Check my corrections');check.type='button';const reveal=make('button','btn btn-light-outline','Show model answer');reveal.type='button';const out=make('div','pe-feedback','Find and correct the errors before checking.');
-    const toolbar=make('div','pe-toolbar');toolbar.append(check,reveal);panel.append(prompt,answer,toolbar,out);host.append(panel);
-    const model='Farmers use modern technologies to improve agricultural production. Soil testing helps farmers identify nutrient deficiencies. Many farmers do not follow the recommended fertiliser application methods. These practices can reduce crop productivity.';
-    check.addEventListener('click',()=>{const t=answer.value.trim();if(!t){addFeedback(out,'Please write your corrected paragraph first.','error');return;}const a=t.toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();const expected=model.toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();const words=expected.split(' ');const hit=words.filter((w,i)=>a.split(' ')[i]===w).length;addFeedback(out,`Your response has been checked against the model. Approximate position match: ${Math.round(hit/words.length*100)}%. Review the model answer and compare meaning, grammar and sentence structure.`,hit/words.length>.85?'success':'');});
-    reveal.addEventListener('click',()=>{out.replaceChildren();const h=make('strong','','Model answer');const p=make('p','',model);const note=make('p','pe-muted','Key corrections: uses → use; help → helps; does → do; This → These.');out.append(h,p,note);out.className='pe-feedback success';});
+    const host=$('#stage3WritingPanel');
+    if(!host || $('#peProofreadingLab')) return;
+
+    const panel=make('section','practice-enhancement');
+    panel.id='peProofreadingLab';
+    panel.append(make('h3','','Proofreading challenge'));
+    panel.append(make('p','pe-muted','Read the paragraph and rewrite it correctly. After you check, each sentence will be marked so you can see what needs correction and compare it with the model answer.'));
+
+    const originalSentences=[
+      'Farmers uses modern technologies to improve agricultural production.',
+      'Soil testing help farmers identify nutrient deficiencies.',
+      'Many farmers does not follow the recommended fertiliser application methods.',
+      'This practices can reduce crop productivity.'
+    ];
+    const correctSentences=[
+      'Farmers use modern technologies to improve agricultural production.',
+      'Soil testing helps farmers identify nutrient deficiencies.',
+      'Many farmers do not follow the recommended fertiliser application methods.',
+      'These practices can reduce crop productivity.'
+    ];
+    const prompt=make('div','pe-paragraph');
+    prompt.setAttribute('aria-label','Paragraph containing four sentences to correct');
+    originalSentences.forEach((sentence,i)=>{
+      const line=make('p','pe-proofread-original',`${i+1}. ${sentence}`);
+      prompt.append(line);
+    });
+
+    const answer=make('textarea','pe-writing-input');
+    answer.rows=5;
+    answer.style.width='100%';
+    answer.placeholder='Rewrite all four sentences here, one after another...';
+    answer.setAttribute('aria-label','Your corrected paragraph');
+
+    const check=make('button','btn btn-teal','Check my corrections');
+    check.type='button';
+    const reset=make('button','btn btn-light-outline','Try again');
+    reset.type='button';
+    const toolbar=make('div','pe-toolbar');
+    toolbar.append(check,reset);
+
+    const out=make('div','pe-feedback','Write your corrected paragraph, then select “Check my corrections”.');
+    const review=make('div','pe-proofread-review');
+    panel.append(prompt,answer,toolbar,out,review);
+    host.append(panel);
+
+    const normalize=s=>String(s||'')
+      .toLowerCase()
+      .replace(/[’']/g,"'")
+      .replace(/[^a-z0-9\s']/g,' ')
+      .replace(/\s+/g,' ')
+      .trim();
+
+    function splitSentences(value){
+      return String(value||'').match(/[^.!?]+[.!?]?/g)?.map(s=>s.trim()).filter(Boolean) || [];
+    }
+
+    check.addEventListener('click',()=>{
+      const typed=answer.value.trim();
+      if(!typed){
+        addFeedback(out,'Please write your corrected paragraph before checking it.','error');
+        review.replaceChildren();
+        return;
+      }
+      const submitted=splitSentences(typed);
+      review.replaceChildren();
+      out.replaceChildren();
+      out.className='pe-feedback';
+
+      let correctCount=0;
+      const heading=make('h4','','Sentence-by-sentence result');
+      review.append(heading);
+
+      for(let i=0;i<Math.max(correctSentences.length,submitted.length);i++){
+        const expected=correctSentences[i];
+        const actual=submitted[i];
+        const isCorrect=Boolean(expected && actual && normalize(actual)===normalize(expected));
+        if(isCorrect) correctCount++;
+
+        const card=make('article',`pe-proofread-result ${isCorrect?'is-correct':'is-incorrect'}`);
+        card.style.cssText=`border:1px solid ${isCorrect?'#b9dfcc':'#efc2be'};border-left:4px solid ${isCorrect?'#16845b':'#c84b4b'};border-radius:10px;padding:12px 14px;margin:10px 0;background:${isCorrect?'#f2faf6':'#fff7f6'};`;
+        const status=make('strong',isCorrect?'pe-correct':'pe-error',
+          isCorrect?`✓ Sentence ${i+1}: Correct`:`✗ Sentence ${i+1}: Needs correction`);
+        card.append(status);
+
+        if(actual){
+          const learnerLine=make('p','');
+          learnerLine.append(make('strong','','Your sentence: '),document.createTextNode(actual));
+          card.append(learnerLine);
+        } else {
+          card.append(make('p','pe-error','Your sentence: Not provided.'));
+        }
+
+        if(expected){
+          const answerLine=make('p','');
+          answerLine.append(make('strong','','Correct sentence: '),document.createTextNode(expected));
+          card.append(answerLine);
+        } else {
+          card.append(make('p','pe-error','Extra sentence: this exercise has four sentences. Check whether you have combined or added a sentence.'));
+        }
+
+        if(!isCorrect && expected){
+          const why=[
+            'Use the base verb “use” with the plural subject “Farmers”.',
+            '“Soil testing” is singular, so use “helps”.',
+            'Use “do not” with the plural subject “farmers”.',
+            'Use the plural demonstrative “These” with “practices”.'
+          ][i];
+          card.append(make('p','pe-muted',why));
+        }
+        review.append(card);
+      }
+
+      const score=Math.round((correctCount/correctSentences.length)*100);
+      out.append(make('h4','',`Your result: ${correctCount} of 4 sentences correct (${score}%).`));
+      out.append(make('p','',correctCount===4
+        ?'Excellent. All four sentences match the model correction.'
+        :'The red-marked sentences need revision. Read the correct sentence and explanation under each one, then try again.'));
+      if(submitted.length!==correctSentences.length){
+        out.append(make('p','pe-muted',`You entered ${submitted.length} sentence(s). This task contains four sentences; check that you have rewritten all four separately.`));
+      }
+    });
+
+    reset.addEventListener('click',()=>{
+      answer.value='';
+      review.replaceChildren();
+      out.className='pe-feedback';
+      out.textContent='Write your corrected paragraph, then select “Check my corrections”.';
+      answer.focus();
+    });
   }
   function buildSpeakingFeedback(){
     const host=$('#stage3SpeakingPanel'); if(!host || $('#peSpeakingCoach')) return;
@@ -135,7 +254,6 @@
     panel.append(steps);
     const task=make('div','pe-model-box');task.append(make('h4','','1. Understand today’s task'));
     const taskText=make('p','',prompt());task.append(taskText);
-    const taskLevel=make('span','pe-task-count','A1 · Beginner');task.append(taskLevel);
     const taskNav=make('div','pe-toolbar pe-task-navigation');
     const previousTask=make('button','btn btn-light-outline','← Previous task');previousTask.type='button';
     const nextTask=make('button','btn btn-teal','Next task →');nextTask.type='button';
@@ -224,7 +342,7 @@
         ]}
       ];
       const level=levels[levelIndex];
-      taskLevel.textContent=`${level.name} · 10-sentence model`;
+      // Keep CEFR labels out of the response text; learners focus on the task and model.
       modelText.textContent=level.sentences.join(' ');
       plan.value='';
       transcript.value='';
