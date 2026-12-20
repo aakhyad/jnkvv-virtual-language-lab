@@ -2784,7 +2784,84 @@ $("#stage3WritingClear")?.addEventListener("click",()=>{ $("#stage3WritingRespon
 $("#stage3DiscussionTopic")?.addEventListener("change",()=>{const index=Number($("#stage3DiscussionTopic").value);if(Number.isInteger(index)&&learningModules.discussion.items[index]){activeModuleItem=index;renderLearningModuleItem();}});
 $("#stage3DiscussionStart")?.addEventListener("click",()=>{if(stage3DiscussionInterval){clearInterval(stage3DiscussionInterval);stage3DiscussionInterval=null;$("#stage3DiscussionStart").textContent="Resume 2-minute practice";return;}if(stage3DiscussionSeconds<=0)stage3DiscussionSeconds=120;$("#stage3DiscussionStart").textContent="Pause practice";stage3DiscussionInterval=setInterval(()=>{stage3DiscussionSeconds--;updateStage3Timer();if(stage3DiscussionSeconds<=0){clearInterval(stage3DiscussionInterval);stage3DiscussionInterval=null;$("#stage3DiscussionStart").textContent="Restart 2-minute practice";$("#stage3DiscussionFeedback").textContent="Time is up. Review your opening, reasons, examples, respectful responses and conclusion.";}},1000);});
 $("#stage3DiscussionModel")?.addEventListener("click",()=>{const box=$("#stage3DiscussionModelExample");if(box)box.hidden=!box.hidden;});
-$("#stage3DiscussionReview")?.addEventListener("click",()=>{const text=$("#stage3DiscussionNotes")?.value.trim()||"";const words=text?text.split(/\s+/).length:0;const checked=document.querySelectorAll(".gd-rubric-check:checked").length;const tips=[];if(words<35)tips.push("Develop your contribution with more detail; aim for at least 50–80 words in your notes.");if(!/[.!?]/.test(text))tips.push("Use complete sentences and suitable punctuation.");if(!/because|for example|for instance|evidence|therefore|however/i.test(text))tips.push("Add a reason, example or evidence to support your viewpoint.");if(checked<3)tips.push("Review all five discussion behaviours and identify areas to improve.");$("#stage3DiscussionFeedback").textContent=`Self-review: ${words} words in your notes; ${checked}/5 behaviours checked. ${tips.join(" ")||"Good reflection. Your notes include a developed contribution. Practise delivering them clearly and respond to a different viewpoint."} This is a self-assessment checklist, not automatic speech scoring.`;});
+function assessGroupDiscussionContribution(text){
+  const raw=text.trim(), lower=raw.toLowerCase();
+  const words=raw?raw.match(/\b[\w'-]+\b/g)||[]:[];
+  const sentences=raw.split(/[.!?]+/).map(x=>x.trim()).filter(Boolean);
+  const checks=[
+    {name:"Clear opinion",ok:/\b(i think|in my opinion|i believe|i feel|from my perspective|i would argue|my view is)\b/i.test(raw),tip:"State your position clearly. Try: “In my opinion, …”"},
+    {name:"Reason or explanation",ok:/\b(because|since|as|the reason is|this is because|therefore)\b/i.test(raw),tip:"Explain WHY you hold this view. Use “because”, “since” or “the reason is…”"},
+    {name:"Example or evidence",ok:/\b(for example|for instance|such as|according to|evidence|research|data|a study|one example)\b/i.test(raw),tip:"Support your point with a relevant example, fact or evidence. Do not invent statistics or sources."},
+    {name:"Response to another viewpoint",ok:/\b(however|although|on the other hand|i agree|i disagree|another view|some people|while others|i understand)\b/i.test(raw),tip:"Acknowledge another viewpoint respectfully. Try: “I understand that view; however…”"},
+    {name:"Conclusion or recommendation",ok:/\b(in conclusion|to conclude|overall|therefore|to summarise|we should|i recommend|my suggestion)\b/i.test(raw),tip:"Finish with a short conclusion or practical recommendation."}
+  ];
+  const issues=[];
+  if(words.length<35)issues.push({type:"Improve",text:`Your contribution is short (${words.length} words). Aim for about 60–100 words for this practice, unless the task specifies otherwise.`});
+  if(words.length>180)issues.push({type:"Improve",text:"Your contribution is quite long. Keep the main point focused and remove repeated ideas."});
+  if(/\bi\b/.test(raw))issues.push({type:"Grammar",text:"Use a capital “I” when referring to yourself.",fix:raw.replace(/\bi\b/g,"I")});
+  if(/\s+[,.!?;:]/.test(raw))issues.push({type:"Punctuation",text:"Remove spaces before punctuation marks."});
+  if(/([!?.,])\1{1,}/.test(raw))issues.push({type:"Punctuation",text:"Avoid repeated punctuation such as “!!” or “??” in formal discussion."});
+  if(/\b(is|are|was|were)\s+\1\b/i.test(raw))issues.push({type:"Grammar",text:"Check for repeated auxiliary verbs."});
+  if(/\b(very very|good good|many many|discuss about)\b/i.test(raw))issues.push({type:"Word choice",text:"Avoid repeated words and expressions such as “discuss about”. Use “discuss the issue”."});
+  if(sentences.length && sentences.some(x=>x.length<4))issues.push({type:"Sentence structure",text:"One or more sentences may be incomplete. Rewrite them as complete thoughts."});
+  if(raw && !/[.!?]$/.test(raw))issues.push({type:"Punctuation",text:"Add suitable punctuation at the end of your final sentence."});
+  if(raw && /^[a-z]/.test(raw))issues.push({type:"Capitalisation",text:"Begin your contribution with a capital letter."});
+  const structureScore=checks.filter(x=>x.ok).length;
+  const mechanicsScore=Math.max(0,5-issues.filter(x=>["Grammar","Punctuation","Capitalisation","Sentence structure","Word choice"].includes(x.type)).length);
+  const lengthScore=words.length>=50&&words.length<=140?5:words.length>=30&&words.length<=180?3:1;
+  const rubricScore=Math.min(5,document.querySelectorAll(".gd-rubric-check:checked").length);
+  const score=structureScore+mechanicsScore+lengthScore+rubricScore;
+  return {words:words.length,sentences:sentences.length,checks,issues,score,structureScore,mechanicsScore,lengthScore,rubricScore};
+}
+$("#stage3DiscussionReview")?.addEventListener("click",()=>{
+  const text=$("#stage3DiscussionNotes")?.value.trim()||"";
+  const feedback=$("#stage3DiscussionFeedback"), detail=$("#stage3DiscussionDetailedFeedback");
+  if(!text){feedback.textContent="Please write your contribution or use Speak & transcribe before reviewing. We need your actual response to identify mistakes.";detail.hidden=true;return;}
+  const result=assessGroupDiscussionContribution(text);
+  const good=result.checks.filter(x=>x.ok), missing=result.checks.filter(x=>!x.ok);
+  feedback.textContent=`Your practice score: ${result.score}/20 · ${result.words} words · ${result.sentences} sentences. ${result.score>=16?"Good progress! Review the suggestions below to strengthen your contribution.":result.score>=11?"Developing: you have some useful elements, but several areas need attention.":"Needs improvement: use the feedback below and try again."} This is an automated writing-based practice review, not a teacher grade or a full evaluation of live speech.`;
+  const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  detail.innerHTML=`<h4 style="margin:0 0 8px">Your feedback</h4>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px;margin-bottom:12px">
+    <div class="stage3-prompt"><strong>${result.score}/20</strong><br><small>Practice score</small></div>
+    <div class="stage3-prompt"><strong>${result.structureScore}/5</strong><br><small>Discussion structure</small></div>
+    <div class="stage3-prompt"><strong>${result.mechanicsScore}/5</strong><br><small>Language checks</small></div>
+    <div class="stage3-prompt"><strong>${result.rubricScore}/5</strong><br><small>Self-review</small></div>
+  </div>
+  <h5 style="margin:10px 0 5px;color:#16765f">What you did well</h5>
+  ${good.length?`<ul>${good.map(x=>`<li>✓ ${esc(x.name)}: demonstrated in your response.</li>`).join("")}</ul>`:"<p>Not enough evidence yet. Use the suggested sentence starters below.</p>"}
+  <h5 style="margin:10px 0 5px;color:#a34b35">What needs improvement</h5>
+  ${missing.length?`<ul>${missing.map(x=>`<li>✗ <strong>${esc(x.name)}:</strong> ${esc(x.tip)}</li>`).join("")}</ul>`:"<p>✓ You included all five key discussion elements.</p>"}
+  ${result.issues.length?`<h5 style="margin:10px 0 5px;color:#a34b35">Possible language mistakes</h5><ul>${result.issues.map(x=>`<li><strong>${esc(x.type)}:</strong> ${esc(x.text)}${x.fix?`<br><small>Suggested correction: ${esc(x.fix)}</small>`:""}</li>`).join("")}</ul>`:"<p>✓ No selected common writing issues were detected. This does not guarantee that every sentence is correct.</p>"}
+  <h5 style="margin:10px 0 5px">Try this improved structure</h5>
+  <ol><li><strong>Opinion:</strong> In my opinion, …</li><li><strong>Reason:</strong> I believe this because …</li><li><strong>Example:</strong> For example, …</li><li><strong>Respectful response:</strong> I understand another view; however, …</li><li><strong>Conclusion:</strong> Overall, I would recommend …</li></ol>
+  <p style="font-size:.82rem;color:#64777b">The checker identifies selected language patterns and discussion elements. It cannot verify facts, fully understand meaning or judge tone, pronunciation and whether you listened to other speakers. Ask a teacher or peer for feedback on those areas.</p>`;
+  detail.hidden=false;
+});
+let gdSpeechRecognition=null;
+$("#stage3DiscussionSpeak")?.addEventListener("click",()=>{
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const button=$("#stage3DiscussionSpeak"), notes=$("#stage3DiscussionNotes");
+  if(!Recognition){$("#stage3DiscussionFeedback").textContent="Speech-to-text is not supported in this browser. Use the writing box instead, or try the latest Chrome or Edge on HTTPS.";return;}
+  if(gdSpeechRecognition){try{gdSpeechRecognition.stop();}catch{}gdSpeechRecognition=null;button.textContent="🎙 Speak & transcribe";return;}
+  gdSpeechRecognition=new Recognition();gdSpeechRecognition.lang="en-IN";gdSpeechRecognition.continuous=true;gdSpeechRecognition.interimResults=true;
+  const existing=notes.value.trim();let finalText=existing?existing+" ":"";
+  button.textContent="Stop speaking";
+  $("#stage3DiscussionFeedback").textContent="Speak clearly in English. Your recognised words will appear in the writing box; check the transcript before reviewing.";
+  gdSpeechRecognition.onresult=event=>{
+    let interim="";
+    for(let i=event.resultIndex;i<event.results.length;i++){
+      const transcript=event.results[i][0].transcript;
+      if(event.results[i].isFinal)finalText+=transcript+" ";
+      else interim+=transcript;
+    }
+    notes.value=finalText+interim;
+    notes.dispatchEvent(new Event("input",{bubbles:true}));
+  };
+  gdSpeechRecognition.onerror=event=>{$("#stage3DiscussionFeedback").textContent=`Speech recognition issue: ${event.error}. You can continue by typing your response.`;};
+  gdSpeechRecognition.onend=()=>{gdSpeechRecognition=null;button.textContent="🎙 Speak & transcribe";$("#stage3DiscussionFeedback").textContent="Transcript captured. Please correct any recognition mistakes, then select Review my contribution.";};
+  try{gdSpeechRecognition.start();}catch(error){gdSpeechRecognition=null;button.textContent="🎙 Speak & transcribe";$("#stage3DiscussionFeedback").textContent="Could not start speech recognition. Check microphone permission and try again.";}
+});
 $("#stage3DiscussionVocabularyToggle")?.addEventListener("click",()=>{const box=$("#stage3DiscussionVocabulary");if(!box)return;box.hidden=!box.hidden;$("#stage3DiscussionVocabularyToggle").textContent=box.hidden?"Show useful discussion expressions":"Hide useful discussion expressions";$("#stage3DiscussionVocabularyToggle").setAttribute("aria-expanded",String(!box.hidden));});
 // Stage 4 assessment centre. Starter questions are client-side; formal exam permissions
 // and permanent student results require the next Supabase integration stage.

@@ -324,6 +324,7 @@
             <textarea id="stage3DiscussionNotes" rows="5" placeholder="Opening statement, position, reasons, evidence/example, response to another view and conclusion..."></textarea>
             <div class="stage3-actions">
               <button class="btn btn-teal" id="stage3DiscussionStart" type="button">Start 2-minute practice</button>
+              <button class="btn btn-light-outline" id="stage3DiscussionSpeak" type="button">🎙 Speak & transcribe</button>
               <button class="btn btn-light-outline" id="stage3DiscussionModel" type="button">Show model contribution</button>
             </div>
             <p id="stage3DiscussionTimer" class="stage3-timer" aria-live="polite">02:00</p>
@@ -335,7 +336,8 @@
               <h4 style="margin:0 0 8px">Self-assessment checklist</h4>
               <div id="stage3DiscussionRubric"></div>
               <button class="btn btn-teal" id="stage3DiscussionReview" type="button">Review my contribution</button>
-              <p id="stage3DiscussionFeedback" class="speech-output" aria-live="polite">Prepare your points, then start the timed practice.</p>
+              <p id="stage3DiscussionFeedback" class="speech-output" aria-live="polite">Write or transcribe your contribution, then select Review my contribution to see strengths, mistakes and improvement tips.</p>
+              <div id="stage3DiscussionDetailedFeedback" hidden style="margin-top:12px;padding:12px;border:1px solid #dce7e4;border-radius:10px;background:#f7fbfa" aria-live="polite"></div>
             </section>
             <div id="stage3DiscussionLevelCheck" class="stage3-prompt" hidden><strong>Level completion check</strong><p>This is the final lesson of this level. Deliver a 60–90 second contribution, respond to a different viewpoint and review all five behaviours before moving to the next level.</p></div>
           </div>
