@@ -258,7 +258,6 @@ function closeLearningModule() {
   document.body.classList.remove("learning-module-open"); activeLearningModule=null;
   history.replaceState(null,"", "#learning"); window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function renderCareerWritingChecker() {
   const lesson = document.querySelector("#learningModuleScreen .module-lesson-card");
   const response = document.querySelector("#moduleWrittenResponse");
@@ -3086,3 +3085,18 @@ $("#moduleListenWriting")?.addEventListener("click",()=>speak($("#moduleWrittenR
 $("#moduleListenImproved")?.addEventListener("click",()=>speak($("#moduleWrittenCorrection .feedback-corrected")?.textContent||$("#moduleSpeechCorrection .feedback-corrected")?.textContent||"Please check your writing or speaking first to get an improved answer.","module-improved-answer"));
 $("#moduleRetryPractice")?.addEventListener("click",()=>{$("#moduleWrittenResponse").value="";$("#moduleSpeechTranscript").value="";$("#moduleWrittenCorrection").hidden=true;$("#moduleSpeechCorrection").hidden=true;$("#moduleSpeechOutput").textContent="Try the activity again. Use the example as a guide and express your own ideas.";});
 renderQuickCheck();
+
+
+// Open the requested learning path when a #module-* URL is opened directly or refreshed.
+(function initialiseLearningModuleHashRoute() {
+  function openModuleFromHash() {
+    const match = /^#module-(speaking|listening|pronunciation|vocabulary|agriculture|career|writing|discussion|assessment|ai-tutor)$/.exec(window.location.hash);
+    if (match && typeof showLearningModule === "function") showLearningModule(match[1]);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", openModuleFromHash, { once: true });
+  } else {
+    openModuleFromHash();
+  }
+  window.addEventListener("hashchange", openModuleFromHash);
+})();
