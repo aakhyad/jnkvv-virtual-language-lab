@@ -2643,6 +2643,19 @@ document.addEventListener("click", event => {
     return;
   }
 }, true);
+
+// Ensure the independent 60-lesson career reading library mounts after the module screen
+// has finished rendering. This avoids leaving the generic "Your reading passage..." placeholder.
+window.addEventListener("lab:content", event => {
+  if (event.detail && event.detail.module === "career") {
+    requestAnimationFrame(() => {
+      if (typeof renderCareerReadingCollection === "function") {
+        renderCareerReadingCollection();
+      }
+    });
+  }
+});
+
 window.addEventListener("beforeunload",()=>{if(careerModuleListening)stopCareerModuleRecognition(document.querySelector("#moduleStartSpeaking"));if(careerModuleAudioUrl)URL.revokeObjectURL(careerModuleAudioUrl);});
 
 function bindPracticeButtons() {
