@@ -519,6 +519,7 @@ function renderLearningModuleItem() {
   const phoneticsPanel = $("#phoneticsLabPanel");
   const stage3Panel = $("#stage3PracticePanel");
   const stage4Panel = $("#stage4AssessmentPanel");
+  const liveDiscussionPanel = $("#liveGroupDiscussionCentre");
   const aiTutorPanel = $("#aiTutorPanel");
   const readingPanel = $(".module-reading-card");
   const lessonCard = $(".module-lesson-card");
@@ -531,6 +532,7 @@ function renderLearningModuleItem() {
   if (phoneticsPanel) phoneticsPanel.hidden = activeLearningModule !== "pronunciation";
   if (stage3Panel) stage3Panel.hidden = !["speaking","writing","discussion"].includes(activeLearningModule);
   if (stage4Panel) stage4Panel.hidden = activeLearningModule !== "assessment";
+  if (liveDiscussionPanel) liveDiscussionPanel.hidden = activeLearningModule !== "discussion";
   if (aiTutorPanel) aiTutorPanel.hidden = activeLearningModule !== "ai-tutor";
   if (readingPanel) readingPanel.hidden = !["agriculture","career"].includes(activeLearningModule);
   if (lessonCard) lessonCard.hidden = ["listening","pronunciation","writing","discussion","assessment","ai-tutor"].includes(activeLearningModule);
@@ -2744,15 +2746,17 @@ function renderStage3Discussion(item){
     module.items.forEach((lesson,index)=>{
       const option=document.createElement("option");
       option.value=String(index);
-      option.textContent=`${String(index+1).padStart(2,"0")} · ${lesson[0]}`;
+      option.textContent=`${String(index+1).padStart(2,"0")} · ${lesson[0]}${lesson[5]==="ASSESSMENT"?" — Level assessment":lesson[5]==="PRACTICE"?" — Practice":" — Core"}`;
       topic.append(option);
     });
     topic.value=String(selectedIndex);
   }
-  const levelNames={FOUNDATION:"Foundation",INTERACTION:"Speaking & Interaction",ARGUMENTATION:"Argumentation & Critical Thinking",LEADERSHIP:"Leadership & Professional Discussions",ADVANCED:"Advanced GD & Real-World Simulation"};
+  const levelNames={FOUNDATION:"Level 01 · Foundation",INTERACTION:"Level 02 · Speaking & Interaction",ARGUMENTATION:"Level 03 · Argumentation & Critical Thinking",LEADERSHIP:"Level 04 · Leadership & Professional Discussions",ADVANCED:"Level 05 · Advanced GD & Real-World Simulation"};
   const level= item?.[4] || "FOUNDATION";
   const levelLabel=$("#stage3DiscussionLevel");
   if(levelLabel)levelLabel.textContent=levelNames[level]||level;
+  const lessonType=$("#stage3DiscussionLessonType");
+  if(lessonType)lessonType.textContent=item?.[5]==="ASSESSMENT"?"Level assessment":item?.[5]==="PRACTICE"?"Guided practice challenge":"Core lesson";
   const prompt=$("#stage3DiscussionPrompt");
   if(prompt)prompt.textContent=item?.[2]||"Prepare your opening statement, supporting points and respectful response.";
   const feedback=$("#stage3DiscussionFeedback");
