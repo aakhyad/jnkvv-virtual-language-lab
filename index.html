@@ -468,7 +468,15 @@
         <select id="lp10InterviewLanguage"><option>English</option><option>Simple English with Hindi support</option><option>Hindi</option></select>
       </label>
     </div>
-    <button type="button" class="btn btn-teal" id="lp10StartInterview">Start AI mock interview</button>
+    <div class="lp10-live-controls">
+      <button type="button" class="btn btn-teal" id="lp10StartInterview">Start live AI interview</button>
+      <button type="button" class="btn btn-light-outline" id="lp10SpeakQuestion" disabled>🔊 Repeat question</button>
+      <button type="button" class="btn btn-light-outline" id="lp10RecordAnswer" disabled>🎙 Answer by voice</button>
+      <button type="button" class="btn btn-light-outline" id="lp10EndInterview" disabled>Finish &amp; get report</button>
+    </div>
+    <p class="lp10-live-status" id="lp10InterviewStatus" role="status">Choose your interview settings, then start. The AI interviewer will ask one question at a time.</p>
+    <div class="lp10-live-transcript" id="lp10InterviewTranscript" aria-live="polite"><p class="lp10-small-note">Your interview questions and answers will appear here during this session.</p></div>
+    <p class="lp10-small-note">Live voice uses browser speech recognition and text-to-speech. The AI generates interview questions and feedback through the secure tutor service; this is not a human interviewer or a hiring assessment.</p>
     <p class="lp10-small-note">The AI tutor asks questions and provides practice feedback. It is a learning simulation, not a hiring decision or certified assessment.</p>
   </section>
 

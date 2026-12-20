@@ -1705,3 +1705,12 @@ body.learning-module-open .site-footer { display:none; }
 .lp10-studio-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0 12px;padding-top:20px;border-top:1px solid #dce8e8}
 @media(max-width:850px){.lp10-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.lp10-area-grid,.lp10-resource-list{grid-template-columns:1fr}.lp10-progress-grid{grid-template-columns:1fr}.lp10-studio-heading{align-items:flex-start;flex-direction:column}.lp10-area-card{min-height:unset}}
+
+/* Live AI mock interview controls and transcript */
+.lp10-live-controls{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.lp10-live-status{padding:11px 13px;border-radius:9px;background:#edf7f6;color:#245b60;line-height:1.5}
+.lp10-live-transcript{max-height:360px;overflow:auto;padding:12px;border:1px solid #d9e6e8;border-radius:12px;background:#fff}
+.lp10-transcript-line{padding:11px 12px;margin:7px 0;border-radius:9px;background:#f4f8f9}
+.lp10-transcript-line strong{font-size:.76rem;letter-spacing:.06em;color:#176e6a}
+.lp10-transcript-line p{margin:6px 0 0;white-space:pre-wrap;line-height:1.55;color:#284557}
+.lp10-live-controls button:disabled{opacity:.5;cursor:not-allowed}
