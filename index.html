@@ -273,7 +273,7 @@
         <article class="learning-card card-blue" data-learning-module="writing" tabindex="0" role="button" aria-label="Open writing laboratory"><div class="learning-card-head"><span class="learning-icon">✍</span><span class="module-no">PATH 07</span></div><h3>Writing Laboratory</h3><p>Practise paragraphs, essays, emails, reports and academic writing.</p><div class="card-meta"><span>Write with clarity</span><a href="#learning-module" data-practice="writing">Explore <b>↗</b></a></div></article>
         <article class="learning-card card-teal" data-learning-module="discussion" tabindex="0" role="button" aria-label="Open group discussion studio"><div class="learning-card-head"><span class="learning-icon">◎</span><span class="module-no">PATH 08</span></div><h3>Group Discussion Studio</h3><p>Practise structured discussions, support opinions and reflect on participation.</p><div class="card-meta"><span>Discuss with confidence</span><a href="#learning-module" data-practice="discussion">Explore <b>↗</b></a></div></article>
         <article class="learning-card card-gold" data-learning-module="assessment" tabindex="0" role="button" aria-label="Open question paper and assessment centre"><div class="learning-card-head"><span class="learning-icon">▤</span><span class="module-no">PATH 09</span></div><h3>Question Paper &amp; Assessment Centre</h3><p>Attempt online practice tests or prepare printable question papers with separate answer keys.</p><div class="card-meta"><span>Test and evaluate</span><a href="#learning-module" data-practice="assessment">Explore <b>↗</b></a></div></article>
-        <article class="learning-card card-violet" data-learning-module="ai-tutor" tabindex="0" role="button" aria-label="Open AI language tutor"><div class="learning-card-head"><span class="learning-icon">✦</span><span class="module-no">PATH 10</span></div><h3>AI Language Tutor</h3><p>Practise English through guided conversations, grammar explanations, vocabulary support and writing feedback.</p><div class="card-meta"><span>Personalised English practice</span><a href="#learning-module" data-practice="ai-tutor">Explore <b>↗</b></a></div></article>
+        <article class="learning-card card-violet" data-learning-module="ai-tutor" tabindex="0" role="button" aria-label="Open AI language tutor"><div class="learning-card-head"><span class="learning-icon">✦</span><span class="module-no">PATH 10</span></div><h3>AI Language Tutor &amp; Career Readiness Centre</h3><p>Improve English, practise interviews, build professional profiles and prepare for career opportunities.</p><div class="card-meta"><span>English • Communication • Careers</span><a href="#learning-module" data-practice="ai-tutor">Explore <b>↗</b></a></div></article>
       </div>
     </section>
 
@@ -426,68 +426,93 @@
           <div class="pronunciation-practice-card"><h3>Pronunciation practice</h3><p id="pronunciationTarget">The farmer measured the moisture in the soil.</p><div class="listening-controls"><button class="btn btn-teal" id="playPronunciationModel" type="button">▶ Hear model</button><button class="btn btn-light-outline" id="recordPronunciationAttempt" type="button">● Record my speech</button></div><label for="pronunciationSpeed">Model speed <select id="pronunciationSpeed"><option value="0.7">Slow · 0.7×</option><option value="0.85">Careful · 0.85×</option><option value="1" selected>Natural · 1×</option><option value="1.15">Brisk · 1.15×</option></select></label><p id="pronunciationFeedback" class="speech-output" aria-live="polite">Listen to the model, then record yourself. Speech recognition availability depends on your browser.</p></div>
         </section>
 
-        <section class="ai-tutor-panel" id="aiTutorPanel" hidden aria-labelledby="aiTutorTitle">
-          <div class="ai-tutor-heading">
-            <div>
-              <p class="section-label">LEARNING PATH 10 • PERSONAL ENGLISH PRACTICE</p>
-              <h2 id="aiTutorTitle">Your AI Language Tutor</h2>
-              <p>Practise English through guided conversations, grammar explanations, vocabulary support and writing feedback. Choose a learning activity and work at your own pace.</p>
-            </div>
-            <span class="ai-tutor-chip">TEXT • VOICE</span>
-          </div>
+        <section class="ai-tutor-panel lp10-career-centre" id="aiTutorPanel" hidden aria-labelledby="aiTutorTitle">
+  <div class="ai-tutor-heading">
+    <div>
+      <p class="section-label">LEARNING PATH 10 • ENGLISH & CAREER DEVELOPMENT</p>
+      <h2 id="aiTutorTitle">AI Language Tutor &amp; Career Readiness Centre</h2>
+      <p>Improve your English, develop professional communication skills and prepare confidently for academic and career opportunities.</p>
+    </div>
+    <span class="ai-tutor-chip">TEXT • VOICE • CAREER</span>
+  </div>
 
-          <div class="ai-tutor-feature-grid" aria-label="AI tutor learning activities">
-            <article><span>💬</span><strong>Conversation Practice</strong><small>Everyday, academic and professional English</small></article>
-            <article><span>✍️</span><strong>Grammar & Writing</strong><small>Understand errors and improve your sentences</small></article>
-            <article><span>📚</span><strong>Vocabulary Builder</strong><small>Learn meanings, usage and examples</small></article>
-            <article><span>🎙</span><strong>Speaking Support</strong><small>Speak, transcribe and practise fluency</small></article>
-          </div>
+  <div class="lp10-intro-note">Choose one of the learning areas below. Your selected activity will open in the practice studio, so you can work with the AI tutor without repeating the same tools in multiple sections.</div>
 
-          <div class="ai-tutor-controls">
-            <label for="aiTutorLevel">Your English level
-              <select id="aiTutorLevel">
-                <option>A1 · Beginner</option><option>A2 · Elementary</option>
-                <option selected>B1 · Intermediate</option><option>B2 · Upper intermediate</option>
-                <option>C1 · Advanced</option><option>C2 · Proficient</option>
-              </select>
-            </label>
-            <label for="aiTutorFocus">What would you like to practise?
-              <select id="aiTutorFocus">
-                <option>Everyday conversation</option><option>Grammar explanation</option>
-                <option>Vocabulary building</option><option>Academic English</option>
-                <option>Agriculture English</option><option>Writing feedback</option>
-                <option>Speaking and fluency</option><option>Interview and presentation</option>
-              </select>
-            </label>
-          </div>
+  <div class="lp10-area-grid" aria-label="Learning Path 10 learning areas">
+    <button type="button" class="lp10-area-card" data-lp10-prompt="Act as my personal English tutor. Start a friendly conversation at my selected CEFR level. Ask one question at a time, support Hindi-to-English learning when requested, and give kind personalised feedback on grammar, vocabulary, clarity and fluency."><span>01</span><b>AI English Tutor &amp; Conversation Studio</b><small>Daily, real-life, academic and professional conversations; A1–C2; Hindi-to-English support.</small></button>
+    <button type="button" class="lp10-area-card" data-lp10-prompt="Act as my speaking and pronunciation coach. Give me a short speaking task, ask me to respond using voice input, then help me improve pronunciation, fluency, clarity and confidence. Explain that browser speech recognition is only an approximate aid."><span>02</span><b>Speaking &amp; Pronunciation Lab</b><small>Fluency, pronunciation, voice practice and confidence.</small></button>
+    <button type="button" class="lp10-area-card" data-lp10-prompt="Teach me grammar and vocabulary at my selected CEFR level. Explain concepts simply, give useful academic and professional examples, and then quiz me with feedback."><span>03</span><b>Grammar &amp; Vocabulary Development</b><small>Grammar correction, word meanings, usage and career vocabulary.</small></button>
+    <button type="button" class="lp10-area-card" data-lp10-prompt="Create a short English reading and listening comprehension activity at my selected CEFR level. Provide a passage or listening script, ask comprehension questions, and explain my answers."><span>04</span><b>Reading &amp; Listening Comprehension</b><small>Reading passages, listening scripts and comprehension exercises.</small></button>
+    <button type="button" class="lp10-area-card" data-lp10-prompt="Act as my writing and professional communication coach. Help me write and improve emails, reports, paragraphs, applications, cover letters and workplace documents. Identify mistakes, explain them and provide an improved version."><span>05</span><b>Writing &amp; Professional Communication</b><small>Emails, reports, applications, letters and workplace writing.</small></button>
+    <button type="button" class="lp10-area-card" data-lp10-interview="true"><span>06</span><b>Job Interview Preparation Centre</b><small>HR, technical, agriculture, research, internship and mock interviews.</small></button>
+    <button type="button" class="lp10-area-card" data-lp10-prompt="Act as a professional resume and career-profile coach. Help me prepare an accurate, truthful resume or academic CV. Ask for relevant details, organise education, skills, projects, internships and experience, and suggest improvements. Never invent qualifications or achievements."><span>07</span><b>Resume &amp; Career Profile Studio</b><small>Resume, academic CV, cover letter, LinkedIn, SOP and portfolio support.</small></button>
+    <button type="button" class="lp10-area-card" data-lp10-prompt="Act as a personality development and soft-skills trainer. Give me practical exercises on confidence, body language, professional etiquette, time management, leadership, teamwork, problem-solving, decision-making and emotional intelligence."><span>08</span><b>Personality Development &amp; Soft Skills</b><small>Confidence, teamwork, leadership, etiquette and problem-solving.</small></button>
+    <button type="button" class="lp10-area-card" data-lp10-prompt="Act as my workplace English coach. Practise professional emails, telephone calls, meetings, presentations, questions and answers, reporting, documentation, client communication, seminars and conferences with me."><span>09</span><b>Workplace English &amp; Professional Skills</b><small>Meetings, presentations, telephone and professional interactions.</small></button>
+    <button type="button" class="lp10-area-card" data-lp10-prompt="Prepare me for career and placement opportunities. Give me a placement-readiness activity covering verbal ability, aptitude reasoning, job-description understanding, campus placement, internships, research assistant roles, higher education and public/private sector interviews."><span>10</span><b>Career &amp; Placement Readiness</b><small>Aptitude, verbal ability, placement and career exploration.</small></button>
+    <button type="button" class="lp10-area-card" data-lp10-progress="true"><span>11</span><b>AI Assessment &amp; Progress Dashboard</b><small>Review your practice activity, feedback and next learning goals.</small></button>
+    <button type="button" class="lp10-area-card" data-lp10-resources="true"><span>12</span><b>Interview Resource Library</b><small>Trusted English, interview and career learning resources.</small></button>
+  </div>
 
-          <div class="ai-tutor-starters">
-            <div class="ai-tutor-starters-heading"><strong>Try a learning activity</strong><span>Choose a prompt to get started</span></div>
-            <div class="ai-tutor-prompt-list">
-              <button type="button" class="ai-prompt-chip" data-ai-prompt="Let us have a friendly English conversation. Ask me one question at a time and gently correct my mistakes.">Start a conversation</button>
-              <button type="button" class="ai-prompt-chip" data-ai-prompt="Explain one useful English grammar rule with simple examples, then give me five practice questions.">Learn grammar</button>
-              <button type="button" class="ai-prompt-chip" data-ai-prompt="Teach me ten useful English words for academic and college life, with meanings and example sentences.">Build vocabulary</button>
-              <button type="button" class="ai-prompt-chip" data-ai-prompt="I will share a paragraph. Review its grammar, clarity and vocabulary, explain my mistakes and suggest an improved version.">Improve my writing</button>
-              <button type="button" class="ai-prompt-chip" data-ai-prompt="Conduct a short job interview in English. Ask one question at a time and give feedback on each answer.">Practise an interview</button>
-            </div>
-          </div>
+  <section class="lp10-interview-panel" id="lp10InterviewPanel" hidden aria-labelledby="lp10InterviewTitle">
+    <div class="lp10-subheading"><div><p class="section-label">SIGNATURE FEATURE • AI MOCK INTERVIEW</p><h3 id="lp10InterviewTitle">AI Mock Interview Practice Room</h3><p>Practise a realistic interview with one question at a time and follow-up questions.</p></div></div>
+    <div class="ai-tutor-controls">
+      <label for="lp10JobRole">Job role / interview category
+        <select id="lp10JobRole">
+          <option>Graduate trainee / campus placement</option><option>Agriculture sector</option><option>Agri-business</option><option>Research assistant</option><option>Academic / higher education</option><option>Internship</option><option>Government sector</option><option>Private sector</option><option>General HR interview</option><option>Technical / subject-based interview</option>
+        </select>
+      </label>
+      <label for="lp10InterviewDifficulty">Difficulty
+        <select id="lp10InterviewDifficulty"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select>
+      </label>
+      <label for="lp10InterviewLanguage">Interview language
+        <select id="lp10InterviewLanguage"><option>English</option><option>Simple English with Hindi support</option><option>Hindi</option></select>
+      </label>
+    </div>
+    <button type="button" class="btn btn-teal" id="lp10StartInterview">Start AI mock interview</button>
+    <p class="lp10-small-note">The AI tutor asks questions and provides practice feedback. It is a learning simulation, not a hiring decision or certified assessment.</p>
+  </section>
 
-          <div class="ai-tutor-chat-heading"><strong>My tutoring session</strong><button type="button" class="btn btn-light-outline" id="aiTutorClear">Clear this session</button></div>
-          <div class="ai-tutor-chat" id="aiTutorChat" aria-live="polite">
-            <div class="ai-chat-empty" id="aiTutorEmpty"><strong>Namaste! Welcome to your AI Language Tutor.</strong><p>Select a learning activity above or type a message below. I can guide you step by step at your English level.</p></div>
-          </div>
-          <p class="ai-tutor-status" id="aiTutorStatus" role="status">Sign in with your approved account to start a tutoring session.</p>
-          <form class="ai-tutor-compose" id="aiTutorForm">
-            <label class="sr-only" for="aiTutorMessage">Your message</label>
-            <textarea id="aiTutorMessage" rows="3" maxlength="2500" placeholder="Ask a question, write a sentence, or start practising English…" required></textarea>
-            <div class="ai-tutor-actions">
-              <button class="btn btn-light-outline" id="aiTutorVoiceInput" type="button">🎙 Speak</button>
-              <button class="btn btn-light-outline" id="aiTutorReadReply" type="button" disabled>▶ Read last reply</button>
-              <button class="btn btn-teal" id="aiTutorSend" type="submit">Send to tutor</button>
-            </div>
-          </form>
-          <p class="ai-tutor-disclaimer">Voice input uses browser speech recognition where available. Spoken replies use text-to-speech. AI responses require the secure AI tutor service to be configured by the administrator; API keys must never be placed in browser code.</p>
-        </section>
+  <section class="lp10-resources-panel" id="lp10ResourcesPanel" hidden aria-labelledby="lp10ResourcesTitle">
+    <h3 id="lp10ResourcesTitle">Interview &amp; Career Resource Library</h3>
+    <div class="lp10-resource-list">
+      <a href="https://learnenglish.britishcouncil.org/skills/speaking" target="_blank" rel="noopener noreferrer"><b>British Council LearnEnglish</b><small>English speaking and communication practice</small></a>
+      <a href="https://wadhwanifoundation.org/interview-preparation-2/" target="_blank" rel="noopener noreferrer"><b>Wadhwani Foundation</b><small>Interview preparation and personal pitch practice</small></a>
+      <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer"><b>National Career Service – Government of India</b><small>Career guidance and employment services</small></a>
+      <a href="https://spstaging.ncs.gov.in/Pages/TCSION.aspx" target="_blank" rel="noopener noreferrer"><b>TCS iON Career Skills</b><small>Professional and workplace skills resources</small></a>
+      <a href="https://www.bbc.co.uk/learningenglish" target="_blank" rel="noopener noreferrer"><b>BBC Learning English</b><small>Listening, vocabulary and everyday English</small></a>
+    </div>
+    <p class="lp10-small-note">External websites have their own access, registration and usage terms. JNKVV does not control their content or availability.</p>
+  </section>
+
+  <section class="lp10-progress-panel" id="lp10ProgressPanel" hidden aria-labelledby="lp10ProgressTitle">
+    <h3 id="lp10ProgressTitle">My Practice Summary</h3>
+    <p>Your current browser session summary. It is not a permanent academic record or a validated proficiency score.</p>
+    <div class="lp10-progress-grid">
+      <div><strong id="lp10SessionCount">0</strong><small>AI practice turns</small></div>
+      <div><strong id="lp10InterviewCount">0</strong><small>Mock interview starts</small></div>
+      <div><strong id="lp10WritingCount">0</strong><small>Writing / resume tasks</small></div>
+    </div>
+    <p id="lp10NextStep" class="lp10-intro-note">Start an activity to receive a suggested next step.</p>
+  </section>
+
+  <div class="lp10-studio-heading"><div><p class="section-label">PERSONALISED PRACTICE STUDIO</p><h3>Your AI Learning Session</h3><p>Select an area above or send your own question. The tutor adapts to your level and chosen focus.</p></div><span class="ai-tutor-chip">TEXT • VOICE</span></div>
+  <div class="ai-tutor-controls">
+    <label for="aiTutorLevel">English level
+      <select id="aiTutorLevel"><option>A1 · Beginner</option><option>A2 · Elementary</option><option selected>B1 · Intermediate</option><option>B2 · Upper intermediate</option><option>C1 · Advanced</option><option>C2 · Proficient</option></select>
+    </label>
+    <label for="aiTutorFocus">Practice focus
+      <select id="aiTutorFocus"><option>Everyday conversation</option><option>Grammar explanation</option><option>Vocabulary building</option><option>Academic English</option><option>Agriculture English</option><option>Writing feedback</option><option>Speaking and fluency</option><option>Job interview preparation</option><option>Resume and career profile</option><option>Workplace communication</option><option>Career and placement readiness</option></select>
+    </label>
+  </div>
+  <div class="ai-tutor-chat" id="aiTutorChat" aria-live="polite"><div class="ai-chat-empty" id="aiTutorEmpty"><strong>Namaste! Welcome to your AI Language Tutor &amp; Career Readiness Centre.</strong><p>Choose one of the 12 learning areas above or type your own question to begin.</p></div></div>
+  <p class="ai-tutor-status" id="aiTutorStatus" role="status">Sign in with your approved account to start a tutoring session.</p>
+  <form class="ai-tutor-compose" id="aiTutorForm">
+    <label class="sr-only" for="aiTutorMessage">Your message</label>
+    <textarea id="aiTutorMessage" rows="3" maxlength="5000" placeholder="Ask a question, practise an interview answer, or request writing feedback…" required></textarea>
+    <div class="ai-tutor-actions"><button class="btn btn-light-outline" id="aiTutorVoiceInput" type="button">🎙 Speak</button><button class="btn btn-light-outline" id="aiTutorReadReply" type="button" disabled>▶ Read last reply</button><button class="btn btn-teal" id="aiTutorSend" type="submit">Send to tutor</button></div>
+  </form>
+  <p class="ai-tutor-disclaimer">Voice input uses browser speech recognition where available; spoken replies use text-to-speech. Pronunciation and fluency feedback from speech transcription is approximate. AI responses require the secure Supabase Edge Function and API secret configured by the administrator. Do not enter passwords, private identifiers or sensitive personal information.</p>
+</section>
         <section class="module-reading-card" aria-labelledby="moduleReadingHeading">
           <div class="annotation-heading-row"><div><p class="section-label">READING & UNDERSTANDING</p><h2 id="moduleReadingHeading">Read the passage</h2></div><span class="annotation-badge">READ • HIGHLIGHT • NOTE</span></div>
           <p class="reading-help">Select a word or sentence in the passage, then choose “Highlight selection”. You can add your own note and save it for later review on this browser.</p>

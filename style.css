@@ -1681,19 +1681,27 @@ body.learning-module-open .site-footer { display:none; }
 .pronunciation-navigation button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:640px){.pronunciation-navigation button{flex:1 1 100%}.pronunciation-practice-heading{display:grid}}
 
-/* Learning Path 10 – AI Language Tutor */
-.ai-tutor-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
-.ai-tutor-feature-grid article{display:flex;flex-direction:column;gap:7px;padding:15px;border:1px solid #dce8e8;border-radius:14px;background:#f7fbfb;min-width:0}
-.ai-tutor-feature-grid article>span{font-size:1.35rem}
-.ai-tutor-feature-grid strong{color:#173b59;font-size:.94rem}
-.ai-tutor-feature-grid small{color:#657783;line-height:1.45}
-.ai-tutor-starters{padding:17px;border:1px solid #dce8e8;border-radius:14px;background:#f7fbfb;margin:16px 0}
-.ai-tutor-starters-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px;color:#173b59}
-.ai-tutor-starters-heading span{font-size:.82rem;color:#657783}
-.ai-tutor-prompt-list{display:flex;flex-wrap:wrap;gap:9px}
-.ai-prompt-chip{border:1px solid #b9d9d5;background:#fff;color:#176e6a;border-radius:999px;padding:9px 13px;font:inherit;font-size:.88rem;cursor:pointer}
-.ai-prompt-chip:hover,.ai-prompt-chip:focus{background:#e8f6f3;border-color:#238b83}
-.ai-tutor-chat-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px;color:#173b59}
-.ai-tutor-chat-heading .btn{padding:7px 11px;font-size:.82rem}
-@media(max-width:760px){.ai-tutor-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-tutor-starters-heading{align-items:flex-start;flex-direction:column}}
-@media(max-width:420px){.ai-tutor-feature-grid{grid-template-columns:1fr}.ai-tutor-chat-heading{align-items:flex-start;flex-direction:column}}
+/* Learning Path 10 – consolidated AI Language Tutor & Career Readiness Centre */
+.lp10-career-centre{display:block}
+.lp10-intro-note{padding:13px 15px;border-left:4px solid #218c83;background:#eef8f6;border-radius:9px;color:#355968;line-height:1.55;margin:15px 0}
+.lp10-area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.lp10-area-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;min-height:145px;padding:16px;border:1px solid #d9e6e8;border-radius:13px;background:#fff;color:#183b55;cursor:pointer;font:inherit;transition:border-color .15s,background .15s,transform .15s}
+.lp10-area-card:hover,.lp10-area-card:focus{border-color:#238b83;background:#f3fbf9;transform:translateY(-1px);outline:none}
+.lp10-area-card>span{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:#17857e}
+.lp10-area-card>b{font-size:.98rem;line-height:1.35}
+.lp10-area-card>small{font-size:.82rem;line-height:1.5;color:#657783}
+.lp10-interview-panel,.lp10-resources-panel,.lp10-progress-panel{padding:18px;margin:18px 0;border:1px solid #d9e6e8;border-radius:14px;background:#f9fcfc}
+.lp10-interview-panel h3,.lp10-resources-panel h3,.lp10-progress-panel h3,.lp10-studio-heading h3{margin:0 0 7px;color:#173b59}
+.lp10-subheading p:not(.section-label),.lp10-studio-heading p:not(.section-label),.lp10-progress-panel>p{color:#657783;line-height:1.55}
+.lp10-small-note{font-size:.8rem;line-height:1.5;color:#6b7c86;margin:12px 0 0}
+.lp10-resource-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.lp10-resource-list a{display:flex;flex-direction:column;gap:5px;padding:13px;border:1px solid #d9e6e8;border-radius:10px;background:#fff;color:#176e6a;text-decoration:none}
+.lp10-resource-list a:hover{border-color:#238b83;background:#f3fbf9}
+.lp10-resource-list small{color:#657783;line-height:1.4}
+.lp10-progress-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.lp10-progress-grid>div{display:flex;flex-direction:column;gap:5px;padding:15px;background:#fff;border:1px solid #d9e6e8;border-radius:10px}
+.lp10-progress-grid strong{font-size:1.6rem;color:#176e6a}
+.lp10-progress-grid small{color:#657783}
+.lp10-studio-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0 12px;padding-top:20px;border-top:1px solid #dce8e8}
+@media(max-width:850px){.lp10-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lp10-area-grid,.lp10-resource-list{grid-template-columns:1fr}.lp10-progress-grid{grid-template-columns:1fr}.lp10-studio-heading{align-items:flex-start;flex-direction:column}.lp10-area-card{min-height:unset}}
