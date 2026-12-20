@@ -273,7 +273,7 @@
         <article class="learning-card card-blue" data-learning-module="writing" tabindex="0" role="button" aria-label="Open writing laboratory"><div class="learning-card-head"><span class="learning-icon">✍</span><span class="module-no">PATH 07</span></div><h3>Writing Laboratory</h3><p>Practise paragraphs, essays, emails, reports and academic writing.</p><div class="card-meta"><span>Write with clarity</span><a href="#learning-module" data-practice="writing">Explore <b>↗</b></a></div></article>
         <article class="learning-card card-teal" data-learning-module="discussion" tabindex="0" role="button" aria-label="Open group discussion studio"><div class="learning-card-head"><span class="learning-icon">◎</span><span class="module-no">PATH 08</span></div><h3>Group Discussion Studio</h3><p>Practise structured discussions, support opinions and reflect on participation.</p><div class="card-meta"><span>Discuss with confidence</span><a href="#learning-module" data-practice="discussion">Explore <b>↗</b></a></div></article>
         <article class="learning-card card-gold" data-learning-module="assessment" tabindex="0" role="button" aria-label="Open question paper and assessment centre"><div class="learning-card-head"><span class="learning-icon">▤</span><span class="module-no">PATH 09</span></div><h3>Question Paper &amp; Assessment Centre</h3><p>Attempt online practice tests or prepare printable question papers with separate answer keys.</p><div class="card-meta"><span>Test and evaluate</span><a href="#learning-module" data-practice="assessment">Explore <b>↗</b></a></div></article>
-        <article class="learning-card card-violet" data-learning-module="ai-tutor" tabindex="0" role="button" aria-label="Open AI language tutor"><div class="learning-card-head"><span class="learning-icon">✦</span><span class="module-no">PATH 10</span></div><h3>AI Language Tutor</h3><p>Practise English conversations, ask grammar questions and receive guided writing support.</p><div class="card-meta"><span>AI-guided learning</span><a href="#learning-module" data-practice="ai-tutor">Explore <b>↗</b></a></div></article>
+        <article class="learning-card card-violet" data-learning-module="ai-tutor" tabindex="0" role="button" aria-label="Open AI language tutor"><div class="learning-card-head"><span class="learning-icon">✦</span><span class="module-no">PATH 10</span></div><h3>AI Language Tutor</h3><p>Practise English through guided conversations, grammar explanations, vocabulary support and writing feedback.</p><div class="card-meta"><span>Personalised English practice</span><a href="#learning-module" data-practice="ai-tutor">Explore <b>↗</b></a></div></article>
       </div>
     </section>
 
@@ -427,12 +427,66 @@
         </section>
 
         <section class="ai-tutor-panel" id="aiTutorPanel" hidden aria-labelledby="aiTutorTitle">
-          <div class="ai-tutor-heading"><div><p class="section-label">STAGE 6 • AI-POWERED LANGUAGE PRACTICE</p><h2 id="aiTutorTitle">Your AI English Tutor</h2><p>Ask questions, practise conversations, improve grammar and receive guided writing feedback. Responses are educational support; review important academic work with your teacher.</p></div><span class="ai-tutor-chip">TEXT • VOICE</span></div>
-          <div class="ai-tutor-controls"><label for="aiTutorLevel">Your level<select id="aiTutorLevel"><option>A1 · Beginner</option><option>A2 · Elementary</option><option selected>B1 · Intermediate</option><option>B2 · Upper intermediate</option><option>C1 · Advanced</option><option>C2 · Proficient</option></select></label><label for="aiTutorFocus">Practice focus<select id="aiTutorFocus"><option>Everyday conversation</option><option>Grammar explanation</option><option>Vocabulary building</option><option>Academic English</option><option>Agriculture English</option><option>Writing feedback</option><option>Interview and presentation</option></select></label></div>
-          <div class="ai-tutor-chat" id="aiTutorChat" aria-live="polite"><div class="ai-chat-empty" id="aiTutorEmpty"><strong>Namaste! I am your English practice tutor.</strong><p>Try asking: “Help me introduce myself in English” or “Explain the present perfect tense with examples.”</p></div></div>
-          <p class="ai-tutor-status" id="aiTutorStatus" role="status">Sign in with an approved student or teacher account to start a private tutoring session.</p>
-          <form class="ai-tutor-compose" id="aiTutorForm"><label class="sr-only" for="aiTutorMessage">Your message</label><textarea id="aiTutorMessage" rows="3" maxlength="2500" placeholder="Type your question or practise a conversation…" required></textarea><div class="ai-tutor-actions"><button class="btn btn-light-outline" id="aiTutorVoiceInput" type="button">🎙 Speak</button><button class="btn btn-light-outline" id="aiTutorReadReply" type="button" disabled>▶ Read last reply</button><button class="btn btn-teal" id="aiTutorSend" type="submit">Send to tutor</button></div></form>
-          <p class="ai-tutor-disclaimer">Voice input uses your browser's speech recognition where available. Spoken replies use browser text-to-speech. This is not a live human or real-time audio call. AI usage may incur API charges.</p>
+          <div class="ai-tutor-heading">
+            <div>
+              <p class="section-label">LEARNING PATH 10 • PERSONAL ENGLISH PRACTICE</p>
+              <h2 id="aiTutorTitle">Your AI Language Tutor</h2>
+              <p>Practise English through guided conversations, grammar explanations, vocabulary support and writing feedback. Choose a learning activity and work at your own pace.</p>
+            </div>
+            <span class="ai-tutor-chip">TEXT • VOICE</span>
+          </div>
+
+          <div class="ai-tutor-feature-grid" aria-label="AI tutor learning activities">
+            <article><span>💬</span><strong>Conversation Practice</strong><small>Everyday, academic and professional English</small></article>
+            <article><span>✍️</span><strong>Grammar & Writing</strong><small>Understand errors and improve your sentences</small></article>
+            <article><span>📚</span><strong>Vocabulary Builder</strong><small>Learn meanings, usage and examples</small></article>
+            <article><span>🎙</span><strong>Speaking Support</strong><small>Speak, transcribe and practise fluency</small></article>
+          </div>
+
+          <div class="ai-tutor-controls">
+            <label for="aiTutorLevel">Your English level
+              <select id="aiTutorLevel">
+                <option>A1 · Beginner</option><option>A2 · Elementary</option>
+                <option selected>B1 · Intermediate</option><option>B2 · Upper intermediate</option>
+                <option>C1 · Advanced</option><option>C2 · Proficient</option>
+              </select>
+            </label>
+            <label for="aiTutorFocus">What would you like to practise?
+              <select id="aiTutorFocus">
+                <option>Everyday conversation</option><option>Grammar explanation</option>
+                <option>Vocabulary building</option><option>Academic English</option>
+                <option>Agriculture English</option><option>Writing feedback</option>
+                <option>Speaking and fluency</option><option>Interview and presentation</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="ai-tutor-starters">
+            <div class="ai-tutor-starters-heading"><strong>Try a learning activity</strong><span>Choose a prompt to get started</span></div>
+            <div class="ai-tutor-prompt-list">
+              <button type="button" class="ai-prompt-chip" data-ai-prompt="Let us have a friendly English conversation. Ask me one question at a time and gently correct my mistakes.">Start a conversation</button>
+              <button type="button" class="ai-prompt-chip" data-ai-prompt="Explain one useful English grammar rule with simple examples, then give me five practice questions.">Learn grammar</button>
+              <button type="button" class="ai-prompt-chip" data-ai-prompt="Teach me ten useful English words for academic and college life, with meanings and example sentences.">Build vocabulary</button>
+              <button type="button" class="ai-prompt-chip" data-ai-prompt="I will share a paragraph. Review its grammar, clarity and vocabulary, explain my mistakes and suggest an improved version.">Improve my writing</button>
+              <button type="button" class="ai-prompt-chip" data-ai-prompt="Conduct a short job interview in English. Ask one question at a time and give feedback on each answer.">Practise an interview</button>
+            </div>
+          </div>
+
+          <div class="ai-tutor-chat-heading"><strong>My tutoring session</strong><button type="button" class="btn btn-light-outline" id="aiTutorClear">Clear this session</button></div>
+          <div class="ai-tutor-chat" id="aiTutorChat" aria-live="polite">
+            <div class="ai-chat-empty" id="aiTutorEmpty"><strong>Namaste! Welcome to your AI Language Tutor.</strong><p>Select a learning activity above or type a message below. I can guide you step by step at your English level.</p></div>
+          </div>
+          <p class="ai-tutor-status" id="aiTutorStatus" role="status">Sign in with your approved account to start a tutoring session.</p>
+          <form class="ai-tutor-compose" id="aiTutorForm">
+            <label class="sr-only" for="aiTutorMessage">Your message</label>
+            <textarea id="aiTutorMessage" rows="3" maxlength="2500" placeholder="Ask a question, write a sentence, or start practising English…" required></textarea>
+            <div class="ai-tutor-actions">
+              <button class="btn btn-light-outline" id="aiTutorVoiceInput" type="button">🎙 Speak</button>
+              <button class="btn btn-light-outline" id="aiTutorReadReply" type="button" disabled>▶ Read last reply</button>
+              <button class="btn btn-teal" id="aiTutorSend" type="submit">Send to tutor</button>
+            </div>
+          </form>
+          <p class="ai-tutor-disclaimer">Voice input uses browser speech recognition where available. Spoken replies use text-to-speech. AI responses require the secure AI tutor service to be configured by the administrator; API keys must never be placed in browser code.</p>
         </section>
         <section class="module-reading-card" aria-labelledby="moduleReadingHeading">
           <div class="annotation-heading-row"><div><p class="section-label">READING & UNDERSTANDING</p><h2 id="moduleReadingHeading">Read the passage</h2></div><span class="annotation-badge">READ • HIGHLIGHT • NOTE</span></div>

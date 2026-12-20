@@ -1680,3 +1680,20 @@ body.learning-module-open .site-footer { display:none; }
 .pronunciation-navigation{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px;border-top:1px solid #e7edf1}
 .pronunciation-navigation button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:640px){.pronunciation-navigation button{flex:1 1 100%}.pronunciation-practice-heading{display:grid}}
+
+/* Learning Path 10 – AI Language Tutor */
+.ai-tutor-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.ai-tutor-feature-grid article{display:flex;flex-direction:column;gap:7px;padding:15px;border:1px solid #dce8e8;border-radius:14px;background:#f7fbfb;min-width:0}
+.ai-tutor-feature-grid article>span{font-size:1.35rem}
+.ai-tutor-feature-grid strong{color:#173b59;font-size:.94rem}
+.ai-tutor-feature-grid small{color:#657783;line-height:1.45}
+.ai-tutor-starters{padding:17px;border:1px solid #dce8e8;border-radius:14px;background:#f7fbfb;margin:16px 0}
+.ai-tutor-starters-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px;color:#173b59}
+.ai-tutor-starters-heading span{font-size:.82rem;color:#657783}
+.ai-tutor-prompt-list{display:flex;flex-wrap:wrap;gap:9px}
+.ai-prompt-chip{border:1px solid #b9d9d5;background:#fff;color:#176e6a;border-radius:999px;padding:9px 13px;font:inherit;font-size:.88rem;cursor:pointer}
+.ai-prompt-chip:hover,.ai-prompt-chip:focus{background:#e8f6f3;border-color:#238b83}
+.ai-tutor-chat-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px;color:#173b59}
+.ai-tutor-chat-heading .btn{padding:7px 11px;font-size:.82rem}
+@media(max-width:760px){.ai-tutor-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-tutor-starters-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.ai-tutor-feature-grid{grid-template-columns:1fr}.ai-tutor-chat-heading{align-items:flex-start;flex-direction:column}}
