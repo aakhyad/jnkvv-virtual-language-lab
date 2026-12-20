@@ -311,6 +311,7 @@
             <h3>Guided Group Discussion Studio</h3>
             <p>Complete 50 guided lessons across five progressive levels. Each lesson includes a discussion task, useful expressions, a timed speaking challenge, a model contribution and self-assessment.</p>
             <p id="stage3DiscussionLevel" class="stage3-tag" aria-live="polite">Level 01 · Foundation</p>
+            <p id="stage3DiscussionLessonType" class="stage3-tag" aria-live="polite">Core lesson</p>
             <label for="stage3DiscussionTopic">Select a lesson
               <select id="stage3DiscussionTopic"></select>
             </label>
@@ -339,6 +340,50 @@
             <div id="stage3DiscussionLevelCheck" class="stage3-prompt" hidden><strong>Level completion check</strong><p>This is the final lesson of this level. Deliver a 60–90 second contribution, respond to a different viewpoint and review all five behaviours before moving to the next level.</p></div>
           </div>
         </section>
+
+        <section id="liveGroupDiscussionCentre" class="stage3-subpanel" aria-labelledby="liveGdTitle" style="margin-top:20px;border:1px solid #cfe2de;border-radius:14px;padding:18px;background:#f4faf8">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+            <div><p class="section-label">ADDITIONAL FEATURE · LIVE COLLABORATION</p><h3 id="liveGdTitle">Live Group Discussion Centre</h3><p>Practise English with fellow students in small, moderated audio/video discussion rooms.</p></div>
+            <span class="stage3-tag">UP TO 5 PARTICIPANTS</span>
+          </div>
+          <div id="liveGdSetup" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+            <label>Your display name<input id="liveGdName" maxlength="40" placeholder="Enter your name" autocomplete="name"></label>
+            <label>Discussion topic<input id="liveGdTopic" maxlength="120" placeholder="e.g. Should universities make internships compulsory?"></label>
+            <label>Schedule (optional)<input id="liveGdSchedule" type="datetime-local"></label>
+            <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
+              <button class="btn btn-teal" id="liveGdCreate" type="button">Create a room</button>
+            </div>
+            <label>Room code<input id="liveGdCode" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code"></label>
+            <div style="display:flex;gap:8px;align-items:end"><button class="btn btn-light-outline" id="liveGdJoin" type="button">Join a room</button></div>
+          </div>
+          <p id="liveGdStatus" class="speech-output" role="status" aria-live="polite">Create a room or enter a room code. Your browser will ask permission before using the camera and microphone.</p>
+          <div id="liveGdRoom" hidden>
+            <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+              <div><strong>Room code: <span id="liveGdRoomCode"></span></strong><p id="liveGdRoomTopic" style="margin:4px 0"></p><small id="liveGdRoomSchedule"></small></div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn btn-light-outline" id="liveGdCopyCode" type="button">Copy room code</button><button class="btn btn-light-outline" id="liveGdLeave" type="button">Leave room</button></div>
+            </div>
+            <div id="liveGdWaiting" class="stage3-prompt" hidden>Waiting for the room host to approve your request.</div>
+            <div id="liveGdApprovals" class="stage3-prompt" hidden><strong>Participant requests</strong><div id="liveGdPendingList"></div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+              <button class="btn btn-teal" id="liveGdStartMedia" type="button" disabled>Start camera & microphone</button>
+              <button class="btn btn-light-outline" id="liveGdMute" type="button" disabled>Mute microphone</button>
+              <button class="btn btn-light-outline" id="liveGdCamera" type="button" disabled>Turn camera off</button>
+              <button class="btn btn-light-outline" id="liveGdHand" type="button" disabled>Raise hand</button>
+            </div>
+            <div id="liveGdVideos" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px"></div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px">
+              <input id="liveGdChatInput" maxlength="500" placeholder="Write a message to the group…" disabled>
+              <button class="btn btn-light-outline" id="liveGdSendChat" type="button" disabled>Send</button>
+            </div>
+            <div id="liveGdChat" aria-live="polite" style="max-height:180px;overflow:auto;margin-top:8px;padding:8px;border:1px solid #dce7e4;border-radius:8px;background:#fff"></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px">
+              <div><small id="liveGdParticipants">Participants: 1 / 5</small><div id="liveGdParticipantList" style="font-size:.82rem;color:#53696e;margin-top:4px"></div></div>
+              <button class="btn btn-light-outline" id="liveGdReport" type="button">Download session summary</button>
+            </div>
+          </div>
+          <p style="font-size:.82rem;color:#65777b;margin:12px 0 0">Privacy: audio/video is peer-to-peer after room signalling. Use a private room code and do not share sensitive information. Room access is controlled by the room host; institutional teacher-only permissions require role-based policies to be configured.</p>
+        </section>
+
         <section class="stage4-panel" id="stage4AssessmentPanel" hidden aria-labelledby="stage4AssessmentTitle">
           <div class="stage2-panel-heading"><div><p class="section-label">STAGE 4 • TEST • REVIEW • PRINT</p><h2 id="stage4AssessmentTitle">Question Paper &amp; Assessment Centre</h2><p>Create a student practice test or prepare a printable teacher question paper with a separate answer key.</p></div><span class="stage2-tag">ASSESS • EVALUATE • IMPROVE</span></div>
           <div class="stage4-notice"><strong>Assessment resource:</strong> This release uses a reviewed starter question bank. Generated papers are practice/working drafts; teachers should review them before formal examination use.</div>
@@ -633,6 +678,7 @@
   <script src="script.js?v=lp06-50-fix-20261220"></script>
   <script src="language-resources.js"></script>
   <script src="practice-enhancements.js"></script>
+  <script type="module" src="live-discussion.js"></script>
   <script type="module" src="supabase-auth.js"></script>
   <script type="module" src="ai-tutor.js"></script>
 </body>
