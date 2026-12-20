@@ -2744,17 +2744,15 @@ function renderStage3Discussion(item){
     module.items.forEach((lesson,index)=>{
       const option=document.createElement("option");
       option.value=String(index);
-      option.textContent=`${String(index+1).padStart(2,"0")} · ${lesson[0]}${lesson[5]==="ASSESSMENT"?" — Level assessment":lesson[5]==="PRACTICE"?" — Practice":" — Core"}`;
+      option.textContent=`${String(index+1).padStart(2,"0")} · ${lesson[0]}`;
       topic.append(option);
     });
     topic.value=String(selectedIndex);
   }
-  const levelNames={FOUNDATION:"Level 01 · Foundation",INTERACTION:"Level 02 · Speaking & Interaction",ARGUMENTATION:"Level 03 · Argumentation & Critical Thinking",LEADERSHIP:"Level 04 · Leadership & Professional Discussions",ADVANCED:"Level 05 · Advanced GD & Real-World Simulation"};
+  const levelNames={FOUNDATION:"Foundation",INTERACTION:"Speaking & Interaction",ARGUMENTATION:"Argumentation & Critical Thinking",LEADERSHIP:"Leadership & Professional Discussions",ADVANCED:"Advanced GD & Real-World Simulation"};
   const level= item?.[4] || "FOUNDATION";
   const levelLabel=$("#stage3DiscussionLevel");
   if(levelLabel)levelLabel.textContent=levelNames[level]||level;
-  const lessonType=$("#stage3DiscussionLessonType");
-  if(lessonType)lessonType.textContent=item?.[5]==="ASSESSMENT"?"Level assessment":item?.[5]==="PRACTICE"?"Guided practice challenge":"Core lesson";
   const prompt=$("#stage3DiscussionPrompt");
   if(prompt)prompt.textContent=item?.[2]||"Prepare your opening statement, supporting points and respectful response.";
   const feedback=$("#stage3DiscussionFeedback");
