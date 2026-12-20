@@ -104,135 +104,16 @@
     next.addEventListener('click',()=>choose(currentIndex+1));previous.addEventListener('click',()=>choose(currentIndex-1));select.addEventListener('change',()=>choose(0));choose(0);
   }
   function buildReadingErrorPanel(){
-    const host=$('#stage3WritingPanel');
-    if(!host || $('#peProofreadingLab')) return;
-
-    const panel=make('section','practice-enhancement');
-    panel.id='peProofreadingLab';
-    panel.append(make('h3','','Proofreading challenge'));
-    panel.append(make('p','pe-muted','Read the paragraph and rewrite it correctly. After you check, each sentence will be marked so you can see what needs correction and compare it with the model answer.'));
-
-    const originalSentences=[
-      'Farmers uses modern technologies to improve agricultural production.',
-      'Soil testing help farmers identify nutrient deficiencies.',
-      'Many farmers does not follow the recommended fertiliser application methods.',
-      'This practices can reduce crop productivity.'
-    ];
-    const correctSentences=[
-      'Farmers use modern technologies to improve agricultural production.',
-      'Soil testing helps farmers identify nutrient deficiencies.',
-      'Many farmers do not follow the recommended fertiliser application methods.',
-      'These practices can reduce crop productivity.'
-    ];
-    const prompt=make('div','pe-paragraph');
-    prompt.setAttribute('aria-label','Paragraph containing four sentences to correct');
-    originalSentences.forEach((sentence,i)=>{
-      const line=make('p','pe-proofread-original',`${i+1}. ${sentence}`);
-      prompt.append(line);
-    });
-
-    const answer=make('textarea','pe-writing-input');
-    answer.rows=5;
-    answer.style.width='100%';
-    answer.placeholder='Rewrite all four sentences here, one after another...';
-    answer.setAttribute('aria-label','Your corrected paragraph');
-
-    const check=make('button','btn btn-teal','Check my corrections');
-    check.type='button';
-    const reset=make('button','btn btn-light-outline','Try again');
-    reset.type='button';
-    const toolbar=make('div','pe-toolbar');
-    toolbar.append(check,reset);
-
-    const out=make('div','pe-feedback','Write your corrected paragraph, then select “Check my corrections”.');
-    const review=make('div','pe-proofread-review');
-    panel.append(prompt,answer,toolbar,out,review);
-    host.append(panel);
-
-    const normalize=s=>String(s||'')
-      .toLowerCase()
-      .replace(/[’']/g,"'")
-      .replace(/[^a-z0-9\s']/g,' ')
-      .replace(/\s+/g,' ')
-      .trim();
-
-    function splitSentences(value){
-      return String(value||'').match(/[^.!?]+[.!?]?/g)?.map(s=>s.trim()).filter(Boolean) || [];
-    }
-
-    check.addEventListener('click',()=>{
-      const typed=answer.value.trim();
-      if(!typed){
-        addFeedback(out,'Please write your corrected paragraph before checking it.','error');
-        review.replaceChildren();
-        return;
-      }
-      const submitted=splitSentences(typed);
-      review.replaceChildren();
-      out.replaceChildren();
-      out.className='pe-feedback';
-
-      let correctCount=0;
-      const heading=make('h4','','Sentence-by-sentence result');
-      review.append(heading);
-
-      for(let i=0;i<Math.max(correctSentences.length,submitted.length);i++){
-        const expected=correctSentences[i];
-        const actual=submitted[i];
-        const isCorrect=Boolean(expected && actual && normalize(actual)===normalize(expected));
-        if(isCorrect) correctCount++;
-
-        const card=make('article',`pe-proofread-result ${isCorrect?'is-correct':'is-incorrect'}`);
-        card.style.cssText=`border:1px solid ${isCorrect?'#b9dfcc':'#efc2be'};border-left:4px solid ${isCorrect?'#16845b':'#c84b4b'};border-radius:10px;padding:12px 14px;margin:10px 0;background:${isCorrect?'#f2faf6':'#fff7f6'};`;
-        const status=make('strong',isCorrect?'pe-correct':'pe-error',
-          isCorrect?`✓ Sentence ${i+1}: Correct`:`✗ Sentence ${i+1}: Needs correction`);
-        card.append(status);
-
-        if(actual){
-          const learnerLine=make('p','');
-          learnerLine.append(make('strong','','Your sentence: '),document.createTextNode(actual));
-          card.append(learnerLine);
-        } else {
-          card.append(make('p','pe-error','Your sentence: Not provided.'));
-        }
-
-        if(expected){
-          const answerLine=make('p','');
-          answerLine.append(make('strong','','Correct sentence: '),document.createTextNode(expected));
-          card.append(answerLine);
-        } else {
-          card.append(make('p','pe-error','Extra sentence: this exercise has four sentences. Check whether you have combined or added a sentence.'));
-        }
-
-        if(!isCorrect && expected){
-          const why=[
-            'Use the base verb “use” with the plural subject “Farmers”.',
-            '“Soil testing” is singular, so use “helps”.',
-            'Use “do not” with the plural subject “farmers”.',
-            'Use the plural demonstrative “These” with “practices”.'
-          ][i];
-          card.append(make('p','pe-muted',why));
-        }
-        review.append(card);
-      }
-
-      const score=Math.round((correctCount/correctSentences.length)*100);
-      out.append(make('h4','',`Your result: ${correctCount} of 4 sentences correct (${score}%).`));
-      out.append(make('p','',correctCount===4
-        ?'Excellent. All four sentences match the model correction.'
-        :'The red-marked sentences need revision. Read the correct sentence and explanation under each one, then try again.'));
-      if(submitted.length!==correctSentences.length){
-        out.append(make('p','pe-muted',`You entered ${submitted.length} sentence(s). This task contains four sentences; check that you have rewritten all four separately.`));
-      }
-    });
-
-    reset.addEventListener('click',()=>{
-      answer.value='';
-      review.replaceChildren();
-      out.className='pe-feedback';
-      out.textContent='Write your corrected paragraph, then select “Check my corrections”.';
-      answer.focus();
-    });
+    const host=$('#stage3WritingPanel'); if(!host || $('#peProofreadingLab')) return;
+    const panel=make('section','practice-enhancement');panel.id='peProofreadingLab';panel.append(make('h3','', 'Proofreading challenge'));
+    panel.append(make('p','pe-muted','Read the paragraph, find the language errors and compare your corrections with the answer key.'));
+    const prompt=make('div','pe-paragraph','Farmers uses modern technologies to improve agricultural production. Soil testing help farmers identify nutrient deficiencies. Many farmers does not follow the recommended fertiliser application methods. This practices can reduce crop productivity.');
+    const answer=make('textarea','pe-writing-input');answer.rows=4;answer.style.width='100%';answer.placeholder='Write the corrected paragraph here...';
+    const check=make('button','btn btn-teal','Check my corrections');check.type='button';const reveal=make('button','btn btn-light-outline','Show model answer');reveal.type='button';const out=make('div','pe-feedback','Find and correct the errors before checking.');
+    const toolbar=make('div','pe-toolbar');toolbar.append(check,reveal);panel.append(prompt,answer,toolbar,out);host.append(panel);
+    const model='Farmers use modern technologies to improve agricultural production. Soil testing helps farmers identify nutrient deficiencies. Many farmers do not follow the recommended fertiliser application methods. These practices can reduce crop productivity.';
+    check.addEventListener('click',()=>{const t=answer.value.trim();if(!t){addFeedback(out,'Please write your corrected paragraph first.','error');return;}const a=t.toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();const expected=model.toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();const words=expected.split(' ');const hit=words.filter((w,i)=>a.split(' ')[i]===w).length;addFeedback(out,`Your response has been checked against the model. Approximate position match: ${Math.round(hit/words.length*100)}%. Review the model answer and compare meaning, grammar and sentence structure.`,hit/words.length>.85?'success':'');});
+    reveal.addEventListener('click',()=>{out.replaceChildren();const h=make('strong','','Model answer');const p=make('p','',model);const note=make('p','pe-muted','Key corrections: uses → use; help → helps; does → do; This → These.');out.append(h,p,note);out.className='pe-feedback success';});
   }
   function buildSpeakingFeedback(){
     const host=$('#stage3SpeakingPanel'); if(!host || $('#peSpeakingCoach')) return;
@@ -254,6 +135,7 @@
     panel.append(steps);
     const task=make('div','pe-model-box');task.append(make('h4','','1. Understand today’s task'));
     const taskText=make('p','',prompt());task.append(taskText);
+    const taskLevel=make('span','pe-task-count','A1 · Beginner');task.append(taskLevel);
     const taskNav=make('div','pe-toolbar pe-task-navigation');
     const previousTask=make('button','btn btn-light-outline','← Previous task');previousTask.type='button';
     const nextTask=make('button','btn btn-teal','Next task →');nextTask.type='button';
@@ -342,7 +224,7 @@
         ]}
       ];
       const level=levels[levelIndex];
-      // Keep CEFR labels out of the response text; learners focus on the task and model.
+      taskLevel.textContent=`${level.name} · 10-sentence model`;
       modelText.textContent=level.sentences.join(' ');
       plan.value='';
       transcript.value='';
@@ -406,14 +288,150 @@
     });
     retry.addEventListener('click',()=>{transcript.value='';feedback.textContent='Ready for another attempt. Use your plan and try to make your answer clearer.';status.textContent='Ready to practise again.';});
   }
+
   function buildWritingCoach(){
-    const host=$('#stage3WritingPanel');if(!host||$('#peWritingCoach'))return;
-    const panel=make('section','practice-enhancement');panel.id='peWritingCoach';panel.append(make('h3','','Detailed writing feedback'));
-    panel.append(make('p','pe-muted','Check selected common grammar patterns, capitalisation, punctuation and paragraph development.'));
-    const out=make('div','pe-feedback','Write at least one complete sentence, then review your work.');const button=make('button','btn btn-light-outline','Check common language errors');button.type='button';panel.append(button,out);host.append(panel);
-    button.addEventListener('click',()=>{const text=safeText($('#stage3WritingResponse')?.value);if(!text){addFeedback(out,'Please write something in the Writing Workshop first.','error');return;}const r=analyse(text);out.replaceChildren();out.className='pe-feedback';out.append(make('strong','','Writing review'));const count=text.split(/\s+/).length;out.append(make('p','',`Word count: ${count}. Sentence endings: ${(text.match(/[.!?](?=\s|$)/g)||[]).length}.`));if(r.findings.length){const ul=make('ul','pe-correction-list');r.findings.forEach(f=>{const li=make('li');li.append(make('span','pe-error',f.wrong+' '),make('span','pe-correct','→ '+f.right),make('div','pe-muted',f.why));ul.append(li)});out.append(ul);out.append(make('p','','Suggested text: '+r.corrected));}else out.append(make('p','','No matching common errors were detected. Review meaning, paragraph structure and evidence as well.'));});
+    const host=$('#stage3WritingPanel');
+    if(!host || $('#peWritingLabTools')) return;
+    const tasks = [["01 Foundation Writing", "Build complete sentences", "Practise subject, verb, object and complete thought; avoid fragments.", "Write five complete sentences about your university learning experience.", "5 sentences", "University life offers many opportunities to learn. Students attend classes, read academic material and work with peers. Clear sentences help them communicate ideas. Regular practice improves confidence. Feedback helps writers identify areas for improvement."], ["01 Foundation Writing", "Punctuation and capitalisation", "Use capitals, full stops, commas, question marks and apostrophes accurately.", "Edit a short paragraph with missing punctuation and incorrect capitals.", "80–100 words", "Good writing begins with clear sentences. Each sentence should start with a capital letter and end with suitable punctuation. Commas help separate items and ideas, while question marks identify direct questions."], ["01 Foundation Writing", "Subject–verb agreement", "Match the verb to the subject, including singular, plural and compound subjects.", "Write six sentences using singular and plural subjects correctly.", "6 sentences", "A student writes carefully. Students write regularly. The lecturer explains the concept. The lecturers explain the concepts. Research requires patience. These activities develop confidence."], ["01 Foundation Writing", "Tenses in context", "Choose present, past and future forms according to time and meaning.", "Describe a learning activity you completed last week and what you plan to do next week.", "100–120 words", "Last week, I completed a group assignment. I collected information, discussed the findings and prepared a short presentation. Next week, I will revise the report and practise explaining the main points."], ["01 Foundation Writing", "Articles and prepositions", "Use a, an, the and common prepositions accurately.", "Write a paragraph describing your classroom, library or study space.", "80–100 words", "The college library is a quiet place for study. Students can use computers to access electronic resources. Books are arranged on shelves, and notices are displayed near the entrance."], ["01 Foundation Writing", "Paragraph unity", "Develop one central idea and remove sentences that do not support it.", "Write one paragraph on the value of regular reading.", "100–120 words", "Regular reading strengthens learning. It introduces students to new ideas and subject-specific vocabulary. It also helps them recognise how arguments are organised. A consistent reading routine can improve comprehension and writing over time."], ["01 Foundation Writing", "Topic sentences and supporting details", "Write a clear topic sentence followed by relevant explanations and examples.", "Develop a paragraph about time management for university students.", "100–120 words", "Time management helps university students balance academic responsibilities. A weekly plan can make deadlines easier to manage. Breaking large assignments into smaller tasks also reduces last-minute pressure. Students should review their plans and adjust them when priorities change."], ["01 Foundation Writing", "Descriptive writing", "Use precise nouns, verbs and sensory details without unnecessary repetition.", "Describe a place on your campus where students enjoy studying.", "120–150 words", "The reading room is bright and orderly. Rows of desks provide space for individual study, while a noticeboard displays academic information. The quiet atmosphere helps students concentrate, consult reference materials and prepare for examinations."], ["01 Foundation Writing", "Narrative writing", "Organise events in a logical sequence with a beginning, development and ending.", "Narrate a memorable learning experience from your college life.", "150–180 words", "My first seminar presentation was a challenging experience. I prepared notes and practised several times, but I felt nervous when I stood before the audience. As I began explaining the topic, my confidence improved. The questions from participants helped me understand what I needed to clarify. The experience taught me that preparation and practice make communication more effective."], ["01 Foundation Writing", "Diary and reflective journal", "Record an experience, your response, what you learned and a future action.", "Write a journal entry after completing a group assignment.", "120–150 words", "Today our group submitted the assignment. I learned that dividing responsibilities early makes collaboration easier. We faced difficulty combining different writing styles, so we reviewed the draft together. Next time, I will suggest a shared outline before individual sections are written."], ["02 Developing Writing", "Summarising a passage", "Identify the central message and essential supporting points in your own words.", "Summarise a passage supplied by your teacher in 4–5 sentences.", "80–120 words", "A concise summary identifies the main idea and the most important supporting points. It removes repeated examples and minor details while preserving the original meaning. It should use the writer's own words and acknowledge the source when required."], ["02 Developing Writing", "Paraphrasing accurately", "Change wording and sentence structure while preserving meaning and citing the source.", "Paraphrase a short paragraph from a course reading and add an in-text citation.", "100–130 words", "Paraphrasing involves expressing a source's idea in a new structure and wording while retaining its meaning. The writer must still acknowledge the original author because the idea is not their own."], ["02 Developing Writing", "Compare-and-contrast writing", "Compare two subjects using consistent criteria and balanced transitions.", "Compare printed books and electronic books for university study.", "150–180 words", "Printed and electronic books both support academic study, but they offer different experiences. Printed books allow readers to annotate physical pages, whereas electronic books can be searched quickly and accessed remotely. The most suitable format depends on reading purpose, accessibility and personal preference."], ["02 Developing Writing", "Cause-and-effect writing", "Explain causes and consequences without claiming unsupported relationships.", "Explain factors that may influence student participation in classroom discussions.", "150–180 words", "Student participation may be influenced by preparation, confidence and classroom climate. When students understand the topic, they may feel more ready to contribute. Supportive discussion rules can also reduce anxiety. However, participation varies across individuals and should not be attributed to a single factor."], ["02 Developing Writing", "Argumentative paragraph", "State a position, support it with reasons and acknowledge a counterpoint.", "Should universities provide structured writing support to all students?", "150–180 words", "Universities should provide structured writing support because clear writing is essential across disciplines. Workshops can help students organise ideas, use evidence and revise drafts. Some students may prefer independent practice, but optional tutorials and online resources can accommodate different needs. Such support can strengthen academic communication."], ["02 Developing Writing", "Critical response", "Summarise a claim, evaluate its reasoning and explain your judgement.", "Respond to the claim: 'Longer assignments are always better than shorter assignments.'", "150–180 words", "The claim assumes that length is a reliable measure of quality. However, an effective assignment is judged by relevance, evidence, organisation and clarity. A concise response may address a question more effectively than a longer text containing repetition. Therefore, length should reflect the task requirements rather than determine quality."], ["02 Developing Writing", "Review writing", "Describe the work, identify its purpose and evaluate strengths and limitations.", "Write a review of a book, article, lecture or educational video you have used.", "180–220 words", "The resource introduces its topic in a clear sequence and provides useful examples. Its strongest feature is the connection between key concepts and practical situations. Some sections could provide more recent evidence. Overall, it is a useful starting point for readers who want an introduction to the subject."], ["02 Developing Writing", "Creative short story", "Build a setting, character, conflict and resolution using coherent paragraphs.", "Write a short story about a student who discovers an unexpected solution to a learning problem.", "250–300 words", "A student struggled to understand a difficult topic before an examination. Instead of memorising the notes again, she formed a small study group. Each member explained one concept using examples. By the end of the week, the group had created a shared guide that helped everyone revise more confidently."], ["02 Developing Writing", "Writing a personal reflection", "Connect experience, analysis, learning and a specific next step.", "Reflect on a presentation, practical class or volunteering experience.", "180–220 words", "The activity helped me recognise the importance of preparation. I initially focused on completing the task, but later understood that explaining the process was equally important. Feedback showed me where my communication could improve. In future, I will plan the structure earlier and invite a peer to review my work."], ["03 Academic Writing", "Academic essay structure", "Develop an introduction, focused body paragraphs and a conclusion that answers the question.", "Write an essay on the role of critical thinking in higher education.", "300–400 words", "Critical thinking supports higher education by helping students examine claims, evaluate evidence and develop reasoned conclusions. It encourages learners to compare perspectives rather than accept information without question. Through reading, discussion and writing, students can practise identifying assumptions and explaining their reasoning. Universities can strengthen these skills through inquiry-based tasks and constructive feedback."], ["03 Academic Writing", "Academic argument and thesis statement", "Create a focused, debatable thesis and align each paragraph with it.", "Write a thesis statement and outline for an essay on digital learning.", "Thesis + outline", "Thesis: Digital learning can widen access to higher education when institutions combine reliable technology with accessible teaching materials and student support. Outline: access and flexibility; learning resources; barriers to participation; support strategies; conclusion."], ["03 Academic Writing", "Literature review organisation", "Group sources by themes, compare findings and identify patterns or gaps.", "Create a thematic outline for a literature review using at least five authentic sources.", "Outline + 200 words", "A thematic literature review can be organised around definitions, major approaches, reported outcomes and methodological limitations. Within each theme, compare the authors' methods and findings. Conclude by identifying what remains uncertain and how the proposed study addresses a specific gap."], ["03 Academic Writing", "Synthesis matrix", "Compare authors, questions, methods, findings and limitations across sources.", "Prepare a synthesis matrix for five articles from your discipline.", "5-source matrix", "Use columns for author and year, research question, method, context, main finding, limitation and relevance to your topic. After completing the matrix, group studies with similar findings and note where results differ."], ["03 Academic Writing", "Writing an introduction", "Move from broad context to a focused problem, rationale and objective.", "Draft an introduction for an assignment or research report in your subject.", "200–250 words", "Begin by introducing the broad topic and explaining its relevance. Narrow the discussion to the specific issue addressed. Identify why the issue matters, what aspect requires attention and what the present work aims to examine. Support factual statements with suitable sources."], ["03 Academic Writing", "Discussion writing", "Interpret results, relate them to objectives and literature, and address alternative explanations.", "Write a discussion paragraph using a real result or a clearly labelled hypothetical example.", "200–250 words", "The observed pattern should be interpreted in relation to the study objective. Compare it with relevant published findings and consider contextual differences that may explain agreement or variation. Avoid claiming causation unless the study design supports it. State limitations that affect interpretation."], ["03 Academic Writing", "Conclusion and implications", "Answer the question, synthesise key points and make proportionate recommendations.", "Write a conclusion for a completed assignment or study.", "150–200 words", "The discussion shows that the issue has several connected dimensions. The main conclusion is that [insert evidence-supported conclusion]. The implications include [specific implication]. The work is limited by [limitation], and future study could examine [next step]."], ["03 Academic Writing", "Academic tone and hedging", "Use precise, cautious language and distinguish evidence from opinion.", "Revise an informal paragraph into an appropriately cautious academic style.", "150–180 words", "The findings suggest an association between the variables under the conditions examined. Further investigation is required to determine whether the pattern applies in other settings. These results should therefore be interpreted within the limits of the sample and method."], ["03 Academic Writing", "Integrating quotations and evidence", "Introduce evidence, cite it accurately and explain its relevance to your argument.", "Write a paragraph integrating one short quotation and one paraphrased source.", "150–180 words", "Introduce the author's point, provide the quotation or paraphrase with the required citation, and explain how it supports your claim. Do not allow a quotation to replace your own analysis. Check the source and page details before submission."], ["03 Academic Writing", "Editing an academic draft", "Revise for focus, logical sequence, paragraph unity and unnecessary repetition.", "Take one page of your own assignment and produce a revised version with a short revision note.", "1 revised page", "Revision note: I clarified the central argument, moved the evidence closer to the claim it supports and removed repeated sentences. I also checked that each paragraph contributes to the assignment question."], ["04 Research & Publication Writing", "Research synopsis", "Present background, problem, objectives, methods, expected contribution and references.", "Prepare a synopsis outline for a proposed study in your discipline.", "500–700 words", "A synopsis should introduce the topic, establish the problem and explain why the study is needed. It should state a clear aim, measurable objectives, research questions and a feasible method. Include a proposed timeline, ethical considerations and authentic references."], ["04 Research & Publication Writing", "Thesis chapter planning", "Plan the purpose, key sections and links between chapters in a thesis.", "Create a chapter-wise outline for a thesis in your subject area.", "Chapter outline", "A typical thesis may include introduction, literature review, materials and methods, results, discussion, conclusion and references. The exact structure should follow institutional and disciplinary requirements. Each chapter should have a clear purpose and connect logically to the research objectives."], ["04 Research & Publication Writing", "Writing a methodology section", "Describe design, setting, sample, tools, procedure and analysis transparently.", "Draft a methodology section for a study you have conducted or are proposing.", "250–350 words", "Describe the research design and explain why it is suitable. Specify the study setting, sampling approach, participants or materials, instruments, procedure and analysis plan. Include ethical approval and consent information where applicable. Report only procedures actually used or planned."], ["04 Research & Publication Writing", "Reporting results", "Present findings accurately using text, tables or figures with units and sample details.", "Write a results paragraph from a genuine dataset or a supplied classroom dataset.", "150–200 words", "Report the key values and patterns in a logical order. Refer to each table or figure by number and define abbreviations and units. Avoid explaining causes in the results section unless the required format combines results and discussion."], ["04 Research & Publication Writing", "Writing a research abstract", "Summarise background, objective, method, verified results and conclusion.", "Write a structured abstract for a completed study; use placeholders where results are unavailable.", "200–250 words", "Background: [context]. Objective: [aim]. Methods: [design, sample and analysis]. Results: [insert verified findings]. Conclusion: [evidence-based conclusion]. Ensure that the abstract matches the full paper and does not introduce claims absent from the study."], ["04 Research & Publication Writing", "Citation styles: APA, MLA and Chicago", "Recognise the differences between author-date and notes/bibliography systems.", "Format the same book and journal article references in APA, MLA and Chicago using supplied bibliographic details.", "3 styles", "Prepare each reference using the current official style guidance. Check author order, year, title capitalisation, journal or publisher details, volume, issue, pages and DOI. Do not guess missing bibliographic information."], ["04 Research & Publication Writing", "Reference list accuracy", "Check that every in-text citation has a matching reference and vice versa.", "Audit a short reference list for missing fields, inconsistent formatting and unmatched citations.", "Reference audit", "Create a two-way check: every cited source appears in the reference list, and every listed source is cited in the text unless the style guide permits otherwise. Verify DOI and publication details against the original source."], ["04 Research & Publication Writing", "Journal submission cover letter", "Explain manuscript relevance, originality and compliance without overstating claims.", "Draft a cover letter for submitting a completed manuscript to a suitable journal.", "250–300 words", "Dear Editor, Please consider our manuscript, '[Title]', for publication in [Journal]. The paper examines [topic] using [brief method]. We believe it may interest the journal's readership because [reason]. The manuscript is original, has been approved by all authors and is not under consideration elsewhere, if these statements are accurate. Sincerely, [Corresponding author]."], ["04 Research & Publication Writing", "Response to reviewer comments", "Reply point by point, remain respectful and identify exact manuscript changes.", "Prepare a response to two hypothetical reviewer comments using a response table.", "2–4 responses", "Reviewer comment: [quote or summarise]. Response: We thank the reviewer for this suggestion. We have [action taken] and revised [section/page/line]. Where a suggestion was not adopted, explain the reason respectfully and support it with evidence."], ["04 Research & Publication Writing", "Research integrity and authorship statement", "Describe authorship contributions, conflicts, funding and data availability accurately.", "Prepare an integrity checklist and draft the relevant statements for a manuscript.", "Checklist + statements", "Confirm that authors meet the journal's authorship criteria, contributions are transparent, conflicts and funding are disclosed, permissions are obtained and data statements are accurate. Follow the journal and institution policies."], ["05 Grammar, Editing & Proofreading", "Identify sentence fragments and run-ons", "Recognise incomplete clauses and sentences joined incorrectly.", "Correct a paragraph containing fragments and run-on sentences.", "100–150 words", "A complete sentence expresses a full thought. Join closely related independent clauses with suitable punctuation or conjunctions. Avoid connecting several complete sentences with commas alone."], ["05 Grammar, Editing & Proofreading", "Correct subject–verb agreement", "Find agreement errors in complex and compound sentences.", "Edit ten sentences and explain the agreement rule for each correction.", "10 sentences", "Check the true subject before selecting the verb. Ignore intervening phrases that do not change the subject's number. Pay attention to indefinite pronouns and compound subjects."], ["05 Grammar, Editing & Proofreading", "Improve tense consistency", "Keep tense choices consistent unless the time frame changes.", "Edit a short narrative and an academic paragraph for tense consistency.", "2 paragraphs", "Use past tense for completed procedures, present tense for established knowledge and present tense when discussing what a text or table shows, according to the required style. Keep the time frame clear."], ["05 Grammar, Editing & Proofreading", "Articles and preposition editing", "Review a/an/the and common preposition patterns in context.", "Proofread a paragraph and explain five article or preposition corrections.", "120–150 words", "Read each noun phrase in context. Decide whether it is specific, general, countable or uncountable. Check prepositions as part of the phrase rather than translating word by word."], ["05 Grammar, Editing & Proofreading", "Active and passive voice", "Choose voice according to emphasis, clarity and disciplinary convention.", "Rewrite a methods paragraph using an appropriate balance of active and passive voice.", "120–150 words", "Use active voice when the actor matters or improves clarity. Passive voice may be suitable when the procedure or material is the focus. Avoid using passive constructions simply to sound formal."], ["05 Grammar, Editing & Proofreading", "Punctuation and sentence boundaries", "Correct comma splices, misplaced commas, semicolons and quotation punctuation.", "Edit a paragraph with at least eight punctuation errors.", "120–150 words", "Use a full stop to separate complete thoughts. Use commas to clarify sentence structure, not to join independent clauses by themselves. Apply quotation and reference punctuation consistently with the selected style."], ["05 Grammar, Editing & Proofreading", "Remove wordiness and repetition", "Replace unnecessary phrases with concise, precise wording.", "Reduce a 150-word paragraph to approximately 100 words without losing key meaning.", "100 words", "Concise writing removes repetition while preserving important qualifications and evidence. Prefer direct verbs, specific nouns and clear sentence structures. Do not remove details that are essential to the argument."], ["05 Grammar, Editing & Proofreading", "Improve cohesion and transitions", "Use reference words, logical connectors and topic progression to link ideas.", "Revise a paragraph so its sentences flow logically from one to the next.", "150–180 words", "Check whether each sentence follows from the previous one. Use transitions to show relationships such as contrast, cause, sequence or addition. Avoid inserting connectors where the logical relationship is unclear."], ["05 Grammar, Editing & Proofreading", "Proofread for consistency and style", "Check spelling, abbreviations, headings, numbers, tables and formatting consistently.", "Proofread two pages of your own work using a structured checklist.", "2 pages", "Check spelling and punctuation first, then headings, abbreviations, numbering, table labels, citations and reference formatting. Follow one style guide consistently and verify names, dates and numerical values."], ["05 Grammar, Editing & Proofreading", "Final edit and revision reflection", "Produce a clean final draft and explain the most important changes you made.", "Revise one earlier task and write a short reflection on three improvements.", "Final draft + 100 words", "Revision reflection: I improved [area one] by [change], clarified [area two] by [change] and corrected [area three]. The next skill I want to practise is [skill] because [reason]."], ["02 Developing Writing", "Choose precise academic vocabulary", "Replace vague or repetitive words with accurate discipline-appropriate vocabulary.", "Revise a paragraph by replacing vague words such as good, bad, thing and a lot with precise terms.", "120–150 words", "Precise vocabulary helps readers understand the intended meaning. Select words that reflect the strength of the evidence and the context. Avoid using technical terms merely to make writing appear complex."]];
+    const toolbar=make('section','practice-enhancement');
+    toolbar.id='peWritingLabTools';
+    toolbar.style.cssText='margin:12px 0;padding:16px;border:1px solid #d7e7e2;border-radius:12px;background:#f5fbf9';
+    toolbar.innerHTML=`
+      <h3 style="margin:0 0 5px">Writing Laboratory · Guided Learning Path</h3>
+      <p class="pe-muted">Progress from sentence foundations to academic writing, research publication and independent editing. Choose one task, write, review and save your work.</p>
+      <label for="peWritingCategory">Choose your learning level</label>
+      <select id="peWritingCategory" style="width:100%;padding:10px;border:1px solid #cbdad7;border-radius:8px;background:#fff;margin:5px 0 10px"></select>
+      <label for="peWritingTask">Choose a writing activity</label>
+      <select id="peWritingTask" style="width:100%;padding:10px;border:1px solid #cbdad7;border-radius:8px;background:#fff;margin:5px 0 10px"></select>
+      <div id="peWritingTaskMeta" class="pe-muted"></div>
+      <div style="margin:10px 0;padding:12px;background:#fff;border:1px solid #dce8e5;border-radius:9px">
+        <strong>Task guidance</strong><p id="peWritingInstruction" style="margin:6px 0"></p>
+        <strong>Your writing prompt</strong><p id="peWritingPrompt" style="margin:6px 0"></p>
+        <div id="peWritingModelBox" style="margin-top:8px"></div>
+      </div>
+      <label for="peWritingDraft"><strong>Your writing space</strong></label>
+      <textarea id="peWritingDraft" rows="9" style="width:100%;margin-top:6px;padding:11px;border:1px solid #cbdad7;border-radius:8px;background:#fff" placeholder="Start writing here..."></textarea>
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0">
+        <span id="peWritingWordCount" class="pe-muted">0 words · 0 characters</span><span id="peWritingTarget" class="pe-muted"></span>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin:10px 0">
+        <button type="button" class="btn btn-teal" id="peWritingReview">Review my writing</button>
+        <button type="button" class="btn btn-light-outline" id="peWritingSave">Save draft</button>
+        <button type="button" class="btn btn-light-outline" id="peWritingLoad">Load saved draft</button>
+        <button type="button" class="btn btn-light-outline" id="peWritingClear">Clear</button>
+      </div>
+      <div id="peWritingFeedback" class="pe-feedback" aria-live="polite">Choose an activity and begin writing. Your draft remains yours; feedback is guidance, not a grade.</div>
+      <details style="margin-top:12px;padding:10px;background:#fff;border:1px solid #dce8e5;border-radius:9px">
+        <summary style="font-weight:700;cursor:pointer">Writing tools and self-practice</summary>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px">
+          <button type="button" class="btn btn-light-outline" data-writing-tool="rewrite">Rewrite & Improve</button>
+          <button type="button" class="btn btn-light-outline" data-writing-tool="arrange">Arrange the Sentences</button>
+          <button type="button" class="btn btn-light-outline" data-writing-tool="complete">Complete the Paragraph</button>
+          <button type="button" class="btn btn-light-outline" data-writing-tool="tone">Formal vs Informal</button>
+          <button type="button" class="btn btn-light-outline" data-writing-tool="situation">Writing from Situations</button>
+          <button type="button" class="btn btn-light-outline" data-writing-tool="timer">Timed Writing Challenge</button>
+          <button type="button" class="btn btn-light-outline" data-writing-tool="compare">Model Answer Comparison</button>
+        </div>
+        <div id="peWritingMiniPractice" class="pe-paragraph" style="margin-top:10px">Select a practice tool to begin.</div>
+      </details>
+      <details style="margin-top:10px;padding:10px;background:#fff;border:1px solid #dce8e5;border-radius:9px">
+        <summary style="font-weight:700;cursor:pointer">Vocabulary builder</summary>
+        <p class="pe-muted">Useful academic transitions and precise alternatives. Choose words that fit your meaning.</p>
+        <div id="peWritingVocabulary" class="pe-paragraph"></div>
+      </details>
+      <details style="margin-top:10px;padding:10px;background:#fff;border:1px solid #dce8e5;border-radius:9px">
+        <summary style="font-weight:700;cursor:pointer">Self-assessment rubric</summary>
+        <p class="pe-muted">Rate your own draft from 1 (needs work) to 4 (strong). This is a reflection tool, not an official grade.</p>
+        <div id="peWritingRubric"></div><strong id="peWritingRubricScore"></strong>
+      </details>
+      <details style="margin-top:10px;padding:10px;background:#fff;border:1px solid #dce8e5;border-radius:9px">
+        <summary style="font-weight:700;cursor:pointer">My writing portfolio</summary>
+        <p class="pe-muted">Saved drafts are stored in this browser on this device. They are not uploaded to a teacher or server.</p>
+        <div id="peWritingPortfolio"></div>
+      </details>`;
+    host.insertBefore(toolbar,host.querySelector('#stage3WritingPrompt')||host.firstChild);
+    const $w=id=>toolbar.querySelector('#'+id);
+    const levels=[...new Set(tasks.map(x=>x[0]))];
+    levels.forEach((level,i)=>{const o=make('option','',level);o.value=level;$w('peWritingCategory').append(o);});
+    const draft=$w('peWritingDraft'),feedback=$w('peWritingFeedback'),taskSelect=$w('peWritingTask');
+    const storageKey='jnkvv-lp07-writing-drafts-v1';
+    const readDrafts=()=>{try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(e){return[]}};
+    const writeDrafts=items=>{try{localStorage.setItem(storageKey,JSON.stringify(items.slice(-30)));return true}catch(e){return false}};
+    let active=tasks[0],timerId=null,seconds=0;
+    function countWords(){const text=draft.value.trim();const words=text?text.split(/\s+/).length:0;$w('peWritingWordCount').textContent=`${words} words · ${draft.value.length} characters`;}
+    function fillTasks(){taskSelect.replaceChildren();tasks.filter(x=>x[0]===$w('peWritingCategory').value).forEach(x=>{const o=make('option','',x[1]);o.value=x[1];taskSelect.append(o)});updateTask();}
+    function updateTask(){
+      active=tasks.find(x=>x[0]===$w('peWritingCategory').value&&x[1]===taskSelect.value)||tasks[0];
+      $w('peWritingInstruction').textContent=active[2];$w('peWritingPrompt').textContent=active[3];
+      $w('peWritingTarget').textContent='Suggested length: '+active[4];
+      draft.value='';draft.placeholder='Write your '+active[1].toLowerCase()+' here...';countWords();
+      const model=make('button','btn btn-light-outline','View model / guidance');model.type='button';
+      const box=$w('peWritingModelBox');box.replaceChildren(model);
+      model.addEventListener('click',()=>{let p=box.querySelector('p');if(!p){p=make('p','pe-muted',active[5]||'Use a clear structure, your own examples and verified information.');box.append(p)}else p.remove();});
+      feedback.textContent='Read the prompt, plan your ideas and write in your own words.';
+    }
+    $w('peWritingCategory').addEventListener('change',fillTasks);taskSelect.addEventListener('change',updateTask);draft.addEventListener('input',countWords);fillTasks();
+    $w('peWritingReview').addEventListener('click',()=>{
+      const text=safeText(draft.value);if(!text){addFeedback(feedback,'Write something before reviewing your draft.','error');return;}
+      const result=analyse(text),words=text.trim().split(/\s+/).length,sentences=(text.match(/[.!?](?=\s|$)/g)||[]).length,paragraphs=text.split(/\n\s*\n/).filter(Boolean).length;
+      feedback.replaceChildren();feedback.className='speech-output pe-feedback';feedback.append(make('strong','','Writing review'));
+      feedback.append(make('p','',`Word count: ${words} · Sentence endings: ${sentences} · Paragraphs: ${paragraphs} · Suggested length: ${active[4]}`));
+      const checks=[];
+      if(!/^[A-Z“"']/.test(text))checks.push('Begin with a capital letter.');
+      if(!/[.!?]["')\]]?$/.test(text.trim()))checks.push('Check the final punctuation.');
+      if(sentences<2)checks.push('Develop the response using complete sentences.');
+      if(!/\b(because|for example|however|therefore|also|in addition|first|finally|consequently)\b/i.test(text))checks.push('Consider adding a logical transition where it helps the reader.');
+      if(result.findings.length){feedback.append(make('h4','','Possible language corrections'));const ul=make('ul','');result.findings.forEach(f=>{const li=make('li');li.append(make('span','pe-error',f.wrong+' '),make('span','pe-correct','→ '+f.right),make('div','pe-muted',f.why));ul.append(li)});feedback.append(ul);}
+      else feedback.append(make('p','pe-muted','No matching common grammar patterns were detected. This does not guarantee that the draft is error-free.'));
+      if(checks.length){feedback.append(make('h4','','Revision suggestions'));const ul=make('ul','');checks.forEach(x=>ul.append(make('li','',x)));feedback.append(ul);}
+      feedback.append(make('p','pe-muted','This automated review checks selected language patterns and basic structure. It does not verify factual accuracy, citations, originality or the full meaning of your writing. Ask your teacher for subject-specific feedback.'));
+    });
+    $w('peWritingSave').addEventListener('click',()=>{
+      const text=safeText(draft.value);if(!text){addFeedback(feedback,'Write something before saving.','error');return;}
+      const saved=readDrafts();saved.push({title:active[1],level:active[0],text,date:new Date().toLocaleString()});
+      if(writeDrafts(saved)){addFeedback(feedback,'Draft saved in this browser. You can find it in My writing portfolio.','success');renderPortfolio()}else addFeedback(feedback,'This browser could not save the draft. Check its storage settings.','error');
+    });
+    $w('peWritingLoad').addEventListener('click',()=>{const saved=readDrafts();const item=saved[saved.length-1];if(!item){addFeedback(feedback,'No saved drafts were found in this browser.','error');return;}draft.value=item.text;countWords();addFeedback(feedback,`Loaded: ${item.title} (${item.date}).`,'success')});
+    $w('peWritingClear').addEventListener('click',()=>{draft.value='';countWords();feedback.textContent='Draft cleared. Choose a task and start again.'});
+    function renderPortfolio(){const box=$w('peWritingPortfolio');box.replaceChildren();const saved=readDrafts().slice().reverse();if(!saved.length){box.textContent='No saved drafts yet.';return;}saved.forEach((item,index)=>{const row=make('div','pe-paragraph');row.style.margin='7px 0';row.append(make('strong','',item.title+' · '+item.level),make('p','pe-muted',item.date));const load=make('button','btn btn-light-outline','Open draft');load.type='button';load.addEventListener('click',()=>{draft.value=item.text;countWords();});row.append(load);box.append(row);});}
+    renderPortfolio();
+    const rubricItems=['Relevance to the task','Organisation and paragraph flow','Grammar and sentence clarity','Vocabulary and academic tone','Use of examples and evidence'];
+    rubricItems.forEach(label=>{const row=make('label','');row.style.cssText='display:flex;justify-content:space-between;gap:8px;align-items:center;margin:7px 0';row.append(make('span','',label));const sel=make('select');[1,2,3,4].forEach(n=>{const o=make('option','',String(n));o.value=n;sel.append(o)});sel.addEventListener('change',scoreRubric);row.append(sel);$w('peWritingRubric').append(row)});
+    function scoreRubric(){const total=[...$w('peWritingRubric').querySelectorAll('select')].reduce((n,x)=>n+Number(x.value),0);$w('peWritingRubricScore').textContent=`Self-assessment: ${total}/20 · Review the lowest-rated area first.`;}
+    scoreRubric();
+    const vocab=['however','therefore','furthermore','in contrast','for instance','consequently','in addition','nevertheless','the findings suggest','the evidence indicates','a possible explanation','within the limits of this study','important → significant / relevant / substantial (choose by meaning)','good → effective / beneficial / appropriate (choose by context)','bad → limited / ineffective / harmful (choose by evidence)'];
+    $w('peWritingVocabulary').textContent=vocab.join(' · ');
+    const mini=$w('peWritingMiniPractice');
+    const miniTasks={
+      rewrite:'Rewrite this weak sentence more precisely: “The results are very good and show a lot of things.” Explain what the results actually show, using verified details.',
+      arrange:'Arrange these sentences logically: (1) Finally, the findings were discussed. (2) Data were collected using the stated method. (3) The study aimed to examine the research question. (4) The results were analysed.',
+      complete:'Complete the paragraph: “Regular revision supports learning because ________. For example, ________. Therefore, students should ________.”',
+      tone:'Convert this informal message into a formal academic message: “Hi, I didn’t get what we have to do for the assignment. Can you explain?”',
+      situation:'Situation: You have completed a practical class. Write a short reflective paragraph explaining what you learned, one difficulty and how you would improve next time.',
+      timer:'Timed writing challenge: Write a 100-word paragraph on “A skill I want to develop this semester”. Start the 5-minute timer below.',
+      compare:'Write your own paragraph first. Then open “View model / guidance” for the selected task and compare purpose, structure, evidence and clarity—not just matching words.'
+    };
+    toolbar.querySelectorAll('[data-writing-tool]').forEach(btn=>btn.addEventListener('click',()=>{
+      const key=btn.dataset.writingTool;mini.replaceChildren(make('p','',miniTasks[key]||''));
+      if(key==='timer'){
+        const display=make('strong','','05:00');display.style.fontSize='1.2rem';const start=make('button','btn btn-teal','Start 5-minute timer');start.type='button';const stop=make('button','btn btn-light-outline','Stop');stop.type='button';mini.append(display,start,stop);
+        let left=300,timer=null;const paint=()=>display.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+        start.addEventListener('click',()=>{if(timer)return;timer=setInterval(()=>{left--;paint();if(left<=0){clearInterval(timer);timer=null;addFeedback(feedback,'Time is up. Review your paragraph for focus, clarity and punctuation.','success')}},1000)});
+        stop.addEventListener('click',()=>{if(timer)clearInterval(timer);timer=null;});
+      }
+    }));
+    const proof=make('details','practice-enhancement');proof.id='peProofreadingPractice';proof.style.cssText='margin-top:14px;padding:12px;border:1px solid #dce8e5;border-radius:9px;background:#fff';
+    const summary=make('summary','','Optional proofreading challenge');
+    const explain=make('p','pe-muted','Correct the errors, then compare your revision with the suggested version.');
+    const source=make('div','pe-paragraph','Students writes assignments in different ways. A clear paragraph have one main idea. Writers should checks grammar and punctuation before they submit the work.');
+    const answer=make('textarea','pe-writing-input');answer.rows=4;answer.style.cssText='width:100%;margin-top:8px';answer.placeholder='Rewrite the paragraph with corrections...';
+    const actions=make('div','pe-toolbar');const check=make('button','btn btn-teal','Check proofreading');check.type='button';const reveal=make('button','btn btn-light-outline','Show suggested version');reveal.type='button';
+    const result=make('div','pe-feedback','Rewrite the paragraph, then check your work.');actions.append(check,reveal);proof.append(summary,explain,source,answer,actions,result);host.append(proof);
+    const modelAnswer='Students write assignments in different ways. A clear paragraph has one main idea. Writers should check grammar and punctuation before they submit the work.';
+    check.addEventListener('click',()=>{const val=safeText(answer.value);if(!val){addFeedback(result,'Rewrite the paragraph before checking.','error');return;}const norm=x=>x.toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();const expected=norm(modelAnswer).split(' '),actual=norm(val).split(' ');let same=0;expected.forEach((w,i)=>{if(actual[i]===w)same++});addFeedback(result,`Your revision matches approximately ${Math.round(same/expected.length*100)}% of the model word sequence. Review subject–verb agreement: “Students write”, “paragraph has” and “writers should check”.`,same/expected.length>.88?'success':'');});
+    reveal.addEventListener('click',()=>{result.replaceChildren(make('strong','','Suggested version'),make('p','',modelAnswer));result.className='pe-feedback success';});
   }
-  function buildExtraGrammar(){
+function buildExtraGrammar(){
     const host=$('#stage3GrammarPanel');if(!host||$('#peGrammarDrill'))return;
     const panel=make('section','practice-enhancement');panel.id='peGrammarDrill';panel.append(make('h3','','More grammar practice'));
     panel.append(make('p','pe-muted','Practise additional sentence-correction questions. Each new question gives an explanation.'));
@@ -421,73 +439,6 @@
     function draw(){if(order.length===0)order=grammar.map((_,i)=>i).sort(()=>Math.random()-.5);current=order.pop();const q=grammar[current];question.textContent=q[0];options.replaceChildren();[q[0],q[1],q[1].replace(/\.$/,'')+' incorrectly.'].sort(()=>Math.random()-.5).forEach(opt=>{const b=make('button','',opt);b.type='button';b.addEventListener('click',()=>{options.querySelectorAll('button').forEach(x=>x.disabled=true);const ok=opt===q[1];b.setAttribute('aria-pressed','true');addFeedback(feedback,(ok?'Correct. ':'Not quite. Correct sentence: '+q[1]+' ')+q[2],ok?'success':'error');});options.append(b)});addFeedback(feedback,'Select the grammatically correct sentence.');}
     next.addEventListener('click',draw);draw();
   }
-
-  function buildCareerProofreadingPanel(){
-    const screen=$('#learningModuleScreen');
-    if(!screen || !screen.querySelector('#moduleWrittenResponse')) return;
-    const title=screen.querySelector('#moduleActivityTitle');
-    const moduleLabel=screen.querySelector('#moduleActivityLevel');
-    const careerActive=/career|academic|professional/i.test((title?.textContent||'')+' '+(moduleLabel?.textContent||'')+' '+(screen.textContent||''));
-    if(!careerActive) return;
-    if($('#peCareerProofreading',screen)) return;
-
-    const response=$('#moduleWrittenResponse',screen);
-    const panel=make('section','practice-enhancement');
-    panel.id='peCareerProofreading';
-    panel.style.cssText='margin:16px 0;padding:16px;border:1px solid #d7e7e2;border-radius:12px;background:#f5fbf9';
-    panel.append(make('h3','','Writing review — Academic & Career Skills Centre'));
-    panel.append(make('p','pe-muted','Write your answer in the response box above. Select Check my writing to review each sentence. Common grammar errors will be highlighted with a suggested correction and explanation.'));
-    const check=make('button','btn btn-teal','Check my writing');check.type='button';
-    const clear=make('button','btn btn-light-outline','Clear review');clear.type='button';
-    const actions=make('div','pe-toolbar');actions.append(check,clear);
-    const result=make('div','pe-feedback','Your sentence-by-sentence feedback will appear here.');
-    panel.append(actions,result);
-    response.insertAdjacentElement('afterend',panel);
-
-    const rules=[
-      {re:/\b(farmers|students|researchers|teachers)\s+(uses|does|has|is)\b/gi,fix:m=>m.replace(/\buses\b/i,'use').replace(/\bdoes\b/i,'do').replace(/\bhas\b/i,'have').replace(/\bis\b/i,'are'),why:'A plural subject normally takes a plural verb.'},
-      {re:/\b(soil testing|research|communication|education|technology)\s+(help|improve|provide|support)\b/gi,fix:m=>m.replace(/\bhelp\b/i,'helps').replace(/\bimprove\b/i,'improves').replace(/\bprovide\b/i,'provides').replace(/\bsupport\b/i,'supports'),why:'This singular subject needs a singular verb.'},
-      {re:/\bthis\s+(practices|methods|skills|results|findings)\b/gi,fix:m=>m.replace(/^this\b/i,'These'),why:'Use “these” with a plural noun.'},
-      {re:/\bi\b/g,fix:()=> 'I',why:'The pronoun “I” is always capitalised.'},
-      {re:/\s+([,.!?;:])/g,fix:m=>m.replace(/\s+/g,''),why:'Do not leave a space before punctuation.'}
-    ];
-    check.addEventListener('click',()=>{
-      const text=safeText(response.value);
-      result.replaceChildren();
-      if(!text){addFeedback(result,'Please write your answer in the response box first.','error');return;}
-      const sentences=text.match(/[^.!?]+[.!?]?/g)?.map(s=>s.trim()).filter(Boolean)||[text];
-      let errors=0;
-      sentences.forEach((sentence,i)=>{
-        let corrected=sentence;const reasons=[];
-        rules.forEach(rule=>{
-          rule.re.lastIndex=0;
-          if(rule.re.test(corrected)){rule.re.lastIndex=0;const next=corrected.replace(rule.re,m=>rule.fix(m));if(next!==corrected)reasons.push(rule.why);corrected=next;}
-          rule.re.lastIndex=0;
-        });
-        const wrong=corrected!==sentence;if(wrong)errors++;
-        const card=make('article','');
-        card.style.cssText=`margin:8px 0;padding:12px;border-radius:9px;border-left:4px solid ${wrong?'#c84b4b':'#16845b'};background:${wrong?'#fff7f6':'#f2faf6'};border:1px solid ${wrong?'#efc2be':'#b9dfcc'}`;
-        card.append(make('strong','',wrong?`✗ Sentence ${i+1}: Needs correction`:`✓ Sentence ${i+1}: No listed common error detected`));
-        card.append(make('p','',`Your sentence: ${sentence}`));
-        if(wrong){card.append(make('p','',`Suggested correction: ${corrected}`));card.append(make('p','pe-muted',reasons.join(' ')));}
-        result.append(card);
-      });
-      result.append(make('strong','',`${errors} of ${sentences.length} sentence(s) contain a detected issue.`));
-      result.append(make('p','pe-muted','This checker identifies selected common grammar patterns only. It cannot guarantee that all grammar, meaning or factual errors have been found.'));
-    });
-    clear.addEventListener('click',()=>{result.replaceChildren();result.textContent='Review cleared. Your answer is unchanged.';});
-  }
-
-  function watchCareerModule(){
-    const screen=$('#learningModuleScreen');
-    if(!screen || screen.dataset.peCareerObserver) return;
-    screen.dataset.peCareerObserver='1';
-    const observer=new MutationObserver(()=>buildCareerProofreadingPanel());
-    observer.observe(screen,{childList:true,subtree:true,characterData:true});
-    buildCareerProofreadingPanel();
-  }
-
-  function init(){buildParagraphPanel();buildReadingErrorPanel();buildSpeakingFeedback();buildWritingCoach();buildExtraGrammar();}
-  watchCareerModule();
+  function init(){buildParagraphPanel();buildSpeakingFeedback();buildWritingCoach();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
