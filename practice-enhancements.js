@@ -421,6 +421,73 @@
     function draw(){if(order.length===0)order=grammar.map((_,i)=>i).sort(()=>Math.random()-.5);current=order.pop();const q=grammar[current];question.textContent=q[0];options.replaceChildren();[q[0],q[1],q[1].replace(/\.$/,'')+' incorrectly.'].sort(()=>Math.random()-.5).forEach(opt=>{const b=make('button','',opt);b.type='button';b.addEventListener('click',()=>{options.querySelectorAll('button').forEach(x=>x.disabled=true);const ok=opt===q[1];b.setAttribute('aria-pressed','true');addFeedback(feedback,(ok?'Correct. ':'Not quite. Correct sentence: '+q[1]+' ')+q[2],ok?'success':'error');});options.append(b)});addFeedback(feedback,'Select the grammatically correct sentence.');}
     next.addEventListener('click',draw);draw();
   }
+
+  function buildCareerProofreadingPanel(){
+    const screen=$('#learningModuleScreen');
+    if(!screen || !screen.querySelector('#moduleWrittenResponse')) return;
+    const title=screen.querySelector('#moduleActivityTitle');
+    const moduleLabel=screen.querySelector('#moduleActivityLevel');
+    const careerActive=/career|academic|professional/i.test((title?.textContent||'')+' '+(moduleLabel?.textContent||'')+' '+(screen.textContent||''));
+    if(!careerActive) return;
+    if($('#peCareerProofreading',screen)) return;
+
+    const response=$('#moduleWrittenResponse',screen);
+    const panel=make('section','practice-enhancement');
+    panel.id='peCareerProofreading';
+    panel.style.cssText='margin:16px 0;padding:16px;border:1px solid #d7e7e2;border-radius:12px;background:#f5fbf9';
+    panel.append(make('h3','','Writing review — Academic & Career Skills Centre'));
+    panel.append(make('p','pe-muted','Write your answer in the response box above. Select Check my writing to review each sentence. Common grammar errors will be highlighted with a suggested correction and explanation.'));
+    const check=make('button','btn btn-teal','Check my writing');check.type='button';
+    const clear=make('button','btn btn-light-outline','Clear review');clear.type='button';
+    const actions=make('div','pe-toolbar');actions.append(check,clear);
+    const result=make('div','pe-feedback','Your sentence-by-sentence feedback will appear here.');
+    panel.append(actions,result);
+    response.insertAdjacentElement('afterend',panel);
+
+    const rules=[
+      {re:/\b(farmers|students|researchers|teachers)\s+(uses|does|has|is)\b/gi,fix:m=>m.replace(/\buses\b/i,'use').replace(/\bdoes\b/i,'do').replace(/\bhas\b/i,'have').replace(/\bis\b/i,'are'),why:'A plural subject normally takes a plural verb.'},
+      {re:/\b(soil testing|research|communication|education|technology)\s+(help|improve|provide|support)\b/gi,fix:m=>m.replace(/\bhelp\b/i,'helps').replace(/\bimprove\b/i,'improves').replace(/\bprovide\b/i,'provides').replace(/\bsupport\b/i,'supports'),why:'This singular subject needs a singular verb.'},
+      {re:/\bthis\s+(practices|methods|skills|results|findings)\b/gi,fix:m=>m.replace(/^this\b/i,'These'),why:'Use “these” with a plural noun.'},
+      {re:/\bi\b/g,fix:()=> 'I',why:'The pronoun “I” is always capitalised.'},
+      {re:/\s+([,.!?;:])/g,fix:m=>m.replace(/\s+/g,''),why:'Do not leave a space before punctuation.'}
+    ];
+    check.addEventListener('click',()=>{
+      const text=safeText(response.value);
+      result.replaceChildren();
+      if(!text){addFeedback(result,'Please write your answer in the response box first.','error');return;}
+      const sentences=text.match(/[^.!?]+[.!?]?/g)?.map(s=>s.trim()).filter(Boolean)||[text];
+      let errors=0;
+      sentences.forEach((sentence,i)=>{
+        let corrected=sentence;const reasons=[];
+        rules.forEach(rule=>{
+          rule.re.lastIndex=0;
+          if(rule.re.test(corrected)){rule.re.lastIndex=0;const next=corrected.replace(rule.re,m=>rule.fix(m));if(next!==corrected)reasons.push(rule.why);corrected=next;}
+          rule.re.lastIndex=0;
+        });
+        const wrong=corrected!==sentence;if(wrong)errors++;
+        const card=make('article','');
+        card.style.cssText=`margin:8px 0;padding:12px;border-radius:9px;border-left:4px solid ${wrong?'#c84b4b':'#16845b'};background:${wrong?'#fff7f6':'#f2faf6'};border:1px solid ${wrong?'#efc2be':'#b9dfcc'}`;
+        card.append(make('strong','',wrong?`✗ Sentence ${i+1}: Needs correction`:`✓ Sentence ${i+1}: No listed common error detected`));
+        card.append(make('p','',`Your sentence: ${sentence}`));
+        if(wrong){card.append(make('p','',`Suggested correction: ${corrected}`));card.append(make('p','pe-muted',reasons.join(' ')));}
+        result.append(card);
+      });
+      result.append(make('strong','',`${errors} of ${sentences.length} sentence(s) contain a detected issue.`));
+      result.append(make('p','pe-muted','This checker identifies selected common grammar patterns only. It cannot guarantee that all grammar, meaning or factual errors have been found.'));
+    });
+    clear.addEventListener('click',()=>{result.replaceChildren();result.textContent='Review cleared. Your answer is unchanged.';});
+  }
+
+  function watchCareerModule(){
+    const screen=$('#learningModuleScreen');
+    if(!screen || screen.dataset.peCareerObserver) return;
+    screen.dataset.peCareerObserver='1';
+    const observer=new MutationObserver(()=>buildCareerProofreadingPanel());
+    observer.observe(screen,{childList:true,subtree:true,characterData:true});
+    buildCareerProofreadingPanel();
+  }
+
   function init(){buildParagraphPanel();buildReadingErrorPanel();buildSpeakingFeedback();buildWritingCoach();buildExtraGrammar();}
+  watchCareerModule();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
