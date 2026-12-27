@@ -66,8 +66,12 @@ function showSignedIn(user, profile) {
   activeUser = user; activeProfile = profile;
   const isAdmin = profile?.role === "admin";
   const isApprover = ["admin", "teacher"].includes(profile?.role);
+  // Any authenticated account must not see the Admin login button.
   const adminLoginButton = $("adminLoginButton");
-  if (adminLoginButton) adminLoginButton.hidden = isApprover;
+  if (adminLoginButton) adminLoginButton.hidden = true;
+  // Students get a header sign-out button; staff use the dashboard sign-out.
+  const studentHeaderSignOut = $("studentHeaderSignOut");
+  if (studentHeaderSignOut) studentHeaderSignOut.hidden = isApprover;
   document.body.classList.toggle("admin-authenticated", isApprover);
   document.body.classList.remove("admin-main-view");
   if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;

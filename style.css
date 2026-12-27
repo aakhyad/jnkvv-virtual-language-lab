@@ -1681,56 +1681,11 @@ body.learning-module-open .site-footer { display:none; }
 .pronunciation-navigation button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:640px){.pronunciation-navigation button{flex:1 1 100%}.pronunciation-practice-heading{display:grid}}
 
-/* Learning Path 10 – consolidated AI Language Tutor & Career Readiness Centre */
-.lp10-career-centre{display:block}
-.lp10-intro-note{padding:13px 15px;border-left:4px solid #218c83;background:#eef8f6;border-radius:9px;color:#355968;line-height:1.55;margin:15px 0}
-.lp10-area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
-.lp10-area-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;min-height:145px;padding:16px;border:1px solid #d9e6e8;border-radius:13px;background:#fff;color:#183b55;cursor:pointer;font:inherit;transition:border-color .15s,background .15s,transform .15s}
-.lp10-area-card:hover,.lp10-area-card:focus{border-color:#238b83;background:#f3fbf9;transform:translateY(-1px);outline:none}
-.lp10-area-card>span{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:#17857e}
-.lp10-area-card>b{font-size:.98rem;line-height:1.35}
-.lp10-area-card>small{font-size:.82rem;line-height:1.5;color:#657783}
-.lp10-interview-panel,.lp10-resources-panel,.lp10-progress-panel{padding:18px;margin:18px 0;border:1px solid #d9e6e8;border-radius:14px;background:#f9fcfc}
-.lp10-interview-panel h3,.lp10-resources-panel h3,.lp10-progress-panel h3,.lp10-studio-heading h3{margin:0 0 7px;color:#173b59}
-.lp10-subheading p:not(.section-label),.lp10-studio-heading p:not(.section-label),.lp10-progress-panel>p{color:#657783;line-height:1.55}
-.lp10-small-note{font-size:.8rem;line-height:1.5;color:#6b7c86;margin:12px 0 0}
-.lp10-resource-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
-.lp10-resource-list a{display:flex;flex-direction:column;gap:5px;padding:13px;border:1px solid #d9e6e8;border-radius:10px;background:#fff;color:#176e6a;text-decoration:none}
-.lp10-resource-list a:hover{border-color:#238b83;background:#f3fbf9}
-.lp10-resource-list small{color:#657783;line-height:1.4}
-.lp10-progress-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
-.lp10-progress-grid>div{display:flex;flex-direction:column;gap:5px;padding:15px;background:#fff;border:1px solid #d9e6e8;border-radius:10px}
-.lp10-progress-grid strong{font-size:1.6rem;color:#176e6a}
-.lp10-progress-grid small{color:#657783}
-.lp10-studio-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:25px 0 12px;padding-top:20px;border-top:1px solid #dce8e8}
-@media(max-width:850px){.lp10-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.lp10-area-grid,.lp10-resource-list{grid-template-columns:1fr}.lp10-progress-grid{grid-template-columns:1fr}.lp10-studio-heading{align-items:flex-start;flex-direction:column}.lp10-area-card{min-height:unset}}
 
-/* Live AI mock interview controls and transcript */
-.lp10-live-controls{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
-.lp10-live-status{padding:11px 13px;border-radius:9px;background:#edf7f6;color:#245b60;line-height:1.5}
-.lp10-live-transcript{max-height:360px;overflow:auto;padding:12px;border:1px solid #d9e6e8;border-radius:12px;background:#fff}
-.lp10-transcript-line{padding:11px 12px;margin:7px 0;border-radius:9px;background:#f4f8f9}
-.lp10-transcript-line strong{font-size:.76rem;letter-spacing:.06em;color:#176e6a}
-.lp10-transcript-line p{margin:6px 0 0;white-space:pre-wrap;line-height:1.55;color:#284557}
-.lp10-live-controls button:disabled{opacity:.5;cursor:not-allowed}
-
-/* Admin learning analytics: keep student, module, timestamp and duration readable. */
-.learning-time-row {
-  display: grid;
-  grid-template-columns: minmax(170px, 1fr) minmax(220px, 1.5fr) minmax(210px, 1fr) auto;
-  align-items: center;
-  gap: 8px 14px;
-  padding: 12px 14px;
-  border: 1px solid #e2eaf0;
-  border-radius: 10px;
-  background: #fff;
-  color: #536579;
-  font-size: 13px;
-}
-.learning-time-row strong { color: #173653; }
-.learning-time-row .learning-time-timestamp { color: #718397; font-size: 12px; }
-.learning-time-row b { color: #138b83; white-space: nowrap; }
-@media (max-width: 760px) {
-  .learning-time-row { grid-template-columns: 1fr; gap: 5px; }
+/* Keep the native hidden state effective even when button styles set display. */
+#adminLoginButton[hidden],
+#studentHeaderSignOut[hidden],
+#studentAssignmentsButton[hidden],
+#mainDashboardReturn[hidden] {
+  display: none !important;
 }
