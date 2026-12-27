@@ -1689,3 +1689,9 @@ body.learning-module-open .site-footer { display:none; }
 #mainDashboardReturn[hidden] {
   display: none !important;
 }
+
+
+/* Role-restricted learning paths: keep hidden cards out of the student dashboard. */
+.learning-card.role-restricted[hidden] {
+  display: none !important;
+}

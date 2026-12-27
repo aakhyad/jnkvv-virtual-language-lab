@@ -475,6 +475,11 @@ learningModules["ai-tutor"] = {title:"AI Language Tutor",description:"Practise E
 let activeLearningModule = null;
 let activeModuleItem = 0;
 function showLearningModule(key) {
+  if (key === "assessment" && !document.body.classList.contains("admin-authenticated")) {
+    const notice = document.querySelector("#authMessage") || document.querySelector("#adminDashboardMessage");
+    if (notice) notice.textContent = "The Question Paper & Assessment Centre is available only to authorised administrators and teachers. Students can access assessments assigned to them through My Assignments.";
+    return;
+  }
   const module = learningModules[key]; if (!module) return;
   activeLearningModule = key; activeModuleItem = 0;
   const main = $("#main"), screen = $("#learningModuleScreen");

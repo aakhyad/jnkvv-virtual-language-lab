@@ -66,6 +66,8 @@ function showSignedIn(user, profile) {
   activeUser = user; activeProfile = profile;
   const isAdmin = profile?.role === "admin";
   const isApprover = ["admin", "teacher"].includes(profile?.role);
+  const assessmentPathCard = document.querySelector('[data-role-restricted="assessment"]');
+  if (assessmentPathCard) assessmentPathCard.hidden = !isApprover;
   // Any authenticated account must not see the Admin login button.
   const adminLoginButton = $("adminLoginButton");
   if (adminLoginButton) adminLoginButton.hidden = true;
@@ -690,6 +692,8 @@ if (!configured) {
     if (result.allowed && loginRole !== "student" && result.profile?.role !== loginRole) {
       await supabase.auth.signOut();
       document.body.classList.remove("authenticated", "admin-authenticated");
+      const assessmentPathCard = document.querySelector('[data-role-restricted="assessment"]');
+      if (assessmentPathCard) assessmentPathCard.hidden = true;
       if ($("adminPortal")) $("adminPortal").hidden = true;
       if ($("studentUserChip")) $("studentUserChip").hidden = true;
       showLoginMode();
@@ -727,6 +731,8 @@ if (!configured) {
     if (error) showMessage("Could not sign out. Please try again.", "error");
     else {
       document.body.classList.remove("authenticated", "admin-authenticated");
+      const assessmentPathCard = document.querySelector('[data-role-restricted="assessment"]');
+      if (assessmentPathCard) assessmentPathCard.hidden = true;
       if ($("adminLoginButton")) $("adminLoginButton").hidden = false;
       if ($("studentHeaderSignOut")) $("studentHeaderSignOut").hidden = true;
       if ($("studentAssignmentsButton")) $("studentAssignmentsButton").hidden = true;
@@ -767,6 +773,8 @@ $("adminSignOut")?.addEventListener("click", async () => {
     return;
   }
   document.body.classList.remove("authenticated", "admin-authenticated", "admin-main-view");
+  const assessmentPathCard = document.querySelector('[data-role-restricted="assessment"]');
+  if (assessmentPathCard) assessmentPathCard.hidden = true;
   if ($("adminLoginButton")) $("adminLoginButton").hidden = false;
   if ($("studentHeaderSignOut")) $("studentHeaderSignOut").hidden = true;
   if ($("studentAssignmentsButton")) $("studentAssignmentsButton").hidden = true;
