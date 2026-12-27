@@ -28,19 +28,6 @@ function setBusy(button, busy, normalText) {
   button.disabled = busy;
   button.textContent = busy ? "Please wait…" : normalText;
 }
-function updateHeaderAuth(profile = null) {
-  const signedIn = Boolean(activeUser && profile);
-  const isApprover = ["admin", "teacher"].includes(profile?.role);
-  const adminLogin = $("adminLoginButton");
-  const gateAdminLogin = $("gateAdminLogin");
-  const headerSignOut = $("headerSignOut");
-  if (adminLogin) adminLogin.hidden = signedIn;
-  if (gateAdminLogin) gateAdminLogin.hidden = signedIn;
-  if (headerSignOut) headerSignOut.hidden = !signedIn;
-  const assignments = $("studentAssignmentsButton");
-  if (assignments) assignments.hidden = !signedIn || isApprover;
-}
-
 function showLoginMode() {
   dialog?.classList.toggle("admin-mode", loginRole !== "student");
   if (loginForm) loginForm.hidden = false;
@@ -77,7 +64,6 @@ function showSignupMode() {
 function showSignedIn(user, profile) {
   document.body.classList.add("authenticated");
   activeUser = user; activeProfile = profile;
-  updateHeaderAuth(profile);
   const isAdmin = profile?.role === "admin";
   const isApprover = ["admin", "teacher"].includes(profile?.role);
   document.body.classList.toggle("admin-authenticated", isApprover);
@@ -85,6 +71,8 @@ function showSignedIn(user, profile) {
   if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
   const adminPortal = $("adminPortal");
   if (adminPortal) adminPortal.hidden = !isApprover;
+  const reportsCentre = $("adminReportsCentre");
+  if (reportsCentre) reportsCentre.hidden = !isAdmin;
   const portalName = $("portalUserName"); if (portalName) portalName.textContent = profile?.full_name || user.email;
   const roleChip = $("portalRoleChip"); if (roleChip) roleChip.textContent = (profile?.role || "").toUpperCase();
   const portalTitle = $("adminPortalTitle"); if (portalTitle) portalTitle.textContent = isAdmin ? "Administrator Dashboard" : "Teacher Dashboard";
@@ -330,20 +318,10 @@ function formatDuration(seconds) {
   const mins = Math.floor(seconds / 60), secs = seconds % 60;
   return mins ? `${mins} min ${secs} sec` : `${secs} sec`;
 }
-function formatActivityDateTime(value) {
-  if (!value) return "Date/time unavailable";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Date/time unavailable";
-  return new Intl.DateTimeFormat("en-IN", {
-    day: "2-digit", month: "short", year: "numeric",
-    hour: "2-digit", minute: "2-digit", second: "2-digit",
-    hour12: true, timeZone: "Asia/Kolkata"
-  }).format(date);
-}
 async function loadLearningTimeReport() {
   const messageBox = $("learningReportMessage"), report = $("learningTimeReport");
-  if (!supabase || !report || !activeUser || !["admin", "teacher"].includes(activeProfile?.role)) return;
-  if (messageBox) messageBox.textContent = "Loading student learning activity with date and time…";
+  if (!supabase || !report) return;
+  if (messageBox) messageBox.textContent = "Loading student learning time…";
   const { data, error } = await supabase.from("learning_time_logs")
     .select("student_id, module_key, content_title, duration_seconds, recorded_at, profiles(full_name, roll_number)")
     .order("recorded_at", { ascending: false }).limit(1000);
@@ -351,38 +329,22 @@ async function loadLearningTimeReport() {
     if (messageBox) messageBox.textContent = "Learning-time report is not available yet. Run the supplied SQL migration and check Supabase permissions.";
     console.warn("Learning report error:", error.message); return;
   }
-  // Group by student, module, content and local calendar date. Keep the latest
-  // timestamp in each group so the admin sees when that activity was recorded.
-  const daily = new Map();
+  const totals = new Map();
   for (const item of data || []) {
-    const name = item.profiles?.full_name || "Student";
-    const roll = item.profiles?.roll_number || "";
-    const stamp = item.recorded_at ? new Date(item.recorded_at) : null;
-    const dateKey = stamp && !Number.isNaN(stamp.getTime())
-      ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(stamp)
-      : "unknown-date";
-    const key = `${item.student_id}|${item.module_key}|${item.content_title}|${dateKey}`;
-    const row = daily.get(key) || {
-      name, roll, module: item.module_key || "learning", content: item.content_title || "Learning content",
-      seconds: 0, latestAt: item.recorded_at || null
-    };
-    row.seconds += Number(item.duration_seconds || 0);
-    if (item.recorded_at && (!row.latestAt || new Date(item.recorded_at) > new Date(row.latestAt))) row.latestAt = item.recorded_at;
-    daily.set(key, row);
+    const name = item.profiles?.full_name || item.student_id;
+    const key = `${name}|${item.module_key}|${item.content_title}`;
+    const row = totals.get(key) || { name, roll: item.profiles?.roll_number || "", module: item.module_key, content: item.content_title, seconds: 0 };
+    row.seconds += Number(item.duration_seconds || 0); totals.set(key, row);
   }
   report.replaceChildren();
-  if (!daily.size) {
-    if (messageBox) messageBox.textContent = "No learning-time records have been collected yet. Student activity will appear here as they use the learning laboratory.";
-    return;
-  }
-  if (messageBox) messageBox.textContent = `Showing ${daily.size} student/module/day activity records (latest 1,000 source records). Date and time are shown in India Standard Time (IST).`;
-  for (const row of daily.values()) {
+  if (!totals.size) { if (messageBox) messageBox.textContent = "No learning-time records have been collected yet. Student activity will appear here as they use the learning laboratory."; return; }
+  if (messageBox) messageBox.textContent = "Showing recorded active learning time by student and content (latest 1,000 records).";
+  for (const row of [...totals.values()].sort((a,b) => b.seconds-a.seconds)) {
     const el = document.createElement("div"); el.className = "learning-time-row";
     const who = document.createElement("strong"); who.textContent = `${row.name}${row.roll ? ` (${row.roll})` : ""}`;
     const what = document.createElement("span"); what.textContent = `${row.module} · ${row.content}`;
-    const when = document.createElement("span"); when.className = "learning-time-timestamp"; when.textContent = `Last activity: ${formatActivityDateTime(row.latestAt)}`;
-    const duration = document.createElement("b"); duration.textContent = `Total: ${formatDuration(row.seconds)}`;
-    el.append(who, what, when, duration); report.append(el);
+    const duration = document.createElement("b"); duration.textContent = formatDuration(row.seconds);
+    el.append(who, what, duration); report.append(el);
   }
 }
 $("refreshLearningReport")?.addEventListener("click", loadLearningTimeReport);
@@ -439,6 +401,154 @@ async function loadStudentPerformanceOverview() {
   }
 }
 $("refreshStudentPerformance")?.addEventListener("click", loadStudentPerformanceOverview);
+
+// ---------------- Admin Reports & Downloads Centre ----------------
+let generatedAdminReport = [];
+let generatedAdminReportTitle = "JNKVV Language Laboratory Report";
+const reportDateTime = value => value ? new Date(value).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" }) : "—";
+const reportDateOnly = value => value ? new Date(value).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" }) : "—";
+const reportEscape = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function reportCellValue(value) {
+  if (value === null || value === undefined || value === "") return "—";
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+}
+function reportSetMessage(text, isError = false) {
+  const el = $("adminReportMessage");
+  if (el) { el.textContent = text; el.dataset.kind = isError ? "error" : "info"; }
+}
+function reportSetExportEnabled(enabled) {
+  ["exportAdminReportCsv", "exportAdminReportExcel", "exportAdminReportPdf"].forEach(id => { const b = $(id); if (b) b.disabled = !enabled; });
+}
+function renderAdminReport(rows, title) {
+  const preview = $("adminReportPreview"), count = $("adminReportRecordCount"), heading = $("adminReportPreviewTitle");
+  if (!preview) return;
+  preview.replaceChildren();
+  if (heading) heading.textContent = title;
+  if (count) count.textContent = `${rows.length} record${rows.length === 1 ? "" : "s"}`;
+  if (!rows.length) { const p = document.createElement("p"); p.className = "reports-empty"; p.textContent = "No records match the selected filters and date range."; preview.append(p); return; }
+  const columns = [...new Set(rows.flatMap(row => Object.keys(row)))];
+  const wrap = document.createElement("div"); wrap.className = "reports-table-wrap";
+  const table = document.createElement("table"); table.className = "reports-data-table";
+  const thead = document.createElement("thead"), hr = document.createElement("tr");
+  columns.forEach(key => { const th = document.createElement("th"); th.textContent = key.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase()); hr.append(th); });
+  thead.append(hr); table.append(thead);
+  const tbody = document.createElement("tbody");
+  rows.forEach(row => { const tr = document.createElement("tr"); columns.forEach(key => { const td = document.createElement("td"); td.textContent = reportCellValue(row[key]); tr.append(td); }); tbody.append(tr); });
+  table.append(tbody); wrap.append(table); preview.append(wrap);
+}
+function updateReportFilters() {
+  const type = $("adminReportType")?.value || "profiles";
+  const roleWrap = $("adminReportRole")?.closest("div");
+  const statusWrap = $("adminReportStatus")?.closest("div");
+  if (roleWrap) roleWrap.hidden = !["profiles", "learning", "assignments", "submissions"].includes(type);
+  if (statusWrap) statusWrap.hidden = !["profiles", "assignments"].includes(type);
+  const status = $("adminReportStatus");
+  if (status) {
+    const options = type === "assignments"
+      ? [["all", "All statuses"], ["published", "Published"], ["draft", "Draft"], ["archived", "Archived"]]
+      : [["all", "All statuses"], ["pending", "Pending"], ["approved", "Approved"], ["rejected", "Rejected"]];
+    const current = status.value;
+    status.replaceChildren(...options.map(([value, label]) => { const option = document.createElement("option"); option.value = value; option.textContent = label; return option; }));
+    status.value = options.some(([value]) => value === current) ? current : "all";
+  }
+}
+$("adminReportType")?.addEventListener("change", updateReportFilters);
+updateReportFilters();
+function reportRange() {
+  const from = $("adminReportFrom")?.value, to = $("adminReportTo")?.value;
+  if (!from || !to) throw new Error("Please select both From date and To date.");
+  if (from > to) throw new Error("From date cannot be later than To date.");
+  return { start: new Date(`${from}T00:00:00+05:30`).toISOString(), end: new Date(new Date(`${to}T00:00:00+05:30`).getTime() + 86400000 - 1).toISOString() };
+}
+async function fetchReportProfiles(ids = null, start = null, end = null, applyStatus = true) {
+  let q = supabase.from("profiles").select("id,full_name,roll_number,role,approval_status,college,created_at,approved_at").order("created_at", { ascending: false });
+  if (ids) { if (!ids.length) return []; q = q.in("id", ids); }
+  if (start) q = q.gte("created_at", start);
+  if (end) q = q.lte("created_at", end);
+  const role = $("adminReportRole")?.value || "all";
+  const status = $("adminReportStatus")?.value || "all";
+  if (role !== "all") q = q.eq("role", role);
+  if (applyStatus && status !== "all") q = q.eq("approval_status", status);
+  const { data, error } = await q.limit(5000);
+  if (error) throw error;
+  return data || [];
+}
+async function generateAdminReport() {
+  if (!supabase || activeProfile?.role !== "admin") { reportSetMessage("Only an administrator can generate institutional reports.", true); return; }
+  const button = $("generateAdminReport"); if (button) { button.disabled = true; button.textContent = "Generating…"; }
+  reportSetExportEnabled(false); generatedAdminReport = [];
+  try {
+    const { start, end } = reportRange();
+    const type = $("adminReportType")?.value || "profiles";
+    let rows = [], title = "";
+    if (type === "profiles") {
+      title = "Student & Teacher Registration";
+      const profiles = await fetchReportProfiles(null, start, end);
+      rows = profiles.map(p => ({ student_or_teacher: p.full_name || "—", enrollment_number: p.roll_number || "—", role: p.role, college: p.college || "—", registration_date: reportDateTime(p.created_at), approval_status: p.approval_status || "—", approved_date: reportDateTime(p.approved_at), email: "Not included in profile report" }));
+    } else if (type === "learning") {
+      title = "Learning Time & Module Usage";
+      let q = supabase.from("learning_time_logs").select("student_id,module_key,content_title,duration_seconds,recorded_at").gte("recorded_at", start).lte("recorded_at", end).order("recorded_at", { ascending: false }).limit(5000);
+      const { data, error } = await q; if (error) throw error;
+      const logs = data || [], ids = [...new Set(logs.map(x => x.student_id).filter(Boolean))];
+      const profiles = await fetchReportProfiles(ids, null, null, false);
+      const map = new Map(profiles.map(p => [p.id, p]));
+      const role = $("adminReportRole")?.value || "all";
+      rows = logs.filter(x => role === "all" || map.get(x.student_id)?.role === role).map(x => ({ student: map.get(x.student_id)?.full_name || "Unknown student", enrollment_number: map.get(x.student_id)?.roll_number || "—", module: x.module_key, content: x.content_title, activity_date: reportDateTime(x.recorded_at), duration_seconds: Number(x.duration_seconds || 0), duration: formatDuration(Number(x.duration_seconds || 0)) }));
+    } else if (type === "assignments") {
+      title = "Assignments Created";
+      let q = supabase.from("lab_assignments").select("id,title,instructions,due_at,max_marks,audience,status,created_at,teacher_id").gte("created_at", start).lte("created_at", end).order("created_at", { ascending: false }).limit(5000);
+      const { data, error } = await q; if (error) throw error;
+      const items = data || [], ids = [...new Set(items.map(x => x.teacher_id).filter(Boolean))], profiles = await fetchReportProfiles(ids, null, null, false), map = new Map(profiles.map(p => [p.id,p]));
+      const role = $("adminReportRole")?.value || "all";
+      rows = items.filter(x => role === "all" || map.get(x.teacher_id)?.role === role).filter(x => $("adminReportStatus")?.value === "all" || x.status === $("adminReportStatus")?.value).map(x => ({ assignment: x.title, teacher: map.get(x.teacher_id)?.full_name || "Unknown", created_date: reportDateTime(x.created_at), due_date: reportDateTime(x.due_at), maximum_marks: x.max_marks, audience: x.audience, status: x.status, instructions: x.instructions || "" }));
+    } else if (type === "submissions") {
+      title = "Assignment Submissions & Marks";
+      let q = supabase.from("lab_assignment_submissions").select("id,assignment_id,student_id,response_text,submitted_at,marks,feedback,evaluated_at").gte("submitted_at", start).lte("submitted_at", end).order("submitted_at", { ascending: false }).limit(5000);
+      const { data, error } = await q; if (error) throw error;
+      const items = data || [], ids = [...new Set(items.map(x => x.student_id).filter(Boolean))], profiles = await fetchReportProfiles(ids, null, null, false), map = new Map(profiles.map(p => [p.id,p]));
+      const role = $("adminReportRole")?.value || "all";
+      rows = items.filter(x => role === "all" || map.get(x.student_id)?.role === role).map(x => ({ student: map.get(x.student_id)?.full_name || "Unknown", enrollment_number: map.get(x.student_id)?.roll_number || "—", assignment_id: x.assignment_id, submitted_date: reportDateTime(x.submitted_at), marks: x.marks ?? "Not evaluated", feedback: x.feedback || "—", evaluated_date: reportDateTime(x.evaluated_at), response: x.response_text || "File submission" }));
+    }
+    generatedAdminReport = rows; generatedAdminReportTitle = title;
+    renderAdminReport(rows, title);
+    reportSetMessage(rows.length ? `Report generated successfully: ${rows.length} record(s). You can now download the report.` : "Report generated, but no records match the selected dates and filters.");
+    reportSetExportEnabled(rows.length > 0);
+  } catch (error) {
+    console.error("Admin report generation failed:", error);
+    reportSetMessage(`Could not generate report: ${error.message || "Check Supabase table setup and permissions."}`, true);
+    const preview = $("adminReportPreview"); if (preview) preview.innerHTML = '<p class="reports-empty">Report could not be generated. Check the error message above.</p>';
+    const count = $("adminReportRecordCount"); if (count) count.textContent = "0 records";
+  } finally { if (button) { button.disabled = false; button.textContent = "Generate report"; } }
+}
+function exportAdminReportCsv() {
+  if (!generatedAdminReport.length) return;
+  const columns = [...new Set(generatedAdminReport.flatMap(row => Object.keys(row)))];
+  const csv = [columns, ...generatedAdminReport.map(row => columns.map(key => row[key] ?? ""))].map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+  downloadReportBlob(blob, `${safeReportFilename()} .csv`.replace(" .", "."));
+}
+function safeReportFilename() { return `JNKVV_${generatedAdminReportTitle.replace(/[^a-z0-9]+/gi, "_")}_${new Date().toISOString().slice(0,10)}`; }
+function downloadReportBlob(blob, filename) { const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
+function exportAdminReportExcel() {
+  if (!generatedAdminReport.length) return;
+  const columns = [...new Set(generatedAdminReport.flatMap(row => Object.keys(row)))];
+  const html = `<html><head><meta charset="utf-8"></head><body><h2>${reportEscape(generatedAdminReportTitle)}</h2><table border="1"><thead><tr>${columns.map(c=>`<th>${reportEscape(c)}</th>`).join("")}</tr></thead><tbody>${generatedAdminReport.map(row=>`<tr>${columns.map(c=>`<td>${reportEscape(reportCellValue(row[c]))}</td>`).join("")}</tr>`).join("")}</tbody></table></body></html>`;
+  downloadReportBlob(new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8" }), `${safeReportFilename()}.xls`);
+}
+function exportAdminReportPdf() {
+  if (!generatedAdminReport.length) return;
+  const columns = [...new Set(generatedAdminReport.flatMap(row => Object.keys(row)))];
+  const win = window.open("", "_blank");
+  if (!win) { reportSetMessage("Please allow pop-ups to print or save the report as PDF.", true); return; }
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>${reportEscape(generatedAdminReportTitle)}</title><style>body{font:12px Arial,sans-serif;color:#172b45;padding:24px}h1{font-size:20px}p{color:#526477}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd5df;padding:7px;text-align:left;vertical-align:top}th{background:#eaf4f5}tr{page-break-inside:avoid}@media print{body{padding:0}}</style></head><body><h1>JNKVV Virtual Language Laboratory</h1><h2>${reportEscape(generatedAdminReportTitle)}</h2><p>Generated: ${reportEscape(reportDateTime(new Date().toISOString()))} · Records: ${generatedAdminReport.length}</p><table><thead><tr>${columns.map(c=>`<th>${reportEscape(c.replaceAll("_"," "))}</th>`).join("")}</tr></thead><tbody>${generatedAdminReport.map(row=>`<tr>${columns.map(c=>`<td>${reportEscape(reportCellValue(row[c]))}</td>`).join("")}</tr>`).join("")}</tbody></table><script>window.onload=()=>window.print();</script></body></html>`;
+  win.document.open(); win.document.write(html); win.document.close();
+}
+$("generateAdminReport")?.addEventListener("click", generateAdminReport);
+$("exportAdminReportCsv")?.addEventListener("click", exportAdminReportCsv);
+$("exportAdminReportExcel")?.addEventListener("click", exportAdminReportExcel);
+$("exportAdminReportPdf")?.addEventListener("click", exportAdminReportPdf);
+$("adminReportsShortcut")?.addEventListener("click", () => { const el = $("adminReportsCentre"); if (el) { el.hidden = false; el.scrollIntoView({ behavior: "smooth", block: "start" }); } });
 
 const configured = SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("PASTE_YOUR") &&
@@ -584,49 +694,21 @@ if (!configured) {
     else showMessage("If this account is registered, password-reset instructions will be sent to its email address.", "success");
   });
 
-  $("headerSignOut")?.addEventListener("click", async () => {
-    if (!supabase) return;
-    const button = $("headerSignOut");
-    if (button) { button.disabled = true; button.textContent = "Signing out…"; }
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      if (button) { button.disabled = false; button.textContent = "↪ Logout"; }
-      showMessage("Could not sign out. Please try again.", "error");
-      return;
-    }
-    await completeSignOut();
-    if (button) { button.disabled = false; button.textContent = "↪ Logout"; }
-    if (dialog && !dialog.open) dialog.showModal();
-    showMessage("You have signed out safely.", "success");
-  });
-
   $("studentSignOut")?.addEventListener("click", async () => {
     const { error } = await supabase.auth.signOut();
     if (error) showMessage("Could not sign out. Please try again.", "error");
     else {
-      await completeSignOut();
+      document.body.classList.remove("authenticated", "admin-authenticated");
+      const adminPortal = $("adminPortal");
+      if (adminPortal) adminPortal.hidden = true;
+      if (dialog?.open) dialog.close();
+      loginRole = "student";
+      showLoginMode();
       showMessage("You have signed out safely.", "success");
     }
   });
 }
 
-
-async function completeSignOut() {
-    activeUser = null;
-    activeProfile = null;
-    document.body.classList.remove("authenticated", "admin-authenticated", "admin-main-view");
-    if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
-    if ($("studentAssignmentsButton")) $("studentAssignmentsButton").hidden = true;
-    if ($("studentUserChip")) $("studentUserChip").hidden = true;
-    if ($("studentWelcomePanel")) $("studentWelcomePanel").hidden = true;
-    if ($("adminPortal")) $("adminPortal").hidden = true;
-    if ($("headerSignOut")) $("headerSignOut").hidden = true;
-    if ($("adminLoginButton")) $("adminLoginButton").hidden = false;
-    if ($("gateAdminLogin")) $("gateAdminLogin").hidden = false;
-    loginRole = "student";
-    showLoginMode();
-    if (dialog?.open) dialog.close();
-  }
 
 // Switch between the administration dashboard and the main learning homepage without signing out.
 function showMainHomepage() {
@@ -652,7 +734,12 @@ $("adminSignOut")?.addEventListener("click", async () => {
     if (box) box.textContent = "Could not sign out. Please try again.";
     return;
   }
-  await completeSignOut();
+  document.body.classList.remove("authenticated", "admin-authenticated", "admin-main-view");
+  if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
+  const portal = $("adminPortal");
+  if (portal) portal.hidden = true;
+  loginRole = "student";
+  showLoginMode();
   if (dialog && !dialog.open) dialog.showModal();
   showMessage("You have signed out safely.", "success");
 });
