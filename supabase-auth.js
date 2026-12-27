@@ -451,8 +451,27 @@ function updateReportFilters() {
     status.value = options.some(([value]) => value === current) ? current : "all";
   }
 }
+setDefaultReportDates();
 $("adminReportType")?.addEventListener("change", updateReportFilters);
 updateReportFilters();
+function setDefaultReportDates() {
+  const from = $("adminReportFrom");
+  const to = $("adminReportTo");
+  if (!from || !to) return;
+  const toLocalDate = date => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  };
+  const today = new Date();
+  if (!to.value) to.value = toLocalDate(today);
+  if (!from.value) {
+    const start = new Date(today);
+    start.setDate(start.getDate() - 29);
+    from.value = toLocalDate(start);
+  }
+}
 function reportRange() {
   setDefaultReportDates();
   const from = $("adminReportFrom")?.value, to = $("adminReportTo")?.value;
