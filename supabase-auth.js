@@ -162,8 +162,15 @@ async function loadPendingApplications() {
       const actions=document.createElement("div"); actions.className="pending-actions";
       const approve=document.createElement("button"); approve.className="pending-approve"; approve.type="button"; approve.textContent="Approve";
       const reject=document.createElement("button"); reject.className="pending-reject"; reject.type="button"; reject.textContent="Reject";
-      approve.addEventListener("click",()=>reviewApplication(applicant.id,"approved",approve,reject,role));
-      reject.addEventListener("click",()=>reviewApplication(applicant.id,"rejected",approve,reject,role));
+      
+approve.addEventListener("click", () =>
+  reviewApplication(applicant.user_id, "approved", approve, reject, role)
+);
+
+reject.addEventListener("click", () =>
+  reviewApplication(applicant.user_id, "rejected", approve, reject, role)
+);
+
       if (activeProfile?.role !== "admin" && role === "teacher") { approve.disabled=true; reject.disabled=true; }
       actions.append(approve,reject); card.append(h,details,email,date,actions); target.append(card);
     }
