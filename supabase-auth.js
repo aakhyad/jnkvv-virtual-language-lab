@@ -66,6 +66,8 @@ function showSignedIn(user, profile) {
   activeUser = user; activeProfile = profile;
   const isAdmin = profile?.role === "admin";
   const isApprover = ["admin", "teacher"].includes(profile?.role);
+  const adminLoginButton = $("adminLoginButton");
+  if (adminLoginButton) adminLoginButton.hidden = isApprover;
   document.body.classList.toggle("admin-authenticated", isApprover);
   document.body.classList.remove("admin-main-view");
   if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
@@ -755,6 +757,7 @@ $("adminSignOut")?.addEventListener("click", async () => {
     return;
   }
   document.body.classList.remove("authenticated", "admin-authenticated", "admin-main-view");
+  if ($("adminLoginButton")) $("adminLoginButton").hidden = false;
   if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
   const portal = $("adminPortal");
   if (portal) portal.hidden = true;
