@@ -28,6 +28,19 @@ function setBusy(button, busy, normalText) {
   button.disabled = busy;
   button.textContent = busy ? "Please wait…" : normalText;
 }
+function updateHeaderAuth(profile = null) {
+  const signedIn = Boolean(activeUser && profile);
+  const isApprover = ["admin", "teacher"].includes(profile?.role);
+  const adminLogin = $("adminLoginButton");
+  const gateAdminLogin = $("gateAdminLogin");
+  const headerSignOut = $("headerSignOut");
+  if (adminLogin) adminLogin.hidden = signedIn;
+  if (gateAdminLogin) gateAdminLogin.hidden = signedIn;
+  if (headerSignOut) headerSignOut.hidden = !signedIn;
+  const assignments = $("studentAssignmentsButton");
+  if (assignments) assignments.hidden = !signedIn || isApprover;
+}
+
 function showLoginMode() {
   dialog?.classList.toggle("admin-mode", loginRole !== "student");
   if (loginForm) loginForm.hidden = false;
@@ -64,6 +77,7 @@ function showSignupMode() {
 function showSignedIn(user, profile) {
   document.body.classList.add("authenticated");
   activeUser = user; activeProfile = profile;
+  updateHeaderAuth(profile);
   const isAdmin = profile?.role === "admin";
   const isApprover = ["admin", "teacher"].includes(profile?.role);
   document.body.classList.toggle("admin-authenticated", isApprover);
@@ -544,21 +558,49 @@ if (!configured) {
     else showMessage("If this account is registered, password-reset instructions will be sent to its email address.", "success");
   });
 
+  $("headerSignOut")?.addEventListener("click", async () => {
+    if (!supabase) return;
+    const button = $("headerSignOut");
+    if (button) { button.disabled = true; button.textContent = "Signing out…"; }
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      if (button) { button.disabled = false; button.textContent = "↪ Logout"; }
+      showMessage("Could not sign out. Please try again.", "error");
+      return;
+    }
+    await completeSignOut();
+    if (button) { button.disabled = false; button.textContent = "↪ Logout"; }
+    if (dialog && !dialog.open) dialog.showModal();
+    showMessage("You have signed out safely.", "success");
+  });
+
   $("studentSignOut")?.addEventListener("click", async () => {
     const { error } = await supabase.auth.signOut();
     if (error) showMessage("Could not sign out. Please try again.", "error");
     else {
-      document.body.classList.remove("authenticated", "admin-authenticated");
-      const adminPortal = $("adminPortal");
-      if (adminPortal) adminPortal.hidden = true;
-      if (dialog?.open) dialog.close();
-      loginRole = "student";
-      showLoginMode();
+      await completeSignOut();
       showMessage("You have signed out safely.", "success");
     }
   });
 }
 
+
+async function completeSignOut() {
+    activeUser = null;
+    activeProfile = null;
+    document.body.classList.remove("authenticated", "admin-authenticated", "admin-main-view");
+    if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
+    if ($("studentAssignmentsButton")) $("studentAssignmentsButton").hidden = true;
+    if ($("studentUserChip")) $("studentUserChip").hidden = true;
+    if ($("studentWelcomePanel")) $("studentWelcomePanel").hidden = true;
+    if ($("adminPortal")) $("adminPortal").hidden = true;
+    if ($("headerSignOut")) $("headerSignOut").hidden = true;
+    if ($("adminLoginButton")) $("adminLoginButton").hidden = false;
+    if ($("gateAdminLogin")) $("gateAdminLogin").hidden = false;
+    loginRole = "student";
+    showLoginMode();
+    if (dialog?.open) dialog.close();
+  }
 
 // Switch between the administration dashboard and the main learning homepage without signing out.
 function showMainHomepage() {
@@ -584,12 +626,7 @@ $("adminSignOut")?.addEventListener("click", async () => {
     if (box) box.textContent = "Could not sign out. Please try again.";
     return;
   }
-  document.body.classList.remove("authenticated", "admin-authenticated", "admin-main-view");
-  if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
-  const portal = $("adminPortal");
-  if (portal) portal.hidden = true;
-  loginRole = "student";
-  showLoginMode();
+  await completeSignOut();
   if (dialog && !dialog.open) dialog.showModal();
   showMessage("You have signed out safely.", "success");
 });
