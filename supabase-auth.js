@@ -716,11 +716,17 @@ if (!configured) {
     else showMessage("If this account is registered, password-reset instructions will be sent to its email address.", "success");
   });
 
+  $("studentHeaderSignOut")?.addEventListener("click", () => $("studentSignOut")?.click());
+
   $("studentSignOut")?.addEventListener("click", async () => {
     const { error } = await supabase.auth.signOut();
     if (error) showMessage("Could not sign out. Please try again.", "error");
     else {
       document.body.classList.remove("authenticated", "admin-authenticated");
+      if ($("adminLoginButton")) $("adminLoginButton").hidden = false;
+      if ($("studentHeaderSignOut")) $("studentHeaderSignOut").hidden = true;
+      if ($("studentAssignmentsButton")) $("studentAssignmentsButton").hidden = true;
+      if ($("studentUserChip")) $("studentUserChip").hidden = true;
       const adminPortal = $("adminPortal");
       if (adminPortal) adminPortal.hidden = true;
       if (dialog?.open) dialog.close();
@@ -758,6 +764,8 @@ $("adminSignOut")?.addEventListener("click", async () => {
   }
   document.body.classList.remove("authenticated", "admin-authenticated", "admin-main-view");
   if ($("adminLoginButton")) $("adminLoginButton").hidden = false;
+  if ($("studentHeaderSignOut")) $("studentHeaderSignOut").hidden = true;
+  if ($("studentAssignmentsButton")) $("studentAssignmentsButton").hidden = true;
   if ($("mainDashboardReturn")) $("mainDashboardReturn").hidden = true;
   const portal = $("adminPortal");
   if (portal) portal.hidden = true;
