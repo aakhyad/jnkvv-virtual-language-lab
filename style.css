@@ -1715,11 +1715,22 @@ body.learning-module-open .site-footer { display:none; }
 .lp10-transcript-line p{margin:6px 0 0;white-space:pre-wrap;line-height:1.55;color:#284557}
 .lp10-live-controls button:disabled{opacity:.5;cursor:not-allowed}
 
-/* Admin report preview: readable, responsive database export table. */
-.reports-table-wrap { width: 100%; overflow: auto; }
-.reports-data-table { min-width: 760px; }
-.reports-data-table th, .reports-data-table td { padding: 10px 12px; border-bottom: 1px solid #e4ebf0; vertical-align: top; }
-.reports-data-table tbody tr:nth-child(even) { background: #f8fbfc; }
-#adminReportMessage[data-kind="error"] { color: #a33d36; background: #fff2f0; padding: 10px 12px; border-radius: 8px; }
-#adminReportMessage[data-kind="info"] { color: #53677b; }
-#adminReportsCentre[hidden] { display: none !important; }
+/* Admin learning analytics: keep student, module, timestamp and duration readable. */
+.learning-time-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) minmax(220px, 1.5fr) minmax(210px, 1fr) auto;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 14px;
+  border: 1px solid #e2eaf0;
+  border-radius: 10px;
+  background: #fff;
+  color: #536579;
+  font-size: 13px;
+}
+.learning-time-row strong { color: #173653; }
+.learning-time-row .learning-time-timestamp { color: #718397; font-size: 12px; }
+.learning-time-row b { color: #138b83; white-space: nowrap; }
+@media (max-width: 760px) {
+  .learning-time-row { grid-template-columns: 1fr; gap: 5px; }
+}
