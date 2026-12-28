@@ -294,12 +294,47 @@
           <div class="saved-vocabulary" id="savedVocabulary"><div class="saved-vocabulary-heading"><div><strong>My Flashcards</strong><p>Words you save from the dictionary appear here for revision.</p></div><span id="savedFlashcardsCount">0 saved</span></div><div id="savedFlashcardsList" class="saved-flashcards-list"><p class="resource-empty">No flashcards saved yet. Use + Flashcard beside a dictionary word to add it here.</p></div></div>
         </article>
       </div>
-      <section class="resource-phrasebank" aria-labelledby="resourcePhraseTitle"><div class="resource-phrase-heading"><div><span class="resource-kicker">READY-TO-USE ENGLISH</span><h3 id="resourcePhraseTitle">Useful phrases for college, research and careers</h3><p>Practise these sentence starters, then adapt them to your own situation.</p></div><span class="resource-panel-icon">✦</span></div><div class="resource-phrase-grid">
-        <article><h4>In the classroom</h4><button type="button" data-resource-phrase="Could you please explain that point once again?">Ask for clarification</button><button type="button" data-resource-phrase="May I add one point to the discussion?">Join a discussion</button><button type="button" data-resource-phrase="Could you please confirm the submission deadline?">Confirm a deadline</button></article>
-        <article><h4>Academic & research</h4><button type="button" data-resource-phrase="The objective of this study is to examine…">State an objective</button><button type="button" data-resource-phrase="The findings indicate that…">Present a finding</button><button type="button" data-resource-phrase="This result should be interpreted in the context of…">Explain context</button></article>
-        <article><h4>Career & workplace</h4><button type="button" data-resource-phrase="One of my strengths is my ability to…">Describe a strength</button><button type="button" data-resource-phrase="I would approach this task by first…">Explain an approach</button><button type="button" data-resource-phrase="Thank you for considering my application.">Professional closing</button></article>
-        <article><h4>Agriculture & extension</h4><button type="button" data-resource-phrase="The field observations suggest that…">Report observations</button><button type="button" data-resource-phrase="Farmers may consider this practice when…">Give practical advice</button><button type="button" data-resource-phrase="The recommended practice should be adapted to local conditions.">Qualify a recommendation</button></article>
-      </div><p class="resource-copy-status" id="resourcePhraseStatus" aria-live="polite">Select a phrase to copy it for speaking or writing practice.</p></section>
+      <section class="resource-phrasebank communication-studio" aria-labelledby="resourcePhraseTitle">
+        <div class="resource-phrase-heading">
+          <div><span class="resource-kicker">PRACTICAL ENGLISH · PROGRESSIVE LEARNING</span>
+            <h3 id="resourcePhraseTitle">Practical English Communication Studio</h3>
+            <p>Learn useful expressions, understand when to use them, practise real situations and improve step by step.</p>
+          </div><span class="resource-panel-icon" aria-hidden="true">✦</span>
+        </div>
+        <div class="communication-studio-summary">
+          <div><strong id="commCompletedCount">0</strong><span>Activities completed</span></div>
+          <div><strong>8</strong><span>Communication areas</span></div>
+          <div><strong>3</strong><span>Learning stages</span></div>
+        </div>
+        <div class="communication-stage-guide" aria-label="Learning stages">
+          <span><b>01 Learn</b> Understand expressions</span><span><b>02 Practise</b> Use them in a situation</span><span><b>03 Improve</b> Review your response</span>
+        </div>
+        <div class="communication-category-grid">
+          <article class="communication-category"><span class="comm-number">01</span><h4>Classroom & Academic English</h4><p>Ask questions, clarify ideas and participate confidently.</p><button type="button" data-comm-open="classroom">Explore activities <span>→</span></button></article>
+          <article class="communication-category"><span class="comm-number">02</span><h4>Academic & Research Communication</h4><p>Explain research objectives, methods, findings and results.</p><button type="button" data-comm-open="research">Explore activities <span>→</span></button></article>
+          <article class="communication-category"><span class="comm-number">03</span><h4>Job Interview & Career Readiness</h4><p>Introduce yourself and answer interview questions professionally.</p><button type="button" data-comm-open="interview">Explore activities <span>→</span></button></article>
+          <article class="communication-category"><span class="comm-number">04</span><h4>Professional & Workplace English</h4><p>Communicate in meetings, emails and workplace situations.</p><button type="button" data-comm-open="workplace">Explore activities <span>→</span></button></article>
+          <article class="communication-category"><span class="comm-number">05</span><h4>Agriculture & Extension Communication</h4><p>Discuss field observations and explain agricultural practices.</p><button type="button" data-comm-open="agriculture">Explore activities <span>→</span></button></article>
+          <article class="communication-category"><span class="comm-number">06</span><h4>Public Speaking & Presentations</h4><p>Organise a talk, present clearly and answer audience questions.</p><button type="button" data-comm-open="speaking">Explore activities <span>→</span></button></article>
+          <article class="communication-category"><span class="comm-number">07</span><h4>Group Discussion & Critical Communication</h4><p>Share evidence, disagree respectfully and summarise ideas.</p><button type="button" data-comm-open="discussion">Explore activities <span>→</span></button></article>
+          <article class="communication-category"><span class="comm-number">08</span><h4>Everyday & Social Communication</h4><p>Make requests, offer help and handle everyday conversations.</p><button type="button" data-comm-open="everyday">Explore activities <span>→</span></button></article>
+        </div>
+        <div class="communication-activity-panel" id="communicationActivityPanel" hidden aria-live="polite">
+          <div id="commActivityChooser" class="comm-activity-chooser" hidden></div>
+          <div id="commActivityDetail" hidden>
+          <div class="comm-activity-top"><div><span class="resource-kicker" id="commActivityCategory">COMMUNICATION PRACTICE</span><h4 id="commActivityTitle">Choose an activity</h4><p id="commActivityGoal"></p></div><button type="button" class="comm-close" id="commCloseActivity" aria-label="Close activity">×</button></div>
+          <div class="comm-activity-meta"><span id="commActivityLevel">B1 · Intermediate</span><span id="commActivityDuration">5–8 minutes</span></div>
+          <div class="comm-learn-grid"><div><h5>Useful expressions</h5><div id="commExpressionList"></div></div><div class="comm-hindi-support"><h5>Hindi support</h5><p id="commHindiExplanation"></p><h5>When to use them</h5><p id="commUsageContext"></p></div></div>
+          <div class="comm-model-box"><span class="resource-kicker">MODEL RESPONSE</span><p id="commModelResponse"></p><div class="comm-action-row"><button type="button" id="commListen" class="comm-secondary">▶ Listen</button><button type="button" id="commCopy" class="comm-secondary">Copy model</button></div></div>
+          <div class="comm-task-box"><span class="resource-kicker">YOUR PRACTICE TASK</span><h5 id="commTaskPrompt"></h5><p id="commTaskHint"></p><label for="commStudentResponse">Write your response in English</label><textarea id="commStudentResponse" rows="5" placeholder="Write your response here. Try to use at least one expression above."></textarea>
+            <div class="comm-action-row"><button type="button" id="commCheckResponse" class="comm-primary">Check my response</button><button type="button" id="commClearResponse" class="comm-secondary">Clear</button></div>
+            <div id="commFeedback" class="comm-feedback" aria-live="polite" hidden></div>
+          </div>
+          <div class="comm-activity-footer"><span id="commActivityProgress">Activity 1 of 16</span><button type="button" id="commMarkComplete" class="comm-primary" disabled>Mark activity complete</button></div>
+          </div>
+        </div>
+        <p class="resource-copy-status" id="resourcePhraseStatus" aria-live="polite">Choose a communication area to begin. Your completed activities are saved on this browser.</p>
+      </section>
                 <section class="resource-quiz-wrap" aria-labelledby="resourceQuizTitle"><div class="resource-quiz-intro"><span class="resource-kicker">FINAL SECTION · PRACTICE TEST</span><h3 id="resourceQuizTitle">Vocabulary Practice Test</h3><p class="resource-question-bank-count"><strong id="resourceQuestionBankCount">500</strong> questions · easiest to toughest · complete test</p><p>Complete all 500 questions in sequence, progressing from beginner vocabulary to advanced usage. Every question provides immediate feedback, an explanation and an example. Your final score is calculated out of 500.</p></div><div id="resourceVocabularyQuiz" aria-live="polite"></div></section>
       
       <p class="resource-data-note">The current collection is a curated starter vocabulary set. Use it for practice and revision; specialist terms should be checked against authoritative course materials. Vocabulary is a learning aid; verify specialist terminology against authoritative course materials.</p>

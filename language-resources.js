@@ -312,16 +312,115 @@
     $('#resourceQuizNext')?.addEventListener('click',()=>{quizState.index++;quizState.answered=false;renderQuiz();});
   }
 
+  const COMMUNICATION_ACTIVITIES = {
+    classroom:{label:'Classroom & Academic English',items:[
+      {id:'class-clarify',title:'Ask for clarification',level:'A1–A2',goal:'Ask your teacher to explain a difficult point politely.',hindi:'किसी कठिन विषय या निर्देश को विनम्रता से दोबारा समझाने का अनुरोध करना।',context:'Use these expressions when a lesson, instruction or explanation is not clear.',expressions:['Could you please explain that point again?','Would you mind giving us an example?','I am not quite sure I understand.','Could you please speak a little more slowly?'],model:'Excuse me, could you please explain the difference once again? I would appreciate an example so that I can understand the concept clearly.',task:'Your teacher has explained a difficult scientific concept. Write 3–4 sentences asking for clarification politely.',hint:'Begin with “Excuse me…” and ask for an explanation or an example.',keywords:['please','explain','understand','example']},
+      {id:'class-discuss',title:'Participate in a classroom discussion',level:'B1',goal:'Add a relevant point and respond respectfully to another student.',hindi:'कक्षा की चर्चा में अपनी बात रखना और दूसरों के विचारों का सम्मान करना।',context:'Use these expressions to enter a discussion, add an idea or respond to a classmate.',expressions:['May I add something to the discussion?','I agree with the point raised, and I would like to add…','I see your point; however, …','Could we also consider another perspective?'],model:'May I add something to the discussion? I agree that soil health is important. I would also like to highlight the role of organic matter in improving soil structure.',task:'A classmate is discussing soil health. Add one relevant point and respond politely.',hint:'State whether you agree, add a reason and give one example.',keywords:['discussion','agree','because','also']}
+    ]},
+    research:{label:'Academic & Research Communication',items:[
+      {id:'research-objective',title:'Present a research objective',level:'B1',goal:'State the purpose and scope of a study clearly.',hindi:'शोध का उद्देश्य और अध्ययन का दायरा स्पष्ट रूप से बताना।',context:'Use precise, formal expressions in proposals, seminars and research presentations.',expressions:['The primary objective of this study is to…','This research aims to investigate…','The study focuses specifically on…','We sought to determine whether…'],model:'The primary objective of this study is to evaluate the effect of different nutrient management practices on crop growth and productivity under local field conditions.',task:'Write a short research objective for a study on improving crop productivity.',hint:'Use “The primary objective of this study is to…” and state what will be evaluated.',keywords:['objective','study','evaluate','investigate']},
+      {id:'research-findings',title:'Present findings and explain results',level:'B2',goal:'Describe a finding and explain what the evidence suggests.',hindi:'शोध के निष्कर्ष प्रस्तुत करना और उनके अर्थ की व्याख्या करना।',context:'Use these expressions when presenting data, results or observations.',expressions:['The findings indicate that…','The results suggest a significant…','A possible explanation for this trend is…','These findings are consistent with…'],model:'The findings indicate that the treatment improved plant growth compared with the control. A possible explanation is the increased availability of nutrients during the early growth stage.',task:'Describe one hypothetical finding from an agricultural experiment and explain what it may indicate.',hint:'Mention the result first, then give a cautious interpretation.',keywords:['findings','results','indicate','suggest'] }
+    ]},
+    interview:{label:'Job Interview & Career Readiness',items:[
+      {id:'interview-intro',title:'Introduce yourself in an interview',level:'B1',goal:'Give a clear, relevant and confident self-introduction.',hindi:'साक्षात्कार में अपना संक्षिप्त, प्रभावशाली और प्रासंगिक परिचय देना।',context:'Keep your introduction professional. Include education, interests, strengths and career direction.',expressions:['Thank you for giving me this opportunity.','I am currently pursuing…','My academic interests include…','I am particularly interested in developing my skills in…'],model:'Good morning. Thank you for giving me this opportunity. I am currently pursuing my studies in agriculture. My academic interests include crop production and sustainable farming. I am eager to apply my knowledge and continue learning in a professional environment.',task:'Write a 60–90 second self-introduction for an agriculture-related job interview.',hint:'Include your education, one subject interest, one strength and your career goal. Do not include personal contact details.',keywords:['education','interest','skills','experience']},
+      {id:'interview-strength',title:'Explain your strengths with evidence',level:'B2',goal:'Describe a strength and support it with a real example.',hindi:'अपनी क्षमता बताना और वास्तविक उदाहरण से उसका प्रमाण देना।',context:'Avoid listing adjectives only. Explain a situation, your action and the outcome.',expressions:['One of my key strengths is…','I demonstrated this when…','My contribution helped to…','This experience taught me…'],model:'One of my key strengths is problem-solving. During a group assignment, I helped organise the available information and identify practical solutions. This experience improved my analytical and teamwork skills.',task:'Describe one strength relevant to your chosen career and support it with an example.',hint:'Use a real academic, project, volunteering or practical-work example.',keywords:['strength','example','contribution','experience']}
+    ]},
+    workplace:{label:'Professional & Workplace English',items:[
+      {id:'workplace-email',title:'Make a polite professional request',level:'A2–B1',goal:'Make a clear request with an appropriate professional tone.',hindi:'औपचारिक और विनम्र भाषा में अनुरोध करना।',context:'Use a greeting, clear request, brief reason and courteous closing in professional messages.',expressions:['I would like to request…','Could you please let me know whether…','I would be grateful if you could…','Thank you for your time and consideration.'],model:'Dear Sir/Madam, I would like to request a brief meeting to discuss the project schedule. I would be grateful if you could let me know a suitable time. Thank you for your consideration.',task:'Write a short professional message requesting a meeting with your project supervisor.',hint:'Include the purpose of the meeting and ask for a suitable time.',keywords:['request','please','meeting','thank']},
+      {id:'workplace-update',title:'Give a progress update in a meeting',level:'B1–B2',goal:'Report completed work, current progress and next steps.',hindi:'बैठक में कार्य की प्रगति और अगले कदम बताना।',context:'Be concise and factual. Mention what is complete, what remains and any support needed.',expressions:['So far, we have completed…','We are currently working on…','The main challenge at this stage is…','Our next step will be to…'],model:'So far, we have completed the initial data collection. We are currently analysing the results. The main challenge is validating a few observations, and our next step will be to complete the analysis by the agreed deadline.',task:'Give a 4–5 sentence update on a college project or assignment.',hint:'Cover completed work, current work, one challenge and the next step.',keywords:['completed','currently','challenge','next']}
+    ]},
+    agriculture:{label:'Agriculture & Extension Communication',items:[
+      {id:'agri-advice',title:'Explain an agricultural practice to a farmer',level:'B1',goal:'Give practical advice in clear, respectful and accessible language.',hindi:'किसान को कृषि पद्धति सरल और सम्मानजनक भाषा में समझाना।',context:'Avoid unnecessary jargon. Ask about local conditions and recommend checking local advisories.',expressions:['One practice you may consider is…','This can help improve…','The best option depends on local conditions.','Please follow the recommended guidance for your area.'],model:'One practice you may consider is applying organic matter to improve soil condition. The suitable method and quantity depend on your soil type and local recommendations. It would be helpful to test the soil before deciding.',task:'Explain one soil-health practice to a farmer in simple English.',hint:'Explain the practice, one possible benefit and why local advice matters.',keywords:['practice','soil','help','local']},
+      {id:'agri-observation',title:'Report field observations',level:'B2',goal:'Describe observations objectively without making unsupported claims.',hindi:'खेत में देखे गए तथ्यों को स्पष्ट और निष्पक्ष रूप से दर्ज करना।',context:'Separate what you observed from what you think may have caused it.',expressions:['During the field visit, we observed…','The symptoms were more visible in…','Further assessment is required to…','These observations may indicate…'],model:'During the field visit, we observed uneven plant growth in the north section of the field. The symptoms were more visible in low-lying areas. Further assessment is required before identifying the cause.',task:'Write a short field observation note about uneven crop growth.',hint:'Mention location, visible observation and what needs further checking. Do not guess the cause.',keywords:['observed','field','visible','assessment']}
+    ]},
+    speaking:{label:'Public Speaking & Presentations',items:[
+      {id:'speak-opening',title:'Open a presentation confidently',level:'B1',goal:'Introduce a topic, explain its relevance and preview key points.',hindi:'प्रस्तुति की शुरुआत आत्मविश्वास से करना और विषय का परिचय देना।',context:'Start with a greeting, topic, purpose and a brief outline.',expressions:['Good morning, everyone. Today I will be discussing…','The purpose of this presentation is to…','I will focus on three key points.','Let me begin by explaining…'],model:'Good morning, everyone. Today I will be discussing sustainable crop management. The purpose of this presentation is to highlight practical approaches to improve productivity while conserving resources. I will focus on three key points.',task:'Write the opening for a two-minute presentation on a topic related to agriculture.',hint:'Include a greeting, topic, purpose and outline.',keywords:['today','presentation','purpose','focus']},
+      {id:'speak-questions',title:'Answer audience questions',level:'B2',goal:'Respond clearly when you know an answer or need to verify it.',hindi:'प्रस्तुति के बाद प्रश्नों का स्पष्ट और ईमानदार उत्तर देना।',context:'If you are unsure, acknowledge the question and avoid inventing information.',expressions:['Thank you for that question.','Based on the available evidence…','I would need to verify that information.','That is an important point, and I will look into it.'],model:'Thank you for that question. Based on the available evidence, the results suggest a positive trend. However, I would need to verify the latest data before making a definite statement.',task:'Write a response to an audience member asking for data you do not have at hand.',hint:'Thank the person, be transparent and explain how you will verify the information.',keywords:['question','evidence','verify','information']}
+    ]},
+    discussion:{label:'Group Discussion & Critical Communication',items:[
+      {id:'discussion-opinion',title:'Express and support an opinion',level:'B1',goal:'State an opinion and support it with a reason or evidence.',hindi:'अपनी राय को कारण या प्रमाण के साथ प्रस्तुत करना।',context:'Use respectful language and distinguish opinion from established evidence.',expressions:['In my view…','I believe this because…','One example that supports this is…','The evidence appears to suggest…'],model:'In my view, practical field exposure is essential for agriculture students because it connects classroom learning with real farming conditions. For example, field visits help students observe challenges directly.',task:'Give your opinion on why practical learning is important for university students.',hint:'State your view, give a reason and provide an example.',keywords:['view','because','example','evidence']},
+      {id:'discussion-disagree',title:'Disagree respectfully',level:'B2',goal:'Challenge an idea without dismissing the person.',hindi:'किसी विचार से असहमति विनम्र और तर्कपूर्ण ढंग से व्यक्त करना।',context:'Acknowledge the other view, state your concern and explain your reasoning.',expressions:['I understand your point; however…','I see this somewhat differently.','Could we also consider…','The available evidence may point to…'],model:'I understand your point; however, I see this somewhat differently. Could we also consider the cost and local suitability of the proposed approach before reaching a conclusion?',task:'Respond politely to a classmate who says one farming method is suitable for every region.',hint:'Acknowledge the view, then explain why local conditions should be considered.',keywords:['understand','however','consider','conditions']}
+    ]},
+    everyday:{label:'Everyday & Social Communication',items:[
+      {id:'everyday-help',title:'Offer and ask for help politely',level:'A1–A2',goal:'Ask for assistance or offer help in a friendly, respectful way.',hindi:'दैनिक परिस्थितियों में सहायता माँगना और सहायता देना।',context:'Use polite requests and respond positively or explain limitations kindly.',expressions:['Could you help me with this, please?','Would you mind showing me how to…?','Is there anything I can help you with?','I would be happy to help.'],model:'Excuse me, could you help me find the seminar hall, please? I am attending a session there for the first time.',task:'Write a short conversation asking a classmate for help finding a classroom.',hint:'Use a polite greeting, request and thank-you.',keywords:['help','please','could','thank']},
+      {id:'everyday-apology',title:'Apologise and respond appropriately',level:'A2–B1',goal:'Apologise sincerely and explain how you will correct a mistake.',hindi:'गलती होने पर विनम्रता से माफी माँगना और सुधार का आश्वासन देना।',context:'A useful apology acknowledges the issue, avoids excuses and offers a corrective action.',expressions:['I apologise for the inconvenience.','I am sorry for the delay.','Thank you for your understanding.','I will make sure this does not happen again.'],model:'I apologise for submitting the document late. I understand that this may have caused inconvenience. I will complete the pending work today and make sure to plan better next time.',task:'Write a polite apology for submitting an assignment after the deadline.',hint:'Acknowledge the delay, apologise and state your corrective action.',keywords:['apologise','sorry','delay','will']}
+    ]}
+  };
+  const commCategoryOrder=Object.keys(COMMUNICATION_ACTIVITIES);
+  const commAllActivities=commCategoryOrder.flatMap(k=>COMMUNICATION_ACTIVITIES[k].items);
+  let currentCommActivity=null;
+  const commDone=new Set(JSON.parse(localStorage.getItem('jnkvvCommStudioDone')||'[]'));
+  const commPanel=$('#communicationActivityPanel');
+  function renderCommProgress(){
+    const count=$('#commCompletedCount');if(count)count.textContent=commDone.size;
+    commCategoryOrder.forEach(key=>{
+      const btn=$(`[data-comm-open="${key}"]`);if(!btn)return;
+      const total=COMMUNICATION_ACTIVITIES[key].items.length;
+      const done=COMMUNICATION_ACTIVITIES[key].items.filter(a=>commDone.has(a.id)).length;
+      btn.innerHTML=done===total?`Completed ${done}/${total} ✓`:`Explore activities <span>${done}/${total} completed →</span>`;
+    });
+  }
+  function openCommCategory(key){
+    const category=COMMUNICATION_ACTIVITIES[key];if(!category||!commPanel)return;
+    currentCommActivity=null;commPanel.hidden=false;
+    $('#commActivityDetail').hidden=true;
+    const chooser=$('#commActivityChooser');chooser.hidden=false;
+    chooser.innerHTML=`<div class="comm-chooser-head"><div><span class="resource-kicker">CHOOSE A PRACTICE ACTIVITY</span><h4>${escapeHTML(category.label)}</h4><p>Start with a short lesson, then apply the expressions in a realistic situation.</p></div><button type="button" class="comm-close" id="commCloseChooser" aria-label="Close activities">×</button></div><div class="comm-activity-list">${category.items.map((a,i)=>`<button type="button" class="comm-activity-choice" data-comm-activity="${a.id}"><span class="comm-choice-number">0${i+1}</span><span><strong>${escapeHTML(a.title)}</strong><small>${escapeHTML(a.level)} · 5–8 minutes · ${commDone.has(a.id)?'Completed':'Not completed'}</small></span><span>Open →</span></button>`).join('')}</div>`;
+    commPanel.scrollIntoView({behavior:'smooth',block:'start'});
+    $('#commCloseChooser')?.addEventListener('click',()=>commPanel.hidden=true);
+    chooser.querySelectorAll('[data-comm-activity]').forEach(b=>b.addEventListener('click',()=>openCommActivity(b.dataset.commActivity)));
+  }
+  function openCommActivity(id){
+    const activity=commAllActivities.find(a=>a.id===id);if(!activity)return;
+    currentCommActivity=activity;$('#commActivityChooser').hidden=true;$('#commActivityDetail').hidden=false;
+    const category=commCategoryOrder.find(k=>COMMUNICATION_ACTIVITIES[k].items.some(a=>a.id===id));
+    $('#commActivityCategory').textContent=COMMUNICATION_ACTIVITIES[category].label.toUpperCase();
+    $('#commActivityTitle').textContent=activity.title;$('#commActivityGoal').textContent=activity.goal;
+    $('#commActivityLevel').textContent=`${activity.level} · Progressive practice`;
+    $('#commActivityDuration').textContent='5–8 minutes';
+    $('#commExpressionList').innerHTML=activity.expressions.map((x,i)=>`<div class="comm-expression"><span>${i+1}</span><p>${escapeHTML(x)}</p><button type="button" data-comm-say="${escapeHTML(x)}" aria-label="Listen to expression">▶</button></div>`).join('');
+    $('#commHindiExplanation').textContent=activity.hindi;$('#commUsageContext').textContent=activity.context;
+    $('#commModelResponse').textContent=activity.model;$('#commTaskPrompt').textContent=activity.task;$('#commTaskHint').textContent=activity.hint;
+    $('#commStudentResponse').value='';$('#commFeedback').hidden=true;$('#commMarkComplete').disabled=!commDone.has(id);
+    $('#commActivityProgress').textContent=`Activity ${commAllActivities.indexOf(activity)+1} of ${commAllActivities.length}`;
+    $('#commMarkComplete').textContent=commDone.has(id)?'Completed ✓':'Mark activity complete';
+    $('#commActivityDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
+    $('#commExpressionList').querySelectorAll('[data-comm-say]').forEach(b=>b.addEventListener('click',()=>speakComm(b.dataset.commSay)));
+  }
+  function speakComm(text){
+    if(!('speechSynthesis' in window)){alert('Speech playback is not supported by this browser.');return;}
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=Number($('#dictionarySpeechRate')?.value||1);speechSynthesis.speak(u);
+  }
   $('#resource-centre')?.addEventListener('click',async e=>{
-    const button=e.target.closest('[data-resource-phrase]');if(!button)return;
-    const phrase=button.dataset.resourcePhrase||'';
-    try{
-      if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(phrase);
-      else {const area=document.createElement('textarea');area.value=phrase;document.body.append(area);area.select();document.execCommand('copy');area.remove();}
-      if('speechSynthesis' in window){speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(phrase);utterance.lang='en-GB';utterance.rate=Number($('#dictionarySpeechRate')?.value||1);speechSynthesis.speak(utterance);}
-      const status=$('#resourcePhraseStatus');if(status)status.textContent=`Copied and playing: “${phrase}”`;
-    }catch(_){const status=$('#resourcePhraseStatus');if(status)status.textContent=`Phrase: ${phrase}`;}
+    const categoryButton=e.target.closest('[data-comm-open]');
+    if(categoryButton){openCommCategory(categoryButton.dataset.commOpen);return;}
+    const phraseButton=e.target.closest('[data-resource-phrase]');
+    if(phraseButton){
+      const phrase=phraseButton.dataset.resourcePhrase||'';
+      try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(phrase);else{const a=document.createElement('textarea');a.value=phrase;document.body.append(a);a.select();document.execCommand('copy');a.remove();}speakComm(phrase);$('#resourcePhraseStatus').textContent=`Copied and playing: “${phrase}”`;}catch(_){$('#resourcePhraseStatus').textContent=phrase;}
+    }
   });
+  $('#commCloseActivity')?.addEventListener('click',()=>{commPanel.hidden=true;});
+  $('#commListen')?.addEventListener('click',()=>currentCommActivity&&speakComm(currentCommActivity.model));
+  $('#commCopy')?.addEventListener('click',async()=>{if(!currentCommActivity)return;try{await navigator.clipboard.writeText(currentCommActivity.model);$('#resourcePhraseStatus').textContent='Model response copied.';}catch(_){$('#resourcePhraseStatus').textContent='Select and copy the model response.';}});
+  $('#commClearResponse')?.addEventListener('click',()=>{$('#commStudentResponse').value='';$('#commFeedback').hidden=true;$('#commMarkComplete').disabled=true;});
+  $('#commCheckResponse')?.addEventListener('click',()=>{
+    if(!currentCommActivity)return;
+    const answer=$('#commStudentResponse').value.trim(),feedback=$('#commFeedback');
+    if(!answer){feedback.hidden=false;feedback.innerHTML='<strong>Please write a response first.</strong> Use the expressions above to begin.';return;}
+    const words=answer.split(/\s+/).filter(Boolean),lower=answer.toLowerCase();
+    const used=currentCommActivity.expressions.some(x=>x.toLowerCase().split(/\W+/).filter(w=>w.length>3).some(w=>lower.includes(w)));
+    const hasSentence= /[.!?]/.test(answer);
+    const lengthOk=words.length>=20;
+    feedback.hidden=false;
+    feedback.innerHTML=`<strong>Practice review</strong><ul><li>${words.length} words written ${lengthOk?'— good response length for this task.':'— try to develop your answer with more detail (aim for at least 20 words).'}</li><li>${used?'You used language from the lesson.':'Try including one of the expressions from the lesson.'}</li><li>${hasSentence?'Sentence punctuation detected.':'Use complete sentences and appropriate punctuation.'}</li></ul><p><b>Next improvement:</b> Check grammar, clarity and whether your response fully answers the situation. This is an automated practice checklist, not an AI or teacher assessment.</p>`;
+    $('#commMarkComplete').disabled=!(words.length>=20&&used&&hasSentence);
+  });
+  $('#commMarkComplete')?.addEventListener('click',()=>{
+    if(!currentCommActivity)return;commDone.add(currentCommActivity.id);localStorage.setItem('jnkvvCommStudioDone',JSON.stringify([...commDone]));
+    renderCommProgress();$('#commMarkComplete').disabled=true;$('#commMarkComplete').textContent='Completed ✓';$('#resourcePhraseStatus').textContent='Activity marked complete on this browser.';
+  });
+  renderCommProgress();
 
   // Initialise every dashboard metric as well as the interactive learning panels.
   renderLevel();renderResourceDashboard();renderDictionary();renderFlashcard();makeQuiz();

@@ -2029,3 +2029,71 @@ body.learning-module-open .site-footer { display:none; }
   background:#f0f8f6; color:#526d70; font-size:.78rem;
 }
 .resource-question-bank-count strong { color:#147d80; font-size:1rem; }
+
+
+/* Practical English Communication Studio */
+.communication-studio { padding:24px; border:1px solid #dce8e8; border-radius:18px; background:linear-gradient(145deg,#fbfdfd,#f7fbfa); }
+.communication-studio .resource-phrase-heading h3 { color:#173654; }
+.communication-studio-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:18px 0 12px; }
+.communication-studio-summary > div { padding:12px 14px; border:1px solid #e0e9e9; border-radius:11px; background:#fff; }
+.communication-studio-summary strong { display:block; color:#137d7d; font-size:1.3rem; }
+.communication-studio-summary span { color:#71808a; font-size:.78rem; }
+.communication-stage-guide { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+.communication-stage-guide span { flex:1 1 160px; padding:10px 12px; border-radius:9px; background:#eaf5f3; color:#526b70; font-size:.78rem; }
+.communication-stage-guide b { display:block; color:#137879; margin-bottom:2px; }
+.communication-category-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px; }
+.communication-category { position:relative; display:flex; flex-direction:column; min-width:0; padding:15px; border:1px solid #dfe8e8; border-radius:12px; background:#fff; }
+.communication-category .comm-number { color:#168b86; font-size:.72rem; font-weight:800; letter-spacing:.08em; }
+.communication-category h4 { margin:8px 0 6px; color:#23465a; font-size:.94rem; line-height:1.35; }
+.communication-category p { flex:1; margin:0 0 13px; color:#71808b; font-size:.78rem; line-height:1.55; }
+.communication-category button,.comm-primary,.comm-secondary,.comm-activity-choice,.comm-close { font:inherit; cursor:pointer; }
+.communication-category button { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 10px; border:1px solid #cfe2df; border-radius:8px; background:#f0f8f6; color:#126e70; font-size:.76rem; font-weight:700; text-align:left; }
+.communication-category button:hover { background:#e1f2ee; }
+.communication-activity-panel { margin-top:18px; padding:18px; border:1px solid #cfe1df; border-radius:14px; background:#fff; scroll-margin-top:90px; }
+.communication-activity-panel[hidden],.communication-activity-panel [hidden] { display:none !important; }
+.comm-chooser-head,.comm-activity-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.comm-chooser-head h4,.comm-activity-top h4 { margin:5px 0; color:#183b56; font-size:1.2rem; }
+.comm-chooser-head p,.comm-activity-top p { margin:0; color:#70808a; font-size:.85rem; line-height:1.5; }
+.comm-close { width:34px; height:34px; flex:0 0 34px; border:1px solid #dce7e7; border-radius:50%; background:#f7fbfa; color:#315468; font-size:1.3rem; }
+.comm-activity-list { display:grid; gap:8px; margin-top:14px; }
+.comm-activity-choice { display:flex; align-items:center; gap:12px; width:100%; padding:12px; border:1px solid #e0e9e9; border-radius:10px; background:#fff; color:#26475c; text-align:left; }
+.comm-activity-choice:hover { border-color:#8fc7bd; background:#f7fbfa; }
+.comm-choice-number { color:#168a84; font-weight:800; }
+.comm-activity-choice > span:nth-child(2) { flex:1; }
+.comm-activity-choice strong,.comm-activity-choice small { display:block; }
+.comm-activity-choice small { margin-top:3px; color:#7b8991; font-size:.72rem; }
+.comm-activity-choice > span:last-child { color:#137b7a; font-size:.76rem; font-weight:700; }
+.comm-activity-meta { display:flex; gap:8px; margin:12px 0; }
+.comm-activity-meta span { padding:5px 9px; border-radius:20px; background:#eaf5f3; color:#39716f; font-size:.72rem; font-weight:700; }
+.comm-learn-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:12px; margin:14px 0; }
+.comm-learn-grid > div,.comm-model-box,.comm-task-box { padding:14px; border:1px solid #e2eaea; border-radius:11px; background:#fbfdfd; }
+.comm-learn-grid h5,.comm-task-box h5 { margin:0 0 9px; color:#25465a; font-size:.9rem; }
+.comm-expression { display:flex; align-items:center; gap:9px; padding:8px 0; border-bottom:1px solid #e9eeee; }
+.comm-expression:last-child { border-bottom:0; }
+.comm-expression > span { color:#15877f; font-size:.75rem; font-weight:800; }
+.comm-expression p { flex:1; margin:0; color:#3c5363; font-size:.83rem; line-height:1.45; }
+.comm-expression button { border:1px solid #cfe2df; border-radius:7px; padding:5px 8px; background:#eff8f6; color:#167779; cursor:pointer; }
+.comm-hindi-support p,.comm-model-box p,.comm-task-box p { color:#687b87; font-size:.83rem; line-height:1.6; }
+.comm-model-box { margin-bottom:12px; background:#f1f8f7; }
+.comm-model-box p { color:#2f4e60; font-size:.9rem; }
+.comm-task-box label { display:block; margin:10px 0 6px; color:#3e5968; font-size:.8rem; font-weight:700; }
+.comm-task-box textarea { width:100%; min-height:115px; padding:11px; border:1px solid #d7e3e3; border-radius:9px; font:inherit; font-size:.88rem; resize:vertical; }
+.comm-action-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.comm-primary,.comm-secondary { padding:9px 13px; border-radius:8px; font-size:.78rem; font-weight:700; }
+.comm-primary { border:1px solid #147c7c; background:#147c7c; color:#fff; }
+.comm-primary:disabled { opacity:.48; cursor:not-allowed; }
+.comm-secondary { border:1px solid #cbdedc; background:#fff; color:#176e70; }
+.comm-feedback { margin-top:12px; padding:12px; border-left:3px solid #168b84; border-radius:7px; background:#eff8f5; color:#48616a; font-size:.82rem; line-height:1.55; }
+.comm-feedback ul { margin:7px 0; padding-left:20px; }
+.comm-activity-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid #e4ebeb; }
+.comm-activity-footer span { color:#71818a; font-size:.76rem; }
+@media(max-width:900px) { .communication-category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) {
+ .communication-studio { padding:14px; }
+ .communication-studio-summary { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .communication-studio-summary > div { padding:9px; }
+ .communication-studio-summary strong { font-size:1.05rem; }
+ .communication-studio-summary span { font-size:.67rem; }
+ .communication-category-grid,.comm-learn-grid { grid-template-columns:1fr; }
+ .comm-activity-footer { align-items:flex-start; flex-direction:column; }
+}
