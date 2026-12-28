@@ -1990,3 +1990,35 @@ body.learning-module-open .site-footer { display:none; }
   .resource-target-grid { grid-template-columns:1fr; }
   .resource-target-item strong { min-height:0; }
 }
+
+
+/* Student-focused interactive vocabulary collections */
+.resource-target-total small {
+  display:block; margin-top:7px; color:#5e777b; font-size:.68rem; font-weight:500;
+}
+.resource-target-total small b { color:#147d80; font-weight:800; }
+.resource-target-actions {
+  display:flex; flex-wrap:wrap; gap:7px; margin-top:11px;
+}
+.resource-target-actions button {
+  appearance:none; border:1px solid #cbdedc; border-radius:7px;
+  padding:7px 10px; background:#f3faf8; color:#176e70;
+  font:600 .72rem/1.2 inherit; cursor:pointer; transition:background .15s,border-color .15s,transform .15s;
+}
+.resource-target-actions button:hover:not(:disabled),
+.resource-target-actions button:focus-visible {
+  background:#dff2ee; border-color:#7dbbb1; outline:2px solid transparent;
+}
+.resource-target-actions button:active:not(:disabled) { transform:translateY(1px); }
+.resource-target-actions button.resource-target-practise {
+  background:#176f70; border-color:#176f70; color:#fff;
+}
+.resource-target-actions button.resource-target-practise:hover:not(:disabled) { background:#10595b; }
+.resource-target-actions button:disabled {
+  opacity:.48; cursor:not-allowed; background:#f2f4f4; color:#78878a; border-color:#e1e7e7;
+}
+.resource-target-item { display:flex; flex-direction:column; }
+.resource-target-item > div:not(.resource-target-actions) { margin-top:auto; }
+@media(max-width:520px) {
+  .resource-target-actions button { flex:1 1 auto; }
+}

@@ -145,30 +145,21 @@
     return Object.keys(VOCABULARY_TARGETS).find(key=>VOCABULARY_TARGETS[key].aliases.some(alias=>alias.toLowerCase().replace(/[^a-z]/g,'')===normalized))||'';
   };
   function renderVocabularyTargets(){
+    const actualTotal=$('#resourceActualTotal');if(actualTotal)actualTotal.textContent=WORDS.length.toLocaleString();
     Object.entries(VOCABULARY_TARGETS).forEach(([key,item])=>{
       const actual=WORDS.filter(w=>categoryKey(w.category)===key).length;
       const count=$(`[data-target-actual="${key}"]`);if(count)count.textContent=actual.toLocaleString();
       const bar=$(`[data-target-progress="${key}"]`);if(bar)bar.style.width=`${Math.min(100,actual/item.target*100)}%`;
+      const explore=$(`[data-explore-category="${key}"]`);
+      const practise=$(`[data-practise-category="${key}"]`);
+      if(explore){explore.disabled=actual===0;explore.textContent=actual===0?'No words yet':'Explore words';}
+      if(practise){practise.disabled=actual<4;practise.textContent=actual<4?'Practice unavailable':'Practise 20 questions';}
     });
   }
   function renderResourceDashboard(){
-    const words=$('#resourceWordsAvailable');if(words)words.textContent=WORDS.length.toLocaleString();
-    const saved=$('#resourceWordsSaved');if(saved)saved.textContent=new Set(state.saved).size.toLocaleString();
-    const mastered=$('#resourceWordsMastered');if(mastered)mastered.textContent=state.known.length.toLocaleString();
-    const level=$('#resourceDashboardLevel');if(level)level.textContent=`${state.level} · ${LEVELS[state.level].name}`;
+    // The former personal dashboard has been removed. Keep the collection counts current.
     renderVocabularyTargets();
   }
-  const quickSearch=$('#resourceQuickDictionarySearch');
-  const quickButton=$('#resourceQuickDictionaryButton');
-  function runQuickDictionarySearch(){
-    const value=(quickSearch?.value||'').trim();
-    const target=$('#dictionarySearch');
-    if(target){target.value=value;if($('#dictionaryCategory'))$('#dictionaryCategory').value='all';if($('#dictionaryLevel'))$('#dictionaryLevel').value='all';renderDictionary();}
-    $('#dictionaryResults')?.scrollIntoView({behavior:'smooth',block:'start'});
-    target?.focus({preventScroll:true});
-  }
-  quickButton?.addEventListener('click',runQuickDictionarySearch);
-  quickSearch?.addEventListener('keydown',e=>{if(e.key==='Enter')runQuickDictionarySearch();});
   function renderLevel(){
     const item=LEVELS[state.level];
     if($('#cefrLevelName')) $('#cefrLevelName').textContent=`${state.level} · ${item.name}`;
@@ -225,10 +216,36 @@
   $('#resourceExportProgress')?.addEventListener('click',()=>{const blob=new Blob([JSON.stringify({level:state.level,known:state.known,reviews:state.reviews},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jnkvv-language-learning-progress.json';a.click();URL.revokeObjectURL(a.href);});
   $('#resourceImportProgress')?.addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(!Array.isArray(incoming.known)||typeof incoming.reviews!=='object')throw new Error('Invalid progress file');state={...state,...incoming};save();renderFlashcard();renderResourceDashboard();alert('Learning progress imported.');}catch(err){alert('Could not import this progress file.');}e.target.value='';});
 
+  $('#resource-centre')?.addEventListener('click',e=>{
+    const explore=e.target.closest('[data-explore-category]');
+    const practise=e.target.closest('[data-practise-category]');
+    if(explore){
+      const key=explore.dataset.exploreCategory;
+      const search=$('#dictionarySearch'), category=$('#dictionaryCategory'), level=$('#dictionaryLevel');
+      if(search)search.value='';
+      if(category)category.value=key;
+      if(level)level.value='all';
+      renderDictionary();
+      $('#dictionaryResults')?.scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
+    if(practise){
+      const key=practise.dataset.practiseCategory;
+      const count=WORDS.filter(w=>categoryKey(w.category)===key).length;
+      if(count<4)return;
+      activePracticeCategory=key;
+      makeQuiz();
+      $('#resourceVocabularyQuiz')?.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  });
+
   const quizState={index:0,score:0,answered:false,questions:[]};
+  let activePracticeCategory='all';
   function makeQuiz(){
-    const pool=WORDS.filter(w=>w.level===state.level);
-    const source=(pool.length>=20?pool:WORDS).slice();
+    const categoryPool=activePracticeCategory==='all'?WORDS:WORDS.filter(w=>categoryKey(w.category)===activePracticeCategory);
+    const levelPool=categoryPool.filter(w=>w.level===state.level);
+    const pool=levelPool.length>=20?levelPool:categoryPool;
+    const source=pool.slice();
     for(let i=source.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[source[i],source[j]]=[source[j],source[i]];}
     const selected=source.slice(0,Math.min(20,source.length));
     quizState.questions=selected.map(correct=>{
@@ -240,11 +257,11 @@
   function renderQuiz(){
     const root=$('#resourceVocabularyQuiz');if(!root)return;
     if(quizState.index>=quizState.questions.length){
-      root.innerHTML=`<div class="resource-quiz-result"><strong>Practice complete</strong><p>Your score: ${quizState.score} / ${quizState.questions.length}</p><p>${quizState.score>=16?'Excellent recall.':quizState.score>=12?'Good progress. Review the explanations.':'Keep practising. Revisit the dictionary examples and try again.'}</p><button type="button" class="btn btn-teal" id="restartResourceQuiz">Try another 20-question test</button></div>`;
+      root.innerHTML=`<div class="resource-quiz-result"><strong>Practice test complete</strong><p>Your score: ${quizState.score} / ${quizState.questions.length}</p><p>${quizState.score>=16?'Excellent recall.':quizState.score>=12?'Good progress. Review the explanations.':'Keep practising. Revisit the dictionary examples and try again.'}</p><button type="button" class="btn btn-teal" id="restartResourceQuiz">Try another 20-question test</button></div>`;
       $('#restartResourceQuiz')?.addEventListener('click',makeQuiz);return;
     }
     const q=quizState.questions[quizState.index];
-    root.innerHTML=`<div class="resource-quiz-head"><span>VOCABULARY PRACTICE TEST</span><span>QUESTION ${quizState.index+1} OF ${quizState.questions.length}</span></div><div class="resource-quiz-progress"><span style="width:${(quizState.index+1)/quizState.questions.length*100}%"></span></div><h3>What does “${escapeHTML(q.correct.word)}” mean?</h3><div class="resource-quiz-options">${q.options.map((w,i)=>`<button type="button" class="resource-quiz-option" data-quiz-answer="${w.id}">${String.fromCharCode(65+i)}. ${escapeHTML(w.meaning)}</button>`).join('')}</div><p id="resourceQuizFeedback" class="resource-quiz-feedback" aria-live="polite">Choose the best meaning to receive feedback.</p><div class="resource-quiz-bottom"><span>Score: ${quizState.score}</span><button type="button" class="btn btn-teal" id="resourceQuizNext" disabled>${quizState.index===quizState.questions.length-1?'Finish test':'Next question →'}</button></div>`;
+    root.innerHTML=`<div class="resource-quiz-head"><span>${activePracticeCategory==='all'?'VOCABULARY PRACTICE TEST':escapeHTML(VOCABULARY_TARGETS[activePracticeCategory]?.label||'VOCABULARY PRACTICE TEST')}</span><span>QUESTION ${quizState.index+1} OF ${quizState.questions.length}</span></div><div class="resource-quiz-progress"><span style="width:${(quizState.index+1)/quizState.questions.length*100}%"></span></div><h3>What does “${escapeHTML(q.correct.word)}” mean?</h3><div class="resource-quiz-options">${q.options.map((w,i)=>`<button type="button" class="resource-quiz-option" data-quiz-answer="${w.id}">${String.fromCharCode(65+i)}. ${escapeHTML(w.meaning)}</button>`).join('')}</div><p id="resourceQuizFeedback" class="resource-quiz-feedback" aria-live="polite">Choose the best meaning to receive feedback.</p><div class="resource-quiz-bottom"><span>Score: ${quizState.score}</span><button type="button" class="btn btn-teal" id="resourceQuizNext" disabled>${quizState.index===quizState.questions.length-1?'Finish test':'Next question →'}</button></div>`;
     root.querySelectorAll('[data-quiz-answer]').forEach(btn=>btn.addEventListener('click',()=>{
       if(quizState.answered)return;quizState.answered=true;
       const correct=Number(btn.dataset.quizAnswer)===q.correct.id;if(correct)quizState.score++;

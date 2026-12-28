@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=resource-dashboard-dictionary-200-sessions">
+  <link rel="stylesheet" href="style.css?v=resource-centre-interactive-collections-20261228">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -250,38 +250,21 @@
         <div><p class="section-label">STAGE 1 · PERSONAL LEARNING RESOURCES</p><h2 id="resourceCentreTitle">Your language <em>resource centre.</em></h2></div>
         <p class="section-intro">Look up words, understand their meaning and usage, practise vocabulary, and revise what you have learned.</p>
       </div>
-      <section class="resource-dashboard" aria-label="Personal vocabulary dashboard">
-        <div class="resource-dashboard-top">
-          <div><span class="resource-kicker">YOUR PERSONAL LEARNING PROFILE</span><h3>Your vocabulary journey</h3><p>Build your vocabulary through discovery, practice and regular revision.</p></div>
-          <div class="resource-level-chip"><span>YOUR SELECTED LEVEL</span><strong id="resourceDashboardLevel">A1 · Beginner</strong><small>Change your level below at any time.</small></div>
-        </div>
-        <div class="resource-stat-grid">
-          <article class="resource-stat"><span class="resource-stat-icon">📚</span><strong id="resourceWordsAvailable">—</strong><span>Words available</span></article>
-          <article class="resource-stat"><span class="resource-stat-icon">🔖</span><strong id="resourceWordsSaved">0</strong><span>My saved words</span></article>
-          <article class="resource-stat"><span class="resource-stat-icon">✓</span><strong id="resourceWordsMastered">0</strong><span>Words mastered</span></article>
-          <article class="resource-stat"><span class="resource-stat-icon">🎯</span><strong id="resourcePracticeCount">20</strong><span>Questions per practice test</span></article>
-        </div>
-        <div class="resource-quick-dictionary">
-          <div><strong>Quick dictionary search</strong><small>Look up English words, Hindi meanings or subject terminology.</small></div>
-          <div class="resource-quick-search"><input id="resourceQuickDictionarySearch" type="search" placeholder="Search a word or meaning…" aria-label="Quick dictionary search"><button type="button" id="resourceQuickDictionaryButton">Search dictionary →</button></div>
-        </div>
-        <p class="resource-dashboard-note">Saved and mastered totals are based on this browser's current Resource Centre records. Cross-device student tracking requires Supabase progress integration.</p>
-      </section>
       <section class="resource-vocabulary-targets" aria-labelledby="resourceVocabularyTargetsTitle">
         <div class="resource-vocabulary-targets-heading">
           <div><span class="resource-kicker">LONG-TERM VOCABULARY COLLECTION</span><h3 id="resourceVocabularyTargetsTitle">25,000-word vocabulary development plan</h3>
-          <p>Targets for the eight vocabulary collections. Actual counts are calculated from the words currently loaded in the dictionary.</p></div>
-          <div class="resource-target-total"><strong id="resourceTargetTotal">25,000</strong><span>target words</span></div>
+          <p>Choose a collection to explore its available words or start a focused vocabulary test. Counts show words currently available in the dictionary.</p></div>
+          <div class="resource-target-total"><strong id="resourceTargetTotal">25,000</strong><span>target words</span><small><b id="resourceActualTotal">0</b> currently available</small></div>
         </div>
         <div class="resource-target-grid" id="resourceVocabularyTargetGrid">
-          <article class="resource-target-item" data-target-category="general"><strong>General English</strong><span><b data-target-actual="general">0</b> / 4,000 words</span><div><i data-target-progress="general"></i></div></article>
-          <article class="resource-target-item" data-target-category="academic"><strong>Academic English</strong><span><b data-target-actual="academic">0</b> / 3,000 words</span><div><i data-target-progress="academic"></i></div></article>
-          <article class="resource-target-item" data-target-category="agriculture"><strong>Agriculture & Allied Sciences</strong><span><b data-target-actual="agriculture">0</b> / 5,000 words</span><div><i data-target-progress="agriculture"></i></div></article>
-          <article class="resource-target-item" data-target-category="scientific"><strong>Scientific Terminology</strong><span><b data-target-actual="scientific">0</b> / 2,500 words</span><div><i data-target-progress="scientific"></i></div></article>
-          <article class="resource-target-item" data-target-category="professional"><strong>Professional & Workplace English</strong><span><b data-target-actual="professional">0</b> / 3,000 words</span><div><i data-target-progress="professional"></i></div></article>
-          <article class="resource-target-item" data-target-category="interview"><strong>Interview & Communication</strong><span><b data-target-actual="interview">0</b> / 1,500 words</span><div><i data-target-progress="interview"></i></div></article>
-          <article class="resource-target-item" data-target-category="competitive"><strong>Competitive Examination Vocabulary</strong><span><b data-target-actual="competitive">0</b> / 3,000 words</span><div><i data-target-progress="competitive"></i></div></article>
-          <article class="resource-target-item" data-target-category="idioms"><strong>Idioms, Phrases & Expressions</strong><span><b data-target-actual="idioms">0</b> / 3,000 words</span><div><i data-target-progress="idioms"></i></div></article>
+          <article class="resource-target-item" data-target-category="general"><strong>General English</strong><span><b data-target-actual="general">0</b> / 4,000 words</span><div><i data-target-progress="general"></i></div><div class="resource-target-actions"><button type="button" class="resource-target-explore" data-explore-category="general">Explore words</button><button type="button" class="resource-target-practise" data-practise-category="general">Practise</button></div></article>
+          <article class="resource-target-item" data-target-category="academic"><strong>Academic English</strong><span><b data-target-actual="academic">0</b> / 3,000 words</span><div><i data-target-progress="academic"></i></div><div class="resource-target-actions"><button type="button" class="resource-target-explore" data-explore-category="academic">Explore words</button><button type="button" class="resource-target-practise" data-practise-category="academic">Practise</button></div></article>
+          <article class="resource-target-item" data-target-category="agriculture"><strong>Agriculture & Allied Sciences</strong><span><b data-target-actual="agriculture">0</b> / 5,000 words</span><div><i data-target-progress="agriculture"></i></div><div class="resource-target-actions"><button type="button" class="resource-target-explore" data-explore-category="agriculture">Explore words</button><button type="button" class="resource-target-practise" data-practise-category="agriculture">Practise</button></div></article>
+          <article class="resource-target-item" data-target-category="scientific"><strong>Scientific Terminology</strong><span><b data-target-actual="scientific">0</b> / 2,500 words</span><div><i data-target-progress="scientific"></i></div><div class="resource-target-actions"><button type="button" class="resource-target-explore" data-explore-category="scientific">Explore words</button><button type="button" class="resource-target-practise" data-practise-category="scientific">Practise</button></div></article>
+          <article class="resource-target-item" data-target-category="professional"><strong>Professional & Workplace English</strong><span><b data-target-actual="professional">0</b> / 3,000 words</span><div><i data-target-progress="professional"></i></div><div class="resource-target-actions"><button type="button" class="resource-target-explore" data-explore-category="professional">Explore words</button><button type="button" class="resource-target-practise" data-practise-category="professional">Practise</button></div></article>
+          <article class="resource-target-item" data-target-category="interview"><strong>Interview & Communication</strong><span><b data-target-actual="interview">0</b> / 1,500 words</span><div><i data-target-progress="interview"></i></div><div class="resource-target-actions"><button type="button" class="resource-target-explore" data-explore-category="interview">Explore words</button><button type="button" class="resource-target-practise" data-practise-category="interview">Practise</button></div></article>
+          <article class="resource-target-item" data-target-category="competitive"><strong>Competitive Examination Vocabulary</strong><span><b data-target-actual="competitive">0</b> / 3,000 words</span><div><i data-target-progress="competitive"></i></div><div class="resource-target-actions"><button type="button" class="resource-target-explore" data-explore-category="competitive">Explore words</button><button type="button" class="resource-target-practise" data-practise-category="competitive">Practise</button></div></article>
+          <article class="resource-target-item" data-target-category="idioms"><strong>Idioms, Phrases & Expressions</strong><span><b data-target-actual="idioms">0</b> / 3,000 words</span><div><i data-target-progress="idioms"></i></div><div class="resource-target-actions"><button type="button" class="resource-target-explore" data-explore-category="idioms">Explore words</button><button type="button" class="resource-target-practise" data-practise-category="idioms">Practise</button></div></article>
         </div>
         <p class="resource-target-note">The target is 25,000 unique entries. Current dictionary counts show only entries actually included; category targets are not presented as completed content.</p>
       </section>
