@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=resource-dashboard-dictionary-200-sessions">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -250,6 +250,23 @@
         <div><p class="section-label">STAGE 1 · PERSONAL LEARNING RESOURCES</p><h2 id="resourceCentreTitle">Your language <em>resource centre.</em></h2></div>
         <p class="section-intro">Choose a CEFR learning level, explore the bilingual dictionary and revise vocabulary with spaced-repetition flashcards.</p>
       </div>
+      <section class="resource-dashboard" aria-label="Personal vocabulary dashboard">
+        <div class="resource-dashboard-top">
+          <div><span class="resource-kicker">YOUR PERSONAL LEARNING PROFILE</span><h3>Your vocabulary journey</h3><p>Build your vocabulary through discovery, practice and regular revision.</p></div>
+          <div class="resource-level-chip"><span>YOUR SELECTED LEVEL</span><strong id="resourceDashboardLevel">A1 · Beginner</strong><small>Change your level below at any time.</small></div>
+        </div>
+        <div class="resource-stat-grid">
+          <article class="resource-stat"><span class="resource-stat-icon">📚</span><strong id="resourceWordsAvailable">—</strong><span>Words available</span></article>
+          <article class="resource-stat"><span class="resource-stat-icon">🔖</span><strong id="resourceWordsSaved">0</strong><span>My saved words</span></article>
+          <article class="resource-stat"><span class="resource-stat-icon">✓</span><strong id="resourceWordsMastered">0</strong><span>Words mastered</span></article>
+          <article class="resource-stat"><span class="resource-stat-icon">🎯</span><strong>200</strong><span>Practice sessions available</span></article>
+        </div>
+        <div class="resource-quick-dictionary">
+          <div><strong>Quick dictionary search</strong><small>Look up English words, Hindi meanings or subject terminology.</small></div>
+          <div class="resource-quick-search"><input id="resourceQuickDictionarySearch" type="search" placeholder="Search a word or meaning…" aria-label="Quick dictionary search"><button type="button" id="resourceQuickDictionaryButton">Search dictionary →</button></div>
+        </div>
+        <p class="resource-dashboard-note">Saved and mastered totals are based on this browser's current Resource Centre records. Cross-device student tracking requires Supabase progress integration.</p>
+      </section>
       <div class="resource-level-panel">
         <div class="resource-level-copy"><span class="resource-kicker">YOUR CEFR LEARNING LEVEL</span><h3 id="cefrLevelName">A1 · Beginner</h3><p id="cefrLevelDescription">Understand and use familiar everyday expressions and very basic phrases.</p><small id="cefrLevelTip">Suggested focus: basic communication and everyday vocabulary.</small></div>
         <label class="resource-level-control" for="cefrLevelSelect">Select your level
@@ -261,10 +278,11 @@
           <div class="resource-panel-heading"><div><span class="resource-kicker">ENGLISH ↔ HINDI</span><h3>Integrated Dictionary</h3><p>Search a word, meaning, Hindi equivalent or example.</p></div><span class="resource-panel-icon">अ</span></div>
           <div class="dictionary-controls">
             <label class="sr-only" for="dictionarySearch">Search dictionary</label><input id="dictionarySearch" type="search" placeholder="Search English or Hindi words…">
-            <div class="dictionary-filter-row"><label for="dictionaryCategory">Category</label><select id="dictionaryCategory"><option value="all">All categories</option><option value="general">General English</option><option value="academic">Academic English</option><option value="agriculture">Agriculture English</option></select><label for="dictionaryLevel">Level</label><select id="dictionaryLevel"><option value="all">All CEFR levels</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
+            <div class="dictionary-filter-row"><label for="dictionaryCategory">Category</label><select id="dictionaryCategory"><option value="all">All categories</option><option value="general">General English</option><option value="academic">Academic English</option><option value="agriculture">Agriculture English</option><option value="career">Career & workplace English</option></select><label for="dictionaryLevel">Level</label><select id="dictionaryLevel"><option value="all">All CEFR levels</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
           </div>
           <div class="dictionary-results" id="dictionaryResults" aria-live="polite"></div>
           <div class="dictionary-footer"><label for="dictionarySpeechRate">Speech speed</label><select id="dictionarySpeechRate"><option value="0.7">0.7× Slow</option><option value="0.85">0.85×</option><option value="1" selected>1× Normal</option><option value="1.15">1.15×</option><option value="1.3">1.3× Fast</option></select><small>Uses available browser/device speech voices.</small></div>
+          <section class="resource-quiz-wrap" aria-labelledby="resourceQuizTitle"><div><span class="resource-kicker">CHECK YOUR UNDERSTANDING</span><h4 id="resourceQuizTitle">5-question vocabulary check</h4><p>Questions follow your selected CEFR level. Incorrect answers show the correct meaning and an example.</p></div><div id="resourceVocabularyQuiz" aria-live="polite"></div></section>
         </article>
         <article class="resource-panel flashcard-panel">
           <div class="resource-panel-heading"><div><span class="resource-kicker">SPACED REPETITION</span><h3>Vocabulary Flashcards</h3><p>Recall a word, reveal its meaning and rate your memory.</p></div><span class="resource-panel-icon">✦</span></div>
@@ -275,7 +293,13 @@
           <div class="saved-vocabulary" id="savedVocabulary"><div class="saved-vocabulary-heading"><div><strong>My Flashcards</strong><p>Words you save from the dictionary appear here for revision.</p></div><span id="savedFlashcardsCount">0 saved</span></div><div id="savedFlashcardsList" class="saved-flashcards-list"><p class="resource-empty">No flashcards saved yet. Use + Flashcard beside a dictionary word to add it here.</p></div></div>
         </article>
       </div>
-      <p class="resource-data-note">The dictionary currently contains a curated starter collection. Expansion to a larger bilingual dictionary will use a licensed, quality-checked source.</p>
+      <section class="resource-phrasebank" aria-labelledby="resourcePhraseTitle"><div class="resource-phrase-heading"><div><span class="resource-kicker">READY-TO-USE ENGLISH</span><h3 id="resourcePhraseTitle">Useful phrases for college, research and careers</h3><p>Practise these sentence starters, then adapt them to your own situation.</p></div><span class="resource-panel-icon">✦</span></div><div class="resource-phrase-grid">
+        <article><h4>In the classroom</h4><button type="button" data-resource-phrase="Could you please explain that point once again?">Ask for clarification</button><button type="button" data-resource-phrase="May I add one point to the discussion?">Join a discussion</button><button type="button" data-resource-phrase="Could you please confirm the submission deadline?">Confirm a deadline</button></article>
+        <article><h4>Academic & research</h4><button type="button" data-resource-phrase="The objective of this study is to examine…">State an objective</button><button type="button" data-resource-phrase="The findings indicate that…">Present a finding</button><button type="button" data-resource-phrase="This result should be interpreted in the context of…">Explain context</button></article>
+        <article><h4>Career & workplace</h4><button type="button" data-resource-phrase="One of my strengths is my ability to…">Describe a strength</button><button type="button" data-resource-phrase="I would approach this task by first…">Explain an approach</button><button type="button" data-resource-phrase="Thank you for considering my application.">Professional closing</button></article>
+        <article><h4>Agriculture & extension</h4><button type="button" data-resource-phrase="The field observations suggest that…">Report observations</button><button type="button" data-resource-phrase="Farmers may consider this practice when…">Give practical advice</button><button type="button" data-resource-phrase="The recommended practice should be adapted to local conditions.">Qualify a recommendation</button></article>
+      </div><p class="resource-copy-status" id="resourcePhraseStatus" aria-live="polite">Select a phrase to copy it for speaking or writing practice.</p></section>
+      <p class="resource-data-note">The resource centre now includes a curated bilingual vocabulary collection, CEFR filters, pronunciation playback, personal flashcards, a five-question knowledge check and ready-to-use academic, agriculture and career phrases. Vocabulary is a learning aid; verify specialist terminology against authoritative course materials.</p>
     </section>
 
     <section class="section learning-section" id="learning">
@@ -686,7 +710,7 @@
     }
   </script>
   <script src="script.js?v=practice-studio-200-each-error-feedback-20261228"></script>
-  <script src="language-resources.js"></script>
+  <script src="language-resources.js?v=resource-dashboard-dictionary-200-sessions"></script>
   <script src="practice-enhancements.js"></script>
   <script src="https://meet.jit.si/external_api.js"></script>
 <script type="module" src="live-discussion.js"></script>
