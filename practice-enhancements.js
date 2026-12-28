@@ -79,7 +79,7 @@
     panel.append(make('h3','', 'Paragraph listening and comprehension'));
     panel.append(make('p','pe-muted','Listen to a complete paragraph, replay it, reveal the transcript and answer the questions.'));
     const toolbar=make('div','pe-toolbar');const label=make('label','','CEFR level');const select=make('select');select.id='pePassageLevel';['A1','A2','B1','B2','C1','C2'].forEach(v=>{const o=make('option','',v);o.value=v;if(v==='B1')o.selected=true;select.append(o)});label.append(select);toolbar.append(label);
-    const title=make('h4','');const paragraph=make('div','pe-paragraph');paragraph.hidden=true;const actions=make('div','pe-toolbar');
+    const title=make('h4','');const paragraph=make('div','pe-paragraph');paragraph.hidden=false;const actions=make('div','pe-toolbar');
     const play=make('button','btn btn-teal','▶ Listen to paragraph');play.type='button';const repeat=make('button','btn btn-light-outline','↻ Repeat');repeat.type='button';const reveal=make('button','btn btn-light-outline','Show transcript');reveal.type='button';const next=make('button','btn btn-light-outline','Next paragraph →');next.type='button';actions.append(play,repeat,reveal,next);
     const questions=make('div','');const feedback=make('div','pe-feedback','Choose a level and answer the questions after listening.');
     panel.append(toolbar,title,actions,paragraph,make('h4','', 'Check your understanding'),questions,feedback);host.append(panel);
@@ -93,7 +93,7 @@
       if(!pool.length){title.textContent='No paragraphs available';paragraph.textContent='Please choose another level.';questions.replaceChildren();return;}
       currentIndex=((nextIndex%pool.length)+pool.length)%pool.length;
       const current=pool[currentIndex];
-      title.textContent=current.title;paragraph.textContent=current.text;paragraph.hidden=true;shown=false;reveal.textContent='Show transcript';
+      title.textContent=current.title;paragraph.textContent=current.text;paragraph.hidden=false;shown=true;reveal.textContent='Hide transcript';
       count.textContent=`Paragraph ${currentIndex+1} of ${pool.length}`;
       previous.disabled=currentIndex===0;next.textContent=currentIndex===pool.length-1?'Restart paragraphs ↻':'Next paragraph →';
       questions.replaceChildren();current.qs.forEach((q,i)=>{const block=make('div','pe-question');block.append(make('strong','',`${i+1}. ${q[0]}`));const opts=make('div','pe-options');q[1].forEach((option,j)=>{const b=make('button','',option);b.type='button';b.addEventListener('click',()=>{opts.querySelectorAll('button').forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');addFeedback(feedback,(j===q[2]?'Correct. ':'Not quite. ')+q[3],j===q[2]?'success':'error');});opts.append(b)});block.append(opts);questions.append(block)});
