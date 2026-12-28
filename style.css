@@ -1771,3 +1771,31 @@ body.learning-module-open .site-footer { display:none; }
  .practice-navigation { align-items:stretch; flex-direction:column; }
  .practice-navigation .btn { width:100%; }
 }
+
+
+/* Expanded Practice Studio: immediate error feedback and speaking review */
+.practice-options .practice-option.is-correct {
+  border: 2px solid #168b70 !important;
+  background: #eaf8f2 !important;
+  color: #145b49 !important;
+}
+.practice-options .practice-option.is-wrong {
+  border: 2px solid #c94b4b !important;
+  background: #fff0ef !important;
+  color: #8f2929 !important;
+}
+#speechOutput strong { color: #173654; }
+.practice-error-guide {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #d9e5e9;
+  border-radius: 12px;
+  background: #f7fafb;
+  color: #435466;
+}
+.practice-error-guide summary {
+  cursor: pointer;
+  color: #176f70;
+  font-weight: 700;
+}
+.practice-error-guide li { margin: 6px 0; }
