@@ -267,8 +267,12 @@
         }
       });
     });
-    // Keep a stable maximum of 500 distinct questions; randomise the bank order.
-    for(let i=bank.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[bank[i],bank[k]]=[bank[k],bank[i]];}
+    // Order from easiest to toughest: CEFR level, then question format.
+    const levelRank={A1:1,A2:2,B1:3,B2:4,C1:5,C2:6};
+    const kindRank={meaning:1,hindi:2,definition:3,sentence:4};
+    bank.sort((a,b)=>(levelRank[a.level]||3)-(levelRank[b.level]||3)
+      ||(kindRank[a.kind]||9)-(kindRank[b.kind]||9)
+      ||a.word.word.localeCompare(b.word.word));
     return bank.slice(0,500);
   }
   const VOCABULARY_QUESTION_BANK=buildVocabularyQuestionBank();
@@ -277,18 +281,18 @@
   const quizState={index:0,score:0,answered:false,questions:[]};
   let activePracticeCategory='all';
   function makeQuiz(){
-    const categoryPool=activePracticeCategory==='all'?VOCABULARY_QUESTION_BANK:VOCABULARY_QUESTION_BANK.filter(q=>q.category===activePracticeCategory);
-    const levelPool=categoryPool.filter(q=>q.level===state.level);
-    const pool=levelPool.length>=20?levelPool:categoryPool;
-    const source=pool.slice();
-    for(let i=source.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[source[i],source[k]]=[source[k],source[i]];}
-    quizState.questions=source.slice(0,Math.min(20,source.length));
+    const source=activePracticeCategory==='all'
+      ? VOCABULARY_QUESTION_BANK.slice()
+      : VOCABULARY_QUESTION_BANK.filter(q=>q.category===activePracticeCategory);
+    // Main test runs through the complete 500-question bank in easiest-to-toughest order.
+    // Category-specific practice uses every available question in that collection.
+    quizState.questions=source;
     quizState.index=0;quizState.score=0;quizState.answered=false;renderQuiz();
   }
   function renderQuiz(){
     const root=$('#resourceVocabularyQuiz');if(!root)return;
     if(quizState.index>=quizState.questions.length){
-      root.innerHTML=`<div class="resource-quiz-result"><strong>Practice test complete</strong><p>Your score: ${quizState.score} / ${quizState.questions.length}</p><p>${quizState.score>=16?'Excellent recall.':quizState.score>=12?'Good progress. Review the explanations.':'Keep practising. Revisit the dictionary examples and try again.'}</p><p>Question bank: ${VOCABULARY_QUESTION_BANK.length} questions. A new attempt selects a different random set when enough questions remain.</p><button type="button" class="btn btn-teal" id="restartResourceQuiz">Try another 20-question test</button></div>`;
+      root.innerHTML=`<div class="resource-quiz-result"><strong>Practice test complete</strong><p>Your score: ${quizState.score} / ${quizState.questions.length}</p><p>${quizState.score>=quizState.questions.length*0.8?'Excellent recall.':quizState.score>=quizState.questions.length*0.6?'Good progress. Review the explanations.':'Keep practising. Revisit the dictionary examples and try again.'}</p><p>You have completed every question in this practice set. Review your mistakes and try again.</p><button type="button" class="btn btn-teal" id="restartResourceQuiz">Restart the full practice test</button></div>`;
       $('#restartResourceQuiz')?.addEventListener('click',makeQuiz);return;
     }
     const q=quizState.questions[quizState.index];
