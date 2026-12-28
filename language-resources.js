@@ -365,6 +365,7 @@
     if(rows.length>visible.length){const more=document.createElement('p');more.className='resource-results-more';more.textContent=`Showing the first ${visible.length} of ${rows.length} matching entries. Add a search term to narrow the collection.`;list.append(more);}
   }
   $('#dictionarySearch')?.addEventListener('input',renderDictionary);
+  $('#dictionarySearchButton')?.addEventListener('click',()=>{renderDictionary();$('#dictionaryResults')?.scrollIntoView({behavior:'smooth',block:'nearest'});});
   $('#dictionaryCategory')?.addEventListener('change',renderDictionary);
   $('#dictionaryLevel')?.addEventListener('change',renderDictionary);
   $('#dictionaryReset')?.addEventListener('click',()=>{
