@@ -2177,3 +2177,9 @@ body.learning-module-open .site-footer { display:none; }
 .quiz-card .answer-option.correct{border:2px solid #168b62!important;background:#e8f7ee!important;color:#125c3e!important;box-shadow:inset 4px 0 0 #168b62;}
 .quiz-card .answer-option.wrong{border:2px solid #c93636!important;background:#fff0ef!important;color:#922727!important;box-shadow:inset 4px 0 0 #c93636;}
 .quiz-card .answer-option:disabled{opacity:1;cursor:default;}
+
+/* Clear two-part assessment progress: current level and full 800-question journey. */
+.quiz-meta{align-items:center;flex-wrap:wrap;}
+.quiz-meta #quizOverallProgress{color:#147f78;background:#e8f7f4;border:1px solid #c9ebe5;border-radius:999px;padding:6px 10px;font-size:10px;letter-spacing:.35px;white-space:nowrap;}
+.quiz-meta #quizLevelScore{white-space:nowrap;}
+@media(max-width:760px){.quiz-meta{justify-content:flex-start;row-gap:8px}.quiz-meta #quizOverallProgress{order:-1;width:100%;text-align:center}}

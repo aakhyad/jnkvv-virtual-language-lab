@@ -3276,13 +3276,19 @@ assessmentStrands.forEach(([strand, concepts], strandIndex)=> concepts.forEach((
 const questionBank = masteryQuestionBank;
 // Full 800-question journey: every unique bank item is attempted once per assessment run.
 // 10 difficulty bands × 80 questions. Order is shuffled once and saved locally.
-const MASTERY_KEY = 'jnkvv-mastery-progress-v2';
+const MASTERY_KEY = 'jnkvv-mastery-progress-v3';
 const TOTAL_QUESTIONS = questionBank.length;
 const QUESTIONS_PER_BAND = 80;
 const levelNames=['FOUNDATION','ELEMENTARY','PRE-INTERMEDIATE','INTERMEDIATE','UPPER-INTERMEDIATE','ADVANCED','ACADEMIC','PROFESSIONAL','EXPERT','MASTERY'];
 function shuffledQuestionIds(){
-  const ids=questionBank.map((_,i)=>i);
-  for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
+  // Keep the 10 difficulty bands in order, but shuffle questions within each band.
+  // This prevents an advanced item from appearing in Foundation while retaining variety.
+  const ids=[];
+  for(let band=1;band<=10;band++){
+    const bandIds=questionBank.map((item,index)=>({item,index})).filter(entry=>entry.item.level===band).map(entry=>entry.index);
+    for(let i=bandIds.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bandIds[i],bandIds[j]]=[bandIds[j],bandIds[i]];}
+    ids.push(...bandIds);
+  }
   return ids;
 }
 function readMastery(){
@@ -3303,12 +3309,12 @@ function renderQuestion(){
   const band=currentBand();
   const bandQuestion=(overallIndex%QUESTIONS_PER_BAND)+1;
   currentQuestion=questionBank[mastery.order[overallIndex]];
-  $('#questionProgress').textContent=`LEVEL ${band} · QUESTION ${bandQuestion} OF ${QUESTIONS_PER_BAND}`;
-  const overall=$('#quizOverallProgress');if(overall)overall.textContent=`QUESTION ${overallIndex+1} OF ${TOTAL_QUESTIONS}`;
+  $('#questionProgress').textContent=`LEVEL ${String(band).padStart(2,'0')} · QUESTION ${bandQuestion} OF ${QUESTIONS_PER_BAND}`;
+  const overall=$('#quizOverallProgress');if(overall)overall.textContent=`OVERALL ${overallIndex+1} / ${TOTAL_QUESTIONS}`;
   const levelTag=$('#quizLevelTag');if(levelTag)levelTag.textContent=levelNames[band-1];
   const progressBar=$('#quizProgressBar');if(progressBar){progressBar.style.width=`${(bandQuestion/QUESTIONS_PER_BAND)*100}%`;const track=progressBar.parentElement;if(track){track.setAttribute('aria-valuemax',String(QUESTIONS_PER_BAND));track.setAttribute('aria-valuenow',String(bandQuestion));}}
   const levelScore=$('#quizLevelScore');if(levelScore)levelScore.textContent=`${mastery.bandCorrect[band-1]||0} / ${QUESTIONS_PER_BAND} correct in this level`;
-  const bankCount=$('#quizBankCount');if(bankCount)bankCount.textContent=`${TOTAL_QUESTIONS} unique questions · 10 difficulty bands`;
+  const bankCount=$('#quizBankCount');if(bankCount)bankCount.textContent=`${TOTAL_QUESTIONS} questions · 10 difficulty bands`;
   $('#questionText').textContent=currentQuestion.q;$('#answerOptions').replaceChildren();
   const feedback=$('#feedback');feedback.textContent='Select one answer to see feedback and an explanation.';feedback.classList.remove('is-correct','is-wrong');
   $('#nextQuestion').disabled=true;$('#nextQuestion').textContent='Next question →';
@@ -3326,12 +3332,12 @@ function chooseAnswer(i){
 }
 function renderAssessmentComplete(){
   quizFinished=true;
-  $('#questionProgress').textContent='ASSESSMENT COMPLETED';
-  const overall=$('#quizOverallProgress');if(overall)overall.textContent=`${TOTAL_QUESTIONS} OF ${TOTAL_QUESTIONS} QUESTIONS COMPLETED`;
+  $('#questionProgress').textContent='ALL 10 LEVELS COMPLETED';
+  const overall=$('#quizOverallProgress');if(overall)overall.textContent=`OVERALL ${TOTAL_QUESTIONS} / ${TOTAL_QUESTIONS}`;
   $('#quizProgressBar').style.width='100%';
   $('#questionText').textContent='Congratulations! You completed all 800 questions.';
   $('#answerOptions').innerHTML=`<div class="prompt-card"><span>ASSESSMENT COMPLETED</span><p>You attempted ${TOTAL_QUESTIONS} unique questions across all 10 difficulty bands.</p><p><strong>${mastery.correct} / ${TOTAL_QUESTIONS}</strong> correct · <strong>${Math.round((mastery.correct/TOTAL_QUESTIONS)*100)}%</strong> accuracy</p></div>`;
-  $('#feedback').textContent='Your assessment journey is complete. Reset the assessment to attempt a fresh shuffled run.';
+  $('#feedback').textContent='You have completed all 800 questions. Review your score and accuracy above. Reset only when you want to begin a fresh shuffled assessment.';
   $('#quizLevelScore').textContent=`${mastery.correct} / ${TOTAL_QUESTIONS} total correct`;
   $('#nextQuestion').textContent='Start a new assessment ↻';$('#nextQuestion').disabled=false;
 }
@@ -3344,7 +3350,7 @@ $('#nextQuestion')?.addEventListener('click',()=>{
   const previousBand=Math.floor((mastery.current-1)/QUESTIONS_PER_BAND)+1;
   const nextBand=currentBand();
   renderQuestion();
-  if(nextBand!==previousBand)$('#feedback').textContent=`Level complete! Welcome to Level ${nextBand}: ${levelNames[nextBand-1]}.`;
+  if(nextBand!==previousBand){$('#feedback').textContent=`Level ${previousBand} completed. Welcome to Level ${nextBand}: ${levelNames[nextBand-1]}.`;$('#quizLevelScore').textContent=`0 / ${QUESTIONS_PER_BAND} correct in this level`;}
 });
 $('#resetAssessment')?.addEventListener('click',()=>{
   if(!window.confirm('Reset all 800-question assessment progress on this device?'))return;

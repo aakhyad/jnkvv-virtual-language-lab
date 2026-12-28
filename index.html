@@ -553,17 +553,17 @@
           <p class="section-label light-label">CHECK YOUR UNDERSTANDING</p>
           <h2 id="assessmentTitle">A quick challenge.<br><em>A stronger you.</em></h2>
           <p>Build confidence through short, progressive English assessments. Choose an answer, understand the correction and improve one step at a time.</p>
-          <div class="quiz-facts"><span>◷ 3–5 minutes per level</span><span>800-question bank</span><span>Instant explanations</span></div>
+          <div class="quiz-facts"><span>800 questions in total</span><span>10 levels · 80 questions each</span><span>Instant explanations</span></div>
           <div class="assessment-benefits">
             <p><strong>What you will practise</strong></p>
             <ul><li>Grammar and sentence structure</li><li>Vocabulary and academic English</li><li>Professional and agricultural communication</li></ul>
-            <p class="assessment-note">Answer five questions correctly to complete a level. If an answer is incorrect, review the explanation and try another question from the same level.</p>
+            <p class="assessment-note">Attempt all 80 questions in each level. Review the explanation after every answer, track your overall progress from 1 to 800, and see your score before moving through the next difficulty band.</p>
           </div>
         </div>
         <div class="quiz-card" aria-live="polite">
-          <div class="quiz-top"><span id="questionProgress">LEVEL 1 · QUESTION 1 OF 80</span><span class="quiz-tag" id="quizLevelTag">FOUNDATION</span></div>
+          <div class="quiz-top"><span id="questionProgress">LEVEL 01 · QUESTION 1 OF 80</span><span class="quiz-tag" id="quizLevelTag">FOUNDATION</span></div>
           <div class="quiz-track" role="progressbar" aria-label="Current level progress" aria-valuemin="0" aria-valuemax="80" aria-valuenow="1"><i id="quizProgressBar"></i></div>
-          <div class="quiz-meta"><span id="quizBankCount">800 unique questions · 10 difficulty bands</span><span id="quizOverallProgress">QUESTION 1 OF 800</span><span id="quizLevelScore">0 / 80 correct in this level</span></div>
+          <div class="quiz-meta"><span id="quizBankCount">800 questions · 10 difficulty bands</span><strong id="quizOverallProgress">OVERALL 1 / 800</strong><span id="quizLevelScore">0 / 80 correct in this level</span></div>
           <h3 id="questionText">Choose the correct sentence.</h3>
           <div class="answer-options" id="answerOptions"></div>
           <div class="quiz-bottom"><p id="feedback" role="status" aria-live="polite">Select one answer to see feedback and an explanation.</p><button class="btn btn-teal" id="nextQuestion" type="button" disabled>Next question →</button></div>
@@ -742,7 +742,7 @@
       window.addEventListener('load', () => caches.keys().then(keys => Promise.all(keys.map(key => caches.delete(key)))).catch(() => {}));
     }
   </script>
-  <script src="script.js?v=practice-studio-200-each-error-feedback-20261228"></script>
+  <script src="script.js?v=assessment-800-level-and-overall-counter-fix-20261228"></script>
   <script src="language-resources.js?v=communication-50-each-20261228"></script>
   <script src="practice-enhancements.js"></script>
   <script src="https://meet.jit.si/external_api.js"></script>
