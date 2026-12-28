@@ -298,25 +298,71 @@ async function loadMyLearningTimeSummary() {
   if (!supabase || !activeUser || !report) return;
   if (messageBox) messageBox.textContent = "Loading your learning-time summary…";
   const { data, error } = await supabase.from("learning_time_logs")
-    .select("module_key, content_title, duration_seconds")
-    .eq("student_id", activeUser.id);
-  if (error) { if (messageBox) messageBox.textContent = "Your time summary will be available after the learning-time SQL setup is completed."; return; }
-  const totals = new Map();
+    .select("module_key, content_title, duration_seconds, recorded_at")
+    .eq("student_id", activeUser.id)
+    .order("recorded_at", { ascending: false })
+    .limit(5000);
+  if (error) {
+    if (messageBox) messageBox.textContent = "Your time summary will be available after the learning-time SQL setup is completed.";
+    return;
+  }
+
+  // Group active time by module, learning item and calendar date.
+  const dailyRows = new Map();
   for (const item of data || []) {
-    const key = `${item.module_key}|${item.content_title}`;
-    totals.set(key, (totals.get(key) || 0) + Number(item.duration_seconds || 0));
+    const stamp = item.recorded_at ? new Date(item.recorded_at) : null;
+    const validStamp = stamp && !Number.isNaN(stamp.getTime());
+    const dateKey = validStamp ? stamp.toLocaleDateString("en-CA") : "Date not recorded";
+    const module = String(item.module_key || "learning");
+    const content = String(item.content_title || "Learning content");
+    const key = `${module}\u001f${content}\u001f${dateKey}`;
+    const current = dailyRows.get(key) || {
+      module, content, dateKey, seconds: 0,
+      latest: validStamp ? stamp : null
+    };
+    current.seconds += Number(item.duration_seconds || 0);
+    if (validStamp && (!current.latest || stamp > current.latest)) current.latest = stamp;
+    dailyRows.set(key, current);
   }
+
   report.replaceChildren();
-  if (!totals.size) { if (messageBox) messageBox.textContent = "Start a learning activity. Your active time will be recorded here."; return; }
-  if (messageBox) messageBox.textContent = "Your recorded active learning time:";
-  for (const [key, seconds] of [...totals.entries()].sort((a,b) => b[1]-a[1])) {
-    const [module, content] = key.split("|");
-    const row = document.createElement("div"); row.className = "learning-time-row";
-    const title = document.createElement("strong"); title.textContent = content;
-    const category = document.createElement("span"); category.textContent = module;
-    const duration = document.createElement("b"); duration.textContent = formatDuration(seconds);
-    row.append(title, category, duration); report.append(row);
+  if (!dailyRows.size) {
+    if (messageBox) messageBox.textContent = "Start a learning activity. Your module, date and active time will be recorded here.";
+    return;
   }
+  if (messageBox) messageBox.textContent = "Your recorded active learning time, organised by module and date:";
+
+  const wrap = document.createElement("div");
+  wrap.className = "learning-time-table-wrap";
+  const table = document.createElement("table");
+  table.className = "learning-time-table";
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  ["Module", "Learning content", "Date", "Last active", "Time spent"].forEach(label => {
+    const th = document.createElement("th"); th.scope = "col"; th.textContent = label; headRow.append(th);
+  });
+  thead.append(headRow);
+  const tbody = document.createElement("tbody");
+  const rows = [...dailyRows.values()].sort((a, b) => {
+    const at = a.latest ? a.latest.getTime() : 0;
+    const bt = b.latest ? b.latest.getTime() : 0;
+    return bt - at || b.seconds - a.seconds;
+  });
+  for (const item of rows) {
+    const tr = document.createElement("tr");
+    const moduleCell = document.createElement("td"); moduleCell.textContent = item.module;
+    const contentCell = document.createElement("td"); contentCell.textContent = item.content;
+    const dateCell = document.createElement("td");
+    dateCell.textContent = item.latest ? item.latest.toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }) : item.dateKey;
+    const timeCell = document.createElement("td");
+    timeCell.textContent = item.latest ? item.latest.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) : "—";
+    const durationCell = document.createElement("td"); durationCell.textContent = formatDuration(item.seconds);
+    tr.append(moduleCell, contentCell, dateCell, timeCell, durationCell);
+    tbody.append(tr);
+  }
+  table.append(thead, tbody);
+  wrap.append(table);
+  report.append(wrap);
 }
 $("refreshMyLearningTime")?.addEventListener("click", loadMyLearningTimeSummary);
 
