@@ -2268,5 +2268,20 @@ body.learning-module-open .site-footer { display:none; }
 /* PPT and interview camera practice additions */
 .studio-duration-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0;padding:12px 14px;border:1px solid var(--border-color,#dbe4ee);border-radius:14px;background:rgba(20,80,100,.04)}.studio-duration-row label{font-weight:700}.studio-duration-row select{padding:9px 12px;border:1px solid #b8c9d4;border-radius:9px;background:white}.studio-duration-row strong{font-variant-numeric:tabular-nums;font-size:1.15rem;color:#087f8c}.studio-video-recorder{margin-top:20px;padding:18px;border:1px solid #d5e3e9;border-radius:16px;background:linear-gradient(135deg,rgba(12,65,91,.045),rgba(15,148,145,.07))}.studio-video-recorder h4{margin:0 0 7px}.studio-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.studio-video-grid video{width:100%;min-height:190px;max-height:360px;object-fit:cover;background:#102b3b;border-radius:12px}.studio-video-recorder .studio-status{margin-top:9px}@media(max-width:650px){.studio-video-grid{grid-template-columns:1fr}.studio-video-grid video{min-height:170px}}
 
-/* Indian English PPT voice demonstration */
-.ppt-voice-demo{margin-top:16px;border-color:#cfe3e1;background:linear-gradient(145deg,#ffffff,#f3faf8)}.voice-demo-pill{padding:6px 10px;border-radius:20px;background:#e2f4f1;color:#147b78;font-size:.65rem;font-weight:800;letter-spacing:.08em;white-space:nowrap}.voice-demo-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.voice-demo-controls label{display:grid;gap:6px;color:#456271;font-size:.75rem;font-weight:700}.voice-demo-controls select{min-width:0;width:100%;padding:10px;border:1px solid #d5e1e3;border-radius:9px;background:#fff;color:#26485b;font:inherit;font-size:.82rem}.ppt-voice-demo textarea{line-height:1.7;background:#fbfdfd}.ppt-voice-demo .studio-action-row{margin-bottom:6px}@media(max-width:760px){.voice-demo-controls{grid-template-columns:1fr 1fr}}@media(max-width:480px){.voice-demo-controls{grid-template-columns:1fr}.voice-demo-pill{display:none}}
+/* Bottom dashboard return button: right-aligned at the end of each learning path */
+.module-bottom-dashboard-return {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: min(1040px, 100%);
+  margin: 28px auto 0;
+  padding: 0;
+}
+.module-bottom-dashboard-return .module-back-button {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .module-bottom-dashboard-return {
+    margin-top: 22px;
+  }
+}
