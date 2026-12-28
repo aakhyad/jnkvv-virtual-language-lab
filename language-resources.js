@@ -130,11 +130,33 @@
     levelSelect.value = state.level;
     levelSelect.addEventListener('change',()=>{state.level=levelSelect.value;if($('#dictionaryLevel'))$('#dictionaryLevel').value=state.level;save();renderLevel();renderDictionary();renderFlashcard();renderResourceDashboard();makeQuiz();});
   }
+  const VOCABULARY_TARGETS = {
+    general:{label:'General English',target:4000,aliases:['general','general english']},
+    academic:{label:'Academic English',target:3000,aliases:['academic','academic english']},
+    agriculture:{label:'Agriculture & Allied Sciences',target:5000,aliases:['agriculture','agricultural','agriculture english','agriculture & allied sciences']},
+    scientific:{label:'Scientific Terminology',target:2500,aliases:['scientific','scientific terminology']},
+    professional:{label:'Professional & Workplace English',target:3000,aliases:['professional','career','workplace','career & workplace english','professional & workplace english']},
+    interview:{label:'Interview & Communication',target:1500,aliases:['interview','communication','interview & communication']},
+    competitive:{label:'Competitive Examination Vocabulary',target:3000,aliases:['competitive','competitive examination','competitive examination vocabulary','exam']},
+    idioms:{label:'Idioms, Phrases & Expressions',target:3000,aliases:['idiom','idioms','phrases','idioms, phrases & expressions']}
+  };
+  const categoryKey = value => {
+    const normalized=String(value||'').toLowerCase().replace(/[^a-z]/g,'');
+    return Object.keys(VOCABULARY_TARGETS).find(key=>VOCABULARY_TARGETS[key].aliases.some(alias=>alias.toLowerCase().replace(/[^a-z]/g,'')===normalized))||'';
+  };
+  function renderVocabularyTargets(){
+    Object.entries(VOCABULARY_TARGETS).forEach(([key,item])=>{
+      const actual=WORDS.filter(w=>categoryKey(w.category)===key).length;
+      const count=$(`[data-target-actual="${key}"]`);if(count)count.textContent=actual.toLocaleString();
+      const bar=$(`[data-target-progress="${key}"]`);if(bar)bar.style.width=`${Math.min(100,actual/item.target*100)}%`;
+    });
+  }
   function renderResourceDashboard(){
     const words=$('#resourceWordsAvailable');if(words)words.textContent=WORDS.length.toLocaleString();
     const saved=$('#resourceWordsSaved');if(saved)saved.textContent=new Set(state.saved).size.toLocaleString();
     const mastered=$('#resourceWordsMastered');if(mastered)mastered.textContent=state.known.length.toLocaleString();
     const level=$('#resourceDashboardLevel');if(level)level.textContent=`${state.level} · ${LEVELS[state.level].name}`;
+    renderVocabularyTargets();
   }
   const quickSearch=$('#resourceQuickDictionarySearch');
   const quickButton=$('#resourceQuickDictionaryButton');
@@ -162,7 +184,7 @@
     const cat=$('#dictionaryCategory')?.value||'all';
     const lvl=$('#dictionaryLevel')?.value||'all';
     const norm=v=>String(v||'').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    const rows=WORDS.filter(w=>(cat==='all'||w.category.toLowerCase().replace(/[^a-z]/g,'')===cat.toLowerCase().replace(/[^a-z]/g,''))&&(lvl==='all'||w.level===lvl)&&(!q||[w.word,w.hi,w.meaning,w.example,w.category,w.synonym,w.collocation].some(v=>norm(v).includes(norm(q)))))
+    const rows=WORDS.filter(w=>(cat==='all'||categoryKey(w.category)===cat)&&(lvl==='all'||w.level===lvl)&&(!q||[w.word,w.hi,w.meaning,w.example,w.category,w.synonym,w.collocation].some(v=>norm(v).includes(norm(q)))))
       .sort((a,b)=>{if(!q)return a.word.localeCompare(b.word);const score=w=>norm(w.word)===norm(q)?0:norm(w.word).startsWith(norm(q))?1:norm(w.hi)===norm(q)?2:3;return score(a)-score(b)||a.word.localeCompare(b.word);});
     const list=$('#dictionaryResults');if(!list)return;list.replaceChildren();
     const count=document.createElement('p');count.className='dictionary-result-count';count.textContent=q?`${rows.length} matching ${rows.length===1?'entry':'entries'} · ${WORDS.length} words in this collection`:`Showing ${Math.min(rows.length,30)} of ${rows.length} entries · ${WORDS.length} words in this collection`;list.append(count);

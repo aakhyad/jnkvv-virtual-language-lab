@@ -267,6 +267,24 @@
         </div>
         <p class="resource-dashboard-note">Saved and mastered totals are based on this browser's current Resource Centre records. Cross-device student tracking requires Supabase progress integration.</p>
       </section>
+      <section class="resource-vocabulary-targets" aria-labelledby="resourceVocabularyTargetsTitle">
+        <div class="resource-vocabulary-targets-heading">
+          <div><span class="resource-kicker">LONG-TERM VOCABULARY COLLECTION</span><h3 id="resourceVocabularyTargetsTitle">25,000-word vocabulary development plan</h3>
+          <p>Targets for the eight vocabulary collections. Actual counts are calculated from the words currently loaded in the dictionary.</p></div>
+          <div class="resource-target-total"><strong id="resourceTargetTotal">25,000</strong><span>target words</span></div>
+        </div>
+        <div class="resource-target-grid" id="resourceVocabularyTargetGrid">
+          <article class="resource-target-item" data-target-category="general"><strong>General English</strong><span><b data-target-actual="general">0</b> / 4,000 words</span><div><i data-target-progress="general"></i></div></article>
+          <article class="resource-target-item" data-target-category="academic"><strong>Academic English</strong><span><b data-target-actual="academic">0</b> / 3,000 words</span><div><i data-target-progress="academic"></i></div></article>
+          <article class="resource-target-item" data-target-category="agriculture"><strong>Agriculture & Allied Sciences</strong><span><b data-target-actual="agriculture">0</b> / 5,000 words</span><div><i data-target-progress="agriculture"></i></div></article>
+          <article class="resource-target-item" data-target-category="scientific"><strong>Scientific Terminology</strong><span><b data-target-actual="scientific">0</b> / 2,500 words</span><div><i data-target-progress="scientific"></i></div></article>
+          <article class="resource-target-item" data-target-category="professional"><strong>Professional & Workplace English</strong><span><b data-target-actual="professional">0</b> / 3,000 words</span><div><i data-target-progress="professional"></i></div></article>
+          <article class="resource-target-item" data-target-category="interview"><strong>Interview & Communication</strong><span><b data-target-actual="interview">0</b> / 1,500 words</span><div><i data-target-progress="interview"></i></div></article>
+          <article class="resource-target-item" data-target-category="competitive"><strong>Competitive Examination Vocabulary</strong><span><b data-target-actual="competitive">0</b> / 3,000 words</span><div><i data-target-progress="competitive"></i></div></article>
+          <article class="resource-target-item" data-target-category="idioms"><strong>Idioms, Phrases & Expressions</strong><span><b data-target-actual="idioms">0</b> / 3,000 words</span><div><i data-target-progress="idioms"></i></div></article>
+        </div>
+        <p class="resource-target-note">The target is 25,000 unique entries. Current dictionary counts show only entries actually included; category targets are not presented as completed content.</p>
+      </section>
       <div class="resource-level-panel">
         <div class="resource-level-copy"><span class="resource-kicker">YOUR CEFR LEARNING LEVEL</span><h3 id="cefrLevelName">A1 · Beginner</h3><p id="cefrLevelDescription">Understand and use familiar everyday expressions and very basic phrases.</p><small id="cefrLevelTip">Suggested focus: basic communication and everyday vocabulary.</small></div>
         <label class="resource-level-control" for="cefrLevelSelect">Select your level
@@ -278,7 +296,7 @@
           <div class="resource-panel-heading"><div><span class="resource-kicker">ENGLISH ↔ HINDI</span><h3>Integrated Dictionary</h3><p>Search a word, meaning, Hindi equivalent or example.</p></div><span class="resource-panel-icon">अ</span></div>
           <div class="dictionary-controls">
             <label class="sr-only" for="dictionarySearch">Search dictionary</label><input id="dictionarySearch" type="search" placeholder="Search English or Hindi words…">
-            <div class="dictionary-filter-row"><label for="dictionaryCategory">Category</label><select id="dictionaryCategory"><option value="all">All categories</option><option value="general">General English</option><option value="academic">Academic English</option><option value="agriculture">Agriculture English</option><option value="career">Career & workplace English</option></select><label for="dictionaryLevel">Level</label><select id="dictionaryLevel"><option value="all">All CEFR levels</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
+            <div class="dictionary-filter-row"><label for="dictionaryCategory">Category</label><select id="dictionaryCategory"><option value="all">All categories</option><option value="general">General English</option><option value="academic">Academic English</option><option value="agriculture">Agriculture & Allied Sciences</option><option value="scientific">Scientific Terminology</option><option value="professional">Professional & Workplace English</option><option value="interview">Interview & Communication</option><option value="competitive">Competitive Examination Vocabulary</option><option value="idioms">Idioms, Phrases & Expressions</option></select><label for="dictionaryLevel">Level</label><select id="dictionaryLevel"><option value="all">All CEFR levels</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
           </div>
           <div class="dictionary-results" id="dictionaryResults" aria-live="polite"></div>
           <div class="dictionary-footer"><label for="dictionarySpeechRate">Speech speed</label><select id="dictionarySpeechRate"><option value="0.7">0.7× Slow</option><option value="0.85">0.85×</option><option value="1" selected>1× Normal</option><option value="1.15">1.15×</option><option value="1.3">1.3× Fast</option></select><small>Uses available browser/device speech voices.</small></div>
@@ -712,7 +730,7 @@
     }
   </script>
   <script src="script.js?v=practice-studio-200-each-error-feedback-20261228"></script>
-  <script src="language-resources.js?v=resource-centre-functional-audit-20261228"></script>
+  <script src="language-resources.js?v=resource-25k-target-plan-20261228"></script>
   <script src="practice-enhancements.js"></script>
   <script src="https://meet.jit.si/external_api.js"></script>
 <script type="module" src="live-discussion.js"></script>

@@ -1948,3 +1948,45 @@ body.learning-module-open .site-footer { display:none; }
   .resource-quiz-wrap .resource-quiz-head,
   .resource-quiz-wrap .resource-quiz-bottom { align-items:flex-start; flex-wrap:wrap; }
 }
+
+
+/* 25,000-word vocabulary roadmap: actual loaded counts remain distinct from targets. */
+.resource-vocabulary-targets {
+  margin: 18px 0 24px;
+  padding: 20px;
+  border: 1px solid #dce8e8;
+  border-radius: 16px;
+  background: #fbfdfd;
+}
+.resource-vocabulary-targets-heading {
+  display:flex; justify-content:space-between; align-items:center; gap:18px;
+  margin-bottom:16px;
+}
+.resource-vocabulary-targets-heading h3 { margin:5px 0 6px; color:#173654; font-size:1.2rem; }
+.resource-vocabulary-targets-heading p { margin:0; color:#718092; font-size:.86rem; line-height:1.55; }
+.resource-target-total {
+  flex:0 0 auto; min-width:110px; padding:12px 16px; border-radius:12px;
+  background:#e8f5f3; color:#147d80; text-align:center;
+}
+.resource-target-total strong { display:block; font-size:1.5rem; line-height:1.2; }
+.resource-target-total span { font-size:.72rem; font-weight:700; }
+.resource-target-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.resource-target-item {
+  min-width:0; padding:12px; border:1px solid #e2e9eb; border-radius:11px; background:#fff;
+}
+.resource-target-item strong { display:block; min-height:36px; color:#24435b; font-size:.82rem; line-height:1.35; }
+.resource-target-item span { display:block; margin:6px 0 8px; color:#758292; font-size:.73rem; }
+.resource-target-item span b { color:#147d80; }
+.resource-target-item > div { height:5px; overflow:hidden; border-radius:20px; background:#e8eeee; }
+.resource-target-item > div i { display:block; width:0; height:100%; border-radius:20px; background:#15998f; }
+.resource-target-note { margin:13px 0 0; color:#7a8792; font-size:.73rem; line-height:1.5; }
+@media(max-width:900px) {
+  .resource-target-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:520px) {
+  .resource-vocabulary-targets { padding:14px; }
+  .resource-vocabulary-targets-heading { align-items:flex-start; }
+  .resource-target-total { min-width:88px; padding:10px; }
+  .resource-target-grid { grid-template-columns:1fr; }
+  .resource-target-item strong { min-height:0; }
+}
