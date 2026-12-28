@@ -111,6 +111,7 @@
     ['farm','खेत; कृषि फार्म','An area of land used for growing crops or raising animals.','The students visited a farm to observe crop management practices.','A1','Agriculture','/fɑːm/','agricultural holding','farm management','Use farm as a noun or verb depending on the sentence.'],
     ['cultivate','खेती करना; जोतना','To prepare land and grow crops, or to develop a skill or quality.','Farmers cultivate suitable varieties according to local conditions.','B1','Agriculture','/ˈkʌl.tɪ.veɪt/','grow; till','cultivate the soil','Cultivate can refer to growing crops or developing something abstract.']
   ];
+  CORE_LOOKUP_WORDS.push(['face','चेहरा; सामना करना','The front part of a person’s head; also, to deal with or confront a situation.','She washed her face before the class. The students must face new challenges with confidence.','A1','General','/feɪs/','countenance; confront','face a challenge','Face is a noun in “her face” and a verb in “face a challenge”.']);
   CORE_LOOKUP_WORDS.forEach(([word,hi,meaning,example,level,category,ipa,synonym,collocation,commonError])=>{
     if(!WORDS.some(w=>w.word.toLowerCase()===word.toLowerCase())) WORDS.push({id:WORDS.length+1,word,hi,meaning,example,level,category,ipa,synonym,collocation,commonError});
   });
@@ -245,6 +246,7 @@
     }catch(_){const status=$('#resourcePhraseStatus');if(status)status.textContent=phrase;}
   });
 
-  renderLevel();renderDictionary();renderFlashcard();makeQuiz();
+  // Initialise every dashboard metric as well as the interactive learning panels.
+  renderLevel();renderResourceDashboard();renderDictionary();renderFlashcard();makeQuiz();
   // Offline/PWA caching is intentionally disabled for the current online-only release.
 })();
