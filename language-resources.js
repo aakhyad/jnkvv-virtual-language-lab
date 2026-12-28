@@ -629,21 +629,63 @@
   };
   Object.entries(COMMUNICATION_EXTRA).forEach(([key,items])=>COMMUNICATION_ACTIVITIES[key].items.push(...items));
 
-  // Consolidated six-area Communication Studio. Existing activities are reused,
-  // not duplicated, so saved completion IDs remain valid.
-  COMMUNICATION_ACTIVITIES.daily = {label:'Daily Conversations',items:[
-    ...COMMUNICATION_ACTIVITIES.everyday.items,
-    ...COMMUNICATION_ACTIVITIES.classroom.items
-  ]};
-  COMMUNICATION_ACTIVITIES.interviewSkills = {label:'Interview Skills',items:[
-    ...COMMUNICATION_ACTIVITIES.interview.items,
-    ...COMMUNICATION_ACTIVITIES.workplace.items
-  ]};
-  COMMUNICATION_ACTIVITIES.presentation = {label:'Presentation & Public Speaking',items:[
-    ...COMMUNICATION_ACTIVITIES.research.items,
-    ...COMMUNICATION_ACTIVITIES.speaking.items,
-    ...COMMUNICATION_ACTIVITIES.agriculture.items
-  ]};
+
+  // Restore the original eight specialist areas and add three non-overlapping areas.
+  const EXTRA_COMM_AREAS = {
+    writingSkills:{label:'Writing Skills',topics:['Write a clear topic sentence','Develop a supporting paragraph','Write a descriptive paragraph','Write a process paragraph','Write a cause-and-effect paragraph','Write a comparison paragraph','Draft a formal email request','Write a professional follow-up email','Draft an email of thanks','Write an apology email','Prepare a meeting request','Write an attachment note','Draft a formal application','Write a leave application','Write a permission letter','Write a forwarding letter','Write a polite complaint letter','Reply to an official letter','Prepare a student notice','Write an event report','Prepare a field visit report','Draft a project report','Write an executive summary','Prepare a research abstract','Summarise a passage','Write a précis','Create an essay outline','Write an argumentative paragraph','Develop an essay conclusion','Write a problem-solution essay','Prepare a reflective paragraph','Write a short biography','Draft a CV profile','Write a cover letter opening','Describe skills in a CV','Prepare meeting minutes','Write a meeting agenda','Edit for clarity','Correct subject-verb agreement','Check tense consistency','Improve sentence variety','Use commas correctly','Correct apostrophe errors','Use colons appropriately','Use semicolons appropriately','Correct punctuation in a paragraph','Proofread a formal document','Improve paragraph cohesion','Revise tone for an audience','Edit a final draft']},
+    readingComprehension:{label:'Reading & Comprehension',topics:['Identify the main idea','Choose a suitable title','Locate a stated detail','Find supporting evidence','Infer the writer’s attitude','Understand a word from context','Identify cause and effect','Distinguish fact from opinion','Recognise sequence','Identify a comparison','Draw an evidence-based conclusion','Identify the purpose of a notice','Interpret a short email','Read a timetable','Extract information from a table','Interpret a chart caption','Identify a problem and solution','Recognise implied meaning','Identify the target audience','Summarise a short passage','Match headings to paragraphs','Identify reference words','Recognise contrast markers','Understand a technical term','Identify an author’s claim','Select evidence for a claim','Separate main and minor details','Identify paragraph function','Interpret an instruction sheet','Read a campus announcement','Understand a research abstract','Identify a research objective','Locate method details','Identify a reported finding','Interpret a conclusion','Compare two viewpoints','Recognise bias in a text','Identify a recommendation','Understand a report extract','Read a formal letter','Interpret a deadline','Identify missing information','Follow a written process','Read an agricultural passage','Infer meaning from examples','Identify a definition','Recognise a summary statement','Evaluate supporting evidence','Write a concise passage summary','Answer using textual evidence']},
+    pronunciationVocabulary:{label:'Pronunciation & Vocabulary in Use',topics:['Identify syllables in academic words','Practise stress in two-syllable nouns','Practise stress in two-syllable verbs','Recognise word-family stress','Clarify final consonants','Distinguish long and short vowel sounds','Practise /æ/ and /e/ contrast','Practise /v/ and /w/ contrast','Practise /s/ and /ʃ/ contrast','Distinguish voiced endings','Pronounce plural endings','Pronounce past-tense endings','Practise consonant clusters','Link words in connected speech','Use weak forms naturally','Practise sentence stress','Use rising intonation','Use falling intonation','Practise request intonation','Chunk long sentences','Use pauses effectively','Pronounce academic vocabulary','Choose precise verbs','Select formal vocabulary','Distinguish commonly confused words','Use collocations in context','Choose transition words','Replace vague vocabulary','Use subject vocabulary accurately','Explain a new word simply','Use a word in a new sentence','Identify prefixes','Identify suffixes','Build word families','Choose synonyms accurately','Select antonyms in context','Avoid repetitive vocabulary','Use phrasal verbs appropriately','Select prepositions in phrases','Use countable nouns correctly','Use uncountable nouns correctly','Pronounce technical plurals','Say academic abbreviations','Read measurements aloud','Pronounce scientific terms','Describe trends with precise words','Compare results with suitable vocabulary','Express cause and effect precisely','Make recommendations with suitable language','Record and review pronunciation']}
+  };
+  Object.entries(EXTRA_COMM_AREAS).forEach(([key,area])=>{
+    COMMUNICATION_ACTIVITIES[key]={label:area.label,items:area.topics.map((title,i)=>({
+      id:`comm-${key}-${String(i+1).padStart(2,'0')}`,title,
+      level:i<17?'A2–B1':i<34?'B1–B2':'B2–C1',
+      goal:`Develop ${area.label.toLowerCase()} through focused practice: ${title.toLowerCase()}.`,
+      hindi:'इस गतिविधि में दिए गए उद्देश्य के अनुसार अभ्यास करें और अपने उत्तर को स्पष्ट तथा सही बनाएं।',
+      context:`Apply this skill in an appropriate academic or professional context.`,
+      expressions:key==='writingSkills'?['State the purpose clearly.','Organise ideas logically.','Use an appropriate tone.','Proofread before submitting.']:key==='readingComprehension'?['Read the passage carefully.','Locate relevant information.','Use evidence from the text.','Answer the question directly.']:['Listen carefully to the sound or expression.','Notice stress and pronunciation.','Practise in a complete phrase.','Use the vocabulary in context.'],
+      model:key==='writingSkills'?'A clear written response has a specific purpose, an organised structure and relevant supporting details. Review grammar, spelling and punctuation before submitting the final draft.':key==='readingComprehension'?'A strong comprehension answer identifies the relevant idea and supports it with details from the passage. Inferences should be based on textual clues.':'Practise the target expression clearly, notice the stressed syllable and use the word in a meaningful sentence.',
+      task:`Complete the activity: ${title}. Prepare a clear response that demonstrates the skill and check it before submitting.`,
+      hint:'Read the task, plan your response, and review accuracy and clarity.',
+      keywords:title.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>3).slice(0,5)
+    }))};
+  });
+  // Give every original specialist card 50 activities while retaining its existing
+  // authored activities and completion IDs. New items are specific to that area.
+  const AREA_FOCUS = {
+    classroom:'classroom learning and academic interaction',research:'research explanation and scholarly communication',
+    interview:'career readiness and interview responses',workplace:'professional workplace communication',
+    agriculture:'agriculture and extension communication',speaking:'public speaking and presentation delivery',
+    discussion:'group discussion and critical communication',everyday:'everyday and social communication'
+  };
+  Object.entries(AREA_FOCUS).forEach(([key,focus])=>{
+    const category=COMMUNICATION_ACTIVITIES[key];
+    if(!category)return;
+    const original=category.items.slice();
+    const used=new Set(original.map(a=>a.title.toLowerCase()));
+    const verbs=['Explain','Describe','Compare','Evaluate','Present','Discuss','Clarify','Summarise','Respond to','Demonstrate'];
+    const objects=['a practical example','a key idea','a common challenge','a proposed solution','a relevant experience'];
+    let n=1;
+    while(category.items.length<50){
+      const title=`${verbs[(n-1)%verbs.length]} ${objects[Math.floor((n-1)/verbs.length)%objects.length]} in ${focus}`;
+      n++;
+      if(used.has(title.toLowerCase()))continue;
+      used.add(title.toLowerCase());
+      category.items.push({id:`comm-${key}-extra-${String(category.items.length+1).padStart(2,'0')}`,title,level:category.items.length<17?'A2–B1':category.items.length<34?'B1–B2':'B2–C1',
+        goal:`Practise ${title.toLowerCase()} with clear and appropriate language.`,hindi:'दिए गए विषय पर स्पष्ट और उपयुक्त भाषा में अभ्यास करें।',
+        context:`Use this task in the context of ${focus}.`,expressions:['I would like to explain…','One important point is…','For example…','To summarise…'],
+        model:`I would like to explain this point in the context of ${focus}. One important consideration is the situation, the evidence and the most suitable response. For example, a clear explanation helps the listener understand the main idea.`,task:`Prepare a response for the task: ${title}. Include a relevant example and organise your ideas logically.`,hint:'Identify the purpose, give a relevant example and conclude clearly.',keywords:[key,'communication','example']});
+    }
+  });
+
+
+  const ORIGINAL_AREA_LABELS = {
+    classroom:'Classroom & Academic English',research:'Academic & Research Communication',
+    interview:'Job Interview & Career Readiness',workplace:'Professional & Workplace English',
+    agriculture:'Agriculture & Extension Communication',speaking:'Public Speaking & Presentations',
+    discussion:'Group Discussion & Critical Communication',everyday:'Everyday & Social Communication'
+  };
+  Object.entries(ORIGINAL_AREA_LABELS).forEach(([key,label])=>{if(COMMUNICATION_ACTIVITIES[key])COMMUNICATION_ACTIVITIES[key].label=label;});
 
   const commCategoryOrder=Object.keys(COMMUNICATION_ACTIVITIES);
   const commAllActivities=commCategoryOrder.flatMap(k=>COMMUNICATION_ACTIVITIES[k].items);

@@ -2150,3 +2150,9 @@ body.learning-module-open .site-footer { display:none; }
 .comm-feedback-review li { margin:.25rem 0; }
 .comm-feedback-review p { margin:.25rem 0; line-height:1.55; }
 .comm-feedback-review .comm-feedback-note { padding:.7rem; border-radius:.6rem; background:rgba(100,116,139,.10); font-size:.88rem; }
+
+/* Communication Studio: original eight cards plus three new specialist areas */
+.communication-six-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.communication-six-grid .communication-category { min-width: 0; }
+@media (max-width: 1050px) { .communication-six-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .communication-six-grid { grid-template-columns: 1fr; } }
