@@ -298,71 +298,25 @@ async function loadMyLearningTimeSummary() {
   if (!supabase || !activeUser || !report) return;
   if (messageBox) messageBox.textContent = "Loading your learning-time summary…";
   const { data, error } = await supabase.from("learning_time_logs")
-    .select("module_key, content_title, duration_seconds, recorded_at")
-    .eq("student_id", activeUser.id)
-    .order("recorded_at", { ascending: false })
-    .limit(5000);
-  if (error) {
-    if (messageBox) messageBox.textContent = "Your time summary will be available after the learning-time SQL setup is completed.";
-    return;
-  }
-
-  // Group active time by module, learning item and calendar date.
-  const dailyRows = new Map();
+    .select("module_key, content_title, duration_seconds")
+    .eq("student_id", activeUser.id);
+  if (error) { if (messageBox) messageBox.textContent = "Your time summary will be available after the learning-time SQL setup is completed."; return; }
+  const totals = new Map();
   for (const item of data || []) {
-    const stamp = item.recorded_at ? new Date(item.recorded_at) : null;
-    const validStamp = stamp && !Number.isNaN(stamp.getTime());
-    const dateKey = validStamp ? stamp.toLocaleDateString("en-CA") : "Date not recorded";
-    const module = String(item.module_key || "learning");
-    const content = String(item.content_title || "Learning content");
-    const key = `${module}\u001f${content}\u001f${dateKey}`;
-    const current = dailyRows.get(key) || {
-      module, content, dateKey, seconds: 0,
-      latest: validStamp ? stamp : null
-    };
-    current.seconds += Number(item.duration_seconds || 0);
-    if (validStamp && (!current.latest || stamp > current.latest)) current.latest = stamp;
-    dailyRows.set(key, current);
+    const key = `${item.module_key}|${item.content_title}`;
+    totals.set(key, (totals.get(key) || 0) + Number(item.duration_seconds || 0));
   }
-
   report.replaceChildren();
-  if (!dailyRows.size) {
-    if (messageBox) messageBox.textContent = "Start a learning activity. Your module, date and active time will be recorded here.";
-    return;
+  if (!totals.size) { if (messageBox) messageBox.textContent = "Start a learning activity. Your active time will be recorded here."; return; }
+  if (messageBox) messageBox.textContent = "Your recorded active learning time:";
+  for (const [key, seconds] of [...totals.entries()].sort((a,b) => b[1]-a[1])) {
+    const [module, content] = key.split("|");
+    const row = document.createElement("div"); row.className = "learning-time-row";
+    const title = document.createElement("strong"); title.textContent = content;
+    const category = document.createElement("span"); category.textContent = module;
+    const duration = document.createElement("b"); duration.textContent = formatDuration(seconds);
+    row.append(title, category, duration); report.append(row);
   }
-  if (messageBox) messageBox.textContent = "Your recorded active learning time, organised by module and date:";
-
-  const wrap = document.createElement("div");
-  wrap.className = "learning-time-table-wrap";
-  const table = document.createElement("table");
-  table.className = "learning-time-table";
-  const thead = document.createElement("thead");
-  const headRow = document.createElement("tr");
-  ["Module", "Learning content", "Date", "Last active", "Time spent"].forEach(label => {
-    const th = document.createElement("th"); th.scope = "col"; th.textContent = label; headRow.append(th);
-  });
-  thead.append(headRow);
-  const tbody = document.createElement("tbody");
-  const rows = [...dailyRows.values()].sort((a, b) => {
-    const at = a.latest ? a.latest.getTime() : 0;
-    const bt = b.latest ? b.latest.getTime() : 0;
-    return bt - at || b.seconds - a.seconds;
-  });
-  for (const item of rows) {
-    const tr = document.createElement("tr");
-    const moduleCell = document.createElement("td"); moduleCell.textContent = item.module;
-    const contentCell = document.createElement("td"); contentCell.textContent = item.content;
-    const dateCell = document.createElement("td");
-    dateCell.textContent = item.latest ? item.latest.toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }) : item.dateKey;
-    const timeCell = document.createElement("td");
-    timeCell.textContent = item.latest ? item.latest.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) : "—";
-    const durationCell = document.createElement("td"); durationCell.textContent = formatDuration(item.seconds);
-    tr.append(moduleCell, contentCell, dateCell, timeCell, durationCell);
-    tbody.append(tr);
-  }
-  table.append(thead, tbody);
-  wrap.append(table);
-  report.append(wrap);
 }
 $("refreshMyLearningTime")?.addEventListener("click", loadMyLearningTimeSummary);
 
@@ -381,23 +335,53 @@ async function loadLearningTimeReport() {
     if (messageBox) messageBox.textContent = "Learning-time report is not available yet. Run the supplied SQL migration and check Supabase permissions.";
     console.warn("Learning report error:", error.message); return;
   }
-  const totals = new Map();
-  for (const item of data || []) {
-    const name = item.profiles?.full_name || item.student_id;
-    const key = `${name}|${item.module_key}|${item.content_title}`;
-    const row = totals.get(key) || { name, roll: item.profiles?.roll_number || "", module: item.module_key, content: item.content_title, seconds: 0 };
-    row.seconds += Number(item.duration_seconds || 0); totals.set(key, row);
-  }
+
   report.replaceChildren();
-  if (!totals.size) { if (messageBox) messageBox.textContent = "No learning-time records have been collected yet. Student activity will appear here as they use the learning laboratory."; return; }
-  if (messageBox) messageBox.textContent = "Showing recorded active learning time by student and content (latest 1,000 records).";
-  for (const row of [...totals.values()].sort((a,b) => b.seconds-a.seconds)) {
-    const el = document.createElement("div"); el.className = "learning-time-row";
-    const who = document.createElement("strong"); who.textContent = `${row.name}${row.roll ? ` (${row.roll})` : ""}`;
-    const what = document.createElement("span"); what.textContent = `${row.module} · ${row.content}`;
-    const duration = document.createElement("b"); duration.textContent = formatDuration(row.seconds);
-    el.append(who, what, duration); report.append(el);
+  const records = (data || []).map(item => {
+    const outAt = item.recorded_at ? new Date(item.recorded_at) : null;
+    const validOut = outAt && !Number.isNaN(outAt.getTime());
+    const duration = Math.max(0, Number(item.duration_seconds || 0));
+    const inAt = validOut ? new Date(outAt.getTime() - duration * 1000) : null;
+    return {
+      student: item.profiles?.full_name || "Unknown student",
+      roll: item.profiles?.roll_number || "—",
+      module: item.module_key || "learning",
+      content: item.content_title || "Learning content",
+      date: validOut ? outAt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) : "—",
+      timeIn: inAt ? inAt.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }) : "—",
+      timeOut: validOut ? outAt.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }) : "—",
+      duration,
+      outMs: validOut ? outAt.getTime() : 0
+    };
+  }).sort((a, b) => b.outMs - a.outMs);
+
+  if (!records.length) {
+    if (messageBox) messageBox.textContent = "No learning-time records have been collected yet. Student activity will appear here as they use the learning laboratory.";
+    return;
   }
+  if (messageBox) messageBox.textContent = `Showing ${records.length} recorded learning sessions (latest 1,000 records). Time in is estimated from the recorded duration; times are shown in Indian Standard Time (IST).`;
+
+  const wrap = document.createElement("div");
+  wrap.className = "learning-time-table-wrap";
+  const table = document.createElement("table");
+  table.className = "learning-time-table learning-time-admin-table";
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  ["Student name", "Roll number", "Module", "Learning content", "Date", "Time in (IST)", "Time out (IST)", "Time spent"].forEach(label => {
+    const th = document.createElement("th"); th.scope = "col"; th.textContent = label; headRow.append(th);
+  });
+  thead.append(headRow);
+  const tbody = document.createElement("tbody");
+  for (const item of records) {
+    const tr = document.createElement("tr");
+    [item.student, item.roll, item.module, item.content, item.date, item.timeIn, item.timeOut, formatDuration(item.duration)].forEach(value => {
+      const td = document.createElement("td"); td.textContent = value; tr.append(td);
+    });
+    tbody.append(tr);
+  }
+  table.append(thead, tbody);
+  wrap.append(table);
+  report.append(wrap);
 }
 $("refreshLearningReport")?.addEventListener("click", loadLearningTimeReport);
 
