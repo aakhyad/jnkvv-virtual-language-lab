@@ -1,0 +1,14 @@
+JNKVV PPT & INTERVIEW STUDIO UPDATE
+
+Changes in this update:
+1. Replaced Canva with Microsoft PowerPoint for the web (https://www.microsoft365.com/launch/powerpoint). Google Slides remains second and Gamma remains optional AI-assisted.
+2. Added video practice with camera and microphone for PPT presentations and mock interviews. Students can preview, record, play back and download their recordings.
+3. PPT practice durations: 10, 15 and 20 minutes. Interview mock-session durations: 10, 15 and 20 minutes.
+4. Voice transcript practice remains available.
+
+Requirements and limitations:
+- Video capture requires HTTPS (Netlify is HTTPS), a supported browser (recent Chrome/Edge) and camera/microphone permission.
+- Browser MediaRecorder support and codec availability vary. Recordings are held locally in the current browser session and can be downloaded; they are not uploaded to Supabase.
+- The interview timer currently uses the selected duration for the voice-answer session; video recording uses its own selected full-session duration.
+- This update does not add a live remote interviewer or video-call room. It adds student self-recording and playback.
+- AI feedback continues to depend on the configured language-feedback Supabase Edge Function.
