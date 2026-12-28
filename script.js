@@ -29,32 +29,88 @@ loginDialog?.addEventListener("click", event => {
   if (event.target === loginDialog) loginDialog.close();
 });
 
-// Local-only practice summary. This is a browser preview, not college-wide student tracking.
+// Personal practice summary: quiz/activity history stays local to this browser.
 const STORAGE_KEY = "coa-powarkheda-language-lab-progress-v2";
+function localDateKey(date = new Date()) {
+  const y = date.getFullYear(), m = String(date.getMonth()+1).padStart(2,"0"), d = String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
 function getProgress() {
+  const empty = { days: [], quizzes: [], best: 0, activities: [] };
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { days: [], quizzes: [], best: 0, activities: [] };
-  } catch {
-    return { days: [], quizzes: [], best: 0, activities: [] };
-  }
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    return { ...empty, ...saved, days: Array.isArray(saved.days)?saved.days:[], quizzes: Array.isArray(saved.quizzes)?saved.quizzes:[], activities: Array.isArray(saved.activities)?saved.activities:[] };
+  } catch { return empty; }
 }
 function saveProgress(progress) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch { /* storage may be unavailable */ }
 }
 function markPractice(activity = "practice") {
   const progress = getProgress();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDateKey();
   if (!progress.days.includes(today)) progress.days.push(today);
   progress.activities.push({ activity, at: new Date().toISOString() });
+  // Keep a useful but bounded browser history.
+  if (progress.activities.length > 5000) progress.activities = progress.activities.slice(-5000);
   saveProgress(progress);
   renderProgress();
 }
-function renderProgress() {
-  const progress = getProgress();
-  if ($("#daysCount")) $("#daysCount").textContent = progress.days.length;
-  if ($("#quizCount")) $("#quizCount").textContent = progress.quizzes.length;
-  if ($("#bestScore")) $("#bestScore").textContent = progress.quizzes.length ? `${progress.best}%` : "—";
+function calculatePracticeStreak(days) {
+  const set = new Set(days || []);
+  const today = new Date();
+  let cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  if (!set.has(localDateKey(cursor))) cursor.setDate(cursor.getDate()-1);
+  let streak = 0;
+  while (set.has(localDateKey(cursor)) && streak < 3660) { streak++; cursor.setDate(cursor.getDate()-1); }
+  return streak;
 }
+function renderWeeklyActivity(progress) {
+  const chart = $("#weeklyActivityChart"); if (!chart) return;
+  const counts = new Map();
+  (progress.activities || []).forEach(item => { const key = item?.at ? localDateKey(new Date(item.at)) : ""; if (key) counts.set(key, (counts.get(key)||0)+1); });
+  const today = new Date(), days = [];
+  for (let offset=6; offset>=0; offset--) { const date = new Date(today.getFullYear(),today.getMonth(),today.getDate()-offset); days.push({date,key:localDateKey(date),count:counts.get(localDateKey(date))||0}); }
+  const max = Math.max(1,...days.map(d=>d.count)); chart.replaceChildren();
+  days.forEach(day => {
+    const item=document.createElement("div"); item.className="weekly-day";
+    const track=document.createElement("div"); track.className="weekly-bar-track";
+    const bar=document.createElement("span"); bar.className="weekly-bar"; bar.style.height=`${day.count ? Math.max(8,Math.round(day.count/max*100)) : 3}%`; bar.classList.toggle("has-activity",day.count>0); bar.title=`${day.count} activities`;
+    const count=document.createElement("b"); count.className="weekly-count"; count.textContent=String(day.count);
+    const label=document.createElement("small"); label.textContent=day.date.toLocaleDateString("en-IN",{weekday:"short"});
+    track.append(bar); item.append(count,track,label); chart.append(item);
+  });
+}
+function renderAchievementBadges(progress, streak) {
+  const target=$("#achievementBadges"); if(!target)return;
+  const items=[
+    {name:"First Step",detail:"Complete your first activity",earned:progress.activities.length>=1,icon:"✦"},
+    {name:"Quiz Starter",detail:"Complete 1 quiz",earned:progress.quizzes.length>=1,icon:"✓"},
+    {name:"3-Day Learner",detail:"Practise on 3 days",earned:progress.days.length>=3,icon:"3"},
+    {name:"7-Day Streak",detail:"Build a 7-day streak",earned:streak>=7,icon:"7"},
+    {name:"High Achiever",detail:"Score 80% or above",earned:(progress.best||0)>=80,icon:"★"}
+  ];
+  target.replaceChildren();
+  items.forEach(item=>{const badge=document.createElement("div");badge.className=`achievement-badge${item.earned?" earned":" locked"}`;badge.title=item.detail;const icon=document.createElement("span");icon.className="achievement-icon";icon.textContent=item.icon;const copy=document.createElement("span");copy.className="achievement-copy";const name=document.createElement("strong");name.textContent=item.name;const detail=document.createElement("small");detail.textContent=item.detail;copy.append(name,detail);badge.append(icon,copy);target.append(badge);});
+}
+function renderProgress() {
+  const progress=getProgress();
+  if ($("#daysCount")) $("#daysCount").textContent=progress.days.length;
+  if ($("#quizCount")) $("#quizCount").textContent=progress.quizzes.length;
+  if ($("#bestScore")) $("#bestScore").textContent=progress.quizzes.length?`${progress.best}%`:"—";
+  if ($("#activityCount")) $("#activityCount").textContent=progress.activities.length;
+  const streak=calculatePracticeStreak(progress.days);
+  if ($("#currentStreak")) $("#currentStreak").textContent=`${streak} ${streak===1?"day":"days"}`;
+  if ($("#streakMessage")) $("#streakMessage").textContent=streak?`You have practised for ${streak} consecutive day${streak===1?"":"s"}. Keep it going!`:"Complete a learning activity today to begin your streak.";
+  renderWeeklyActivity(progress); renderAchievementBadges(progress,streak);
+  const recommendation=$("#nextLearningRecommendation");
+  if(recommendation){
+    if(!progress.activities.length) recommendation.textContent="Begin with a short grammar, vocabulary or speaking activity. Your dashboard will track your practice as you go.";
+    else if((progress.best||0)<60 && progress.quizzes.length) recommendation.textContent="Review the explanations from your recent quiz and practise Grammar & Vocabulary to strengthen your foundations.";
+    else if(progress.days.length<3) recommendation.textContent="Try to complete one short activity each day this week to build a consistent learning habit.";
+    else recommendation.textContent="You are building a good routine. Try a different learning path this week to broaden your communication skills.";
+  }
+}
+renderProgress();
 
 const activities = {
   speaking: {

@@ -724,8 +724,21 @@
     </section>
 
     <section class="progress-section section" id="progress">
-      <div class="section-heading"><div><p class="section-label">YOUR PERSONAL PRACTICE SUMMARY</p><h2>Every effort <em>counts.</em></h2></div><p class="section-intro">Your quiz summary is stored in this browser. Your signed-in account also records active time spent on each learning module and content item.</p></div>
-      <div class="progress-grid"><article class="progress-tile"><span>PRACTICE DAYS</span><strong id="daysCount">0</strong><small>Days you practised</small></article><article class="progress-tile"><span>QUIZZES COMPLETED</span><strong id="quizCount">0</strong><small>On this browser</small></article><article class="progress-tile"><span>BEST QUIZ SCORE</span><strong id="bestScore">—</strong><small>Your highest result</small></article><article class="progress-tile progress-encourage"><span class="sparkle">✦</span><strong>Keep going!</strong><small>Small steps create lasting progress.</small></article></div>
+      <div class="section-heading"><div><p class="section-label">YOUR PERSONAL PRACTICE SUMMARY</p><h2>Every effort <em>counts.</em></h2></div><p class="section-intro">Track your practice, quiz results and learning activity. Quiz history is saved in this browser; signed-in learning time is recorded against your student account.</p></div>
+      <div class="progress-grid">
+        <article class="progress-tile"><span>PRACTICE DAYS</span><strong id="daysCount">0</strong><small>Days you practised</small></article>
+        <article class="progress-tile"><span>QUIZZES COMPLETED</span><strong id="quizCount">0</strong><small>On this browser</small></article>
+        <article class="progress-tile"><span>BEST QUIZ SCORE</span><strong id="bestScore">—</strong><small>Your highest result</small></article>
+        <article class="progress-tile"><span>LEARNING ACTIVITIES</span><strong id="activityCount">0</strong><small>Activities recorded here</small></article>
+      </div>
+      <div class="progress-insights-grid">
+        <article class="progress-insight-card"><div class="progress-insight-head"><div><p class="section-label">YOUR WEEK</p><h3>Weekly practice activity</h3></div><span class="progress-insight-note">Last 7 days</span></div><div id="weeklyActivityChart" class="weekly-activity-chart" aria-label="Practice activity during the last seven days"></div></article>
+        <article class="progress-insight-card"><div class="progress-insight-head"><div><p class="section-label">KEEP BUILDING</p><h3>Your learning streak</h3></div><span class="streak-symbol" aria-hidden="true">✦</span></div><strong class="streak-value" id="currentStreak">0 days</strong><p class="progress-insight-copy" id="streakMessage">Complete a learning activity today to begin your streak.</p></article>
+      </div>
+      <div class="progress-insights-grid progress-insights-lower">
+        <article class="progress-insight-card"><div class="progress-insight-head"><div><p class="section-label">ACHIEVEMENTS</p><h3>Your learning badges</h3></div></div><div id="achievementBadges" class="achievement-badges"></div></article>
+        <article class="progress-insight-card"><div class="progress-insight-head"><div><p class="section-label">NEXT STEP</p><h3>Suggested practice</h3></div></div><p id="nextLearningRecommendation" class="recommendation-copy">Start with any learning activity. Your suggestions will become more relevant as you practise.</p><a class="recommendation-link" id="progressRecommendationLink" href="#learning">Explore learning paths →</a></article>
+      </div>
       <div class="student-time-card"><div class="admin-dashboard-head"><div><p class="section-label">YOUR LEARNING TIME</p><h3>Time spent by module and content</h3></div><button class="text-button" id="refreshMyLearningTime" type="button">↻ Refresh</button></div><p id="myLearningTimeMessage" class="admin-dashboard-message">Your learning-time summary will appear here as you use the laboratory.</p><div id="myLearningTimeSummary" class="learning-time-report"></div></div>
     </section>
 
