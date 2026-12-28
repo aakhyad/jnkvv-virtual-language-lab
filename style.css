@@ -1921,3 +1921,30 @@ body.learning-module-open .site-footer { display:none; }
 
 /* Resource Centre dictionary usability improvements */
 .dictionary-result-count,.resource-results-more{margin:0;color:#617184;font-size:12px;font-weight:700}.dictionary-ipa{display:block;margin-top:4px;color:#68798a;font-size:11px}.dictionary-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.dictionary-detail-grid p{display:grid;gap:3px;margin:0;padding:9px;border-radius:9px;background:#f1f6f8;font-size:12px}.dictionary-detail-grid p strong{color:#23445c}.dictionary-detail-grid p span{color:#526577}.dictionary-common-error{padding:9px 11px;border-left:3px solid #72b9b1;background:#f0f8f7;border-radius:0 8px 8px 0;font-size:12px}.dictionary-entry-foot{margin-top:10px}.resource-empty p{margin:7px 0 12px}@media(max-width:560px){.dictionary-detail-grid{grid-template-columns:1fr}.dictionary-entry-foot{align-items:stretch}.dictionary-entry-foot small{width:100%}}
+
+
+/* Resource Centre: final full-width practice test */
+.resource-centre-section > .resource-quiz-wrap {
+  display: block;
+  width: 100%;
+  margin: 26px 0 18px;
+  padding: 24px;
+  border: 1px solid #d8e6e7;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#f4faf9 0%,#ffffff 70%);
+  box-shadow: 0 12px 30px rgba(16,43,78,.055);
+}
+.resource-quiz-intro { max-width: 850px; margin-bottom: 18px; }
+.resource-quiz-intro h3 { margin: 6px 0 8px; color:#173654; font-size:1.35rem; }
+.resource-quiz-intro p { margin:0; color:#667789; line-height:1.65; }
+.resource-quiz-wrap .resource-quiz-head { margin-top: 6px; }
+.resource-quiz-wrap .resource-quiz-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.resource-quiz-wrap .resource-quiz-option { min-height:58px; line-height:1.45; }
+.resource-quiz-wrap .resource-quiz-bottom { padding-top:12px; border-top:1px solid #e1e9eb; }
+.resource-quiz-wrap .resource-quiz-progress { height:8px; }
+@media (max-width:700px) {
+  .resource-centre-section > .resource-quiz-wrap { padding:16px; }
+  .resource-quiz-wrap .resource-quiz-options { grid-template-columns:1fr; }
+  .resource-quiz-wrap .resource-quiz-head,
+  .resource-quiz-wrap .resource-quiz-bottom { align-items:flex-start; flex-wrap:wrap; }
+}
