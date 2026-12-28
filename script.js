@@ -3166,39 +3166,10806 @@ bindPracticeButtons();
 
 // Daily English Spotlight — date-based, offline-first micro-learning.
 const spotlightLessons = [
- {type:"Word",category:"GENERAL · ADJECTIVE",word:"Adaptable",ipa:"/əˈdæptəbəl/",hi:"अनुकूलनशील; परिस्थिति के अनुसार बदलने वाला",meaning:"Able to adjust successfully to new conditions or situations.",example:"An adaptable learner is willing to try new ways of solving a problem.",extra:"adaptable approach · highly adaptable",tip:"Use it to describe a person, method or system.",q:"Which sentence is correct?",opts:["She is adaptable to change.","She is adaptably to change.","She adaptable change."],correct:0},
- {type:"Agriculture",category:"AGRICULTURE · NOUN",word:"Sustainable",ipa:"/səˈsteɪnəbəl/",hi:"टिकाऊ; सतत",meaning:"Able to continue over time without exhausting natural resources or causing serious environmental damage.",example:"Sustainable farming helps protect soil, water and biodiversity.",extra:"sustainable agriculture · sustainable development",tip:"Use this adjective before a noun: sustainable practices.",q:"Choose the correct phrase.",opts:["sustainability farming","sustainable farming","sustainably farm"],correct:1},
- {type:"Word",category:"ACADEMIC · VERB",word:"Evaluate",ipa:"/ɪˈvæljueɪt/",hi:"मूल्यांकन करना",meaning:"To examine something carefully and judge its quality, value or effectiveness.",example:"The students evaluated the results before writing their report.",extra:"evaluate evidence · evaluate performance",tip:"In academic writing, support an evaluation with evidence.",q:"What does evaluate mean?",opts:["To assess carefully","To copy exactly","To ignore completely"],correct:0},
- {type:"Phrase",category:"EVERYDAY · PHRASE",word:"Could you clarify?",ipa:"/kʊd juː ˈklærɪfaɪ/",hi:"क्या आप इसे स्पष्ट कर सकते हैं?",meaning:"A polite way to ask someone to explain something more clearly.",example:"Could you clarify the last point before we move to the next topic?",extra:"Could you clarify the instructions? · Could you clarify what you mean?",tip:"Use this phrase in class, meetings and professional conversations.",q:"When is this phrase useful?",opts:["When asking for an explanation","When ending a conversation","When giving an order"],correct:0},
- {type:"Idiom",category:"IDIOM · INFORMAL",word:"A piece of cake",ipa:"/ə piːs əv keɪk/",hi:"बहुत आसान काम",meaning:"Something that is very easy to do.",example:"After practising regularly, the short presentation was a piece of cake.",extra:"It was a piece of cake. · The test was not a piece of cake.",tip:"This is informal; avoid it in highly formal academic writing.",q:"What does the idiom mean?",opts:["A difficult task","An easy task","A celebration"],correct:1},
- {type:"Academic",category:"ACADEMIC · EXPRESSION",word:"The findings suggest that…",ipa:"/ðə ˈfaɪndɪŋz səˈdʒest ðæt/",hi:"निष्कर्ष संकेत देते हैं कि…",meaning:"A cautious academic expression used to introduce an interpretation supported by results.",example:"The findings suggest that timely irrigation can improve crop performance.",extra:"The results indicate that… · The evidence points to…",tip:"Use suggest when evidence supports a conclusion but does not prove it absolutely.",q:"Which is the most cautious academic wording?",opts:["The findings suggest that…","This proves everything…","Everybody knows that…"],correct:0},
- {type:"Agriculture",category:"AGRICULTURE · NOUN",word:"Germination",ipa:"/ˌdʒɜːrmɪˈneɪʃən/",hi:"अंकुरण",meaning:"The process by which a seed begins to grow and develop into a seedling.",example:"Adequate moisture and suitable temperature support seed germination.",extra:"seed germination · germination rate",tip:"Use germination rate when discussing the proportion of seeds that sprout.",q:"Germination refers to…",opts:["Seed beginning to grow","Harvesting mature crops","Storing grain"],correct:0},
- {type:"Professional",category:"WORKPLACE · SENTENCE",word:"I will follow up on this.",ipa:"/aɪ wɪl ˈfɑːloʊ ʌp ɑːn ðɪs/",hi:"मैं इस विषय पर आगे जानकारी लूँगा/लूँगी।",meaning:"A professional sentence meaning that you will check progress or contact someone again about a matter.",example:"Thank you for sharing the document. I will follow up on this tomorrow.",extra:"follow up with a colleague · follow up on a request",tip:"Use follow up on + topic; use follow up with + person.",q:"Choose the correct use.",opts:["I will follow up on the application.","I will follow up the application on.","I will follow on up application."],correct:0},
- {type:"Word",category:"GENERAL · NOUN",word:"Insight",ipa:"/ˈɪnsaɪt/",hi:"अंतर्दृष्टि; गहरी समझ",meaning:"A clear and often deep understanding of a situation, problem or subject.",example:"The survey provided useful insight into students’ learning needs.",extra:"valuable insight · gain insight into",tip:"The common pattern is insight into something.",q:"Complete the phrase: insight ___ the issue.",opts:["at","into","by"],correct:1},
- {type:"Phrase",category:"CLASSROOM · PHRASE",word:"To put it another way…",ipa:"/tə pʊt ɪt əˈnʌðər weɪ/",hi:"दूसरे शब्दों में…",meaning:"A phrase used to explain the same idea in a different or simpler way.",example:"To put it another way, good communication makes complex ideas easier to understand.",extra:"In other words… · Put simply…",tip:"Use it before a paraphrase, not before an unrelated point.",q:"This phrase introduces…",opts:["A restatement","A disagreement","A greeting"],correct:0},
- {type:"Academic",category:"RESEARCH · EXPRESSION",word:"A significant difference",ipa:"/ə sɪɡˈnɪfɪkənt ˈdɪfrəns/",hi:"महत्वपूर्ण अंतर; सांख्यिकीय रूप से सार्थक अंतर (संदर्भानुसार)",meaning:"A difference that is important; in research, it may refer to a difference that meets a statistical test criterion.",example:"The analysis showed a significant difference between the two treatment groups.",extra:"statistically significant · significant improvement",tip:"In research, explain whether significant means practical importance or statistical significance.",q:"In a research result, ‘statistically significant’ refers to…",opts:["A result meeting a statistical criterion","A result that is always large","A result with no data"],correct:0},
- {type:"Agriculture",category:"AGRICULTURE · NOUN",word:"Soil fertility",ipa:"/sɔɪl fərˈtɪləti/",hi:"मृदा उर्वरता",meaning:"The capacity of soil to supply essential nutrients in suitable amounts for plant growth.",example:"Crop rotation and organic matter management can help maintain soil fertility.",extra:"maintain soil fertility · improve soil fertility",tip:"Do not confuse soil fertility with soil texture; they describe different properties.",q:"Soil fertility is mainly about the soil’s ability to…",opts:["Supply plant nutrients","Reflect sunlight","Prevent all weeds"],correct:0},
- {type:"Idiom",category:"IDIOM · INFORMAL",word:"Learn the ropes",ipa:"/lɜːrn ðə roʊps/",hi:"किसी काम की बारीकियाँ सीखना",meaning:"To learn how a particular job, activity or system is done.",example:"The new intern is learning the ropes in the research laboratory.",extra:"show someone the ropes · still learning the ropes",tip:"This idiom is conversational and common in workplace English.",q:"A new employee learning the ropes is…",opts:["Learning how the job works","Leaving the workplace","Repairing equipment"],correct:0},
- {type:"Professional",category:"WORKPLACE · SENTENCE",word:"Please find the attached document.",ipa:"/pliːz faɪnd ði əˈtætʃt ˈdɑːkjəmənt/",hi:"कृपया संलग्न दस्तावेज़ देखें।",meaning:"A conventional sentence used in emails to direct the reader to an attached file.",example:"Please find the attached document for your review.",extra:"I have attached… · Please see the attached file…",tip:"Make sure the file is actually attached before sending the email.",q:"What should you check before sending this sentence?",opts:["That the file is attached","That the subject is blank","That the email has no recipient"],correct:0},
- {type:"Word",category:"GENERAL · VERB",word:"Collaborate",ipa:"/kəˈlæbəreɪt/",hi:"सहयोग करना",meaning:"To work jointly with others to achieve a shared goal.",example:"Students collaborated to prepare a presentation on climate-smart agriculture.",extra:"collaborate with · collaborate on a project",tip:"Use collaborate with a person or collaborate on a task.",q:"Complete: collaborate ___ colleagues.",opts:["with","at","from"],correct:0},
- {type:"Phrase",category:"DISCUSSION · PHRASE",word:"I see your point, however…",ipa:"/aɪ siː jʊr pɔɪnt haʊˈevər/",hi:"मैं आपकी बात समझता/समझती हूँ, हालांकि…",meaning:"A respectful way to acknowledge another view before presenting a different opinion.",example:"I see your point; however, we should also consider the cost of the proposal.",extra:"I understand your concern, but… · That is a fair point; nevertheless…",tip:"Keep your tone calm and follow the phrase with a clear reason.",q:"This expression helps you…",opts:["Disagree respectfully","Interrupt rudely","Avoid giving a reason"],correct:0},
- {type:"Academic",category:"ACADEMIC · VERB",word:"Demonstrate",ipa:"/ˈdemənstreɪt/",hi:"प्रदर्शित करना; सिद्ध करना",meaning:"To show clearly through evidence, examples or practical action.",example:"The experiment demonstrates how different light levels affect plant growth.",extra:"demonstrate a relationship · demonstrate effectiveness",tip:"In academic writing, state what the evidence demonstrates precisely.",q:"Which is a suitable academic use?",opts:["The results demonstrate a clear pattern.","The results demonstrates pattern clearly.","The results demonstrating clear."],correct:0},
- {type:"Agriculture",category:"AGRICULTURE · NOUN",word:"Crop rotation",ipa:"/krɑːp roʊˈteɪʃən/",hi:"फसल चक्र",meaning:"The practice of growing different crops in sequence on the same field across seasons.",example:"Crop rotation can help manage pests and maintain soil health.",extra:"planned crop rotation · crop rotation system",tip:"Use crop rotation as a noun phrase; rotate crops is the verb phrase.",q:"Crop rotation means…",opts:["Growing different crops in sequence","Growing one crop forever","Harvesting only at night"],correct:0},
- {type:"Professional",category:"WORKPLACE · PHRASE",word:"Thank you for your timely response.",ipa:"/θæŋk juː fər jʊr ˈtaɪmli rɪˈspɑːns/",hi:"समय पर उत्तर देने के लिए धन्यवाद।",meaning:"A courteous way to acknowledge a reply received promptly.",example:"Thank you for your timely response. I will proceed accordingly.",extra:"prompt response · appreciate your assistance",tip:"Use this in formal emails when someone has replied quickly.",q:"This sentence is best suited to…",opts:["A professional email","A casual joke","A warning sign"],correct:0},
- {type:"Word",category:"GENERAL · ADJECTIVE",word:"Reliable",ipa:"/rɪˈlaɪəbəl/",hi:"विश्वसनीय; भरोसेमंद",meaning:"Able to be trusted to work well or provide accurate information.",example:"Use reliable sources when preparing an academic assignment.",extra:"reliable information · reliable method · reliable person",tip:"Reliable describes trustworthiness; valid describes whether something measures what it should.",q:"Choose the correct phrase.",opts:["reliable source","reliably source","reliability source"],correct:0},
- {type:"Idiom",category:"IDIOM · INFORMAL",word:"Get the ball rolling",ipa:"/ɡet ðə bɔːl ˈroʊlɪŋ/",hi:"किसी काम की शुरुआत करना",meaning:"To start an activity or process.",example:"Let us get the ball rolling by introducing the project team.",extra:"get things rolling · get the discussion rolling",tip:"This is informal; in a formal report, use initiate or begin.",q:"The phrase means…",opts:["Start something","Stop a process","Change a result"],correct:0},
- {type:"Academic",category:"RESEARCH · EXPRESSION",word:"Further research is needed…",ipa:"/ˈfɜːrðər ˈriːsɜːrtʃ ɪz ˈniːdɪd/",hi:"आगे और शोध की आवश्यकता है…",meaning:"A cautious statement indicating that a question requires additional investigation.",example:"Further research is needed to assess the long-term effects of the intervention.",extra:"future studies should examine… · additional investigation is required…",tip:"Specify what needs further study whenever possible.",q:"This expression is commonly used in…",opts:["Research discussion and conclusion","A personal greeting","A shopping list"],correct:0},
- {type:"Agriculture",category:"AGRICULTURE · NOUN",word:"Integrated pest management",ipa:"/ˈɪntɪɡreɪtɪd pest ˈmænɪdʒmənt/",hi:"समेकित कीट प्रबंधन",meaning:"An approach that combines compatible methods to manage pests while reducing risks to people and the environment.",example:"Integrated pest management combines monitoring, cultural practices and other suitable control methods.",extra:"IPM strategy · pest monitoring · biological control",tip:"Introduce the full term before using the abbreviation IPM.",q:"IPM stands for…",opts:["Integrated pest management","Internal plant measurement","Immediate pesticide mixing"],correct:0},
- {type:"Phrase",category:"PRESENTATION · PHRASE",word:"Let me draw your attention to…",ipa:"/let miː drɔː jʊr əˈtenʃən tuː/",hi:"मैं आपका ध्यान … की ओर आकर्षित करना चाहूँगा/चाहूँगी।",meaning:"A presentation phrase used to highlight an important point, figure or detail.",example:"Let me draw your attention to the upward trend shown in this graph.",extra:"Please note… · I would like to highlight…",tip:"Use it to guide listeners to a specific visual or key idea.",q:"Use this phrase when you want to…",opts:["Highlight an important point","Apologise for being late","End a phone call"],correct:0},
- {type:"Professional",category:"WORKPLACE · SENTENCE",word:"I would appreciate your guidance.",ipa:"/aɪ wʊd əˈpriːʃieɪt jʊr ˈɡaɪdəns/",hi:"मैं आपके मार्गदर्शन की सराहना करूँगा/करूँगी।",meaning:"A polite and professional way to request advice or direction.",example:"I would appreciate your guidance on the next steps in this process.",extra:"seek your guidance · thank you for your guidance",tip:"Add the specific matter after on to make your request clear.",q:"This sentence expresses…",opts:["A polite request for advice","A complaint","A final decision"],correct:0},
- {type:"Word",category:"GENERAL · NOUN",word:"Precision",ipa:"/prɪˈsɪʒən/",hi:"सटीकता; परिशुद्धता",meaning:"The quality of being exact, accurate or carefully measured.",example:"Precision in data entry is essential for reliable analysis.",extra:"measurement precision · precision agriculture",tip:"Precision is a noun; precise is the adjective.",q:"Choose the adjective form.",opts:["precise","precisionly","precisional"],correct:0},
- {type:"Agriculture",category:"AGRICULTURE · ADJECTIVE",word:"Climate-smart",ipa:"/ˈklaɪmət smɑːrt/",hi:"जलवायु-अनुकूल; जलवायु-स्मार्ट",meaning:"Describing practices that address productivity, adaptation and, where possible, emissions in agriculture.",example:"Climate-smart practices can help farming systems respond to climate risks.",extra:"climate-smart agriculture · climate-smart practices",tip:"Use the hyphen when the term comes before a noun.",q:"Which spelling is correct before ‘agriculture’?",opts:["climate-smart agriculture","climate smartly agriculture","climates-smart agriculture"],correct:0},
- {type:"Idiom",category:"IDIOM · INFORMAL",word:"On the same page",ipa:"/ɑːn ðə seɪm peɪdʒ/",hi:"एकमत होना; समान समझ रखना",meaning:"To have the same understanding or agreement about something.",example:"Before starting the field study, let us make sure everyone is on the same page.",extra:"get everyone on the same page · be on the same page",tip:"Often used in meetings and teamwork conversations.",q:"If a team is on the same page, they…",opts:["Share an understanding","Read one book together","Avoid communication"],correct:0},
- {type:"Academic",category:"ACADEMIC · EXPRESSION",word:"In contrast to…",ipa:"/ɪn ˈkɑːntræst tuː/",hi:"…के विपरीत; …की तुलना में",meaning:"An expression used to highlight a difference between two things.",example:"In contrast to the control group, the treatment group received additional guidance.",extra:"By comparison… · Conversely…",tip:"Use it to compare clearly identified subjects or findings.",q:"This expression signals…",opts:["A difference","A sequence","A definition"],correct:0},
- {type:"Professional",category:"WORKPLACE · SENTENCE",word:"I am writing to request…",ipa:"/aɪ æm ˈraɪtɪŋ tə rɪˈkwest/",hi:"मैं … का अनुरोध करने के लिए लिख रहा/रही हूँ।",meaning:"A clear formal email opening used to state the purpose of a request.",example:"I am writing to request permission to attend the training programme.",extra:"I am writing regarding… · I would like to enquire about…",tip:"Complete the sentence with a specific request and keep the email concise.",q:"This is an appropriate opening for…",opts:["A formal request email","A casual chat with a friend","A poem"],correct:0},
- {type:"Word",category:"GENERAL · VERB",word:"Prioritise",ipa:"/praɪˈɔːrətaɪz/",hi:"प्राथमिकता देना",meaning:"To decide which tasks or issues are most important and deal with them first.",example:"Students should prioritise revision topics before the examination.",extra:"prioritise tasks · prioritise safety",tip:"British spelling is prioritise; American spelling is prioritize.",q:"To prioritise tasks is to…",opts:["Arrange them by importance","Do them randomly","Forget their deadlines"],correct:0},
- {type:"Agriculture",category:"AGRICULTURE · NOUN",word:"Post-harvest management",ipa:"/poʊst ˈhɑːrvɪst ˈmænɪdʒmənt/",hi:"कटाई-पश्चात प्रबंधन",meaning:"The handling, storage, processing and movement of produce after harvest.",example:"Good post-harvest management helps reduce losses and maintain produce quality.",extra:"post-harvest losses · post-harvest handling",tip:"Use post-harvest with a hyphen when it modifies a noun.",q:"Post-harvest management takes place…",opts:["After harvesting","Before sowing","Only during flowering"],correct:0},
- {type:"Phrase",category:"EVERYDAY · PHRASE",word:"That makes sense.",ipa:"/ðæt meɪks sens/",hi:"यह बात समझ में आती है।",meaning:"A natural response showing that you understand or find an explanation reasonable.",example:"That makes sense. I will update the document accordingly.",extra:"That makes perfect sense. · I see what you mean.",tip:"Use it to acknowledge an explanation; add a question if you need more detail.",q:"The phrase usually shows…",opts:["Understanding","Confusion","Anger"],correct:0}
+ {
+  "type": "Word",
+  "category": "GENERAL · ADJECTIVE",
+  "word": "Adaptable",
+  "ipa": "/əˈdæptəbəl/",
+  "hi": "अनुकूलनशील; परिस्थिति के अनुसार बदलने वाला",
+  "meaning": "Able to adjust successfully to new conditions or situations.",
+  "example": "An adaptable learner is willing to try new ways of solving a problem.",
+  "extra": "adaptable approach · highly adaptable",
+  "tip": "Use it to describe a person, method or system.",
+  "q": "Which sentence is correct?",
+  "opts": [
+   "She is adaptable to change.",
+   "She is adaptably to change.",
+   "She adaptable change."
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · NOUN",
+  "word": "Sustainable",
+  "ipa": "/səˈsteɪnəbəl/",
+  "hi": "टिकाऊ; सतत",
+  "meaning": "Able to continue over time without exhausting natural resources or causing serious environmental damage.",
+  "example": "Sustainable farming helps protect soil, water and biodiversity.",
+  "extra": "sustainable agriculture · sustainable development",
+  "tip": "Use this adjective before a noun: sustainable practices.",
+  "q": "Choose the correct phrase.",
+  "opts": [
+   "sustainability farming",
+   "sustainable farming",
+   "sustainably farm"
+  ],
+  "correct": 1
+ },
+ {
+  "type": "Word",
+  "category": "ACADEMIC · VERB",
+  "word": "Evaluate",
+  "ipa": "/ɪˈvæljueɪt/",
+  "hi": "मूल्यांकन करना",
+  "meaning": "To examine something carefully and judge its quality, value or effectiveness.",
+  "example": "The students evaluated the results before writing their report.",
+  "extra": "evaluate evidence · evaluate performance",
+  "tip": "In academic writing, support an evaluation with evidence.",
+  "q": "What does evaluate mean?",
+  "opts": [
+   "To assess carefully",
+   "To copy exactly",
+   "To ignore completely"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "EVERYDAY · PHRASE",
+  "word": "Could you clarify?",
+  "ipa": "/kʊd juː ˈklærɪfaɪ/",
+  "hi": "क्या आप इसे स्पष्ट कर सकते हैं?",
+  "meaning": "A polite way to ask someone to explain something more clearly.",
+  "example": "Could you clarify the last point before we move to the next topic?",
+  "extra": "Could you clarify the instructions? · Could you clarify what you mean?",
+  "tip": "Use this phrase in class, meetings and professional conversations.",
+  "q": "When is this phrase useful?",
+  "opts": [
+   "When asking for an explanation",
+   "When ending a conversation",
+   "When giving an order"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · INFORMAL",
+  "word": "A piece of cake",
+  "ipa": "/ə piːs əv keɪk/",
+  "hi": "बहुत आसान काम",
+  "meaning": "Something that is very easy to do.",
+  "example": "After practising regularly, the short presentation was a piece of cake.",
+  "extra": "It was a piece of cake. · The test was not a piece of cake.",
+  "tip": "This is informal; avoid it in highly formal academic writing.",
+  "q": "What does the idiom mean?",
+  "opts": [
+   "A difficult task",
+   "An easy task",
+   "A celebration"
+  ],
+  "correct": 1
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings suggest that…",
+  "ipa": "/ðə ˈfaɪndɪŋz səˈdʒest ðæt/",
+  "hi": "निष्कर्ष संकेत देते हैं कि…",
+  "meaning": "A cautious academic expression used to introduce an interpretation supported by results.",
+  "example": "The findings suggest that timely irrigation can improve crop performance.",
+  "extra": "The results indicate that… · The evidence points to…",
+  "tip": "Use suggest when evidence supports a conclusion but does not prove it absolutely.",
+  "q": "Which is the most cautious academic wording?",
+  "opts": [
+   "The findings suggest that…",
+   "This proves everything…",
+   "Everybody knows that…"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · NOUN",
+  "word": "Germination",
+  "ipa": "/ˌdʒɜːrmɪˈneɪʃən/",
+  "hi": "अंकुरण",
+  "meaning": "The process by which a seed begins to grow and develop into a seedling.",
+  "example": "Adequate moisture and suitable temperature support seed germination.",
+  "extra": "seed germination · germination rate",
+  "tip": "Use germination rate when discussing the proportion of seeds that sprout.",
+  "q": "Germination refers to…",
+  "opts": [
+   "Seed beginning to grow",
+   "Harvesting mature crops",
+   "Storing grain"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "WORKPLACE · SENTENCE",
+  "word": "I will follow up on this.",
+  "ipa": "/aɪ wɪl ˈfɑːloʊ ʌp ɑːn ðɪs/",
+  "hi": "मैं इस विषय पर आगे जानकारी लूँगा/लूँगी।",
+  "meaning": "A professional sentence meaning that you will check progress or contact someone again about a matter.",
+  "example": "Thank you for sharing the document. I will follow up on this tomorrow.",
+  "extra": "follow up with a colleague · follow up on a request",
+  "tip": "Use follow up on + topic; use follow up with + person.",
+  "q": "Choose the correct use.",
+  "opts": [
+   "I will follow up on the application.",
+   "I will follow up the application on.",
+   "I will follow on up application."
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · NOUN",
+  "word": "Insight",
+  "ipa": "/ˈɪnsaɪt/",
+  "hi": "अंतर्दृष्टि; गहरी समझ",
+  "meaning": "A clear and often deep understanding of a situation, problem or subject.",
+  "example": "The survey provided useful insight into students’ learning needs.",
+  "extra": "valuable insight · gain insight into",
+  "tip": "The common pattern is insight into something.",
+  "q": "Complete the phrase: insight ___ the issue.",
+  "opts": [
+   "at",
+   "into",
+   "by"
+  ],
+  "correct": 1
+ },
+ {
+  "type": "Phrase",
+  "category": "CLASSROOM · PHRASE",
+  "word": "To put it another way…",
+  "ipa": "/tə pʊt ɪt əˈnʌðər weɪ/",
+  "hi": "दूसरे शब्दों में…",
+  "meaning": "A phrase used to explain the same idea in a different or simpler way.",
+  "example": "To put it another way, good communication makes complex ideas easier to understand.",
+  "extra": "In other words… · Put simply…",
+  "tip": "Use it before a paraphrase, not before an unrelated point.",
+  "q": "This phrase introduces…",
+  "opts": [
+   "A restatement",
+   "A disagreement",
+   "A greeting"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "RESEARCH · EXPRESSION",
+  "word": "A significant difference",
+  "ipa": "/ə sɪɡˈnɪfɪkənt ˈdɪfrəns/",
+  "hi": "महत्वपूर्ण अंतर; सांख्यिकीय रूप से सार्थक अंतर (संदर्भानुसार)",
+  "meaning": "A difference that is important; in research, it may refer to a difference that meets a statistical test criterion.",
+  "example": "The analysis showed a significant difference between the two treatment groups.",
+  "extra": "statistically significant · significant improvement",
+  "tip": "In research, explain whether significant means practical importance or statistical significance.",
+  "q": "In a research result, ‘statistically significant’ refers to…",
+  "opts": [
+   "A result meeting a statistical criterion",
+   "A result that is always large",
+   "A result with no data"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · NOUN",
+  "word": "Soil fertility",
+  "ipa": "/sɔɪl fərˈtɪləti/",
+  "hi": "मृदा उर्वरता",
+  "meaning": "The capacity of soil to supply essential nutrients in suitable amounts for plant growth.",
+  "example": "Crop rotation and organic matter management can help maintain soil fertility.",
+  "extra": "maintain soil fertility · improve soil fertility",
+  "tip": "Do not confuse soil fertility with soil texture; they describe different properties.",
+  "q": "Soil fertility is mainly about the soil’s ability to…",
+  "opts": [
+   "Supply plant nutrients",
+   "Reflect sunlight",
+   "Prevent all weeds"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · INFORMAL",
+  "word": "Learn the ropes",
+  "ipa": "/lɜːrn ðə roʊps/",
+  "hi": "किसी काम की बारीकियाँ सीखना",
+  "meaning": "To learn how a particular job, activity or system is done.",
+  "example": "The new intern is learning the ropes in the research laboratory.",
+  "extra": "show someone the ropes · still learning the ropes",
+  "tip": "This idiom is conversational and common in workplace English.",
+  "q": "A new employee learning the ropes is…",
+  "opts": [
+   "Learning how the job works",
+   "Leaving the workplace",
+   "Repairing equipment"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "WORKPLACE · SENTENCE",
+  "word": "Please find the attached document.",
+  "ipa": "/pliːz faɪnd ði əˈtætʃt ˈdɑːkjəmənt/",
+  "hi": "कृपया संलग्न दस्तावेज़ देखें।",
+  "meaning": "A conventional sentence used in emails to direct the reader to an attached file.",
+  "example": "Please find the attached document for your review.",
+  "extra": "I have attached… · Please see the attached file…",
+  "tip": "Make sure the file is actually attached before sending the email.",
+  "q": "What should you check before sending this sentence?",
+  "opts": [
+   "That the file is attached",
+   "That the subject is blank",
+   "That the email has no recipient"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VERB",
+  "word": "Collaborate",
+  "ipa": "/kəˈlæbəreɪt/",
+  "hi": "सहयोग करना",
+  "meaning": "To work jointly with others to achieve a shared goal.",
+  "example": "Students collaborated to prepare a presentation on climate-smart agriculture.",
+  "extra": "collaborate with · collaborate on a project",
+  "tip": "Use collaborate with a person or collaborate on a task.",
+  "q": "Complete: collaborate ___ colleagues.",
+  "opts": [
+   "with",
+   "at",
+   "from"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "DISCUSSION · PHRASE",
+  "word": "I see your point, however…",
+  "ipa": "/aɪ siː jʊr pɔɪnt haʊˈevər/",
+  "hi": "मैं आपकी बात समझता/समझती हूँ, हालांकि…",
+  "meaning": "A respectful way to acknowledge another view before presenting a different opinion.",
+  "example": "I see your point; however, we should also consider the cost of the proposal.",
+  "extra": "I understand your concern, but… · That is a fair point; nevertheless…",
+  "tip": "Keep your tone calm and follow the phrase with a clear reason.",
+  "q": "This expression helps you…",
+  "opts": [
+   "Disagree respectfully",
+   "Interrupt rudely",
+   "Avoid giving a reason"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · VERB",
+  "word": "Demonstrate",
+  "ipa": "/ˈdemənstreɪt/",
+  "hi": "प्रदर्शित करना; सिद्ध करना",
+  "meaning": "To show clearly through evidence, examples or practical action.",
+  "example": "The experiment demonstrates how different light levels affect plant growth.",
+  "extra": "demonstrate a relationship · demonstrate effectiveness",
+  "tip": "In academic writing, state what the evidence demonstrates precisely.",
+  "q": "Which is a suitable academic use?",
+  "opts": [
+   "The results demonstrate a clear pattern.",
+   "The results demonstrates pattern clearly.",
+   "The results demonstrating clear."
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · NOUN",
+  "word": "Crop rotation",
+  "ipa": "/krɑːp roʊˈteɪʃən/",
+  "hi": "फसल चक्र",
+  "meaning": "The practice of growing different crops in sequence on the same field across seasons.",
+  "example": "Crop rotation can help manage pests and maintain soil health.",
+  "extra": "planned crop rotation · crop rotation system",
+  "tip": "Use crop rotation as a noun phrase; rotate crops is the verb phrase.",
+  "q": "Crop rotation means…",
+  "opts": [
+   "Growing different crops in sequence",
+   "Growing one crop forever",
+   "Harvesting only at night"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "WORKPLACE · PHRASE",
+  "word": "Thank you for your timely response.",
+  "ipa": "/θæŋk juː fər jʊr ˈtaɪmli rɪˈspɑːns/",
+  "hi": "समय पर उत्तर देने के लिए धन्यवाद।",
+  "meaning": "A courteous way to acknowledge a reply received promptly.",
+  "example": "Thank you for your timely response. I will proceed accordingly.",
+  "extra": "prompt response · appreciate your assistance",
+  "tip": "Use this in formal emails when someone has replied quickly.",
+  "q": "This sentence is best suited to…",
+  "opts": [
+   "A professional email",
+   "A casual joke",
+   "A warning sign"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · ADJECTIVE",
+  "word": "Reliable",
+  "ipa": "/rɪˈlaɪəbəl/",
+  "hi": "विश्वसनीय; भरोसेमंद",
+  "meaning": "Able to be trusted to work well or provide accurate information.",
+  "example": "Use reliable sources when preparing an academic assignment.",
+  "extra": "reliable information · reliable method · reliable person",
+  "tip": "Reliable describes trustworthiness; valid describes whether something measures what it should.",
+  "q": "Choose the correct phrase.",
+  "opts": [
+   "reliable source",
+   "reliably source",
+   "reliability source"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · INFORMAL",
+  "word": "Get the ball rolling",
+  "ipa": "/ɡet ðə bɔːl ˈroʊlɪŋ/",
+  "hi": "किसी काम की शुरुआत करना",
+  "meaning": "To start an activity or process.",
+  "example": "Let us get the ball rolling by introducing the project team.",
+  "extra": "get things rolling · get the discussion rolling",
+  "tip": "This is informal; in a formal report, use initiate or begin.",
+  "q": "The phrase means…",
+  "opts": [
+   "Start something",
+   "Stop a process",
+   "Change a result"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "RESEARCH · EXPRESSION",
+  "word": "Further research is needed…",
+  "ipa": "/ˈfɜːrðər ˈriːsɜːrtʃ ɪz ˈniːdɪd/",
+  "hi": "आगे और शोध की आवश्यकता है…",
+  "meaning": "A cautious statement indicating that a question requires additional investigation.",
+  "example": "Further research is needed to assess the long-term effects of the intervention.",
+  "extra": "future studies should examine… · additional investigation is required…",
+  "tip": "Specify what needs further study whenever possible.",
+  "q": "This expression is commonly used in…",
+  "opts": [
+   "Research discussion and conclusion",
+   "A personal greeting",
+   "A shopping list"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · NOUN",
+  "word": "Integrated pest management",
+  "ipa": "/ˈɪntɪɡreɪtɪd pest ˈmænɪdʒmənt/",
+  "hi": "समेकित कीट प्रबंधन",
+  "meaning": "An approach that combines compatible methods to manage pests while reducing risks to people and the environment.",
+  "example": "Integrated pest management combines monitoring, cultural practices and other suitable control methods.",
+  "extra": "IPM strategy · pest monitoring · biological control",
+  "tip": "Introduce the full term before using the abbreviation IPM.",
+  "q": "IPM stands for…",
+  "opts": [
+   "Integrated pest management",
+   "Internal plant measurement",
+   "Immediate pesticide mixing"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRESENTATION · PHRASE",
+  "word": "Let me draw your attention to…",
+  "ipa": "/let miː drɔː jʊr əˈtenʃən tuː/",
+  "hi": "मैं आपका ध्यान … की ओर आकर्षित करना चाहूँगा/चाहूँगी।",
+  "meaning": "A presentation phrase used to highlight an important point, figure or detail.",
+  "example": "Let me draw your attention to the upward trend shown in this graph.",
+  "extra": "Please note… · I would like to highlight…",
+  "tip": "Use it to guide listeners to a specific visual or key idea.",
+  "q": "Use this phrase when you want to…",
+  "opts": [
+   "Highlight an important point",
+   "Apologise for being late",
+   "End a phone call"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "WORKPLACE · SENTENCE",
+  "word": "I would appreciate your guidance.",
+  "ipa": "/aɪ wʊd əˈpriːʃieɪt jʊr ˈɡaɪdəns/",
+  "hi": "मैं आपके मार्गदर्शन की सराहना करूँगा/करूँगी।",
+  "meaning": "A polite and professional way to request advice or direction.",
+  "example": "I would appreciate your guidance on the next steps in this process.",
+  "extra": "seek your guidance · thank you for your guidance",
+  "tip": "Add the specific matter after on to make your request clear.",
+  "q": "This sentence expresses…",
+  "opts": [
+   "A polite request for advice",
+   "A complaint",
+   "A final decision"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · NOUN",
+  "word": "Precision",
+  "ipa": "/prɪˈsɪʒən/",
+  "hi": "सटीकता; परिशुद्धता",
+  "meaning": "The quality of being exact, accurate or carefully measured.",
+  "example": "Precision in data entry is essential for reliable analysis.",
+  "extra": "measurement precision · precision agriculture",
+  "tip": "Precision is a noun; precise is the adjective.",
+  "q": "Choose the adjective form.",
+  "opts": [
+   "precise",
+   "precisionly",
+   "precisional"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · ADJECTIVE",
+  "word": "Climate-smart",
+  "ipa": "/ˈklaɪmət smɑːrt/",
+  "hi": "जलवायु-अनुकूल; जलवायु-स्मार्ट",
+  "meaning": "Describing practices that address productivity, adaptation and, where possible, emissions in agriculture.",
+  "example": "Climate-smart practices can help farming systems respond to climate risks.",
+  "extra": "climate-smart agriculture · climate-smart practices",
+  "tip": "Use the hyphen when the term comes before a noun.",
+  "q": "Which spelling is correct before ‘agriculture’?",
+  "opts": [
+   "climate-smart agriculture",
+   "climate smartly agriculture",
+   "climates-smart agriculture"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · INFORMAL",
+  "word": "On the same page",
+  "ipa": "/ɑːn ðə seɪm peɪdʒ/",
+  "hi": "एकमत होना; समान समझ रखना",
+  "meaning": "To have the same understanding or agreement about something.",
+  "example": "Before starting the field study, let us make sure everyone is on the same page.",
+  "extra": "get everyone on the same page · be on the same page",
+  "tip": "Often used in meetings and teamwork conversations.",
+  "q": "If a team is on the same page, they…",
+  "opts": [
+   "Share an understanding",
+   "Read one book together",
+   "Avoid communication"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "In contrast to…",
+  "ipa": "/ɪn ˈkɑːntræst tuː/",
+  "hi": "…के विपरीत; …की तुलना में",
+  "meaning": "An expression used to highlight a difference between two things.",
+  "example": "In contrast to the control group, the treatment group received additional guidance.",
+  "extra": "By comparison… · Conversely…",
+  "tip": "Use it to compare clearly identified subjects or findings.",
+  "q": "This expression signals…",
+  "opts": [
+   "A difference",
+   "A sequence",
+   "A definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "WORKPLACE · SENTENCE",
+  "word": "I am writing to request…",
+  "ipa": "/aɪ æm ˈraɪtɪŋ tə rɪˈkwest/",
+  "hi": "मैं … का अनुरोध करने के लिए लिख रहा/रही हूँ।",
+  "meaning": "A clear formal email opening used to state the purpose of a request.",
+  "example": "I am writing to request permission to attend the training programme.",
+  "extra": "I am writing regarding… · I would like to enquire about…",
+  "tip": "Complete the sentence with a specific request and keep the email concise.",
+  "q": "This is an appropriate opening for…",
+  "opts": [
+   "A formal request email",
+   "A casual chat with a friend",
+   "A poem"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VERB",
+  "word": "Prioritise",
+  "ipa": "/praɪˈɔːrətaɪz/",
+  "hi": "प्राथमिकता देना",
+  "meaning": "To decide which tasks or issues are most important and deal with them first.",
+  "example": "Students should prioritise revision topics before the examination.",
+  "extra": "prioritise tasks · prioritise safety",
+  "tip": "British spelling is prioritise; American spelling is prioritize.",
+  "q": "To prioritise tasks is to…",
+  "opts": [
+   "Arrange them by importance",
+   "Do them randomly",
+   "Forget their deadlines"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · NOUN",
+  "word": "Post-harvest management",
+  "ipa": "/poʊst ˈhɑːrvɪst ˈmænɪdʒmənt/",
+  "hi": "कटाई-पश्चात प्रबंधन",
+  "meaning": "The handling, storage, processing and movement of produce after harvest.",
+  "example": "Good post-harvest management helps reduce losses and maintain produce quality.",
+  "extra": "post-harvest losses · post-harvest handling",
+  "tip": "Use post-harvest with a hyphen when it modifies a noun.",
+  "q": "Post-harvest management takes place…",
+  "opts": [
+   "After harvesting",
+   "Before sowing",
+   "Only during flowering"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "EVERYDAY · PHRASE",
+  "word": "That makes sense.",
+  "ipa": "/ðæt meɪks sens/",
+  "hi": "यह बात समझ में आती है।",
+  "meaning": "A natural response showing that you understand or find an explanation reasonable.",
+  "example": "That makes sense. I will update the document accordingly.",
+  "extra": "That makes perfect sense. · I see what you mean.",
+  "tip": "Use it to acknowledge an explanation; add a question if you need more detail.",
+  "q": "The phrase usually shows…",
+  "opts": [
+   "Understanding",
+   "Confusion",
+   "Anger"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Accountable",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जवाबदेह",
+  "meaning": "responsible for actions and results",
+  "example": "The team used the word 'accountable' when discussing a practical situation in class.",
+  "extra": "accountable in context · use accountable accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Accountable” mean?",
+  "opts": [
+   "responsible for actions and results",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Accurate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सटीक",
+  "meaning": "correct and free from mistakes",
+  "example": "The team used the word 'accurate' when discussing a practical situation in class.",
+  "extra": "accurate in context · use accurate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Accurate” mean?",
+  "opts": [
+   "correct and free from mistakes",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Adequate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पर्याप्त",
+  "meaning": "enough for a particular purpose",
+  "example": "The team used the word 'adequate' when discussing a practical situation in class.",
+  "extra": "adequate in context · use adequate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Adequate” mean?",
+  "opts": [
+   "enough for a particular purpose",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Ambiguous",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अस्पष्ट",
+  "meaning": "having more than one possible meaning",
+  "example": "The team used the word 'ambiguous' when discussing a practical situation in class.",
+  "extra": "ambiguous in context · use ambiguous accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Ambiguous” mean?",
+  "opts": [
+   "having more than one possible meaning",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Analytical",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "विश्लेषणात्मक",
+  "meaning": "using careful examination and reasoning",
+  "example": "The team used the word 'analytical' when discussing a practical situation in class.",
+  "extra": "analytical in context · use analytical accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Analytical” mean?",
+  "opts": [
+   "using careful examination and reasoning",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Apparent",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "स्पष्ट",
+  "meaning": "easy to see or understand",
+  "example": "The team used the word 'apparent' when discussing a practical situation in class.",
+  "extra": "apparent in context · use apparent accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Apparent” mean?",
+  "opts": [
+   "easy to see or understand",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Appropriate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "उपयुक्त",
+  "meaning": "suitable for a situation",
+  "example": "The team used the word 'appropriate' when discussing a practical situation in class.",
+  "extra": "appropriate in context · use appropriate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Appropriate” mean?",
+  "opts": [
+   "suitable for a situation",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Assess",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आकलन करना",
+  "meaning": "to judge quality or performance",
+  "example": "The team used the word 'assess' when discussing a practical situation in class.",
+  "extra": "assess in context · use assess accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Assess” mean?",
+  "opts": [
+   "to judge quality or performance",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Assumption",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "धारणा",
+  "meaning": "something accepted without complete proof",
+  "example": "The team used the word 'assumption' when discussing a practical situation in class.",
+  "extra": "assumption in context · use assumption accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Assumption” mean?",
+  "opts": [
+   "something accepted without complete proof",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Beneficial",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "लाभकारी",
+  "meaning": "producing a helpful result",
+  "example": "The team used the word 'beneficial' when discussing a practical situation in class.",
+  "extra": "beneficial in context · use beneficial accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Beneficial” mean?",
+  "opts": [
+   "producing a helpful result",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Capacity",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्षमता",
+  "meaning": "the ability or space to do something",
+  "example": "The team used the word 'capacity' when discussing a practical situation in class.",
+  "extra": "capacity in context · use capacity accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Capacity” mean?",
+  "opts": [
+   "the ability or space to do something",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Coherent",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सुसंगत",
+  "meaning": "clear, logical and well organised",
+  "example": "The team used the word 'coherent' when discussing a practical situation in class.",
+  "extra": "coherent in context · use coherent accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Coherent” mean?",
+  "opts": [
+   "clear, logical and well organised",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Comprehensive",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "व्यापक",
+  "meaning": "including all important aspects",
+  "example": "The team used the word 'comprehensive' when discussing a practical situation in class.",
+  "extra": "comprehensive in context · use comprehensive accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Comprehensive” mean?",
+  "opts": [
+   "including all important aspects",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Consistent",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निरंतर; एकसमान",
+  "meaning": "acting or happening in the same way",
+  "example": "The team used the word 'consistent' when discussing a practical situation in class.",
+  "extra": "consistent in context · use consistent accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Consistent” mean?",
+  "opts": [
+   "acting or happening in the same way",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Contribute",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "योगदान देना",
+  "meaning": "to give or add something useful",
+  "example": "The team used the word 'contribute' when discussing a practical situation in class.",
+  "extra": "contribute in context · use contribute accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Contribute” mean?",
+  "opts": [
+   "to give or add something useful",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Credible",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "विश्वसनीय",
+  "meaning": "believable and supported by evidence",
+  "example": "The team used the word 'credible' when discussing a practical situation in class.",
+  "extra": "credible in context · use credible accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Credible” mean?",
+  "opts": [
+   "believable and supported by evidence",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Critical",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आलोचनात्मक",
+  "meaning": "involving careful judgement and analysis",
+  "example": "The team used the word 'critical' when discussing a practical situation in class.",
+  "extra": "critical in context · use critical accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Critical” mean?",
+  "opts": [
+   "involving careful judgement and analysis",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Decline",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "घटना",
+  "meaning": "to become lower or less",
+  "example": "The team used the word 'decline' when discussing a practical situation in class.",
+  "extra": "decline in context · use decline accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Decline” mean?",
+  "opts": [
+   "to become lower or less",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Define",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिभाषित करना",
+  "meaning": "to explain the exact meaning",
+  "example": "The team used the word 'define' when discussing a practical situation in class.",
+  "extra": "define in context · use define accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Define” mean?",
+  "opts": [
+   "to explain the exact meaning",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Derive",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्राप्त करना",
+  "meaning": "to obtain from a source",
+  "example": "The team used the word 'derive' when discussing a practical situation in class.",
+  "extra": "derive in context · use derive accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Derive” mean?",
+  "opts": [
+   "to obtain from a source",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Determine",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निर्धारित करना",
+  "meaning": "to establish or decide something",
+  "example": "The team used the word 'determine' when discussing a practical situation in class.",
+  "extra": "determine in context · use determine accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Determine” mean?",
+  "opts": [
+   "to establish or decide something",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Efficient",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कुशल",
+  "meaning": "achieving results without waste",
+  "example": "The team used the word 'efficient' when discussing a practical situation in class.",
+  "extra": "efficient in context · use efficient accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Efficient” mean?",
+  "opts": [
+   "achieving results without waste",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Emphasise",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "ज़ोर देना",
+  "meaning": "to give special importance to something",
+  "example": "The team used the word 'emphasise' when discussing a practical situation in class.",
+  "extra": "emphasise in context · use emphasise accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Emphasise” mean?",
+  "opts": [
+   "to give special importance to something",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Enhance",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बढ़ाना",
+  "meaning": "to improve quality or value",
+  "example": "The team used the word 'enhance' when discussing a practical situation in class.",
+  "extra": "enhance in context · use enhance accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Enhance” mean?",
+  "opts": [
+   "to improve quality or value",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Ensure",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सुनिश्चित करना",
+  "meaning": "to make certain that something happens",
+  "example": "The team used the word 'ensure' when discussing a practical situation in class.",
+  "extra": "ensure in context · use ensure accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Ensure” mean?",
+  "opts": [
+   "to make certain that something happens",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Establish",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "स्थापित करना",
+  "meaning": "to create or prove something clearly",
+  "example": "The team used the word 'establish' when discussing a practical situation in class.",
+  "extra": "establish in context · use establish accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Establish” mean?",
+  "opts": [
+   "to create or prove something clearly",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Evidence",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "साक्ष्य",
+  "meaning": "information that supports a conclusion",
+  "example": "The team used the word 'evidence' when discussing a practical situation in class.",
+  "extra": "evidence in context · use evidence accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Evidence” mean?",
+  "opts": [
+   "information that supports a conclusion",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Examine",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जाँच करना",
+  "meaning": "to inspect carefully",
+  "example": "The team used the word 'examine' when discussing a practical situation in class.",
+  "extra": "examine in context · use examine accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Examine” mean?",
+  "opts": [
+   "to inspect carefully",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Feasible",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "व्यवहार्य",
+  "meaning": "possible and practical to achieve",
+  "example": "The team used the word 'feasible' when discussing a practical situation in class.",
+  "extra": "feasible in context · use feasible accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Feasible” mean?",
+  "opts": [
+   "possible and practical to achieve",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Fluctuate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "उतार-चढ़ाव होना",
+  "meaning": "to rise and fall irregularly",
+  "example": "The team used the word 'fluctuate' when discussing a practical situation in class.",
+  "extra": "fluctuate in context · use fluctuate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Fluctuate” mean?",
+  "opts": [
+   "to rise and fall irregularly",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Fundamental",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मौलिक",
+  "meaning": "forming the essential basis",
+  "example": "The team used the word 'fundamental' when discussing a practical situation in class.",
+  "extra": "fundamental in context · use fundamental accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Fundamental” mean?",
+  "opts": [
+   "forming the essential basis",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Identify",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पहचानना",
+  "meaning": "to recognise or establish what something is",
+  "example": "The team used the word 'identify' when discussing a practical situation in class.",
+  "extra": "identify in context · use identify accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Identify” mean?",
+  "opts": [
+   "to recognise or establish what something is",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Implement",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "लागू करना",
+  "meaning": "to put a plan into action",
+  "example": "The team used the word 'implement' when discussing a practical situation in class.",
+  "extra": "implement in context · use implement accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Implement” mean?",
+  "opts": [
+   "to put a plan into action",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Imply",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "संकेत करना",
+  "meaning": "to suggest without stating directly",
+  "example": "The team used the word 'imply' when discussing a practical situation in class.",
+  "extra": "imply in context · use imply accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Imply” mean?",
+  "opts": [
+   "to suggest without stating directly",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Indicate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "दर्शाना",
+  "meaning": "to show or point out",
+  "example": "The team used the word 'indicate' when discussing a practical situation in class.",
+  "extra": "indicate in context · use indicate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Indicate” mean?",
+  "opts": [
+   "to show or point out",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Interpret",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "व्याख्या करना",
+  "meaning": "to explain the meaning of information",
+  "example": "The team used the word 'interpret' when discussing a practical situation in class.",
+  "extra": "interpret in context · use interpret accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Interpret” mean?",
+  "opts": [
+   "to explain the meaning of information",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Justify",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "औचित्य सिद्ध करना",
+  "meaning": "to give reasons or evidence for a decision",
+  "example": "The team used the word 'justify' when discussing a practical situation in class.",
+  "extra": "justify in context · use justify accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Justify” mean?",
+  "opts": [
+   "to give reasons or evidence for a decision",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Maintain",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बनाए रखना",
+  "meaning": "to keep something at a required level",
+  "example": "The team used the word 'maintain' when discussing a practical situation in class.",
+  "extra": "maintain in context · use maintain accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Maintain” mean?",
+  "opts": [
+   "to keep something at a required level",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Methodology",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कार्यप्रणाली",
+  "meaning": "the system of methods used in a study",
+  "example": "The team used the word 'methodology' when discussing a practical situation in class.",
+  "extra": "methodology in context · use methodology accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Methodology” mean?",
+  "opts": [
+   "the system of methods used in a study",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Monitor",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निगरानी करना",
+  "meaning": "to observe progress over time",
+  "example": "The team used the word 'monitor' when discussing a practical situation in class.",
+  "extra": "monitor in context · use monitor accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Monitor” mean?",
+  "opts": [
+   "to observe progress over time",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Objective",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "उद्देश्य",
+  "meaning": "a specific aim or goal",
+  "example": "The team used the word 'objective' when discussing a practical situation in class.",
+  "extra": "objective in context · use objective accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Objective” mean?",
+  "opts": [
+   "a specific aim or goal",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Obtain",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्राप्त करना",
+  "meaning": "to get or acquire something",
+  "example": "The team used the word 'obtain' when discussing a practical situation in class.",
+  "extra": "obtain in context · use obtain accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Obtain” mean?",
+  "opts": [
+   "to get or acquire something",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Outcome",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम",
+  "meaning": "the result of an action or process",
+  "example": "The team used the word 'outcome' when discussing a practical situation in class.",
+  "extra": "outcome in context · use outcome accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Outcome” mean?",
+  "opts": [
+   "the result of an action or process",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Parameter",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मापदंड",
+  "meaning": "a measurable factor or limit",
+  "example": "The team used the word 'parameter' when discussing a practical situation in class.",
+  "extra": "parameter in context · use parameter accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Parameter” mean?",
+  "opts": [
+   "a measurable factor or limit",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Perceive",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनुभव करना",
+  "meaning": "to understand or become aware of",
+  "example": "The team used the word 'perceive' when discussing a practical situation in class.",
+  "extra": "perceive in context · use perceive accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Perceive” mean?",
+  "opts": [
+   "to understand or become aware of",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Persist",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बने रहना",
+  "meaning": "to continue despite difficulty",
+  "example": "The team used the word 'persist' when discussing a practical situation in class.",
+  "extra": "persist in context · use persist accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Persist” mean?",
+  "opts": [
+   "to continue despite difficulty",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Potential",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "संभावना",
+  "meaning": "the possibility of future development",
+  "example": "The team used the word 'potential' when discussing a practical situation in class.",
+  "extra": "potential in context · use potential accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Potential” mean?",
+  "opts": [
+   "the possibility of future development",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Precise",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सटीक",
+  "meaning": "exact and clearly expressed",
+  "example": "The team used the word 'precise' when discussing a practical situation in class.",
+  "extra": "precise in context · use precise accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Precise” mean?",
+  "opts": [
+   "exact and clearly expressed",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Predict",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पूर्वानुमान लगाना",
+  "meaning": "to say what may happen in future",
+  "example": "The team used the word 'predict' when discussing a practical situation in class.",
+  "extra": "predict in context · use predict accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Predict” mean?",
+  "opts": [
+   "to say what may happen in future",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Principle",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सिद्धांत",
+  "meaning": "a basic rule or belief",
+  "example": "The team used the word 'principle' when discussing a practical situation in class.",
+  "extra": "principle in context · use principle accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Principle” mean?",
+  "opts": [
+   "a basic rule or belief",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Procedure",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रक्रिया",
+  "meaning": "an established way of doing something",
+  "example": "The team used the word 'procedure' when discussing a practical situation in class.",
+  "extra": "procedure in context · use procedure accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Procedure” mean?",
+  "opts": [
+   "an established way of doing something",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Relevant",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रासंगिक",
+  "meaning": "closely connected to the topic",
+  "example": "The team used the word 'relevant' when discussing a practical situation in class.",
+  "extra": "relevant in context · use relevant accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Relevant” mean?",
+  "opts": [
+   "closely connected to the topic",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Require",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आवश्यक होना",
+  "meaning": "to need something",
+  "example": "The team used the word 'require' when discussing a practical situation in class.",
+  "extra": "require in context · use require accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Require” mean?",
+  "opts": [
+   "to need something",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Resolve",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "समाधान करना",
+  "meaning": "to solve a problem",
+  "example": "The team used the word 'resolve' when discussing a practical situation in class.",
+  "extra": "resolve in context · use resolve accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Resolve” mean?",
+  "opts": [
+   "to solve a problem",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Resourceful",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "साधन-संपन्न",
+  "meaning": "good at finding practical solutions",
+  "example": "The team used the word 'resourceful' when discussing a practical situation in class.",
+  "extra": "resourceful in context · use resourceful accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Resourceful” mean?",
+  "opts": [
+   "good at finding practical solutions",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Restrict",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सीमित करना",
+  "meaning": "to limit something",
+  "example": "The team used the word 'restrict' when discussing a practical situation in class.",
+  "extra": "restrict in context · use restrict accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Restrict” mean?",
+  "opts": [
+   "to limit something",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Retain",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बनाए रखना",
+  "meaning": "to continue to have or keep",
+  "example": "The team used the word 'retain' when discussing a practical situation in class.",
+  "extra": "retain in context · use retain accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Retain” mean?",
+  "opts": [
+   "to continue to have or keep",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Reveal",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रकट करना",
+  "meaning": "to make something known",
+  "example": "The team used the word 'reveal' when discussing a practical situation in class.",
+  "extra": "reveal in context · use reveal accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Reveal” mean?",
+  "opts": [
+   "to make something known",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Significant",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "महत्वपूर्ण",
+  "meaning": "important or meaningful",
+  "example": "The team used the word 'significant' when discussing a practical situation in class.",
+  "extra": "significant in context · use significant accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Significant” mean?",
+  "opts": [
+   "important or meaningful",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Specify",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निर्दिष्ट करना",
+  "meaning": "to state something clearly and exactly",
+  "example": "The team used the word 'specify' when discussing a practical situation in class.",
+  "extra": "specify in context · use specify accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Specify” mean?",
+  "opts": [
+   "to state something clearly and exactly",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Stable",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "स्थिर",
+  "meaning": "not likely to change suddenly",
+  "example": "The team used the word 'stable' when discussing a practical situation in class.",
+  "extra": "stable in context · use stable accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Stable” mean?",
+  "opts": [
+   "not likely to change suddenly",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Strategy",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "रणनीति",
+  "meaning": "a planned way to achieve a goal",
+  "example": "The team used the word 'strategy' when discussing a practical situation in class.",
+  "extra": "strategy in context · use strategy accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Strategy” mean?",
+  "opts": [
+   "a planned way to achieve a goal",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Substantial",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पर्याप्त; उल्लेखनीय",
+  "meaning": "large or important in amount",
+  "example": "The team used the word 'substantial' when discussing a practical situation in class.",
+  "extra": "substantial in context · use substantial accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Substantial” mean?",
+  "opts": [
+   "large or important in amount",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Sufficient",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पर्याप्त",
+  "meaning": "as much as is needed",
+  "example": "The team used the word 'sufficient' when discussing a practical situation in class.",
+  "extra": "sufficient in context · use sufficient accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Sufficient” mean?",
+  "opts": [
+   "as much as is needed",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Summarise",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सारांश देना",
+  "meaning": "to state the main points briefly",
+  "example": "The team used the word 'summarise' when discussing a practical situation in class.",
+  "extra": "summarise in context · use summarise accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Summarise” mean?",
+  "opts": [
+   "to state the main points briefly",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Transfer",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "स्थानांतरित करना",
+  "meaning": "to move from one place or person to another",
+  "example": "The team used the word 'transfer' when discussing a practical situation in class.",
+  "extra": "transfer in context · use transfer accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Transfer” mean?",
+  "opts": [
+   "to move from one place or person to another",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Transform",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "रूपांतरित करना",
+  "meaning": "to change greatly in form or character",
+  "example": "The team used the word 'transform' when discussing a practical situation in class.",
+  "extra": "transform in context · use transform accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Transform” mean?",
+  "opts": [
+   "to change greatly in form or character",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Transparent",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पारदर्शी",
+  "meaning": "open, clear and easy to understand",
+  "example": "The team used the word 'transparent' when discussing a practical situation in class.",
+  "extra": "transparent in context · use transparent accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Transparent” mean?",
+  "opts": [
+   "open, clear and easy to understand",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Trend",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "रुझान",
+  "meaning": "a general direction of change",
+  "example": "The team used the word 'trend' when discussing a practical situation in class.",
+  "extra": "trend in context · use trend accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Trend” mean?",
+  "opts": [
+   "a general direction of change",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Valid",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "वैध; मान्य",
+  "meaning": "logically or factually sound",
+  "example": "The team used the word 'valid' when discussing a practical situation in class.",
+  "extra": "valid in context · use valid accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Valid” mean?",
+  "opts": [
+   "logically or factually sound",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Verify",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सत्यापित करना",
+  "meaning": "to check that something is true",
+  "example": "The team used the word 'verify' when discussing a practical situation in class.",
+  "extra": "verify in context · use verify accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Verify” mean?",
+  "opts": [
+   "to check that something is true",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Viable",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सफलतापूर्वक संभव",
+  "meaning": "capable of working successfully",
+  "example": "The team used the word 'viable' when discussing a practical situation in class.",
+  "extra": "viable in context · use viable accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Viable” mean?",
+  "opts": [
+   "capable of working successfully",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Widespread",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "व्यापक",
+  "meaning": "existing over a large area or group",
+  "example": "The team used the word 'widespread' when discussing a practical situation in class.",
+  "extra": "widespread in context · use widespread accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Widespread” mean?",
+  "opts": [
+   "existing over a large area or group",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Allocate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आवंटित करना",
+  "meaning": "to distribute for a particular purpose",
+  "example": "The team used the word 'allocate' when discussing a practical situation in class.",
+  "extra": "allocate in context · use allocate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Allocate” mean?",
+  "opts": [
+   "to distribute for a particular purpose",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Compile",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "संकलित करना",
+  "meaning": "to collect information into one place",
+  "example": "The team used the word 'compile' when discussing a practical situation in class.",
+  "extra": "compile in context · use compile accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Compile” mean?",
+  "opts": [
+   "to collect information into one place",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Conclude",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्ष निकालना",
+  "meaning": "to reach a decision after consideration",
+  "example": "The team used the word 'conclude' when discussing a practical situation in class.",
+  "extra": "conclude in context · use conclude accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Conclude” mean?",
+  "opts": [
+   "to reach a decision after consideration",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Conduct",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "संचालित करना",
+  "meaning": "to organise and carry out an activity",
+  "example": "The team used the word 'conduct' when discussing a practical situation in class.",
+  "extra": "conduct in context · use conduct accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Conduct” mean?",
+  "opts": [
+   "to organise and carry out an activity",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Confirm",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पुष्टि करना",
+  "meaning": "to establish that something is correct",
+  "example": "The team used the word 'confirm' when discussing a practical situation in class.",
+  "extra": "confirm in context · use confirm accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Confirm” mean?",
+  "opts": [
+   "to establish that something is correct",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Convert",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बदलना",
+  "meaning": "to change into another form",
+  "example": "The team used the word 'convert' when discussing a practical situation in class.",
+  "extra": "convert in context · use convert accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Convert” mean?",
+  "opts": [
+   "to change into another form",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Coordinate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "समन्वय करना",
+  "meaning": "to organise people or activities together",
+  "example": "The team used the word 'coordinate' when discussing a practical situation in class.",
+  "extra": "coordinate in context · use coordinate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Coordinate” mean?",
+  "opts": [
+   "to organise people or activities together",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Distinguish",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अंतर करना",
+  "meaning": "to recognise a difference",
+  "example": "The team used the word 'distinguish' when discussing a practical situation in class.",
+  "extra": "distinguish in context · use distinguish accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Distinguish” mean?",
+  "opts": [
+   "to recognise a difference",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Estimate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनुमान लगाना",
+  "meaning": "to calculate approximately",
+  "example": "The team used the word 'estimate' when discussing a practical situation in class.",
+  "extra": "estimate in context · use estimate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Estimate” mean?",
+  "opts": [
+   "to calculate approximately",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Exclude",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बाहर रखना",
+  "meaning": "to leave something out",
+  "example": "The team used the word 'exclude' when discussing a practical situation in class.",
+  "extra": "exclude in context · use exclude accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Exclude” mean?",
+  "opts": [
+   "to leave something out",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Expand",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "विस्तार करना",
+  "meaning": "to increase in size or scope",
+  "example": "The team used the word 'expand' when discussing a practical situation in class.",
+  "extra": "expand in context · use expand accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Expand” mean?",
+  "opts": [
+   "to increase in size or scope",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Generate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "उत्पन्न करना",
+  "meaning": "to produce or create",
+  "example": "The team used the word 'generate' when discussing a practical situation in class.",
+  "extra": "generate in context · use generate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Generate” mean?",
+  "opts": [
+   "to produce or create",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Illustrate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "उदाहरण सहित समझाना",
+  "meaning": "to explain with examples or images",
+  "example": "The team used the word 'illustrate' when discussing a practical situation in class.",
+  "extra": "illustrate in context · use illustrate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Illustrate” mean?",
+  "opts": [
+   "to explain with examples or images",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Incorporate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "शामिल करना",
+  "meaning": "to include as part of something",
+  "example": "The team used the word 'incorporate' when discussing a practical situation in class.",
+  "extra": "incorporate in context · use incorporate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Incorporate” mean?",
+  "opts": [
+   "to include as part of something",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Initiate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आरंभ करना",
+  "meaning": "to cause a process to begin",
+  "example": "The team used the word 'initiate' when discussing a practical situation in class.",
+  "extra": "initiate in context · use initiate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Initiate” mean?",
+  "opts": [
+   "to cause a process to begin",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Optimise",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनुकूलतम बनाना",
+  "meaning": "to make as effective as possible",
+  "example": "The team used the word 'optimise' when discussing a practical situation in class.",
+  "extra": "optimise in context · use optimise accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Optimise” mean?",
+  "opts": [
+   "to make as effective as possible",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Recommend",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सिफारिश करना",
+  "meaning": "to suggest as suitable",
+  "example": "The team used the word 'recommend' when discussing a practical situation in class.",
+  "extra": "recommend in context · use recommend accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Recommend” mean?",
+  "opts": [
+   "to suggest as suitable",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Regulate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "नियंत्रित करना",
+  "meaning": "to control according to rules",
+  "example": "The team used the word 'regulate' when discussing a practical situation in class.",
+  "extra": "regulate in context · use regulate accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Regulate” mean?",
+  "opts": [
+   "to control according to rules",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Respond",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रतिक्रिया देना",
+  "meaning": "to answer or react",
+  "example": "The team used the word 'respond' when discussing a practical situation in class.",
+  "extra": "respond in context · use respond accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Respond” mean?",
+  "opts": [
+   "to answer or react",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Word",
+  "category": "GENERAL · VOCABULARY",
+  "word": "Review",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "समीक्षा करना",
+  "meaning": "to examine again",
+  "example": "The team used the word 'review' when discussing a practical situation in class.",
+  "extra": "review in context · use review accurately",
+  "tip": "Use this word in a sentence of your own and check that its meaning fits the context.",
+  "q": "What does “Review” mean?",
+  "opts": [
+   "to examine again",
+   "To avoid a task",
+   "To repeat without understanding"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could you explain that again?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप इसे फिर से समझा सकते हैं?",
+  "meaning": "A polite request for someone to repeat or explain an idea.",
+  "example": "During the discussion, the student said, “Could you explain that again?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could you explain that again?” useful?",
+  "opts": [
+   "A polite request for someone to repeat or explain an idea.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "May I add something here?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या मैं यहाँ कुछ जोड़ सकता/सकती हूँ?",
+  "meaning": "A courteous way to ask permission to contribute to a discussion.",
+  "example": "During the discussion, the student said, “May I add something here?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “May I add something here?” useful?",
+  "opts": [
+   "A courteous way to ask permission to contribute to a discussion.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let me check my understanding.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मुझे अपनी समझ की पुष्टि करने दें।",
+  "meaning": "Use this before restating an idea to confirm that you understood it.",
+  "example": "During the discussion, the student said, “Let me check my understanding.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let me check my understanding.” useful?",
+  "opts": [
+   "Use this before restating an idea to confirm that you understood it.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Would you mind speaking more slowly?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप थोड़ा धीरे बोलेंगे?",
+  "meaning": "A polite request when someone is speaking too quickly.",
+  "example": "During the discussion, the student said, “Would you mind speaking more slowly?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Would you mind speaking more slowly?” useful?",
+  "opts": [
+   "A polite request when someone is speaking too quickly.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could you give an example?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप एक उदाहरण दे सकते हैं?",
+  "meaning": "Ask for a practical illustration of an explanation.",
+  "example": "During the discussion, the student said, “Could you give an example?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could you give an example?” useful?",
+  "opts": [
+   "Ask for a practical illustration of an explanation.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I would like to point out that…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं यह बताना चाहूँगा/चाहूँगी कि…",
+  "meaning": "Introduce an important fact or consideration.",
+  "example": "During the discussion, the student said, “I would like to point out that…” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I would like to point out that…” useful?",
+  "opts": [
+   "Introduce an important fact or consideration.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "From my perspective…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मेरे दृष्टिकोण से…",
+  "meaning": "Introduce your own viewpoint in a discussion.",
+  "example": "During the discussion, the student said, “From my perspective…” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “From my perspective…” useful?",
+  "opts": [
+   "Introduce your own viewpoint in a discussion.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "As far as I understand…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जहाँ तक मैं समझता/समझती हूँ…",
+  "meaning": "Signal that your statement is based on your current understanding.",
+  "example": "During the discussion, the student said, “As far as I understand…” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “As far as I understand…” useful?",
+  "opts": [
+   "Signal that your statement is based on your current understanding.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "That is an important consideration.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यह एक महत्वपूर्ण विचारणीय बात है।",
+  "meaning": "Acknowledge a relevant point made by another person.",
+  "example": "During the discussion, the student said, “That is an important consideration.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “That is an important consideration.” useful?",
+  "opts": [
+   "Acknowledge a relevant point made by another person.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could we look at the evidence?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या हम साक्ष्यों पर विचार कर सकते हैं?",
+  "meaning": "Suggest using evidence to guide a discussion.",
+  "example": "During the discussion, the student said, “Could we look at the evidence?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could we look at the evidence?” useful?",
+  "opts": [
+   "Suggest using evidence to guide a discussion.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I agree to some extent.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं कुछ हद तक सहमत हूँ।",
+  "meaning": "Show partial agreement before explaining a reservation.",
+  "example": "During the discussion, the student said, “I agree to some extent.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I agree to some extent.” useful?",
+  "opts": [
+   "Show partial agreement before explaining a reservation.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I would like to clarify one point.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं एक बात स्पष्ट करना चाहूँगा/चाहूँगी।",
+  "meaning": "Introduce a brief clarification politely.",
+  "example": "During the discussion, the student said, “I would like to clarify one point.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I would like to clarify one point.” useful?",
+  "opts": [
+   "Introduce a brief clarification politely.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us consider another option.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए एक अन्य विकल्प पर विचार करें।",
+  "meaning": "Invite others to examine an alternative.",
+  "example": "During the discussion, the student said, “Let us consider another option.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us consider another option.” useful?",
+  "opts": [
+   "Invite others to examine an alternative.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "What would you recommend?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आप क्या सुझाव देंगे?",
+  "meaning": "Ask someone for a suggestion or professional opinion.",
+  "example": "During the discussion, the student said, “What would you recommend?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “What would you recommend?” useful?",
+  "opts": [
+   "Ask someone for a suggestion or professional opinion.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Thank you for bringing this up.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इस विषय को उठाने के लिए धन्यवाद।",
+  "meaning": "Acknowledge that someone has raised a useful issue.",
+  "example": "During the discussion, the student said, “Thank you for bringing this up.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Thank you for bringing this up.” useful?",
+  "opts": [
+   "Acknowledge that someone has raised a useful issue.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I will keep that in mind.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं इस बात का ध्यान रखूँगा/रखूँगी।",
+  "meaning": "Show that you will remember and consider advice.",
+  "example": "During the discussion, the student said, “I will keep that in mind.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I will keep that in mind.” useful?",
+  "opts": [
+   "Show that you will remember and consider advice.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could we discuss this later?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या हम इस पर बाद में चर्चा कर सकते हैं?",
+  "meaning": "Politely postpone a conversation.",
+  "example": "During the discussion, the student said, “Could we discuss this later?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could we discuss this later?” useful?",
+  "opts": [
+   "Politely postpone a conversation.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I am not entirely sure.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मुझे पूरी तरह निश्चित नहीं है।",
+  "meaning": "Express uncertainty without sounding dismissive.",
+  "example": "During the discussion, the student said, “I am not entirely sure.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I am not entirely sure.” useful?",
+  "opts": [
+   "Express uncertainty without sounding dismissive.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "The main point is that…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मुख्य बात यह है कि…",
+  "meaning": "Bring attention to the central idea.",
+  "example": "During the discussion, the student said, “The main point is that…” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “The main point is that…” useful?",
+  "opts": [
+   "Bring attention to the central idea.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "There is one more thing to consider.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "एक और बात पर विचार करना है।",
+  "meaning": "Introduce an additional factor.",
+  "example": "During the discussion, the student said, “There is one more thing to consider.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “There is one more thing to consider.” useful?",
+  "opts": [
+   "Introduce an additional factor.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us move to the next point.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए अगले बिंदु पर बढ़ते हैं।",
+  "meaning": "Guide a meeting or presentation forward.",
+  "example": "During the discussion, the student said, “Let us move to the next point.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us move to the next point.” useful?",
+  "opts": [
+   "Guide a meeting or presentation forward.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could you share the source?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप स्रोत साझा कर सकते हैं?",
+  "meaning": "Ask where information or a claim came from.",
+  "example": "During the discussion, the student said, “Could you share the source?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could you share the source?” useful?",
+  "opts": [
+   "Ask where information or a claim came from.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I appreciate your feedback.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं आपकी प्रतिक्रिया की सराहना करता/करती हूँ।",
+  "meaning": "Respond positively to comments or suggestions.",
+  "example": "During the discussion, the student said, “I appreciate your feedback.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I appreciate your feedback.” useful?",
+  "opts": [
+   "Respond positively to comments or suggestions.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Would it be possible to…?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या यह संभव होगा कि…?",
+  "meaning": "Make a polite request in formal situations.",
+  "example": "During the discussion, the student said, “Would it be possible to…?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Would it be possible to…?” useful?",
+  "opts": [
+   "Make a polite request in formal situations.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I will get back to you.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं आपको बाद में जवाब दूँगा/दूँगी।",
+  "meaning": "Tell someone that you will respond later.",
+  "example": "During the discussion, the student said, “I will get back to you.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I will get back to you.” useful?",
+  "opts": [
+   "Tell someone that you will respond later.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "To the best of my knowledge…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मेरी जानकारी के अनुसार…",
+  "meaning": "Introduce information while acknowledging limits to your knowledge.",
+  "example": "During the discussion, the student said, “To the best of my knowledge…” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “To the best of my knowledge…” useful?",
+  "opts": [
+   "Introduce information while acknowledging limits to your knowledge.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "This is worth discussing further.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इस पर आगे चर्चा करना उचित होगा।",
+  "meaning": "Indicate that a topic deserves more examination.",
+  "example": "During the discussion, the student said, “This is worth discussing further.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “This is worth discussing further.” useful?",
+  "opts": [
+   "Indicate that a topic deserves more examination.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could you be more specific?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप अधिक स्पष्ट जानकारी दे सकते हैं?",
+  "meaning": "Ask for precise details.",
+  "example": "During the discussion, the student said, “Could you be more specific?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could you be more specific?” useful?",
+  "opts": [
+   "Ask for precise details.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I see what you mean.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं समझ रहा/रही हूँ कि आपका क्या आशय है।",
+  "meaning": "Show that you understand another person’s point.",
+  "example": "During the discussion, the student said, “I see what you mean.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I see what you mean.” useful?",
+  "opts": [
+   "Show that you understand another person’s point.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us find a practical solution.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए व्यावहारिक समाधान खोजें।",
+  "meaning": "Encourage a focus on workable action.",
+  "example": "During the discussion, the student said, “Let us find a practical solution.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us find a practical solution.” useful?",
+  "opts": [
+   "Encourage a focus on workable action.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I would be grateful if you could…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यदि आप … कर सकें तो आभारी रहूँगा/रहूँगी।",
+  "meaning": "A formal and courteous way to request help.",
+  "example": "During the discussion, the student said, “I would be grateful if you could…” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I would be grateful if you could…” useful?",
+  "opts": [
+   "A formal and courteous way to request help.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Please correct me if I am wrong.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यदि मैं गलत हूँ तो कृपया सुधारें।",
+  "meaning": "Invite correction and show openness to feedback.",
+  "example": "During the discussion, the student said, “Please correct me if I am wrong.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Please correct me if I am wrong.” useful?",
+  "opts": [
+   "Invite correction and show openness to feedback.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could you walk me through the process?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप मुझे पूरी प्रक्रिया समझा सकते हैं?",
+  "meaning": "Ask someone to explain steps in sequence.",
+  "example": "During the discussion, the student said, “Could you walk me through the process?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could you walk me through the process?” useful?",
+  "opts": [
+   "Ask someone to explain steps in sequence.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us take this step by step.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए इसे चरण-दर-चरण करते हैं।",
+  "meaning": "Encourage a careful, orderly approach.",
+  "example": "During the discussion, the student said, “Let us take this step by step.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us take this step by step.” useful?",
+  "opts": [
+   "Encourage a careful, orderly approach.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I will make the necessary changes.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं आवश्यक बदलाव करूँगा/करूँगी।",
+  "meaning": "Confirm that you will revise something as required.",
+  "example": "During the discussion, the student said, “I will make the necessary changes.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I will make the necessary changes.” useful?",
+  "opts": [
+   "Confirm that you will revise something as required.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "The purpose of this activity is…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इस गतिविधि का उद्देश्य है…",
+  "meaning": "Introduce the aim of a task or exercise.",
+  "example": "During the discussion, the student said, “The purpose of this activity is…” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “The purpose of this activity is…” useful?",
+  "opts": [
+   "Introduce the aim of a task or exercise.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "One possible explanation is…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "एक संभावित व्याख्या है…",
+  "meaning": "Present a tentative reason for an observation.",
+  "example": "During the discussion, the student said, “One possible explanation is…” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “One possible explanation is…” useful?",
+  "opts": [
+   "Present a tentative reason for an observation.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I would like to hear your opinion.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं आपकी राय जानना चाहूँगा/चाहूँगी।",
+  "meaning": "Invite another person to share a view.",
+  "example": "During the discussion, the student said, “I would like to hear your opinion.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I would like to hear your opinion.” useful?",
+  "opts": [
+   "Invite another person to share a view.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could you confirm the deadline?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप अंतिम तिथि की पुष्टि कर सकते हैं?",
+  "meaning": "Ask for verification of a due date.",
+  "example": "During the discussion, the student said, “Could you confirm the deadline?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could you confirm the deadline?” useful?",
+  "opts": [
+   "Ask for verification of a due date.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I will take responsibility for this.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं इसकी जिम्मेदारी लूँगा/लूँगी।",
+  "meaning": "Accept ownership of a task or outcome.",
+  "example": "During the discussion, the student said, “I will take responsibility for this.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I will take responsibility for this.” useful?",
+  "opts": [
+   "Accept ownership of a task or outcome.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us summarise the discussion.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए चर्चा का सारांश प्रस्तुत करें।",
+  "meaning": "Signal that the main points will be reviewed.",
+  "example": "During the discussion, the student said, “Let us summarise the discussion.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us summarise the discussion.” useful?",
+  "opts": [
+   "Signal that the main points will be reviewed.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "There may be another way to approach this.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इसे करने का एक और तरीका हो सकता है।",
+  "meaning": "Introduce an alternative method tactfully.",
+  "example": "During the discussion, the student said, “There may be another way to approach this.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “There may be another way to approach this.” useful?",
+  "opts": [
+   "Introduce an alternative method tactfully.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I would like to build on that idea.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं उस विचार को आगे बढ़ाना चाहूँगा/चाहूँगी।",
+  "meaning": "Add to a point made by someone else.",
+  "example": "During the discussion, the student said, “I would like to build on that idea.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I would like to build on that idea.” useful?",
+  "opts": [
+   "Add to a point made by someone else.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could we set a realistic target?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या हम एक यथार्थवादी लक्ष्य तय कर सकते हैं?",
+  "meaning": "Suggest agreeing on an achievable goal.",
+  "example": "During the discussion, the student said, “Could we set a realistic target?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could we set a realistic target?” useful?",
+  "opts": [
+   "Suggest agreeing on an achievable goal.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Please let me know if anything changes.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यदि कुछ बदले तो कृपया मुझे बताइए।",
+  "meaning": "Ask to be informed about future updates.",
+  "example": "During the discussion, the student said, “Please let me know if anything changes.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Please let me know if anything changes.” useful?",
+  "opts": [
+   "Ask to be informed about future updates.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I will review the details carefully.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं विवरणों की सावधानीपूर्वक समीक्षा करूँगा/करूँगी।",
+  "meaning": "Promise to examine information before responding.",
+  "example": "During the discussion, the student said, “I will review the details carefully.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I will review the details carefully.” useful?",
+  "opts": [
+   "Promise to examine information before responding.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "That is a fair question.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यह उचित प्रश्न है।",
+  "meaning": "Acknowledge that a question is reasonable.",
+  "example": "During the discussion, the student said, “That is a fair question.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “That is a fair question.” useful?",
+  "opts": [
+   "Acknowledge that a question is reasonable.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "We should keep the audience in mind.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हमें श्रोताओं को ध्यान में रखना चाहिए।",
+  "meaning": "Remind speakers to adapt communication to listeners.",
+  "example": "During the discussion, the student said, “We should keep the audience in mind.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “We should keep the audience in mind.” useful?",
+  "opts": [
+   "Remind speakers to adapt communication to listeners.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "The results need further examination.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणामों की आगे जाँच आवश्यक है।",
+  "meaning": "Indicate that findings require more analysis.",
+  "example": "During the discussion, the student said, “The results need further examination.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “The results need further examination.” useful?",
+  "opts": [
+   "Indicate that findings require more analysis.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I would suggest starting with…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मेरा सुझाव है कि शुरुआत … से करें।",
+  "meaning": "Offer a practical first step.",
+  "example": "During the discussion, the student said, “I would suggest starting with…” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I would suggest starting with…” useful?",
+  "opts": [
+   "Offer a practical first step.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us compare the available options.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए उपलब्ध विकल्पों की तुलना करें।",
+  "meaning": "Propose evaluating alternatives side by side.",
+  "example": "During the discussion, the student said, “Let us compare the available options.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us compare the available options.” useful?",
+  "opts": [
+   "Propose evaluating alternatives side by side.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I understand your concern.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं आपकी चिंता समझता/समझती हूँ।",
+  "meaning": "Acknowledge another person’s worry or objection.",
+  "example": "During the discussion, the student said, “I understand your concern.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I understand your concern.” useful?",
+  "opts": [
+   "Acknowledge another person’s worry or objection.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could you provide an update?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप वर्तमान स्थिति बता सकते हैं?",
+  "meaning": "Ask politely for the current status.",
+  "example": "During the discussion, the student said, “Could you provide an update?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could you provide an update?” useful?",
+  "opts": [
+   "Ask politely for the current status.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "We can revisit this issue.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हम इस मुद्दे पर फिर से विचार कर सकते हैं।",
+  "meaning": "Suggest returning to a topic later.",
+  "example": "During the discussion, the student said, “We can revisit this issue.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “We can revisit this issue.” useful?",
+  "opts": [
+   "Suggest returning to a topic later.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I will share the revised version.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं संशोधित संस्करण साझा करूँगा/करूँगी।",
+  "meaning": "Say that an updated document will be sent.",
+  "example": "During the discussion, the student said, “I will share the revised version.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I will share the revised version.” useful?",
+  "opts": [
+   "Say that an updated document will be sent.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "The information is useful for our work.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यह जानकारी हमारे काम के लिए उपयोगी है।",
+  "meaning": "Acknowledge the practical value of information.",
+  "example": "During the discussion, the student said, “The information is useful for our work.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “The information is useful for our work.” useful?",
+  "opts": [
+   "Acknowledge the practical value of information.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us identify the key priorities.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए प्रमुख प्राथमिकताएँ तय करें।",
+  "meaning": "Suggest deciding which tasks matter most.",
+  "example": "During the discussion, the student said, “Let us identify the key priorities.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us identify the key priorities.” useful?",
+  "opts": [
+   "Suggest deciding which tasks matter most.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could you elaborate on that point?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप उस बिंदु को विस्तार से समझा सकते हैं?",
+  "meaning": "Ask someone to develop an idea in more detail.",
+  "example": "During the discussion, the student said, “Could you elaborate on that point?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could you elaborate on that point?” useful?",
+  "opts": [
+   "Ask someone to develop an idea in more detail.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I would prefer to verify this first.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं पहले इसकी पुष्टि करना पसंद करूँगा/करूँगी।",
+  "meaning": "Explain that you want to check accuracy before acting.",
+  "example": "During the discussion, the student said, “I would prefer to verify this first.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I would prefer to verify this first.” useful?",
+  "opts": [
+   "Explain that you want to check accuracy before acting.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "We need to consider the long-term impact.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हमें दीर्घकालिक प्रभाव पर विचार करना चाहिए।",
+  "meaning": "Draw attention to future consequences.",
+  "example": "During the discussion, the student said, “We need to consider the long-term impact.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “We need to consider the long-term impact.” useful?",
+  "opts": [
+   "Draw attention to future consequences.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Thank you for your patience.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आपके धैर्य के लिए धन्यवाद।",
+  "meaning": "A polite expression after someone has waited.",
+  "example": "During the discussion, the student said, “Thank you for your patience.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Thank you for your patience.” useful?",
+  "opts": [
+   "A polite expression after someone has waited.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I will make a note of that.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं इसे नोट कर लूँगा/लूँगी।",
+  "meaning": "Say that you will record an important point.",
+  "example": "During the discussion, the student said, “I will make a note of that.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I will make a note of that.” useful?",
+  "opts": [
+   "Say that you will record an important point.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could we arrange a short meeting?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या हम एक छोटी बैठक तय कर सकते हैं?",
+  "meaning": "Suggest a brief meeting to discuss something.",
+  "example": "During the discussion, the student said, “Could we arrange a short meeting?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could we arrange a short meeting?” useful?",
+  "opts": [
+   "Suggest a brief meeting to discuss something.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "This approach seems appropriate.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यह तरीका उपयुक्त लगता है।",
+  "meaning": "Express that a method appears suitable.",
+  "example": "During the discussion, the student said, “This approach seems appropriate.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “This approach seems appropriate.” useful?",
+  "opts": [
+   "Express that a method appears suitable.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us check the figures once more.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए आँकड़ों को एक बार फिर जाँचें।",
+  "meaning": "Suggest rechecking numerical information.",
+  "example": "During the discussion, the student said, “Let us check the figures once more.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us check the figures once more.” useful?",
+  "opts": [
+   "Suggest rechecking numerical information.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I would like to add a qualification.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं एक शर्त/स्पष्टीकरण जोड़ना चाहूँगा/चाहूँगी।",
+  "meaning": "Introduce a limitation or condition to a statement.",
+  "example": "During the discussion, the student said, “I would like to add a qualification.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I would like to add a qualification.” useful?",
+  "opts": [
+   "Introduce a limitation or condition to a statement.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "We should avoid jumping to conclusions.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हमें जल्दबाजी में निष्कर्ष नहीं निकालना चाहिए।",
+  "meaning": "Warn against deciding before enough evidence is available.",
+  "example": "During the discussion, the student said, “We should avoid jumping to conclusions.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “We should avoid jumping to conclusions.” useful?",
+  "opts": [
+   "Warn against deciding before enough evidence is available.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Please feel free to ask questions.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया प्रश्न पूछने में संकोच न करें।",
+  "meaning": "Encourage others to ask for clarification.",
+  "example": "During the discussion, the student said, “Please feel free to ask questions.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Please feel free to ask questions.” useful?",
+  "opts": [
+   "Encourage others to ask for clarification.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I will coordinate with the team.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं टीम के साथ समन्वय करूँगा/करूँगी।",
+  "meaning": "Say that you will organise work with colleagues.",
+  "example": "During the discussion, the student said, “I will coordinate with the team.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I will coordinate with the team.” useful?",
+  "opts": [
+   "Say that you will organise work with colleagues.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us focus on the objective.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए उद्देश्य पर ध्यान केंद्रित करें।",
+  "meaning": "Bring attention back to the purpose of a task.",
+  "example": "During the discussion, the student said, “Let us focus on the objective.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us focus on the objective.” useful?",
+  "opts": [
+   "Bring attention back to the purpose of a task.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could you send it in writing?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप इसे लिखित रूप में भेज सकते हैं?",
+  "meaning": "Ask for information in a written form.",
+  "example": "During the discussion, the student said, “Could you send it in writing?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could you send it in writing?” useful?",
+  "opts": [
+   "Ask for information in a written form.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I will consider your suggestion.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं आपके सुझाव पर विचार करूँगा/करूँगी।",
+  "meaning": "Acknowledge a recommendation and say it will be considered.",
+  "example": "During the discussion, the student said, “I will consider your suggestion.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I will consider your suggestion.” useful?",
+  "opts": [
+   "Acknowledge a recommendation and say it will be considered.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "The next step is to…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अगला कदम है…",
+  "meaning": "Introduce the action that should follow.",
+  "example": "During the discussion, the student said, “The next step is to…” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “The next step is to…” useful?",
+  "opts": [
+   "Introduce the action that should follow.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "We have made steady progress.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हमने निरंतर प्रगति की है।",
+  "meaning": "Describe gradual and consistent improvement.",
+  "example": "During the discussion, the student said, “We have made steady progress.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “We have made steady progress.” useful?",
+  "opts": [
+   "Describe gradual and consistent improvement.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "It would be helpful to know…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यह जानना उपयोगी होगा कि…",
+  "meaning": "Introduce a polite request for information.",
+  "example": "During the discussion, the student said, “It would be helpful to know…” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “It would be helpful to know…” useful?",
+  "opts": [
+   "Introduce a polite request for information.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us make the expectations clear.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए अपेक्षाएँ स्पष्ट करें।",
+  "meaning": "Suggest clarifying standards or responsibilities.",
+  "example": "During the discussion, the student said, “Let us make the expectations clear.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us make the expectations clear.” useful?",
+  "opts": [
+   "Suggest clarifying standards or responsibilities.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I will confirm once it is complete.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पूरा होने पर मैं पुष्टि करूँगा/करूँगी।",
+  "meaning": "Promise to provide confirmation after finishing a task.",
+  "example": "During the discussion, the student said, “I will confirm once it is complete.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I will confirm once it is complete.” useful?",
+  "opts": [
+   "Promise to provide confirmation after finishing a task.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could you highlight the main findings?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप मुख्य निष्कर्ष बता सकते हैं?",
+  "meaning": "Ask someone to identify the most important results.",
+  "example": "During the discussion, the student said, “Could you highlight the main findings?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could you highlight the main findings?” useful?",
+  "opts": [
+   "Ask someone to identify the most important results.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "We should document the process.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हमें प्रक्रिया का दस्तावेजीकरण करना चाहिए।",
+  "meaning": "Recommend keeping a written record of steps.",
+  "example": "During the discussion, the student said, “We should document the process.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “We should document the process.” useful?",
+  "opts": [
+   "Recommend keeping a written record of steps.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I agree with the overall direction.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं समग्र दिशा से सहमत हूँ।",
+  "meaning": "Express agreement with the general plan.",
+  "example": "During the discussion, the student said, “I agree with the overall direction.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I agree with the overall direction.” useful?",
+  "opts": [
+   "Express agreement with the general plan.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "There is room for improvement.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सुधार की गुंजाइश है।",
+  "meaning": "Politely indicate that something can be made better.",
+  "example": "During the discussion, the student said, “There is room for improvement.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “There is room for improvement.” useful?",
+  "opts": [
+   "Politely indicate that something can be made better.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us check whether this is feasible.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए जाँचें कि यह व्यवहार्य है या नहीं।",
+  "meaning": "Suggest examining whether a plan can be carried out.",
+  "example": "During the discussion, the student said, “Let us check whether this is feasible.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us check whether this is feasible.” useful?",
+  "opts": [
+   "Suggest examining whether a plan can be carried out.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I will respond by the end of the day.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं दिन समाप्त होने तक जवाब दूँगा/दूँगी।",
+  "meaning": "Give a clear time for a reply.",
+  "example": "During the discussion, the student said, “I will respond by the end of the day.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I will respond by the end of the day.” useful?",
+  "opts": [
+   "Give a clear time for a reply.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Please keep the records updated.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया अभिलेख अद्यतन रखें।",
+  "meaning": "Request that information be maintained accurately.",
+  "example": "During the discussion, the student said, “Please keep the records updated.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Please keep the records updated.” useful?",
+  "opts": [
+   "Request that information be maintained accurately.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "We can learn from this experience.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हम इस अनुभव से सीख सकते हैं।",
+  "meaning": "Frame an outcome as an opportunity to improve.",
+  "example": "During the discussion, the student said, “We can learn from this experience.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “We can learn from this experience.” useful?",
+  "opts": [
+   "Frame an outcome as an opportunity to improve.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us proceed with caution.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए सावधानी से आगे बढ़ें।",
+  "meaning": "Recommend careful action where risks exist.",
+  "example": "During the discussion, the student said, “Let us proceed with caution.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us proceed with caution.” useful?",
+  "opts": [
+   "Recommend careful action where risks exist.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I would like to acknowledge the team.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं टीम के योगदान को स्वीकार करना चाहूँगा/चाहूँगी।",
+  "meaning": "Recognise the contribution of colleagues.",
+  "example": "During the discussion, the student said, “I would like to acknowledge the team.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I would like to acknowledge the team.” useful?",
+  "opts": [
+   "Recognise the contribution of colleagues.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Could you explain the rationale?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप निर्णय का तर्क समझा सकते हैं?",
+  "meaning": "Ask for the reason behind a decision.",
+  "example": "During the discussion, the student said, “Could you explain the rationale?” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Could you explain the rationale?” useful?",
+  "opts": [
+   "Ask for the reason behind a decision.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "We should use reliable sources.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हमें विश्वसनीय स्रोतों का उपयोग करना चाहिए।",
+  "meaning": "Recommend consulting trustworthy information.",
+  "example": "During the discussion, the student said, “We should use reliable sources.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “We should use reliable sources.” useful?",
+  "opts": [
+   "Recommend consulting trustworthy information.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I will share the outcome with you.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं आपको परिणाम बताऊँगा/बताऊँगी।",
+  "meaning": "Promise to communicate the result.",
+  "example": "During the discussion, the student said, “I will share the outcome with you.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I will share the outcome with you.” useful?",
+  "opts": [
+   "Promise to communicate the result.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us agree on the timeline.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए समय-सीमा पर सहमति बनाएं।",
+  "meaning": "Suggest deciding dates and milestones together.",
+  "example": "During the discussion, the student said, “Let us agree on the timeline.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us agree on the timeline.” useful?",
+  "opts": [
+   "Suggest deciding dates and milestones together.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "That is beyond the current scope.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यह वर्तमान कार्य-क्षेत्र से बाहर है।",
+  "meaning": "Explain that something is not included in the present task.",
+  "example": "During the discussion, the student said, “That is beyond the current scope.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “That is beyond the current scope.” useful?",
+  "opts": [
+   "Explain that something is not included in the present task.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "We need a little more information.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हमें थोड़ी और जानकारी चाहिए।",
+  "meaning": "Explain that a decision requires additional details.",
+  "example": "During the discussion, the student said, “We need a little more information.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “We need a little more information.” useful?",
+  "opts": [
+   "Explain that a decision requires additional details.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "I appreciate your clarification.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "स्पष्टीकरण के लिए धन्यवाद।",
+  "meaning": "Thank someone for making an issue clearer.",
+  "example": "During the discussion, the student said, “I appreciate your clarification.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “I appreciate your clarification.” useful?",
+  "opts": [
+   "Thank someone for making an issue clearer.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Phrase",
+  "category": "PRACTICAL ENGLISH · PHRASE",
+  "word": "Let us keep the discussion constructive.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आइए चर्चा को रचनात्मक रखें।",
+  "meaning": "Encourage useful and respectful conversation.",
+  "example": "During the discussion, the student said, “Let us keep the discussion constructive.” to communicate politely and clearly.",
+  "extra": "polite communication · classroom and workplace use",
+  "tip": "Practise the expression aloud and adapt it to the formality of the situation.",
+  "q": "When is “Let us keep the discussion constructive.” useful?",
+  "opts": [
+   "Encourage useful and respectful conversation.",
+   "When giving an unrelated instruction",
+   "When ending every conversation"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Break the ice",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "झिझक दूर करके बातचीत शुरू करना",
+  "meaning": "To make people feel more relaxed at the start of a meeting or conversation.",
+  "example": "The teacher used the idiom “Break the ice” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Break the ice” mean?",
+  "opts": [
+   "To make people feel more relaxed at the start of a meeting or conversation.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Burn the midnight oil",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "देर रात तक काम या पढ़ाई करना",
+  "meaning": "To work or study late into the night.",
+  "example": "The teacher used the idiom “Burn the midnight oil” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Burn the midnight oil” mean?",
+  "opts": [
+   "To work or study late into the night.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Hit the books",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "गंभीरता से पढ़ाई शुरू करना",
+  "meaning": "To begin studying seriously.",
+  "example": "The teacher used the idiom “Hit the books” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Hit the books” mean?",
+  "opts": [
+   "To begin studying seriously.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "A blessing in disguise",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "छिपा हुआ लाभ",
+  "meaning": "Something that seems bad at first but later brings a benefit.",
+  "example": "The teacher used the idiom “A blessing in disguise” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “A blessing in disguise” mean?",
+  "opts": [
+   "Something that seems bad at first but later brings a benefit.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Once in a blue moon",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बहुत कम; कभी-कभार",
+  "meaning": "Very rarely.",
+  "example": "The teacher used the idiom “Once in a blue moon” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Once in a blue moon” mean?",
+  "opts": [
+   "Very rarely.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "The ball is in your court",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अब निर्णय या कार्रवाई आपकी जिम्मेदारी है",
+  "meaning": "It is your turn to take action or make a decision.",
+  "example": "The teacher used the idiom “The ball is in your court” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “The ball is in your court” mean?",
+  "opts": [
+   "It is your turn to take action or make a decision.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Call it a day",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आज का काम समाप्त करना",
+  "meaning": "To stop working for the day.",
+  "example": "The teacher used the idiom “Call it a day” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Call it a day” mean?",
+  "opts": [
+   "To stop working for the day.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Back to square one",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "फिर से शुरुआत पर लौटना",
+  "meaning": "To return to the beginning after a plan fails.",
+  "example": "The teacher used the idiom “Back to square one” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Back to square one” mean?",
+  "opts": [
+   "To return to the beginning after a plan fails.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "In the long run",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "दीर्घकाल में",
+  "meaning": "Over a long period of time.",
+  "example": "The teacher used the idiom “In the long run” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “In the long run” mean?",
+  "opts": [
+   "Over a long period of time.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Keep an eye on",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "ध्यान रखना; निगरानी करना",
+  "meaning": "To watch something carefully.",
+  "example": "The teacher used the idiom “Keep an eye on” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Keep an eye on” mean?",
+  "opts": [
+   "To watch something carefully.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Think outside the box",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "लीक से हटकर सोचना",
+  "meaning": "To consider creative or unusual ideas.",
+  "example": "The teacher used the idiom “Think outside the box” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Think outside the box” mean?",
+  "opts": [
+   "To consider creative or unusual ideas.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Take it with a grain of salt",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "किसी बात को पूरी तरह सच न मानना",
+  "meaning": "To treat information with some doubt.",
+  "example": "The teacher used the idiom “Take it with a grain of salt” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Take it with a grain of salt” mean?",
+  "opts": [
+   "To treat information with some doubt.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Bite off more than you can chew",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्षमता से अधिक जिम्मेदारी लेना",
+  "meaning": "To take on more work than you can manage.",
+  "example": "The teacher used the idiom “Bite off more than you can chew” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Bite off more than you can chew” mean?",
+  "opts": [
+   "To take on more work than you can manage.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "The tip of the iceberg",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बड़ी समस्या का छोटा दिखाई देने वाला हिस्सा",
+  "meaning": "A small visible part of a much larger problem.",
+  "example": "The teacher used the idiom “The tip of the iceberg” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “The tip of the iceberg” mean?",
+  "opts": [
+   "A small visible part of a much larger problem.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "A drop in the ocean",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आवश्यकता की तुलना में बहुत कम",
+  "meaning": "A very small amount compared with what is needed.",
+  "example": "The teacher used the idiom “A drop in the ocean” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “A drop in the ocean” mean?",
+  "opts": [
+   "A very small amount compared with what is needed.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "At the eleventh hour",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अंतिम समय पर",
+  "meaning": "At the last possible moment.",
+  "example": "The teacher used the idiom “At the eleventh hour” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “At the eleventh hour” mean?",
+  "opts": [
+   "At the last possible moment.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Go the extra mile",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अपेक्षा से अधिक प्रयास करना",
+  "meaning": "To make more effort than expected.",
+  "example": "The teacher used the idiom “Go the extra mile” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Go the extra mile” mean?",
+  "opts": [
+   "To make more effort than expected.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Make a long story short",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "संक्षेप में कहना",
+  "meaning": "To explain something briefly.",
+  "example": "The teacher used the idiom “Make a long story short” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Make a long story short” mean?",
+  "opts": [
+   "To explain something briefly.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Miss the boat",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अवसर चूक जाना",
+  "meaning": "To lose an opportunity.",
+  "example": "The teacher used the idiom “Miss the boat” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Miss the boat” mean?",
+  "opts": [
+   "To lose an opportunity.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Put all your eggs in one basket",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सारा भरोसा एक ही विकल्प पर रखना",
+  "meaning": "To depend on only one plan or opportunity.",
+  "example": "The teacher used the idiom “Put all your eggs in one basket” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Put all your eggs in one basket” mean?",
+  "opts": [
+   "To depend on only one plan or opportunity.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Read between the lines",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "छिपा हुआ अर्थ समझना",
+  "meaning": "To understand an unstated meaning.",
+  "example": "The teacher used the idiom “Read between the lines” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Read between the lines” mean?",
+  "opts": [
+   "To understand an unstated meaning.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "See eye to eye",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पूरी तरह सहमत होना",
+  "meaning": "To agree with someone.",
+  "example": "The teacher used the idiom “See eye to eye” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “See eye to eye” mean?",
+  "opts": [
+   "To agree with someone.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Speak of the devil",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जिसकी बात हो रही थी उसका अचानक आ जाना",
+  "meaning": "Said when someone appears just after being mentioned.",
+  "example": "The teacher used the idiom “Speak of the devil” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Speak of the devil” mean?",
+  "opts": [
+   "Said when someone appears just after being mentioned.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "The best of both worlds",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "दोनों विकल्पों के लाभ मिलना",
+  "meaning": "A situation with the advantages of two different things.",
+  "example": "The teacher used the idiom “The best of both worlds” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “The best of both worlds” mean?",
+  "opts": [
+   "A situation with the advantages of two different things.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Through thick and thin",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हर परिस्थिति में",
+  "meaning": "During both good and difficult times.",
+  "example": "The teacher used the idiom “Through thick and thin” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Through thick and thin” mean?",
+  "opts": [
+   "During both good and difficult times.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Under the weather",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अस्वस्थ महसूस करना",
+  "meaning": "Feeling slightly ill.",
+  "example": "The teacher used the idiom “Under the weather” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Under the weather” mean?",
+  "opts": [
+   "Feeling slightly ill.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "A hard nut to crack",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कठिन समस्या",
+  "meaning": "A difficult problem or person to understand.",
+  "example": "The teacher used the idiom “A hard nut to crack” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “A hard nut to crack” mean?",
+  "opts": [
+   "A difficult problem or person to understand.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Add fuel to the fire",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "स्थिति को और बिगाड़ना",
+  "meaning": "To make a difficult situation worse.",
+  "example": "The teacher used the idiom “Add fuel to the fire” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Add fuel to the fire” mean?",
+  "opts": [
+   "To make a difficult situation worse.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "All ears",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पूरी तरह ध्यान से सुनना",
+  "meaning": "Listening with full attention.",
+  "example": "The teacher used the idiom “All ears” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “All ears” mean?",
+  "opts": [
+   "Listening with full attention.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "At a crossroads",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "महत्वपूर्ण निर्णय के मोड़ पर",
+  "meaning": "At a point where an important choice must be made.",
+  "example": "The teacher used the idiom “At a crossroads” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “At a crossroads” mean?",
+  "opts": [
+   "At a point where an important choice must be made.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Bark up the wrong tree",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "गलत दिशा में प्रयास करना",
+  "meaning": "To blame or pursue the wrong person or idea.",
+  "example": "The teacher used the idiom “Bark up the wrong tree” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Bark up the wrong tree” mean?",
+  "opts": [
+   "To blame or pursue the wrong person or idea.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Be on cloud nine",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बहुत खुश होना",
+  "meaning": "To be extremely happy.",
+  "example": "The teacher used the idiom “Be on cloud nine” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Be on cloud nine” mean?",
+  "opts": [
+   "To be extremely happy.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "By the book",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "नियमों के अनुसार",
+  "meaning": "According to rules or procedures.",
+  "example": "The teacher used the idiom “By the book” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “By the book” mean?",
+  "opts": [
+   "According to rules or procedures.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Cut corners",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "काम में जरूरी चरण छोड़ना",
+  "meaning": "To do something cheaply or carelessly by skipping steps.",
+  "example": "The teacher used the idiom “Cut corners” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Cut corners” mean?",
+  "opts": [
+   "To do something cheaply or carelessly by skipping steps.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Get cold feet",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "घबरा कर पीछे हटना",
+  "meaning": "To become nervous and hesitate.",
+  "example": "The teacher used the idiom “Get cold feet” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Get cold feet” mean?",
+  "opts": [
+   "To become nervous and hesitate.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Give someone a hand",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "किसी की मदद करना",
+  "meaning": "To help someone.",
+  "example": "The teacher used the idiom “Give someone a hand” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Give someone a hand” mean?",
+  "opts": [
+   "To help someone.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Have second thoughts",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अपने निर्णय पर दोबारा विचार करना",
+  "meaning": "To begin doubting a previous decision.",
+  "example": "The teacher used the idiom “Have second thoughts” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Have second thoughts” mean?",
+  "opts": [
+   "To begin doubting a previous decision.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "In hot water",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मुसीबत में होना",
+  "meaning": "In trouble.",
+  "example": "The teacher used the idiom “In hot water” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “In hot water” mean?",
+  "opts": [
+   "In trouble.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Jump to conclusions",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बिना पर्याप्त जानकारी निष्कर्ष निकालना",
+  "meaning": "To decide too quickly without enough information.",
+  "example": "The teacher used the idiom “Jump to conclusions” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Jump to conclusions” mean?",
+  "opts": [
+   "To decide too quickly without enough information.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Keep your chin up",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मुश्किल में हिम्मत बनाए रखना",
+  "meaning": "Remain positive during difficulty.",
+  "example": "The teacher used the idiom “Keep your chin up” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Keep your chin up” mean?",
+  "opts": [
+   "Remain positive during difficulty.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Leave no stone unturned",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हर संभव प्रयास करना",
+  "meaning": "To try every possible method.",
+  "example": "The teacher used the idiom “Leave no stone unturned” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Leave no stone unturned” mean?",
+  "opts": [
+   "To try every possible method.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Make ends meet",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आय में खर्च चलाना",
+  "meaning": "To manage expenses with available income.",
+  "example": "The teacher used the idiom “Make ends meet” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Make ends meet” mean?",
+  "opts": [
+   "To manage expenses with available income.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "No pain, no gain",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मेहनत के बिना सफलता नहीं",
+  "meaning": "Effort is needed to achieve improvement.",
+  "example": "The teacher used the idiom “No pain, no gain” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “No pain, no gain” mean?",
+  "opts": [
+   "Effort is needed to achieve improvement.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "On the right track",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सही दिशा में आगे बढ़ना",
+  "meaning": "Making progress in the correct direction.",
+  "example": "The teacher used the idiom “On the right track” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “On the right track” mean?",
+  "opts": [
+   "Making progress in the correct direction.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Out of the blue",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अचानक",
+  "meaning": "Unexpectedly.",
+  "example": "The teacher used the idiom “Out of the blue” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Out of the blue” mean?",
+  "opts": [
+   "Unexpectedly.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Pull your weight",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अपना उचित हिस्सा काम करना",
+  "meaning": "Do your fair share of work.",
+  "example": "The teacher used the idiom “Pull your weight” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Pull your weight” mean?",
+  "opts": [
+   "Do your fair share of work.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Put your foot down",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "दृढ़ता से अपनी बात रखना",
+  "meaning": "To insist firmly on something.",
+  "example": "The teacher used the idiom “Put your foot down” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Put your foot down” mean?",
+  "opts": [
+   "To insist firmly on something.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Rain cats and dogs",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मूसलाधार बारिश होना",
+  "meaning": "To rain very heavily.",
+  "example": "The teacher used the idiom “Rain cats and dogs” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Rain cats and dogs” mean?",
+  "opts": [
+   "To rain very heavily.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Save for a rainy day",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मुश्किल समय के लिए बचत करना",
+  "meaning": "Keep money for future difficulties.",
+  "example": "The teacher used the idiom “Save for a rainy day” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Save for a rainy day” mean?",
+  "opts": [
+   "Keep money for future difficulties.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Take the bull by the horns",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कठिनाई का सीधे सामना करना",
+  "meaning": "Face a difficult situation directly.",
+  "example": "The teacher used the idiom “Take the bull by the horns” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Take the bull by the horns” mean?",
+  "opts": [
+   "Face a difficult situation directly.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "The last straw",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सहनशक्ति की अंतिम सीमा",
+  "meaning": "The final problem that makes a situation unbearable.",
+  "example": "The teacher used the idiom “The last straw” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “The last straw” mean?",
+  "opts": [
+   "The final problem that makes a situation unbearable.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Time flies",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "समय तेजी से बीतना",
+  "meaning": "Time seems to pass very quickly.",
+  "example": "The teacher used the idiom “Time flies” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Time flies” mean?",
+  "opts": [
+   "Time seems to pass very quickly.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Up in the air",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनिश्चित होना",
+  "meaning": "Not yet decided or certain.",
+  "example": "The teacher used the idiom “Up in the air” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Up in the air” mean?",
+  "opts": [
+   "Not yet decided or certain.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Your guess is as good as mine",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मुझे भी उतना ही पता है",
+  "meaning": "I do not know any more than you do.",
+  "example": "The teacher used the idiom “Your guess is as good as mine” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Your guess is as good as mine” mean?",
+  "opts": [
+   "I do not know any more than you do.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "A close call",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बाल-बाल बचना",
+  "meaning": "A situation in which disaster was narrowly avoided.",
+  "example": "The teacher used the idiom “A close call” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “A close call” mean?",
+  "opts": [
+   "A situation in which disaster was narrowly avoided.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "A fish out of water",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनजान माहौल में असहज होना",
+  "meaning": "Feeling uncomfortable in an unfamiliar situation.",
+  "example": "The teacher used the idiom “A fish out of water” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “A fish out of water” mean?",
+  "opts": [
+   "Feeling uncomfortable in an unfamiliar situation.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "A storm in a teacup",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "छोटी बात पर बड़ा हंगामा",
+  "meaning": "A lot of anger about a small issue.",
+  "example": "The teacher used the idiom “A storm in a teacup” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “A storm in a teacup” mean?",
+  "opts": [
+   "A lot of anger about a small issue.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Actions speak louder than words",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कथनी से अधिक करनी महत्वपूर्ण",
+  "meaning": "What people do matters more than what they say.",
+  "example": "The teacher used the idiom “Actions speak louder than words” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Actions speak louder than words” mean?",
+  "opts": [
+   "What people do matters more than what they say.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Against the clock",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "समय-सीमा के दबाव में",
+  "meaning": "Trying to finish before a deadline.",
+  "example": "The teacher used the idiom “Against the clock” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Against the clock” mean?",
+  "opts": [
+   "Trying to finish before a deadline.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Around the corner",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बहुत जल्द होने वाला",
+  "meaning": "Likely to happen very soon.",
+  "example": "The teacher used the idiom “Around the corner” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Around the corner” mean?",
+  "opts": [
+   "Likely to happen very soon.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "At face value",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "ऊपरी रूप में स्वीकार करना",
+  "meaning": "Accepting something as it first appears.",
+  "example": "The teacher used the idiom “At face value” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “At face value” mean?",
+  "opts": [
+   "Accepting something as it first appears.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Bend over backwards",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मदद के लिए बहुत प्रयास करना",
+  "meaning": "Try very hard to help.",
+  "example": "The teacher used the idiom “Bend over backwards” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Bend over backwards” mean?",
+  "opts": [
+   "Try very hard to help.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Beyond your wildest dreams",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कल्पना से भी बेहतर",
+  "meaning": "Much better than you imagined.",
+  "example": "The teacher used the idiom “Beyond your wildest dreams” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Beyond your wildest dreams” mean?",
+  "opts": [
+   "Much better than you imagined.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Break new ground",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "नई शुरुआत या नवाचार करना",
+  "meaning": "Do something innovative.",
+  "example": "The teacher used the idiom “Break new ground” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Break new ground” mean?",
+  "opts": [
+   "Do something innovative.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Bring to the table",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "उपयोगी योगदान देना",
+  "meaning": "Offer a useful skill or contribution.",
+  "example": "The teacher used the idiom “Bring to the table” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Bring to the table” mean?",
+  "opts": [
+   "Offer a useful skill or contribution.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Come in handy",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "काम आना",
+  "meaning": "Be useful at a particular time.",
+  "example": "The teacher used the idiom “Come in handy” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Come in handy” mean?",
+  "opts": [
+   "Be useful at a particular time.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Cross that bridge when you come to it",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "समस्या आने पर उसका समाधान करना",
+  "meaning": "Deal with a problem when it actually occurs.",
+  "example": "The teacher used the idiom “Cross that bridge when you come to it” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Cross that bridge when you come to it” mean?",
+  "opts": [
+   "Deal with a problem when it actually occurs.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Every cloud has a silver lining",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हर कठिनाई में कुछ अच्छाई होती है",
+  "meaning": "There is something positive in a difficult situation.",
+  "example": "The teacher used the idiom “Every cloud has a silver lining” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Every cloud has a silver lining” mean?",
+  "opts": [
+   "There is something positive in a difficult situation.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Get your act together",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अपने काम व्यवस्थित करना",
+  "meaning": "Organise yourself and behave effectively.",
+  "example": "The teacher used the idiom “Get your act together” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Get your act together” mean?",
+  "opts": [
+   "Organise yourself and behave effectively.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Give the benefit of the doubt",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "संदेह का लाभ देना",
+  "meaning": "Choose to believe someone despite uncertainty.",
+  "example": "The teacher used the idiom “Give the benefit of the doubt” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Give the benefit of the doubt” mean?",
+  "opts": [
+   "Choose to believe someone despite uncertainty.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Go back to the drawing board",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "योजना फिर से बनाना",
+  "meaning": "Start planning again after an approach fails.",
+  "example": "The teacher used the idiom “Go back to the drawing board” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Go back to the drawing board” mean?",
+  "opts": [
+   "Start planning again after an approach fails.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Hang in there",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हिम्मत न हारना",
+  "meaning": "Do not give up.",
+  "example": "The teacher used the idiom “Hang in there” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Hang in there” mean?",
+  "opts": [
+   "Do not give up.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Have a lot on your plate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बहुत से काम होना",
+  "meaning": "Have many tasks or responsibilities.",
+  "example": "The teacher used the idiom “Have a lot on your plate” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Have a lot on your plate” mean?",
+  "opts": [
+   "Have many tasks or responsibilities.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Keep someone posted",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "किसी को जानकारी देते रहना",
+  "meaning": "Continue giving someone updates.",
+  "example": "The teacher used the idiom “Keep someone posted” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Keep someone posted” mean?",
+  "opts": [
+   "Continue giving someone updates.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Make a difference",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "फर्क पैदा करना",
+  "meaning": "Have a meaningful effect.",
+  "example": "The teacher used the idiom “Make a difference” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Make a difference” mean?",
+  "opts": [
+   "Have a meaningful effect.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Not rocket science",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बहुत कठिन नहीं",
+  "meaning": "Not very difficult to understand.",
+  "example": "The teacher used the idiom “Not rocket science” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Not rocket science” mean?",
+  "opts": [
+   "Not very difficult to understand.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "On thin ice",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जोखिम भरी स्थिति में",
+  "meaning": "In a risky situation.",
+  "example": "The teacher used the idiom “On thin ice” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “On thin ice” mean?",
+  "opts": [
+   "In a risky situation.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Play it by ear",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिस्थिति के अनुसार निर्णय लेना",
+  "meaning": "Decide what to do as events develop.",
+  "example": "The teacher used the idiom “Play it by ear” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Play it by ear” mean?",
+  "opts": [
+   "Decide what to do as events develop.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Put two and two together",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "संकेतों से बात समझ लेना",
+  "meaning": "Understand something from available clues.",
+  "example": "The teacher used the idiom “Put two and two together” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Put two and two together” mean?",
+  "opts": [
+   "Understand something from available clues.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "The whole nine yards",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सब कुछ; पूरा प्रयास",
+  "meaning": "Everything that is possible or available.",
+  "example": "The teacher used the idiom “The whole nine yards” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “The whole nine yards” mean?",
+  "opts": [
+   "Everything that is possible or available.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "When pigs fly",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जो कभी नहीं होगा",
+  "meaning": "Something that will never happen.",
+  "example": "The teacher used the idiom “When pigs fly” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “When pigs fly” mean?",
+  "opts": [
+   "Something that will never happen.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Wrap your head around",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जटिल बात समझ पाना",
+  "meaning": "Understand something complicated.",
+  "example": "The teacher used the idiom “Wrap your head around” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Wrap your head around” mean?",
+  "opts": [
+   "Understand something complicated.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "You can say that again",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं पूरी तरह सहमत हूँ",
+  "meaning": "I strongly agree with what you said.",
+  "example": "The teacher used the idiom “You can say that again” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “You can say that again” mean?",
+  "opts": [
+   "I strongly agree with what you said.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "A win-win situation",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सभी के लिए लाभकारी स्थिति",
+  "meaning": "A result that benefits everyone involved.",
+  "example": "The teacher used the idiom “A win-win situation” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “A win-win situation” mean?",
+  "opts": [
+   "A result that benefits everyone involved.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "At the drop of a hat",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बिना देर किए",
+  "meaning": "Immediately, without hesitation.",
+  "example": "The teacher used the idiom “At the drop of a hat” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “At the drop of a hat” mean?",
+  "opts": [
+   "Immediately, without hesitation.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Beat around the bush",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सीधी बात से बचना",
+  "meaning": "Avoid saying something directly.",
+  "example": "The teacher used the idiom “Beat around the bush” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Beat around the bush” mean?",
+  "opts": [
+   "Avoid saying something directly.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Break the news",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "महत्वपूर्ण खबर देना",
+  "meaning": "Tell someone important or surprising information.",
+  "example": "The teacher used the idiom “Break the news” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Break the news” mean?",
+  "opts": [
+   "Tell someone important or surprising information.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Cost an arm and a leg",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बहुत महँगा होना",
+  "meaning": "Be very expensive.",
+  "example": "The teacher used the idiom “Cost an arm and a leg” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Cost an arm and a leg” mean?",
+  "opts": [
+   "Be very expensive.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Get out of hand",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "नियंत्रण से बाहर होना",
+  "meaning": "Become difficult to control.",
+  "example": "The teacher used the idiom “Get out of hand” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Get out of hand” mean?",
+  "opts": [
+   "Become difficult to control.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "In the same boat",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "एक जैसी स्थिति में होना",
+  "meaning": "Be in the same difficult situation as others.",
+  "example": "The teacher used the idiom “In the same boat” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “In the same boat” mean?",
+  "opts": [
+   "Be in the same difficult situation as others.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Keep something at bay",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "किसी चीज़ को दूर/नियंत्रित रखना",
+  "meaning": "Prevent something from approaching or worsening.",
+  "example": "The teacher used the idiom “Keep something at bay” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Keep something at bay” mean?",
+  "opts": [
+   "Prevent something from approaching or worsening.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Make up your mind",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निर्णय लेना",
+  "meaning": "Make a decision.",
+  "example": "The teacher used the idiom “Make up your mind” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Make up your mind” mean?",
+  "opts": [
+   "Make a decision.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Put something on hold",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कुछ समय के लिए रोकना",
+  "meaning": "Pause an activity temporarily.",
+  "example": "The teacher used the idiom “Put something on hold” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Put something on hold” mean?",
+  "opts": [
+   "Pause an activity temporarily.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Take a rain check",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कार्यक्रम को आगे के लिए टालना",
+  "meaning": "Postpone an invitation or plan.",
+  "example": "The teacher used the idiom “Take a rain check” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Take a rain check” mean?",
+  "opts": [
+   "Postpone an invitation or plan.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "The bottom line",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सबसे महत्वपूर्ण बात",
+  "meaning": "The most important fact or conclusion.",
+  "example": "The teacher used the idiom “The bottom line” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “The bottom line” mean?",
+  "opts": [
+   "The most important fact or conclusion.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Idiom",
+  "category": "IDIOM · IN CONTEXT",
+  "word": "Turn over a new leaf",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "नई अच्छी शुरुआत करना",
+  "meaning": "Start behaving in a better way.",
+  "example": "The teacher used the idiom “Turn over a new leaf” in a short conversation to illustrate its meaning.",
+  "extra": "figurative expression · conversational English",
+  "tip": "Learn the figurative meaning; do not interpret the idiom word for word.",
+  "q": "What does the idiom “Turn over a new leaf” mean?",
+  "opts": [
+   "Start behaving in a better way.",
+   "A literal description of its individual words",
+   "A formal technical definition"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The evidence indicates that…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "साक्ष्य संकेत देते हैं कि…",
+  "meaning": "Introduce a conclusion that is supported by the available evidence.",
+  "example": "In the research report, the author wrote, “The evidence indicates that…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The evidence indicates that…”?",
+  "opts": [
+   "Introduce a conclusion that is supported by the available evidence.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results are consistent with…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम … के अनुरूप हैं।",
+  "meaning": "Show that findings agree with an earlier result or explanation.",
+  "example": "In the research report, the author wrote, “The results are consistent with…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results are consistent with…”?",
+  "opts": [
+   "Show that findings agree with an earlier result or explanation.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "A possible explanation is that…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "एक संभावित व्याख्या यह है कि…",
+  "meaning": "Present a reason as a possibility rather than a certainty.",
+  "example": "In the research report, the author wrote, “A possible explanation is that…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “A possible explanation is that…”?",
+  "opts": [
+   "Present a reason as a possibility rather than a certainty.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The study aims to investigate…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अध्ययन का उद्देश्य … की जाँच करना है।",
+  "meaning": "State the central purpose of a research study.",
+  "example": "In the research report, the author wrote, “The study aims to investigate…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The study aims to investigate…”?",
+  "opts": [
+   "State the central purpose of a research study.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The data were collected through…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आँकड़े … के माध्यम से एकत्र किए गए।",
+  "meaning": "Describe the method used to gather information.",
+  "example": "In the research report, the author wrote, “The data were collected through…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The data were collected through…”?",
+  "opts": [
+   "Describe the method used to gather information.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The analysis focuses on…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "विश्लेषण … पर केंद्रित है।",
+  "meaning": "Identify the main subject examined in an analysis.",
+  "example": "In the research report, the author wrote, “The analysis focuses on…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The analysis focuses on…”?",
+  "opts": [
+   "Identify the main subject examined in an analysis.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings highlight the need for…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्ष … की आवश्यकता पर प्रकाश डालते हैं।",
+  "meaning": "Use results to point to a requirement or priority.",
+  "example": "In the research report, the author wrote, “The findings highlight the need for…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The findings highlight the need for…”?",
+  "opts": [
+   "Use results to point to a requirement or priority.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "This suggests a relationship between…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यह … के बीच संबंध का संकेत देता है।",
+  "meaning": "Indicate a possible connection between two variables.",
+  "example": "In the research report, the author wrote, “This suggests a relationship between…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “This suggests a relationship between…”?",
+  "opts": [
+   "Indicate a possible connection between two variables.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results should be interpreted with caution.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणामों की सावधानी से व्याख्या की जानी चाहिए।",
+  "meaning": "Warn readers that findings have limitations or uncertainty.",
+  "example": "In the research report, the author wrote, “The results should be interpreted with caution.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results should be interpreted with caution.”?",
+  "opts": [
+   "Warn readers that findings have limitations or uncertainty.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "Further investigation is required to…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "… के लिए आगे जाँच आवश्यक है।",
+  "meaning": "Identify an issue that needs additional research.",
+  "example": "In the research report, the author wrote, “Further investigation is required to…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “Further investigation is required to…”?",
+  "opts": [
+   "Identify an issue that needs additional research.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The objective of this paper is to…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इस शोधपत्र का उद्देश्य … है।",
+  "meaning": "Introduce the purpose of a scholarly paper.",
+  "example": "In the research report, the author wrote, “The objective of this paper is to…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The objective of this paper is to…”?",
+  "opts": [
+   "Introduce the purpose of a scholarly paper.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The present study examines…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "वर्तमान अध्ययन … की जाँच करता है।",
+  "meaning": "State what the current research investigates.",
+  "example": "In the research report, the author wrote, “The present study examines…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The present study examines…”?",
+  "opts": [
+   "State what the current research investigates.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "Previous studies have reported…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पूर्व अध्ययनों में … बताया गया है।",
+  "meaning": "Introduce findings from earlier research.",
+  "example": "In the research report, the author wrote, “Previous studies have reported…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “Previous studies have reported…”?",
+  "opts": [
+   "Introduce findings from earlier research.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "In comparison with the control…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "नियंत्रण की तुलना में…",
+  "meaning": "Introduce a comparison with a control group or condition.",
+  "example": "In the research report, the author wrote, “In comparison with the control…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “In comparison with the control…”?",
+  "opts": [
+   "Introduce a comparison with a control group or condition.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The difference may be attributed to…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यह अंतर … के कारण हो सकता है।",
+  "meaning": "Suggest a possible factor explaining a difference.",
+  "example": "In the research report, the author wrote, “The difference may be attributed to…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The difference may be attributed to…”?",
+  "opts": [
+   "Suggest a possible factor explaining a difference.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results reveal a clear pattern.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम एक स्पष्ट प्रतिरूप दर्शाते हैं।",
+  "meaning": "State that the analysis shows an identifiable trend.",
+  "example": "In the research report, the author wrote, “The results reveal a clear pattern.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results reveal a clear pattern.”?",
+  "opts": [
+   "State that the analysis shows an identifiable trend.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The sample consisted of…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "नमूने में … शामिल थे।",
+  "meaning": "Describe the participants or units included in a sample.",
+  "example": "In the research report, the author wrote, “The sample consisted of…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The sample consisted of…”?",
+  "opts": [
+   "Describe the participants or units included in a sample.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "Data were analysed using…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आँकड़ों का विश्लेषण … से किया गया।",
+  "meaning": "Name the analytical approach or tool used.",
+  "example": "In the research report, the author wrote, “Data were analysed using…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “Data were analysed using…”?",
+  "opts": [
+   "Name the analytical approach or tool used.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The hypothesis was tested by…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिकल्पना का परीक्षण … द्वारा किया गया।",
+  "meaning": "Explain how a research hypothesis was examined.",
+  "example": "In the research report, the author wrote, “The hypothesis was tested by…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The hypothesis was tested by…”?",
+  "opts": [
+   "Explain how a research hypothesis was examined.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings provide insight into…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्ष … की समझ प्रदान करते हैं।",
+  "meaning": "Explain what the results help readers understand.",
+  "example": "In the research report, the author wrote, “The findings provide insight into…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The findings provide insight into…”?",
+  "opts": [
+   "Explain what the results help readers understand.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "A limitation of this study is…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इस अध्ययन की एक सीमा है…",
+  "meaning": "Acknowledge a boundary affecting interpretation.",
+  "example": "In the research report, the author wrote, “A limitation of this study is…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “A limitation of this study is…”?",
+  "opts": [
+   "Acknowledge a boundary affecting interpretation.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The scope of the study is limited to…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अध्ययन का दायरा … तक सीमित है।",
+  "meaning": "Define the boundaries of the research.",
+  "example": "In the research report, the author wrote, “The scope of the study is limited to…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The scope of the study is limited to…”?",
+  "opts": [
+   "Define the boundaries of the research.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results support the argument that…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम इस तर्क का समर्थन करते हैं कि…",
+  "meaning": "Connect findings to a reasoned claim.",
+  "example": "In the research report, the author wrote, “The results support the argument that…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results support the argument that…”?",
+  "opts": [
+   "Connect findings to a reasoned claim.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "There is insufficient evidence to conclude that…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यह निष्कर्ष निकालने के लिए पर्याप्त साक्ष्य नहीं हैं कि…",
+  "meaning": "Avoid making a claim not supported by enough evidence.",
+  "example": "In the research report, the author wrote, “There is insufficient evidence to conclude that…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “There is insufficient evidence to conclude that…”?",
+  "opts": [
+   "Avoid making a claim not supported by enough evidence.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The observed trend may reflect…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "देखी गई प्रवृत्ति … को दर्शा सकती है।",
+  "meaning": "Offer a careful interpretation of a pattern.",
+  "example": "In the research report, the author wrote, “The observed trend may reflect…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The observed trend may reflect…”?",
+  "opts": [
+   "Offer a careful interpretation of a pattern.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The variables were measured using…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "चर का मापन … से किया गया।",
+  "meaning": "Describe how study variables were quantified.",
+  "example": "In the research report, the author wrote, “The variables were measured using…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The variables were measured using…”?",
+  "opts": [
+   "Describe how study variables were quantified.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings are relevant to…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्ष … के लिए प्रासंगिक हैं।",
+  "meaning": "Explain the context or group to which results matter.",
+  "example": "In the research report, the author wrote, “The findings are relevant to…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The findings are relevant to…”?",
+  "opts": [
+   "Explain the context or group to which results matter.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "This paper contributes to the literature by…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यह शोधपत्र साहित्य में … के माध्यम से योगदान देता है।",
+  "meaning": "Describe the scholarly contribution of a paper.",
+  "example": "In the research report, the author wrote, “This paper contributes to the literature by…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “This paper contributes to the literature by…”?",
+  "opts": [
+   "Describe the scholarly contribution of a paper.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results do not necessarily imply…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणामों का अर्थ आवश्यक रूप से … नहीं है।",
+  "meaning": "Clarify what should not be inferred from the findings.",
+  "example": "In the research report, the author wrote, “The results do not necessarily imply…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results do not necessarily imply…”?",
+  "opts": [
+   "Clarify what should not be inferred from the findings.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The data suggest a gradual increase in…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आँकड़े … में क्रमिक वृद्धि का संकेत देते हैं।",
+  "meaning": "Describe an upward pattern cautiously.",
+  "example": "In the research report, the author wrote, “The data suggest a gradual increase in…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The data suggest a gradual increase in…”?",
+  "opts": [
+   "Describe an upward pattern cautiously.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The data indicate a decline in…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आँकड़े … में गिरावट दर्शाते हैं।",
+  "meaning": "Describe a downward pattern supported by data.",
+  "example": "In the research report, the author wrote, “The data indicate a decline in…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The data indicate a decline in…”?",
+  "opts": [
+   "Describe a downward pattern supported by data.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "A comparison was made between…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "… के बीच तुलना की गई।",
+  "meaning": "Introduce the groups or conditions compared.",
+  "example": "In the research report, the author wrote, “A comparison was made between…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “A comparison was made between…”?",
+  "opts": [
+   "Introduce the groups or conditions compared.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The procedure was carried out under…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रक्रिया … परिस्थितियों में की गई।",
+  "meaning": "Describe the conditions in which a method was performed.",
+  "example": "In the research report, the author wrote, “The procedure was carried out under…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The procedure was carried out under…”?",
+  "opts": [
+   "Describe the conditions in which a method was performed.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The outcome depends on…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम … पर निर्भर करता है।",
+  "meaning": "Identify factors that influence a result.",
+  "example": "In the research report, the author wrote, “The outcome depends on…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The outcome depends on…”?",
+  "opts": [
+   "Identify factors that influence a result.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The approach offers several advantages.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इस दृष्टिकोण के कई लाभ हैं।",
+  "meaning": "Introduce benefits of a method or framework.",
+  "example": "In the research report, the author wrote, “The approach offers several advantages.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The approach offers several advantages.”?",
+  "opts": [
+   "Introduce benefits of a method or framework.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The approach also has certain limitations.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इस दृष्टिकोण की कुछ सीमाएँ भी हैं।",
+  "meaning": "Introduce disadvantages or constraints of a method.",
+  "example": "In the research report, the author wrote, “The approach also has certain limitations.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The approach also has certain limitations.”?",
+  "opts": [
+   "Introduce disadvantages or constraints of a method.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings should be considered in the context of…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्षों को … के संदर्भ में देखना चाहिए।",
+  "meaning": "Encourage interpretation with relevant background.",
+  "example": "In the research report, the author wrote, “The findings should be considered in the context of…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The findings should be considered in the context of…”?",
+  "opts": [
+   "Encourage interpretation with relevant background.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The study was designed to compare…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अध्ययन … की तुलना के लिए बनाया गया था।",
+  "meaning": "Describe the comparative purpose of a study.",
+  "example": "In the research report, the author wrote, “The study was designed to compare…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The study was designed to compare…”?",
+  "opts": [
+   "Describe the comparative purpose of a study.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results demonstrate the importance of…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम … के महत्व को प्रदर्शित करते हैं।",
+  "meaning": "Connect evidence to the importance of a factor.",
+  "example": "In the research report, the author wrote, “The results demonstrate the importance of…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results demonstrate the importance of…”?",
+  "opts": [
+   "Connect evidence to the importance of a factor.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The analysis was conducted in two stages.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "विश्लेषण दो चरणों में किया गया।",
+  "meaning": "Describe a multi-stage analytical process.",
+  "example": "In the research report, the author wrote, “The analysis was conducted in two stages.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The analysis was conducted in two stages.”?",
+  "opts": [
+   "Describe a multi-stage analytical process.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The first stage involved…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पहले चरण में … शामिल था।",
+  "meaning": "Describe the first part of a method.",
+  "example": "In the research report, the author wrote, “The first stage involved…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The first stage involved…”?",
+  "opts": [
+   "Describe the first part of a method.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The second stage focused on…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "दूसरा चरण … पर केंद्रित था।",
+  "meaning": "Describe the second part of a method.",
+  "example": "In the research report, the author wrote, “The second stage focused on…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The second stage focused on…”?",
+  "opts": [
+   "Describe the second part of a method.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings are presented in Table…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्ष तालिका … में प्रस्तुत हैं।",
+  "meaning": "Direct readers to a table containing results.",
+  "example": "In the research report, the author wrote, “The findings are presented in Table…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The findings are presented in Table…”?",
+  "opts": [
+   "Direct readers to a table containing results.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "As shown in Figure…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "चित्र … में दर्शाए अनुसार…",
+  "meaning": "Refer readers to a figure supporting the discussion.",
+  "example": "In the research report, the author wrote, “As shown in Figure…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “As shown in Figure…”?",
+  "opts": [
+   "Refer readers to a figure supporting the discussion.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The difference was observed across…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यह अंतर … में देखा गया।",
+  "meaning": "Describe where a difference appeared.",
+  "example": "In the research report, the author wrote, “The difference was observed across…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The difference was observed across…”?",
+  "opts": [
+   "Describe where a difference appeared.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results varied according to…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम … के अनुसार भिन्न रहे।",
+  "meaning": "Explain that results differed by a factor or condition.",
+  "example": "In the research report, the author wrote, “The results varied according to…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results varied according to…”?",
+  "opts": [
+   "Explain that results differed by a factor or condition.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The study addresses the following question…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अध्ययन निम्न प्रश्न पर विचार करता है…",
+  "meaning": "Introduce the research question.",
+  "example": "In the research report, the author wrote, “The study addresses the following question…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The study addresses the following question…”?",
+  "opts": [
+   "Introduce the research question.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings have implications for…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्षों के … पर प्रभाव हैं।",
+  "meaning": "Explain the practical or theoretical consequences of results.",
+  "example": "In the research report, the author wrote, “The findings have implications for…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The findings have implications for…”?",
+  "opts": [
+   "Explain the practical or theoretical consequences of results.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The evidence remains inconclusive.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "साक्ष्य अभी निर्णायक नहीं हैं।",
+  "meaning": "State that available information does not settle a question.",
+  "example": "In the research report, the author wrote, “The evidence remains inconclusive.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The evidence remains inconclusive.”?",
+  "opts": [
+   "State that available information does not settle a question.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The proposed framework consists of…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रस्तावित रूपरेखा में … शामिल हैं।",
+  "meaning": "Introduce the components of a model or framework.",
+  "example": "In the research report, the author wrote, “The proposed framework consists of…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The proposed framework consists of…”?",
+  "opts": [
+   "Introduce the components of a model or framework.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The method was selected because…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इस विधि का चयन इसलिए किया गया क्योंकि…",
+  "meaning": "Justify the choice of a research method.",
+  "example": "In the research report, the author wrote, “The method was selected because…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The method was selected because…”?",
+  "opts": [
+   "Justify the choice of a research method.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results are presented descriptively.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणामों को वर्णनात्मक रूप में प्रस्तुत किया गया है।",
+  "meaning": "Explain that findings are reported using descriptive analysis.",
+  "example": "In the research report, the author wrote, “The results are presented descriptively.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results are presented descriptively.”?",
+  "opts": [
+   "Explain that findings are reported using descriptive analysis.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The sample size may affect…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "नमूने का आकार … को प्रभावित कर सकता है।",
+  "meaning": "Acknowledge how sample size could influence results.",
+  "example": "In the research report, the author wrote, “The sample size may affect…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The sample size may affect…”?",
+  "opts": [
+   "Acknowledge how sample size could influence results.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings cannot be generalised to…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्षों को … पर सामान्यीकृत नहीं किया जा सकता।",
+  "meaning": "State limits on applying findings to other populations.",
+  "example": "In the research report, the author wrote, “The findings cannot be generalised to…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The findings cannot be generalised to…”?",
+  "opts": [
+   "State limits on applying findings to other populations.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The analysis takes into account…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "विश्लेषण में … को ध्यान में रखा गया है।",
+  "meaning": "Identify factors included in the analysis.",
+  "example": "In the research report, the author wrote, “The analysis takes into account…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The analysis takes into account…”?",
+  "opts": [
+   "Identify factors included in the analysis.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results point to a need for…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम … की आवश्यकता दर्शाते हैं।",
+  "meaning": "Use findings to identify a practical need.",
+  "example": "In the research report, the author wrote, “The results point to a need for…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results point to a need for…”?",
+  "opts": [
+   "Use findings to identify a practical need.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The proposed intervention may improve…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रस्तावित हस्तक्षेप … में सुधार कर सकता है।",
+  "meaning": "Describe a possible benefit of an intervention.",
+  "example": "In the research report, the author wrote, “The proposed intervention may improve…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The proposed intervention may improve…”?",
+  "opts": [
+   "Describe a possible benefit of an intervention.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The relationship was examined using…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "संबंध की जाँच … द्वारा की गई।",
+  "meaning": "Describe the method used to examine an association.",
+  "example": "In the research report, the author wrote, “The relationship was examined using…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The relationship was examined using…”?",
+  "opts": [
+   "Describe the method used to examine an association.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings are broadly in agreement with…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्ष व्यापक रूप से … से सहमत हैं।",
+  "meaning": "Compare results with other research cautiously.",
+  "example": "In the research report, the author wrote, “The findings are broadly in agreement with…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The findings are broadly in agreement with…”?",
+  "opts": [
+   "Compare results with other research cautiously.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "A notable finding is that…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "एक उल्लेखनीय निष्कर्ष यह है कि…",
+  "meaning": "Highlight an important result.",
+  "example": "In the research report, the author wrote, “A notable finding is that…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “A notable finding is that…”?",
+  "opts": [
+   "Highlight an important result.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results differ from those reported by…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम … द्वारा बताए गए निष्कर्षों से भिन्न हैं।",
+  "meaning": "Point out a difference from earlier published work.",
+  "example": "In the research report, the author wrote, “The results differ from those reported by…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results differ from those reported by…”?",
+  "opts": [
+   "Point out a difference from earlier published work.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The data were obtained from…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आँकड़े … से प्राप्त किए गए।",
+  "meaning": "Identify the source of the data.",
+  "example": "In the research report, the author wrote, “The data were obtained from…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The data were obtained from…”?",
+  "opts": [
+   "Identify the source of the data.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The research was undertaken to…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनुसंधान … के लिए किया गया।",
+  "meaning": "State why the research was carried out.",
+  "example": "In the research report, the author wrote, “The research was undertaken to…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The research was undertaken to…”?",
+  "opts": [
+   "State why the research was carried out.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The analysis provides a basis for…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "विश्लेषण … के लिए आधार प्रदान करता है।",
+  "meaning": "Explain how analysis supports a next step.",
+  "example": "In the research report, the author wrote, “The analysis provides a basis for…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The analysis provides a basis for…”?",
+  "opts": [
+   "Explain how analysis supports a next step.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results should not be interpreted as…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणामों की व्याख्या … के रूप में नहीं की जानी चाहिए।",
+  "meaning": "Prevent an incorrect interpretation.",
+  "example": "In the research report, the author wrote, “The results should not be interpreted as…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results should not be interpreted as…”?",
+  "opts": [
+   "Prevent an incorrect interpretation.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The observed variation may be due to…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "देखी गई भिन्नता … के कारण हो सकती है।",
+  "meaning": "Offer a possible explanation for variation.",
+  "example": "In the research report, the author wrote, “The observed variation may be due to…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The observed variation may be due to…”?",
+  "opts": [
+   "Offer a possible explanation for variation.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The study identifies several factors.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अध्ययन कई कारकों की पहचान करता है।",
+  "meaning": "Introduce factors identified through research.",
+  "example": "In the research report, the author wrote, “The study identifies several factors.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The study identifies several factors.”?",
+  "opts": [
+   "Introduce factors identified through research.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results are based on a limited sample.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम सीमित नमूने पर आधारित हैं।",
+  "meaning": "Acknowledge that findings come from a small or restricted sample.",
+  "example": "In the research report, the author wrote, “The results are based on a limited sample.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results are based on a limited sample.”?",
+  "opts": [
+   "Acknowledge that findings come from a small or restricted sample.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The proposed model was evaluated using…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रस्तावित मॉडल का मूल्यांकन … द्वारा किया गया।",
+  "meaning": "Explain how a model was assessed.",
+  "example": "In the research report, the author wrote, “The proposed model was evaluated using…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The proposed model was evaluated using…”?",
+  "opts": [
+   "Explain how a model was assessed.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The evidence supports further exploration of…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "साक्ष्य … के आगे अध्ययन का समर्थन करते हैं।",
+  "meaning": "Recommend additional study based on evidence.",
+  "example": "In the research report, the author wrote, “The evidence supports further exploration of…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The evidence supports further exploration of…”?",
+  "opts": [
+   "Recommend additional study based on evidence.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings contribute to an understanding of…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्ष … की समझ में योगदान देते हैं।",
+  "meaning": "Describe how results add to knowledge.",
+  "example": "In the research report, the author wrote, “The findings contribute to an understanding of…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The findings contribute to an understanding of…”?",
+  "opts": [
+   "Describe how results add to knowledge.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The analysis was guided by the following criteria…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "विश्लेषण निम्न मानदंडों द्वारा निर्देशित था…",
+  "meaning": "Introduce the standards used to examine the data or cases.",
+  "example": "In the research report, the author wrote, “The analysis was guided by the following criteria…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The analysis was guided by the following criteria…”?",
+  "opts": [
+   "Introduce the standards used to examine the data or cases.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results should be understood within the study context.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणामों को अध्ययन के संदर्भ में समझना चाहिए।",
+  "meaning": "Remind readers that findings depend on the setting and methods of the study.",
+  "example": "In the research report, the author wrote, “The results should be understood within the study context.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results should be understood within the study context.”?",
+  "opts": [
+   "Remind readers that findings depend on the setting and methods of the study.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The study offers a practical perspective on…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अध्ययन … पर व्यावहारिक दृष्टिकोण प्रस्तुत करता है।",
+  "meaning": "Describe the applied value of research.",
+  "example": "In the research report, the author wrote, “The study offers a practical perspective on…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The study offers a practical perspective on…”?",
+  "opts": [
+   "Describe the applied value of research.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results must be viewed alongside…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणामों को … के साथ देखना चाहिए।",
+  "meaning": "Name other information needed for interpretation.",
+  "example": "In the research report, the author wrote, “The results must be viewed alongside…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results must be viewed alongside…”?",
+  "opts": [
+   "Name other information needed for interpretation.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The analysis suggests two key themes.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "विश्लेषण दो प्रमुख विषयों का संकेत देता है।",
+  "meaning": "Introduce two major patterns found in analysis.",
+  "example": "In the research report, the author wrote, “The analysis suggests two key themes.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The analysis suggests two key themes.”?",
+  "opts": [
+   "Introduce two major patterns found in analysis.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The first theme relates to…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पहला विषय … से संबंधित है।",
+  "meaning": "Introduce the first theme in a qualitative analysis.",
+  "example": "In the research report, the author wrote, “The first theme relates to…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The first theme relates to…”?",
+  "opts": [
+   "Introduce the first theme in a qualitative analysis.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The second theme concerns…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "दूसरा विषय … से संबंधित है।",
+  "meaning": "Introduce the second theme in a qualitative analysis.",
+  "example": "In the research report, the author wrote, “The second theme concerns…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The second theme concerns…”?",
+  "opts": [
+   "Introduce the second theme in a qualitative analysis.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The data provide limited support for…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आँकड़े … के लिए सीमित समर्थन देते हैं।",
+  "meaning": "State that evidence only partly supports a claim.",
+  "example": "In the research report, the author wrote, “The data provide limited support for…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The data provide limited support for…”?",
+  "opts": [
+   "State that evidence only partly supports a claim.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results warrant careful consideration.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणामों पर सावधानीपूर्वक विचार आवश्यक है।",
+  "meaning": "Indicate that findings deserve thoughtful interpretation.",
+  "example": "In the research report, the author wrote, “The results warrant careful consideration.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results warrant careful consideration.”?",
+  "opts": [
+   "Indicate that findings deserve thoughtful interpretation.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The study uses a mixed-methods approach.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अध्ययन मिश्रित-पद्धति दृष्टिकोण अपनाता है।",
+  "meaning": "Describe research combining qualitative and quantitative methods.",
+  "example": "In the research report, the author wrote, “The study uses a mixed-methods approach.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The study uses a mixed-methods approach.”?",
+  "opts": [
+   "Describe research combining qualitative and quantitative methods.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The research design was based on…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनुसंधान अभिकल्प … पर आधारित था।",
+  "meaning": "Explain the basis for the selected design.",
+  "example": "In the research report, the author wrote, “The research design was based on…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The research design was based on…”?",
+  "opts": [
+   "Explain the basis for the selected design.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings are limited by…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्ष … से सीमित हैं।",
+  "meaning": "Identify a factor that restricts the findings.",
+  "example": "In the research report, the author wrote, “The findings are limited by…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The findings are limited by…”?",
+  "opts": [
+   "Identify a factor that restricts the findings.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results provide evidence of…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम … का साक्ष्य प्रदान करते हैं।",
+  "meaning": "State what the data support.",
+  "example": "In the research report, the author wrote, “The results provide evidence of…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results provide evidence of…”?",
+  "opts": [
+   "State what the data support.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The implications extend beyond…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इसके प्रभाव … से आगे तक हैं।",
+  "meaning": "Explain that consequences reach further than one context.",
+  "example": "In the research report, the author wrote, “The implications extend beyond…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The implications extend beyond…”?",
+  "opts": [
+   "Explain that consequences reach further than one context.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The study recommends that…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अध्ययन सुझाव देता है कि…",
+  "meaning": "Introduce a recommendation arising from research.",
+  "example": "In the research report, the author wrote, “The study recommends that…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The study recommends that…”?",
+  "opts": [
+   "Introduce a recommendation arising from research.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The analysis reveals a contrast between…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "विश्लेषण … के बीच अंतर प्रकट करता है।",
+  "meaning": "Introduce a contrast identified in analysis.",
+  "example": "In the research report, the author wrote, “The analysis reveals a contrast between…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The analysis reveals a contrast between…”?",
+  "opts": [
+   "Introduce a contrast identified in analysis.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings underline the value of…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्ष … के महत्व को रेखांकित करते हैं।",
+  "meaning": "Emphasise the value of an approach or factor.",
+  "example": "In the research report, the author wrote, “The findings underline the value of…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The findings underline the value of…”?",
+  "opts": [
+   "Emphasise the value of an approach or factor.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results offer a useful starting point.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम उपयोगी प्रारंभिक आधार प्रदान करते हैं।",
+  "meaning": "Describe findings as a basis for future work.",
+  "example": "In the research report, the author wrote, “The results offer a useful starting point.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results offer a useful starting point.”?",
+  "opts": [
+   "Describe findings as a basis for future work.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The research question was addressed through…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनुसंधान प्रश्न का उत्तर … के माध्यम से दिया गया।",
+  "meaning": "Explain how the research question was answered.",
+  "example": "In the research report, the author wrote, “The research question was addressed through…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The research question was addressed through…”?",
+  "opts": [
+   "Explain how the research question was answered.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The conclusion is supported by…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्ष … द्वारा समर्थित है।",
+  "meaning": "Identify the evidence behind a conclusion.",
+  "example": "In the research report, the author wrote, “The conclusion is supported by…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The conclusion is supported by…”?",
+  "opts": [
+   "Identify the evidence behind a conclusion.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The evidence does not establish causation.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "साक्ष्य कारण-कार्य संबंध स्थापित नहीं करते।",
+  "meaning": "Clarify that association does not prove cause and effect.",
+  "example": "In the research report, the author wrote, “The evidence does not establish causation.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The evidence does not establish causation.”?",
+  "opts": [
+   "Clarify that association does not prove cause and effect.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The findings may inform future policy.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निष्कर्ष भविष्य की नीति को दिशा दे सकते हैं।",
+  "meaning": "Explain how results could guide policy development.",
+  "example": "In the research report, the author wrote, “The findings may inform future policy.” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The findings may inform future policy.”?",
+  "opts": [
+   "Explain how results could guide policy development.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The results have practical relevance for…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिणाम … के लिए व्यावहारिक रूप से प्रासंगिक हैं।",
+  "meaning": "Identify the practical audience or application.",
+  "example": "In the research report, the author wrote, “The results have practical relevance for…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The results have practical relevance for…”?",
+  "opts": [
+   "Identify the practical audience or application.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Academic",
+  "category": "ACADEMIC · EXPRESSION",
+  "word": "The study concludes that…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अध्ययन निष्कर्ष निकालता है कि…",
+  "meaning": "Introduce the main conclusion of a study.",
+  "example": "In the research report, the author wrote, “The study concludes that…” to present the argument carefully.",
+  "extra": "academic writing · research communication",
+  "tip": "Use the expression only when it accurately represents the evidence and purpose of your writing.",
+  "q": "What is the purpose of “The study concludes that…”?",
+  "opts": [
+   "Introduce the main conclusion of a study.",
+   "To make an unsupported claim",
+   "To replace evidence with opinion"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Agroforestry",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृषि वानिकी",
+  "meaning": "A land-use system that combines trees with crops or livestock.",
+  "example": "Students discussed agroforestry while examining crop production and farm management practices.",
+  "extra": "agroforestry · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Agroforestry”?",
+  "opts": [
+   "A land-use system that combines trees with crops or livestock.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Agronomy",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृषि विज्ञान",
+  "meaning": "The science of crop production and soil management.",
+  "example": "Students discussed agronomy while examining crop production and farm management practices.",
+  "extra": "agronomy · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Agronomy”?",
+  "opts": [
+   "The science of crop production and soil management.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Allelopathy",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पादप रासायनिक पारस्परिक प्रभाव",
+  "meaning": "The effect of chemicals released by one plant on another.",
+  "example": "Students discussed allelopathy while examining crop production and farm management practices.",
+  "extra": "allelopathy · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Allelopathy”?",
+  "opts": [
+   "The effect of chemicals released by one plant on another.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Apiculture",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मधुमक्खी पालन",
+  "meaning": "The rearing and management of honeybees.",
+  "example": "Students discussed apiculture while examining crop production and farm management practices.",
+  "extra": "apiculture · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Apiculture”?",
+  "opts": [
+   "The rearing and management of honeybees.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Aquaculture",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जलीय कृषि",
+  "meaning": "The farming of aquatic organisms under managed conditions.",
+  "example": "Students discussed aquaculture while examining crop production and farm management practices.",
+  "extra": "aquaculture · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Aquaculture”?",
+  "opts": [
+   "The farming of aquatic organisms under managed conditions.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Biofertilizer",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जैव उर्वरक",
+  "meaning": "A product containing beneficial microorganisms that support nutrient availability.",
+  "example": "Students discussed biofertilizer while examining crop production and farm management practices.",
+  "extra": "biofertilizer · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Biofertilizer”?",
+  "opts": [
+   "A product containing beneficial microorganisms that support nutrient availability.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Biopesticide",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जैव कीटनाशक",
+  "meaning": "A pest-control product derived from biological sources.",
+  "example": "Students discussed biopesticide while examining crop production and farm management practices.",
+  "extra": "biopesticide · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Biopesticide”?",
+  "opts": [
+   "A pest-control product derived from biological sources.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Biodiversity",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जैव विविधता",
+  "meaning": "The variety of living organisms in an ecosystem.",
+  "example": "Students discussed biodiversity while examining crop production and farm management practices.",
+  "extra": "biodiversity · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Biodiversity”?",
+  "opts": [
+   "The variety of living organisms in an ecosystem.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Biofortification",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जैव संवर्धन",
+  "meaning": "Increasing the nutritional value of food crops.",
+  "example": "Students discussed biofortification while examining crop production and farm management practices.",
+  "extra": "biofortification · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Biofortification”?",
+  "opts": [
+   "Increasing the nutritional value of food crops.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Broadcast sowing",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "छिटकवाँ बुवाई",
+  "meaning": "Scattering seeds over the soil surface.",
+  "example": "Students discussed broadcast sowing while examining crop production and farm management practices.",
+  "extra": "broadcast sowing · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Broadcast sowing”?",
+  "opts": [
+   "Scattering seeds over the soil surface.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Bund",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मेड़",
+  "meaning": "A raised barrier built to control water or soil movement.",
+  "example": "Students discussed bund while examining crop production and farm management practices.",
+  "extra": "bund · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Bund”?",
+  "opts": [
+   "A raised barrier built to control water or soil movement.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Canopy",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "छत्रक",
+  "meaning": "The upper layer of leaves and branches in a crop or tree.",
+  "example": "Students discussed canopy while examining crop production and farm management practices.",
+  "extra": "canopy · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Canopy”?",
+  "opts": [
+   "The upper layer of leaves and branches in a crop or tree.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Capillary rise",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "केशिका उत्थान",
+  "meaning": "Upward movement of water through small soil pores.",
+  "example": "Students discussed capillary rise while examining crop production and farm management practices.",
+  "extra": "capillary rise · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Capillary rise”?",
+  "opts": [
+   "Upward movement of water through small soil pores.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Catch crop",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अल्पावधि उपलब्धता में उगाई फसल",
+  "meaning": "A crop grown to use a short available growing period.",
+  "example": "Students discussed catch crop while examining crop production and farm management practices.",
+  "extra": "catch crop · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Catch crop”?",
+  "opts": [
+   "A crop grown to use a short available growing period.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Chilling injury",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "शीत क्षति",
+  "meaning": "Damage to sensitive produce exposed to low but non-freezing temperatures.",
+  "example": "Students discussed chilling injury while examining crop production and farm management practices.",
+  "extra": "chilling injury · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Chilling injury”?",
+  "opts": [
+   "Damage to sensitive produce exposed to low but non-freezing temperatures.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Climate resilience",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जलवायु सहनशीलता",
+  "meaning": "The ability of a farming system to cope with climate stresses.",
+  "example": "Students discussed climate resilience while examining crop production and farm management practices.",
+  "extra": "climate resilience · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Climate resilience”?",
+  "opts": [
+   "The ability of a farming system to cope with climate stresses.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Compost",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कम्पोस्ट",
+  "meaning": "Decomposed organic material used to improve soil.",
+  "example": "Students discussed compost while examining crop production and farm management practices.",
+  "extra": "compost · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Compost”?",
+  "opts": [
+   "Decomposed organic material used to improve soil.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Contour farming",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "समोच्च खेती",
+  "meaning": "Cultivation along land contours to reduce runoff and erosion.",
+  "example": "Students discussed contour farming while examining crop production and farm management practices.",
+  "extra": "contour farming · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Contour farming”?",
+  "opts": [
+   "Cultivation along land contours to reduce runoff and erosion.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Crop diversification",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "फसल विविधीकरण",
+  "meaning": "Growing different crops rather than relying on one crop.",
+  "example": "Students discussed crop diversification while examining crop production and farm management practices.",
+  "extra": "crop diversification · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Crop diversification”?",
+  "opts": [
+   "Growing different crops rather than relying on one crop.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Cultivar",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृषित किस्म",
+  "meaning": "A cultivated plant variety selected for particular traits.",
+  "example": "Students discussed cultivar while examining crop production and farm management practices.",
+  "extra": "cultivar · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Cultivar”?",
+  "opts": [
+   "A cultivated plant variety selected for particular traits.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Damping-off",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आर्द्र गलन रोग",
+  "meaning": "A disease that causes young seedlings to rot or collapse.",
+  "example": "Students discussed damping-off while examining crop production and farm management practices.",
+  "extra": "damping-off · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Damping-off”?",
+  "opts": [
+   "A disease that causes young seedlings to rot or collapse.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Drip irrigation",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "टपक सिंचाई",
+  "meaning": "Applying water slowly near plant roots through emitters.",
+  "example": "Students discussed drip irrigation while examining crop production and farm management practices.",
+  "extra": "drip irrigation · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Drip irrigation”?",
+  "opts": [
+   "Applying water slowly near plant roots through emitters.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Dry farming",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "शुष्क खेती",
+  "meaning": "Crop production in areas with limited rainfall and no regular irrigation.",
+  "example": "Students discussed dry farming while examining crop production and farm management practices.",
+  "extra": "dry farming · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Dry farming”?",
+  "opts": [
+   "Crop production in areas with limited rainfall and no regular irrigation.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Evapotranspiration",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "वाष्पोत्सर्जन",
+  "meaning": "Combined water loss through evaporation and plant transpiration.",
+  "example": "Students discussed evapotranspiration while examining crop production and farm management practices.",
+  "extra": "evapotranspiration · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Evapotranspiration”?",
+  "opts": [
+   "Combined water loss through evaporation and plant transpiration.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Farm mechanisation",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृषि यंत्रीकरण",
+  "meaning": "Use of machinery to perform agricultural operations.",
+  "example": "Students discussed farm mechanisation while examining crop production and farm management practices.",
+  "extra": "farm mechanisation · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Farm mechanisation”?",
+  "opts": [
+   "Use of machinery to perform agricultural operations.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Fertigation",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "उर्वरक सिंचाई",
+  "meaning": "Applying fertilisers through an irrigation system.",
+  "example": "Students discussed fertigation while examining crop production and farm management practices.",
+  "extra": "fertigation · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Fertigation”?",
+  "opts": [
+   "Applying fertilisers through an irrigation system.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Field capacity",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्षेत्र धारिता",
+  "meaning": "Soil water content after excess gravitational water has drained.",
+  "example": "Students discussed field capacity while examining crop production and farm management practices.",
+  "extra": "field capacity · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Field capacity”?",
+  "opts": [
+   "Soil water content after excess gravitational water has drained.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Foliar application",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पर्णीय प्रयोग",
+  "meaning": "Applying nutrients or crop-protection products to leaves.",
+  "example": "Students discussed foliar application while examining crop production and farm management practices.",
+  "extra": "foliar application · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Foliar application”?",
+  "opts": [
+   "Applying nutrients or crop-protection products to leaves.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Food security",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "खाद्य सुरक्षा",
+  "meaning": "Reliable access to sufficient, safe and nutritious food.",
+  "example": "Students discussed food security while examining crop production and farm management practices.",
+  "extra": "food security · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Food security”?",
+  "opts": [
+   "Reliable access to sufficient, safe and nutritious food.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Fumigation",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "धूमन",
+  "meaning": "Using gas or vapour to control pests in an enclosed space.",
+  "example": "Students discussed fumigation while examining crop production and farm management practices.",
+  "extra": "fumigation · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Fumigation”?",
+  "opts": [
+   "Using gas or vapour to control pests in an enclosed space.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Grafting",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कलम बाँधना",
+  "meaning": "Joining parts of two plants so they grow as one.",
+  "example": "Students discussed grafting while examining crop production and farm management practices.",
+  "extra": "grafting · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Grafting”?",
+  "opts": [
+   "Joining parts of two plants so they grow as one.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Green manure",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हरी खाद",
+  "meaning": "A crop incorporated into soil to add organic matter and nutrients.",
+  "example": "Students discussed green manure while examining crop production and farm management practices.",
+  "extra": "green manure · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Green manure”?",
+  "opts": [
+   "A crop incorporated into soil to add organic matter and nutrients.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Harvest index",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "फसल सूचकांक",
+  "meaning": "The proportion of total plant biomass represented by economic yield.",
+  "example": "Students discussed harvest index while examining crop production and farm management practices.",
+  "extra": "harvest index · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Harvest index”?",
+  "opts": [
+   "The proportion of total plant biomass represented by economic yield.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Hydroponics",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जल संवर्धन",
+  "meaning": "Growing plants without soil using a nutrient solution.",
+  "example": "Students discussed hydroponics while examining crop production and farm management practices.",
+  "extra": "hydroponics · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Hydroponics”?",
+  "opts": [
+   "Growing plants without soil using a nutrient solution.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Integrated nutrient management",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "एकीकृत पोषक तत्व प्रबंधन",
+  "meaning": "Combining nutrient sources to maintain soil fertility and crop productivity.",
+  "example": "Students discussed integrated nutrient management while examining crop production and farm management practices.",
+  "extra": "integrated nutrient management · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Integrated nutrient management”?",
+  "opts": [
+   "Combining nutrient sources to maintain soil fertility and crop productivity.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Intercropping",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अंतरवर्तीय खेती",
+  "meaning": "Growing two or more crops together in a planned arrangement.",
+  "example": "Students discussed intercropping while examining crop production and farm management practices.",
+  "extra": "intercropping · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Intercropping”?",
+  "opts": [
+   "Growing two or more crops together in a planned arrangement.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Irrigation scheduling",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सिंचाई निर्धारण",
+  "meaning": "Deciding when and how much water to apply to crops.",
+  "example": "Students discussed irrigation scheduling while examining crop production and farm management practices.",
+  "extra": "irrigation scheduling · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Irrigation scheduling”?",
+  "opts": [
+   "Deciding when and how much water to apply to crops.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Mulching",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मल्चिंग; भूमि आवरण",
+  "meaning": "Covering soil to conserve moisture and suppress weeds.",
+  "example": "Students discussed mulching while examining crop production and farm management practices.",
+  "extra": "mulching · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Mulching”?",
+  "opts": [
+   "Covering soil to conserve moisture and suppress weeds.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Mycorrhiza",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "माइकोराइजा",
+  "meaning": "A beneficial association between fungi and plant roots.",
+  "example": "Students discussed mycorrhiza while examining crop production and farm management practices.",
+  "extra": "mycorrhiza · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Mycorrhiza”?",
+  "opts": [
+   "A beneficial association between fungi and plant roots.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Nematode",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सूत्रकृमि",
+  "meaning": "A microscopic or visible roundworm; some species damage crops.",
+  "example": "Students discussed nematode while examining crop production and farm management practices.",
+  "extra": "nematode · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Nematode”?",
+  "opts": [
+   "A microscopic or visible roundworm; some species damage crops.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Nitrification",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "नाइट्रीकरण",
+  "meaning": "Microbial conversion of ammonium into nitrite and nitrate.",
+  "example": "Students discussed nitrification while examining crop production and farm management practices.",
+  "extra": "nitrification · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Nitrification”?",
+  "opts": [
+   "Microbial conversion of ammonium into nitrite and nitrate.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Organic matter",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जैव पदार्थ",
+  "meaning": "Material from living organisms present in or added to soil.",
+  "example": "Students discussed organic matter while examining crop production and farm management practices.",
+  "extra": "organic matter · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Organic matter”?",
+  "opts": [
+   "Material from living organisms present in or added to soil.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Package of practices",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनुशंसित कृषि क्रियाएँ",
+  "meaning": "A recommended set of crop-production operations.",
+  "example": "Students discussed package of practices while examining crop production and farm management practices.",
+  "extra": "package of practices · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Package of practices”?",
+  "opts": [
+   "A recommended set of crop-production operations.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Pheromone trap",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "फेरोमोन प्रपंच",
+  "meaning": "A trap using chemical signals to attract specific insects.",
+  "example": "Students discussed pheromone trap while examining crop production and farm management practices.",
+  "extra": "pheromone trap · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Pheromone trap”?",
+  "opts": [
+   "A trap using chemical signals to attract specific insects.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Photoperiod",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रकाश अवधि",
+  "meaning": "The duration of light and darkness experienced by an organism.",
+  "example": "Students discussed photoperiod while examining crop production and farm management practices.",
+  "extra": "photoperiod · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Photoperiod”?",
+  "opts": [
+   "The duration of light and darkness experienced by an organism.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Plant population",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पादप संख्या",
+  "meaning": "The number of plants growing per unit area.",
+  "example": "Students discussed plant population while examining crop production and farm management practices.",
+  "extra": "plant population · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Plant population”?",
+  "opts": [
+   "The number of plants growing per unit area.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Plant quarantine",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पादप संगरोध",
+  "meaning": "Measures that prevent the introduction or spread of plant pests.",
+  "example": "Students discussed plant quarantine while examining crop production and farm management practices.",
+  "extra": "plant quarantine · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Plant quarantine”?",
+  "opts": [
+   "Measures that prevent the introduction or spread of plant pests.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Precision agriculture",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिशुद्ध कृषि",
+  "meaning": "Using data and technology to manage field variability.",
+  "example": "Students discussed precision agriculture while examining crop production and farm management practices.",
+  "extra": "precision agriculture · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Precision agriculture”?",
+  "opts": [
+   "Using data and technology to manage field variability.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Pruning",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "छँटाई",
+  "meaning": "Removing selected plant parts to guide growth or improve production.",
+  "example": "Students discussed pruning while examining crop production and farm management practices.",
+  "extra": "pruning · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Pruning”?",
+  "opts": [
+   "Removing selected plant parts to guide growth or improve production.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Rainwater harvesting",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "वर्षा जल संचयन",
+  "meaning": "Collecting and storing rainwater for later use.",
+  "example": "Students discussed rainwater harvesting while examining crop production and farm management practices.",
+  "extra": "rainwater harvesting · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Rainwater harvesting”?",
+  "opts": [
+   "Collecting and storing rainwater for later use.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Ratoon crop",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पेड़ी फसल",
+  "meaning": "A crop that regrows from the stubble after harvest.",
+  "example": "Students discussed ratoon crop while examining crop production and farm management practices.",
+  "extra": "ratoon crop · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Ratoon crop”?",
+  "opts": [
+   "A crop that regrows from the stubble after harvest.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Rhizobium",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "राइजोबियम",
+  "meaning": "A group of bacteria that form nitrogen-fixing nodules on legume roots.",
+  "example": "Students discussed rhizobium while examining crop production and farm management practices.",
+  "extra": "rhizobium · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Rhizobium”?",
+  "opts": [
+   "A group of bacteria that form nitrogen-fixing nodules on legume roots.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Seed dormancy",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बीज प्रसुप्ति",
+  "meaning": "A condition in which a viable seed does not germinate immediately.",
+  "example": "Students discussed seed dormancy while examining crop production and farm management practices.",
+  "extra": "seed dormancy · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Seed dormancy”?",
+  "opts": [
+   "A condition in which a viable seed does not germinate immediately.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Seed priming",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बीज प्राइमिंग",
+  "meaning": "Controlled hydration of seeds before sowing to improve germination performance.",
+  "example": "Students discussed seed priming while examining crop production and farm management practices.",
+  "extra": "seed priming · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Seed priming”?",
+  "opts": [
+   "Controlled hydration of seeds before sowing to improve germination performance.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Seed rate",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बीज दर",
+  "meaning": "The quantity of seed required for sowing a given area.",
+  "example": "Students discussed seed rate while examining crop production and farm management practices.",
+  "extra": "seed rate · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Seed rate”?",
+  "opts": [
+   "The quantity of seed required for sowing a given area.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Soil aeration",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मृदा वातन",
+  "meaning": "Exchange of gases between soil pores and the atmosphere.",
+  "example": "Students discussed soil aeration while examining crop production and farm management practices.",
+  "extra": "soil aeration · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Soil aeration”?",
+  "opts": [
+   "Exchange of gases between soil pores and the atmosphere.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Soil aggregation",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मृदा समुच्चय",
+  "meaning": "Binding of soil particles into stable groups or aggregates.",
+  "example": "Students discussed soil aggregation while examining crop production and farm management practices.",
+  "extra": "soil aggregation · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Soil aggregation”?",
+  "opts": [
+   "Binding of soil particles into stable groups or aggregates.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Soil erosion",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मृदा अपरदन",
+  "meaning": "Removal of topsoil by water, wind or other forces.",
+  "example": "Students discussed soil erosion while examining crop production and farm management practices.",
+  "extra": "soil erosion · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Soil erosion”?",
+  "opts": [
+   "Removal of topsoil by water, wind or other forces.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Soil moisture",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मृदा नमी",
+  "meaning": "Water held in the soil and available to varying degrees to plants.",
+  "example": "Students discussed soil moisture while examining crop production and farm management practices.",
+  "extra": "soil moisture · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Soil moisture”?",
+  "opts": [
+   "Water held in the soil and available to varying degrees to plants.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Soil pH",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मृदा पीएच",
+  "meaning": "A measure of soil acidity or alkalinity.",
+  "example": "Students discussed soil ph while examining crop production and farm management practices.",
+  "extra": "soil ph · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Soil pH”?",
+  "opts": [
+   "A measure of soil acidity or alkalinity.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Soil profile",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मृदा परिच्छेदिका",
+  "meaning": "A vertical section showing the layers or horizons of soil.",
+  "example": "Students discussed soil profile while examining crop production and farm management practices.",
+  "extra": "soil profile · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Soil profile”?",
+  "opts": [
+   "A vertical section showing the layers or horizons of soil.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Soil texture",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मृदा बनावट",
+  "meaning": "The relative proportions of sand, silt and clay in soil.",
+  "example": "Students discussed soil texture while examining crop production and farm management practices.",
+  "extra": "soil texture · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Soil texture”?",
+  "opts": [
+   "The relative proportions of sand, silt and clay in soil.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Sprinkler irrigation",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "फव्वारा सिंचाई",
+  "meaning": "Applying water as droplets through a pressurised sprinkler system.",
+  "example": "Students discussed sprinkler irrigation while examining crop production and farm management practices.",
+  "extra": "sprinkler irrigation · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Sprinkler irrigation”?",
+  "opts": [
+   "Applying water as droplets through a pressurised sprinkler system.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Staking",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सहारा देना",
+  "meaning": "Supporting plants with stakes to prevent lodging or improve growth.",
+  "example": "Students discussed staking while examining crop production and farm management practices.",
+  "extra": "staking · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Staking”?",
+  "opts": [
+   "Supporting plants with stakes to prevent lodging or improve growth.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Storage pest",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "भंडारण कीट",
+  "meaning": "An insect or other organism that damages stored produce.",
+  "example": "Students discussed storage pest while examining crop production and farm management practices.",
+  "extra": "storage pest · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Storage pest”?",
+  "opts": [
+   "An insect or other organism that damages stored produce.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Thinning",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "विरलीकरण",
+  "meaning": "Removing some plants or fruits to reduce competition.",
+  "example": "Students discussed thinning while examining crop production and farm management practices.",
+  "extra": "thinning · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Thinning”?",
+  "opts": [
+   "Removing some plants or fruits to reduce competition.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Transplanting",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "रोपाई",
+  "meaning": "Moving young plants from a nursery to the main field.",
+  "example": "Students discussed transplanting while examining crop production and farm management practices.",
+  "extra": "transplanting · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Transplanting”?",
+  "opts": [
+   "Moving young plants from a nursery to the main field.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Trap crop",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रपंच फसल",
+  "meaning": "A plant grown to attract pests away from the main crop.",
+  "example": "Students discussed trap crop while examining crop production and farm management practices.",
+  "extra": "trap crop · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Trap crop”?",
+  "opts": [
+   "A plant grown to attract pests away from the main crop.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Vermicompost",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "केंचुआ खाद",
+  "meaning": "Compost produced with the help of earthworms.",
+  "example": "Students discussed vermicompost while examining crop production and farm management practices.",
+  "extra": "vermicompost · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Vermicompost”?",
+  "opts": [
+   "Compost produced with the help of earthworms.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Water-use efficiency",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जल उपयोग दक्षता",
+  "meaning": "The amount of crop output produced per unit of water used.",
+  "example": "Students discussed water-use efficiency while examining crop production and farm management practices.",
+  "extra": "water-use efficiency · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Water-use efficiency”?",
+  "opts": [
+   "The amount of crop output produced per unit of water used.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Weed management",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "खरपतवार प्रबंधन",
+  "meaning": "Methods used to prevent or reduce unwanted plants.",
+  "example": "Students discussed weed management while examining crop production and farm management practices.",
+  "extra": "weed management · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Weed management”?",
+  "opts": [
+   "Methods used to prevent or reduce unwanted plants.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Windbreak",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "वायु अवरोध",
+  "meaning": "A row of trees or barriers that reduces wind speed.",
+  "example": "Students discussed windbreak while examining crop production and farm management practices.",
+  "extra": "windbreak · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Windbreak”?",
+  "opts": [
+   "A row of trees or barriers that reduces wind speed.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Zoning",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्षेत्रीकरण",
+  "meaning": "Dividing land into areas based on soil, climate or management needs.",
+  "example": "Students discussed zoning while examining crop production and farm management practices.",
+  "extra": "zoning · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Zoning”?",
+  "opts": [
+   "Dividing land into areas based on soil, climate or management needs.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Agroecology",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृषि पारिस्थितिकी",
+  "meaning": "Applying ecological principles to agricultural systems.",
+  "example": "Students discussed agroecology while examining crop production and farm management practices.",
+  "extra": "agroecology · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Agroecology”?",
+  "opts": [
+   "Applying ecological principles to agricultural systems.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Anthesis",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पुष्पन",
+  "meaning": "The period when a flower opens and becomes functional.",
+  "example": "Students discussed anthesis while examining crop production and farm management practices.",
+  "extra": "anthesis · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Anthesis”?",
+  "opts": [
+   "The period when a flower opens and becomes functional.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Arable land",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृषि योग्य भूमि",
+  "meaning": "Land suitable for growing crops.",
+  "example": "Students discussed arable land while examining crop production and farm management practices.",
+  "extra": "arable land · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Arable land”?",
+  "opts": [
+   "Land suitable for growing crops.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Auxin",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "ऑक्सिन",
+  "meaning": "A plant hormone involved in growth and development.",
+  "example": "Students discussed auxin while examining crop production and farm management practices.",
+  "extra": "auxin · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Auxin”?",
+  "opts": [
+   "A plant hormone involved in growth and development.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Baling",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "गट्ठर बनाना",
+  "meaning": "Compressing harvested material into compact bundles.",
+  "example": "Students discussed baling while examining crop production and farm management practices.",
+  "extra": "baling · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Baling”?",
+  "opts": [
+   "Compressing harvested material into compact bundles.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Basal dose",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आधार मात्रा",
+  "meaning": "The fertiliser applied at or near sowing or planting.",
+  "example": "Students discussed basal dose while examining crop production and farm management practices.",
+  "extra": "basal dose · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Basal dose”?",
+  "opts": [
+   "The fertiliser applied at or near sowing or planting.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Biomass",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जैवभार",
+  "meaning": "The total mass of biological material in a given area.",
+  "example": "Students discussed biomass while examining crop production and farm management practices.",
+  "extra": "biomass · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Biomass”?",
+  "opts": [
+   "The total mass of biological material in a given area.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Budding",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कलिका कलम",
+  "meaning": "A grafting method that uses a single bud as the scion.",
+  "example": "Students discussed budding while examining crop production and farm management practices.",
+  "extra": "budding · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Budding”?",
+  "opts": [
+   "A grafting method that uses a single bud as the scion.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Check basin irrigation",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्यारी सिंचाई",
+  "meaning": "Irrigation in small level basins separated by low bunds.",
+  "example": "Students discussed check basin irrigation while examining crop production and farm management practices.",
+  "extra": "check basin irrigation · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Check basin irrigation”?",
+  "opts": [
+   "Irrigation in small level basins separated by low bunds.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Cold chain",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "शीत श्रृंखला",
+  "meaning": "Temperature-controlled handling and transport of perishable products.",
+  "example": "Students discussed cold chain while examining crop production and farm management practices.",
+  "extra": "cold chain · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Cold chain”?",
+  "opts": [
+   "Temperature-controlled handling and transport of perishable products.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Cropping intensity",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "फसल सघनता",
+  "meaning": "The gross cropped area expressed as a percentage of net sown area.",
+  "example": "Students discussed cropping intensity while examining crop production and farm management practices.",
+  "extra": "cropping intensity · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Cropping intensity”?",
+  "opts": [
+   "The gross cropped area expressed as a percentage of net sown area.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Curing",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्योरिंग",
+  "meaning": "A post-harvest process that helps certain produce develop a protective skin.",
+  "example": "Students discussed curing while examining crop production and farm management practices.",
+  "extra": "curing · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Curing”?",
+  "opts": [
+   "A post-harvest process that helps certain produce develop a protective skin.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Days to maturity",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परिपक्वता अवधि",
+  "meaning": "The time from sowing or planting until a crop reaches maturity.",
+  "example": "Students discussed days to maturity while examining crop production and farm management practices.",
+  "extra": "days to maturity · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Days to maturity”?",
+  "opts": [
+   "The time from sowing or planting until a crop reaches maturity.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Desiccation",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "निर्जलीकरण",
+  "meaning": "Excessive drying or loss of moisture.",
+  "example": "Students discussed desiccation while examining crop production and farm management practices.",
+  "extra": "desiccation · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Desiccation”?",
+  "opts": [
+   "Excessive drying or loss of moisture.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Drainage",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "जल निकास",
+  "meaning": "Removal of excess water from soil or land.",
+  "example": "Students discussed drainage while examining crop production and farm management practices.",
+  "extra": "drainage · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Drainage”?",
+  "opts": [
+   "Removal of excess water from soil or land.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Economic threshold",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आर्थिक सीमा",
+  "meaning": "The pest level at which control action is justified economically.",
+  "example": "Students discussed economic threshold while examining crop production and farm management practices.",
+  "extra": "economic threshold · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Economic threshold”?",
+  "opts": [
+   "The pest level at which control action is justified economically.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Erosion control",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अपरदन नियंत्रण",
+  "meaning": "Practices that reduce the removal of soil.",
+  "example": "Students discussed erosion control while examining crop production and farm management practices.",
+  "extra": "erosion control · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Erosion control”?",
+  "opts": [
+   "Practices that reduce the removal of soil.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Fallow land",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "परती भूमि",
+  "meaning": "Land left uncropped for a period to restore or conserve resources.",
+  "example": "Students discussed fallow land while examining crop production and farm management practices.",
+  "extra": "fallow land · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Fallow land”?",
+  "opts": [
+   "Land left uncropped for a period to restore or conserve resources.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Fertiliser placement",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "उर्वरक स्थान निर्धारण",
+  "meaning": "Positioning fertiliser in soil relative to seed or plant roots.",
+  "example": "Students discussed fertiliser placement while examining crop production and farm management practices.",
+  "extra": "fertiliser placement · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Fertiliser placement”?",
+  "opts": [
+   "Positioning fertiliser in soil relative to seed or plant roots.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Agriculture",
+  "category": "AGRICULTURE · TERM",
+  "word": "Food loss",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "खाद्य हानि",
+  "meaning": "Reduction in edible food quantity or quality along the supply chain.",
+  "example": "Students discussed food loss while examining crop production and farm management practices.",
+  "extra": "food loss · agricultural practice",
+  "tip": "Connect the term with a field example and distinguish it from related agricultural concepts.",
+  "q": "Which description best matches “Food loss”?",
+  "opts": [
+   "Reduction in edible food quantity or quality along the supply chain.",
+   "A type of office correspondence",
+   "A method unrelated to farming"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Thank you for your email. I will review the details and respond shortly.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आपके ईमेल के लिए धन्यवाद। मैं विवरण देखकर शीघ्र उत्तर दूँगा/दूँगी।",
+  "meaning": "A courteous acknowledgement that sets an expectation for a reply.",
+  "example": "In a professional email, you could write: “Thank you for your email. I will review the details and respond shortly.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "A courteous acknowledgement that sets an expectation for a reply.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I am writing to request an update on the application.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं आवेदन की स्थिति जानने के लिए लिख रहा/रही हूँ।",
+  "meaning": "A formal sentence for asking about application progress.",
+  "example": "In a professional email, you could write: “I am writing to request an update on the application.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "A formal sentence for asking about application progress.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please let me know if you need any additional information.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यदि अतिरिक्त जानकारी चाहिए तो कृपया बताइए।",
+  "meaning": "Offer further help or documents in a professional exchange.",
+  "example": "In a professional email, you could write: “Please let me know if you need any additional information.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Offer further help or documents in a professional exchange.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I have attached the revised document for your reference.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आपके संदर्भ हेतु संशोधित दस्तावेज़ संलग्न है।",
+  "meaning": "Tell a recipient that an updated file is attached.",
+  "example": "In a professional email, you could write: “I have attached the revised document for your reference.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Tell a recipient that an updated file is attached.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Could we schedule a meeting at a convenient time?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या सुविधाजनक समय पर बैठक तय कर सकते हैं?",
+  "meaning": "Propose arranging a meeting while respecting availability.",
+  "example": "In a professional email, you could write: “Could we schedule a meeting at a convenient time?”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Propose arranging a meeting while respecting availability.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I apologise for the delay in my response.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "उत्तर में देरी के लिए क्षमा चाहता/चाहती हूँ।",
+  "meaning": "A professional apology for replying later than expected.",
+  "example": "In a professional email, you could write: “I apologise for the delay in my response.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "A professional apology for replying later than expected.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I appreciate your time and consideration.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आपके समय और विचार के लिए धन्यवाद।",
+  "meaning": "A polite closing expression in formal communication.",
+  "example": "In a professional email, you could write: “I appreciate your time and consideration.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "A polite closing expression in formal communication.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The requested information is provided below.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनुरोधित जानकारी नीचे दी गई है।",
+  "meaning": "Introduce details that follow in a formal message.",
+  "example": "In a professional email, you could write: “The requested information is provided below.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Introduce details that follow in a formal message.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will complete the task by the agreed deadline.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं सहमत समय-सीमा तक कार्य पूरा करूँगा/करूँगी।",
+  "meaning": "Confirm responsibility and a delivery date.",
+  "example": "In a professional email, you could write: “I will complete the task by the agreed deadline.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Confirm responsibility and a delivery date.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please find the meeting summary attached.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया संलग्न बैठक सारांश देखें।",
+  "meaning": "Direct colleagues to an attached meeting record.",
+  "example": "In a professional email, you could write: “Please find the meeting summary attached.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Direct colleagues to an attached meeting record.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I would like to confirm my availability for the meeting.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं बैठक में अपनी उपलब्धता की पुष्टि करना चाहता/चाहती हूँ।",
+  "meaning": "State that you can attend a scheduled meeting.",
+  "example": "In a professional email, you could write: “I would like to confirm my availability for the meeting.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "State that you can attend a scheduled meeting.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The report is ready for your review.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "रिपोर्ट आपकी समीक्षा के लिए तैयार है।",
+  "meaning": "Notify a supervisor or colleague that a report can be checked.",
+  "example": "In a professional email, you could write: “The report is ready for your review.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Notify a supervisor or colleague that a report can be checked.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will share the final version after incorporating the feedback.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सुझाव शामिल करने के बाद अंतिम संस्करण साझा करूँगा/करूँगी।",
+  "meaning": "Explain when a final document will be sent.",
+  "example": "In a professional email, you could write: “I will share the final version after incorporating the feedback.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Explain when a final document will be sent.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Could you please confirm receipt of the documents?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप दस्तावेज़ प्राप्त होने की पुष्टि करेंगे?",
+  "meaning": "Ask the recipient to acknowledge receiving files.",
+  "example": "In a professional email, you could write: “Could you please confirm receipt of the documents?”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Ask the recipient to acknowledge receiving files.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I am available to discuss the matter further.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं इस विषय पर आगे चर्चा के लिए उपलब्ध हूँ।",
+  "meaning": "Offer a follow-up conversation.",
+  "example": "In a professional email, you could write: “I am available to discuss the matter further.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Offer a follow-up conversation.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Thank you for bringing this to my attention.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इस ओर ध्यान दिलाने के लिए धन्यवाद।",
+  "meaning": "Acknowledge that someone has pointed out an issue.",
+  "example": "In a professional email, you could write: “Thank you for bringing this to my attention.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Acknowledge that someone has pointed out an issue.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will coordinate the next steps with the team.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं टीम के साथ अगले चरणों का समन्वय करूँगा/करूँगी।",
+  "meaning": "Describe responsibility for organising follow-up work.",
+  "example": "In a professional email, you could write: “I will coordinate the next steps with the team.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Describe responsibility for organising follow-up work.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The issue has been resolved.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "समस्या का समाधान कर दिया गया है।",
+  "meaning": "Provide a concise status update after fixing a problem.",
+  "example": "In a professional email, you could write: “The issue has been resolved.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Provide a concise status update after fixing a problem.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We are currently reviewing the submitted information.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हम वर्तमान में प्रस्तुत जानकारी की समीक्षा कर रहे हैं।",
+  "meaning": "Explain that a review is in progress.",
+  "example": "In a professional email, you could write: “We are currently reviewing the submitted information.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Explain that a review is in progress.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please use the latest version of the file.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया फ़ाइल का नवीनतम संस्करण उपयोग करें।",
+  "meaning": "Prevent colleagues from working with an outdated document.",
+  "example": "In a professional email, you could write: “Please use the latest version of the file.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Prevent colleagues from working with an outdated document.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will keep you informed of any developments.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं आपको आगे की प्रगति से अवगत कराता/कराती रहूँगा।",
+  "meaning": "Promise to share important updates.",
+  "example": "In a professional email, you could write: “I will keep you informed of any developments.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Promise to share important updates.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The meeting has been rescheduled to the following date.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बैठक की तिथि बदलकर निम्नलिखित कर दी गई है।",
+  "meaning": "Communicate a change in meeting date.",
+  "example": "In a professional email, you could write: “The meeting has been rescheduled to the following date.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Communicate a change in meeting date.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please review the highlighted sections.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया चिह्नित अनुभागों की समीक्षा करें।",
+  "meaning": "Direct attention to specific parts of a document.",
+  "example": "In a professional email, you could write: “Please review the highlighted sections.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Direct attention to specific parts of a document.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I have noted your suggestions.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैंने आपके सुझाव नोट कर लिए हैं।",
+  "meaning": "Acknowledge receipt of feedback or recommendations.",
+  "example": "In a professional email, you could write: “I have noted your suggestions.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Acknowledge receipt of feedback or recommendations.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We will proceed once approval is received.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनुमोदन प्राप्त होने के बाद हम आगे बढ़ेंगे।",
+  "meaning": "Explain that work depends on formal approval.",
+  "example": "In a professional email, you could write: “We will proceed once approval is received.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Explain that work depends on formal approval.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The necessary corrections have been made.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आवश्यक सुधार कर दिए गए हैं।",
+  "meaning": "Confirm that requested edits are complete.",
+  "example": "In a professional email, you could write: “The necessary corrections have been made.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Confirm that requested edits are complete.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I would appreciate your guidance on this matter.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इस विषय पर आपके मार्गदर्शन की अपेक्षा है।",
+  "meaning": "Request advice respectfully from a senior colleague.",
+  "example": "In a professional email, you could write: “I would appreciate your guidance on this matter.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Request advice respectfully from a senior colleague.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please share the supporting documents when available.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "उपलब्ध होने पर कृपया सहायक दस्तावेज़ साझा करें।",
+  "meaning": "Request evidence or documents needed for a task.",
+  "example": "In a professional email, you could write: “Please share the supporting documents when available.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Request evidence or documents needed for a task.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I am following up on my previous message.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं अपने पिछले संदेश के संबंध में पुनः संपर्क कर रहा/रही हूँ।",
+  "meaning": "Politely remind someone about an earlier communication.",
+  "example": "In a professional email, you could write: “I am following up on my previous message.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Politely remind someone about an earlier communication.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The work is progressing as planned.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कार्य योजना के अनुसार आगे बढ़ रहा है।",
+  "meaning": "Give a positive status update.",
+  "example": "In a professional email, you could write: “The work is progressing as planned.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Give a positive status update.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We may need to revise the timeline.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हमें समय-सीमा में संशोधन करना पड़ सकता है।",
+  "meaning": "Indicate that the schedule may require adjustment.",
+  "example": "In a professional email, you could write: “We may need to revise the timeline.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Indicate that the schedule may require adjustment.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will verify the figures before submission.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रस्तुति से पहले मैं आँकड़ों की पुष्टि करूँगा/करूँगी।",
+  "meaning": "Promise to check numerical accuracy.",
+  "example": "In a professional email, you could write: “I will verify the figures before submission.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Promise to check numerical accuracy.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please let me know your preferred time.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया अपना सुविधाजनक समय बताइए।",
+  "meaning": "Ask someone to suggest a suitable time.",
+  "example": "In a professional email, you could write: “Please let me know your preferred time.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Ask someone to suggest a suitable time.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The request has been forwarded to the concerned section.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनुरोध संबंधित अनुभाग को भेज दिया गया है।",
+  "meaning": "Explain that a request has been sent to the responsible office.",
+  "example": "In a professional email, you could write: “The request has been forwarded to the concerned section.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Explain that a request has been sent to the responsible office.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We are awaiting confirmation from the department.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हम विभाग से पुष्टि की प्रतीक्षा कर रहे हैं।",
+  "meaning": "Report that a response is still pending.",
+  "example": "In a professional email, you could write: “We are awaiting confirmation from the department.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Report that a response is still pending.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will address the comments in the next draft.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं अगले मसौदे में टिप्पणियों का समाधान करूँगा/करूँगी।",
+  "meaning": "Explain how feedback will be incorporated.",
+  "example": "In a professional email, you could write: “I will address the comments in the next draft.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Explain how feedback will be incorporated.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please ensure that all fields are completed.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया सुनिश्चित करें कि सभी फ़ील्ड भरे गए हैं।",
+  "meaning": "Give a clear instruction for a complete form.",
+  "example": "In a professional email, you could write: “Please ensure that all fields are completed.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Give a clear instruction for a complete form.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The documents have been received successfully.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "दस्तावेज़ सफलतापूर्वक प्राप्त हो गए हैं।",
+  "meaning": "Confirm that required documents arrived.",
+  "example": "In a professional email, you could write: “The documents have been received successfully.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Confirm that required documents arrived.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I am writing to seek your approval.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं आपकी स्वीकृति प्राप्त करने हेतु लिख रहा/रही हूँ।",
+  "meaning": "Make a formal request for authorisation.",
+  "example": "In a professional email, you could write: “I am writing to seek your approval.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Make a formal request for authorisation.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The matter requires immediate attention.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इस विषय पर तत्काल ध्यान देने की आवश्यकता है।",
+  "meaning": "Communicate urgency in a professional tone.",
+  "example": "In a professional email, you could write: “The matter requires immediate attention.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Communicate urgency in a professional tone.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please contact me if you encounter any difficulty.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "किसी कठिनाई पर कृपया मुझसे संपर्क करें।",
+  "meaning": "Offer support if a colleague faces a problem.",
+  "example": "In a professional email, you could write: “Please contact me if you encounter any difficulty.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Offer support if a colleague faces a problem.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will share the details with the relevant team.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं विवरण संबंधित टीम के साथ साझा करूँगा/करूँगी।",
+  "meaning": "Explain who will receive the information.",
+  "example": "In a professional email, you could write: “I will share the details with the relevant team.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Explain who will receive the information.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The proposed changes are ready for discussion.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रस्तावित बदलाव चर्चा के लिए तैयार हैं।",
+  "meaning": "Invite review of suggested revisions.",
+  "example": "In a professional email, you could write: “The proposed changes are ready for discussion.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Invite review of suggested revisions.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We have received your request and will process it.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आपका अनुरोध प्राप्त हुआ है और इसे संसाधित किया जाएगा।",
+  "meaning": "Acknowledge a request and explain the next action.",
+  "example": "In a professional email, you could write: “We have received your request and will process it.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Acknowledge a request and explain the next action.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please submit the form before the deadline.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया अंतिम तिथि से पहले फॉर्म जमा करें।",
+  "meaning": "Give a clear deadline-related instruction.",
+  "example": "In a professional email, you could write: “Please submit the form before the deadline.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Give a clear deadline-related instruction.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will provide an update once the review is complete.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "समीक्षा पूरी होने पर मैं जानकारी दूँगा/दूँगी।",
+  "meaning": "Set an expectation for a future status update.",
+  "example": "In a professional email, you could write: “I will provide an update once the review is complete.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Set an expectation for a future status update.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The attached file contains the required details.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "संलग्न फ़ाइल में आवश्यक विवरण हैं।",
+  "meaning": "Explain the purpose of an attachment.",
+  "example": "In a professional email, you could write: “The attached file contains the required details.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Explain the purpose of an attachment.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Could you please clarify the expected format?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप अपेक्षित प्रारूप स्पष्ट करेंगे?",
+  "meaning": "Ask for format requirements before preparing work.",
+  "example": "In a professional email, you could write: “Could you please clarify the expected format?”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Ask for format requirements before preparing work.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Thank you for your prompt assistance.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "शीघ्र सहायता के लिए धन्यवाद।",
+  "meaning": "Acknowledge quick help in a formal tone.",
+  "example": "In a professional email, you could write: “Thank you for your prompt assistance.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Acknowledge quick help in a formal tone.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I have completed the assigned responsibilities.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैंने सौंपे गए दायित्व पूरे कर लिए हैं।",
+  "meaning": "Report completion of assigned work.",
+  "example": "In a professional email, you could write: “I have completed the assigned responsibilities.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Report completion of assigned work.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The matter has been placed before the committee.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "विषय समिति के समक्ष रखा गया है।",
+  "meaning": "Report that an issue has been submitted for committee consideration.",
+  "example": "In a professional email, you could write: “The matter has been placed before the committee.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Report that an issue has been submitted for committee consideration.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We will take the necessary action accordingly.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हम तदनुसार आवश्यक कार्रवाई करेंगे।",
+  "meaning": "State that appropriate action will follow.",
+  "example": "In a professional email, you could write: “We will take the necessary action accordingly.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "State that appropriate action will follow.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please retain a copy for your records.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया अपने अभिलेख के लिए एक प्रति रखें।",
+  "meaning": "Ask the recipient to keep a copy.",
+  "example": "In a professional email, you could write: “Please retain a copy for your records.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Ask the recipient to keep a copy.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I would like to bring this issue to your notice.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं इस मुद्दे को आपके संज्ञान में लाना चाहता/चाहती हूँ।",
+  "meaning": "Formally draw attention to a matter.",
+  "example": "In a professional email, you could write: “I would like to bring this issue to your notice.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Formally draw attention to a matter.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The revised schedule is attached for your information.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "संशोधित समय-सारणी आपकी जानकारी हेतु संलग्न है।",
+  "meaning": "Share an updated timetable.",
+  "example": "In a professional email, you could write: “The revised schedule is attached for your information.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Share an updated timetable.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We appreciate your cooperation and support.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आपके सहयोग और समर्थन के लिए धन्यवाद।",
+  "meaning": "Thank someone for working collaboratively.",
+  "example": "In a professional email, you could write: “We appreciate your cooperation and support.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Thank someone for working collaboratively.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please acknowledge this message.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया इस संदेश की प्राप्ति स्वीकार करें।",
+  "meaning": "Request confirmation that a message has been received.",
+  "example": "In a professional email, you could write: “Please acknowledge this message.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Request confirmation that a message has been received.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The required action has been completed.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आवश्यक कार्रवाई पूरी कर दी गई है।",
+  "meaning": "Confirm completion of a specified action.",
+  "example": "In a professional email, you could write: “The required action has been completed.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Confirm completion of a specified action.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will be unable to attend due to a prior commitment.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "पूर्व प्रतिबद्धता के कारण मैं उपस्थित नहीं हो पाऊँगा/पाऊँगी।",
+  "meaning": "Politely explain an absence.",
+  "example": "In a professional email, you could write: “I will be unable to attend due to a prior commitment.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Politely explain an absence.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Could you arrange access to the shared folder?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप साझा फ़ोल्डर की पहुँच उपलब्ध करा सकते हैं?",
+  "meaning": "Request permission or access to shared files.",
+  "example": "In a professional email, you could write: “Could you arrange access to the shared folder?”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Request permission or access to shared files.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The information has been updated in the system.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सिस्टम में जानकारी अद्यतन कर दी गई है।",
+  "meaning": "Report that records have been changed.",
+  "example": "In a professional email, you could write: “The information has been updated in the system.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Report that records have been changed.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We need to confirm the details before proceeding.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आगे बढ़ने से पहले विवरण की पुष्टि आवश्यक है।",
+  "meaning": "Explain why verification is necessary.",
+  "example": "In a professional email, you could write: “We need to confirm the details before proceeding.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Explain why verification is necessary.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will send the minutes after the meeting.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "बैठक के बाद कार्यवृत्त भेजूँगा/भेजूँगी।",
+  "meaning": "Promise to distribute the meeting record.",
+  "example": "In a professional email, you could write: “I will send the minutes after the meeting.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Promise to distribute the meeting record.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please find the requested data in the attached sheet.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनुरोधित आँकड़े संलग्न शीट में देखें।",
+  "meaning": "Direct the recipient to data in an attachment.",
+  "example": "In a professional email, you could write: “Please find the requested data in the attached sheet.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Direct the recipient to data in an attachment.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I am available for a brief discussion this afternoon.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं आज दोपहर संक्षिप्त चर्चा के लिए उपलब्ध हूँ।",
+  "meaning": "Offer a specific window for discussion.",
+  "example": "In a professional email, you could write: “I am available for a brief discussion this afternoon.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Offer a specific window for discussion.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The proposal is being examined by the concerned authority.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रस्ताव संबंधित प्राधिकारी द्वारा जाँचा जा रहा है।",
+  "meaning": "Report that a proposal is under official review.",
+  "example": "In a professional email, you could write: “The proposal is being examined by the concerned authority.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Report that a proposal is under official review.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We will inform you of the decision in due course.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "समय आने पर निर्णय की जानकारी दी जाएगी।",
+  "meaning": "Explain that a decision will be communicated later.",
+  "example": "In a professional email, you could write: “We will inform you of the decision in due course.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Explain that a decision will be communicated later.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please follow the prescribed procedure.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया निर्धारित प्रक्रिया का पालन करें।",
+  "meaning": "Remind someone to follow an established process.",
+  "example": "In a professional email, you could write: “Please follow the prescribed procedure.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Remind someone to follow an established process.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I request you to consider the attached proposal.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "संलग्न प्रस्ताव पर विचार करने का अनुरोध है।",
+  "meaning": "Ask someone formally to review a proposal.",
+  "example": "In a professional email, you could write: “I request you to consider the attached proposal.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Ask someone formally to review a proposal.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The records have been checked and verified.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अभिलेख जाँचकर सत्यापित कर लिए गए हैं।",
+  "meaning": "Confirm that records have undergone checking.",
+  "example": "In a professional email, you could write: “The records have been checked and verified.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Confirm that records have undergone checking.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We regret any inconvenience caused.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हुई असुविधा के लिए हमें खेद है।",
+  "meaning": "Offer a formal apology for inconvenience.",
+  "example": "In a professional email, you could write: “We regret any inconvenience caused.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Offer a formal apology for inconvenience.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please share the final approval once received.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "स्वीकृति मिलते ही कृपया साझा करें।",
+  "meaning": "Request a copy or notice of approval.",
+  "example": "In a professional email, you could write: “Please share the final approval once received.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Request a copy or notice of approval.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will ensure that the instructions are followed.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं निर्देशों का पालन सुनिश्चित करूँगा/करूँगी।",
+  "meaning": "Accept responsibility for compliance.",
+  "example": "In a professional email, you could write: “I will ensure that the instructions are followed.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Accept responsibility for compliance.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The required changes are highlighted in the document.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "दस्तावेज़ में आवश्यक बदलाव चिह्नित हैं।",
+  "meaning": "Show where revisions appear in a file.",
+  "example": "In a professional email, you could write: “The required changes are highlighted in the document.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Show where revisions appear in a file.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Could you provide an estimated completion date?",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "क्या आप पूर्णता की अनुमानित तिथि बता सकते हैं?",
+  "meaning": "Ask when a task is likely to be finished.",
+  "example": "In a professional email, you could write: “Could you provide an estimated completion date?”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Ask when a task is likely to be finished.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We are working to complete the process on time.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हम प्रक्रिया समय पर पूरी करने के लिए कार्य कर रहे हैं।",
+  "meaning": "Report effort to meet a deadline.",
+  "example": "In a professional email, you could write: “We are working to complete the process on time.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Report effort to meet a deadline.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The information should be treated as confidential.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "इस जानकारी को गोपनीय रखा जाना चाहिए।",
+  "meaning": "Remind recipients to protect sensitive information.",
+  "example": "In a professional email, you could write: “The information should be treated as confidential.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Remind recipients to protect sensitive information.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will consult the concerned officer.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं संबंधित अधिकारी से परामर्श करूँगा/करूँगी।",
+  "meaning": "Explain that you will seek guidance from the responsible official.",
+  "example": "In a professional email, you could write: “I will consult the concerned officer.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Explain that you will seek guidance from the responsible official.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please provide the details in the prescribed format.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया निर्धारित प्रारूप में विवरण दें।",
+  "meaning": "Request information in the required template.",
+  "example": "In a professional email, you could write: “Please provide the details in the prescribed format.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Request information in the required template.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The submission has been completed successfully.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "प्रस्तुति सफलतापूर्वक पूरी हो गई है।",
+  "meaning": "Confirm successful submission.",
+  "example": "In a professional email, you could write: “The submission has been completed successfully.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Confirm successful submission.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We will review the matter and respond.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हम विषय की समीक्षा करके उत्तर देंगे।",
+  "meaning": "State that the issue will be examined before replying.",
+  "example": "In a professional email, you could write: “We will review the matter and respond.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "State that the issue will be examined before replying.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I am sharing this for your kind information.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यह आपकी जानकारी हेतु साझा कर रहा/रही हूँ।",
+  "meaning": "Introduce information being sent for awareness.",
+  "example": "In a professional email, you could write: “I am sharing this for your kind information.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Introduce information being sent for awareness.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please let me know if further action is required.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "यदि आगे कोई कार्रवाई आवश्यक हो तो बताइए।",
+  "meaning": "Ask whether additional work is needed.",
+  "example": "In a professional email, you could write: “Please let me know if further action is required.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Ask whether additional work is needed.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The deadline has been extended until…",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अंतिम तिथि … तक बढ़ा दी गई है।",
+  "meaning": "Communicate a revised due date.",
+  "example": "In a professional email, you could write: “The deadline has been extended until…”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Communicate a revised due date.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I would like to request a short extension.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं थोड़े समय के विस्तार का अनुरोध करना चाहता/चाहती हूँ।",
+  "meaning": "Politely ask for more time.",
+  "example": "In a professional email, you could write: “I would like to request a short extension.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Politely ask for more time.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The issue has been brought to the attention of the team.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "टीम के ध्यान में यह मुद्दा लाया गया है।",
+  "meaning": "Report that colleagues have been informed.",
+  "example": "In a professional email, you could write: “The issue has been brought to the attention of the team.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Report that colleagues have been informed.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please check the entries for accuracy.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया प्रविष्टियों की सटीकता जाँचें।",
+  "meaning": "Ask someone to verify data entries.",
+  "example": "In a professional email, you could write: “Please check the entries for accuracy.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Ask someone to verify data entries.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "I will update the register accordingly.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "मैं तदनुसार रजिस्टर अद्यतन करूँगा/करूँगी।",
+  "meaning": "State that an official record will be updated.",
+  "example": "In a professional email, you could write: “I will update the register accordingly.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "State that an official record will be updated.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The requested clarification is provided below.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "अनुरोधित स्पष्टीकरण नीचे दिया गया है।",
+  "meaning": "Introduce an explanation responding to a query.",
+  "example": "In a professional email, you could write: “The requested clarification is provided below.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Introduce an explanation responding to a query.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Thank you for your continued cooperation.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आपके निरंतर सहयोग के लिए धन्यवाद।",
+  "meaning": "Acknowledge ongoing support.",
+  "example": "In a professional email, you could write: “Thank you for your continued cooperation.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Acknowledge ongoing support.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "We look forward to your response.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "हमें आपके उत्तर की प्रतीक्षा रहेगी।",
+  "meaning": "A courteous closing that anticipates a reply.",
+  "example": "In a professional email, you could write: “We look forward to your response.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "A courteous closing that anticipates a reply.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The attached statement is submitted for your consideration.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "संलग्न विवरण आपके विचारार्थ प्रस्तुत है।",
+  "meaning": "Formally present a document for review.",
+  "example": "In a professional email, you could write: “The attached statement is submitted for your consideration.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Formally present a document for review.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Kindly acknowledge the revised instructions.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "कृपया संशोधित निर्देशों की प्राप्ति स्वीकार करें।",
+  "meaning": "Request confirmation that updated directions have been received.",
+  "example": "In a professional email, you could write: “Kindly acknowledge the revised instructions.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Request confirmation that updated directions have been received.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "The requested action will be completed after verification.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "सत्यापन के बाद अनुरोधित कार्रवाई पूरी की जाएगी।",
+  "meaning": "Explain that checking will take place before the action is finalised.",
+  "example": "In a professional email, you could write: “The requested action will be completed after verification.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Explain that checking will take place before the action is finalised.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ },
+ {
+  "type": "Professional",
+  "category": "PROFESSIONAL · SENTENCE",
+  "word": "Please do not hesitate to contact me.",
+  "ipa": "Tap Listen to hear the pronunciation.",
+  "hi": "आवश्यकता होने पर मुझसे संपर्क करने में संकोच न करें।",
+  "meaning": "Invite the recipient to get in touch if needed.",
+  "example": "In a professional email, you could write: “Please do not hesitate to contact me.”",
+  "extra": "professional email · workplace communication",
+  "tip": "Use a courteous tone and adapt the sentence to the recipient and situation.",
+  "q": "What makes this sentence professionally useful?",
+  "opts": [
+   "Invite the recipient to get in touch if needed.",
+   "It uses an insulting tone",
+   "It avoids communicating the purpose"
+  ],
+  "correct": 0
+ }
 ];
 const spotlightEpoch = new Date(new Date().getFullYear(),0,1);
 const spotlightToday = new Date();
