@@ -2776,6 +2776,7 @@ $("#saveModuleAnnotation")?.addEventListener("click",()=>{
 });
 
 $("#backToLearning")?.addEventListener("click",closeLearningModule);
+$("#backToLearningBottom")?.addEventListener("click",closeLearningModule);
 // Stage 3 interactive learning activities. Feedback is rule-based guidance, not AI grading.
 const stage3GrammarQuestions = [
  {q:"Choose the grammatically correct sentence.",o:["She go to the library every day.","She goes to the library every day.","She going to the library every day."],a:1,e:"Use 'goes' with the third-person singular subject 'she' in the simple present."},
