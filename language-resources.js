@@ -218,11 +218,11 @@
   function renderQuiz(){
     const root=$('#resourceVocabularyQuiz');if(!root)return;
     if(quizState.index>=quizState.questions.length){
-      root.innerHTML=`<div class="resource-quiz-result"><strong>Practice complete</strong><p>Your score: ${quizState.score} / ${quizState.questions.length}</p><p>${quizState.score>=16?'Excellent recall.':quizState.score>=12?'Good progress. Review the explanations.':'Keep practising. Revisit the dictionary examples and try again.'}</p><button type="button" class="btn btn-teal" id="restartResourceQuiz">Try another 5 questions</button></div>`;
+      root.innerHTML=`<div class="resource-quiz-result"><strong>Practice complete</strong><p>Your score: ${quizState.score} / ${quizState.questions.length}</p><p>${quizState.score>=16?'Excellent recall.':quizState.score>=12?'Good progress. Review the explanations.':'Keep practising. Revisit the dictionary examples and try again.'}</p><button type="button" class="btn btn-teal" id="restartResourceQuiz">Try another 20-question test</button></div>`;
       $('#restartResourceQuiz')?.addEventListener('click',makeQuiz);return;
     }
     const q=quizState.questions[quizState.index];
-    root.innerHTML=`<div class="resource-quiz-head"><span>QUICK VOCABULARY CHECK</span><span>QUESTION ${quizState.index+1} OF ${quizState.questions.length}</span></div><div class="resource-quiz-progress"><span style="width:${(quizState.index+1)/quizState.questions.length*100}%"></span></div><h3>What does “${escapeHTML(q.correct.word)}” mean?</h3><div class="resource-quiz-options">${q.options.map((w,i)=>`<button type="button" class="resource-quiz-option" data-quiz-answer="${w.id}">${String.fromCharCode(65+i)}. ${escapeHTML(w.meaning)}</button>`).join('')}</div><p id="resourceQuizFeedback" class="resource-quiz-feedback" aria-live="polite">Choose the best meaning to receive feedback.</p><div class="resource-quiz-bottom"><span>Score: ${quizState.score}</span><button type="button" class="btn btn-teal" id="resourceQuizNext" disabled>${quizState.index===quizState.questions.length-1?'Finish test':'Next question →'}</button></div>`;
+    root.innerHTML=`<div class="resource-quiz-head"><span>VOCABULARY PRACTICE TEST</span><span>QUESTION ${quizState.index+1} OF ${quizState.questions.length}</span></div><div class="resource-quiz-progress"><span style="width:${(quizState.index+1)/quizState.questions.length*100}%"></span></div><h3>What does “${escapeHTML(q.correct.word)}” mean?</h3><div class="resource-quiz-options">${q.options.map((w,i)=>`<button type="button" class="resource-quiz-option" data-quiz-answer="${w.id}">${String.fromCharCode(65+i)}. ${escapeHTML(w.meaning)}</button>`).join('')}</div><p id="resourceQuizFeedback" class="resource-quiz-feedback" aria-live="polite">Choose the best meaning to receive feedback.</p><div class="resource-quiz-bottom"><span>Score: ${quizState.score}</span><button type="button" class="btn btn-teal" id="resourceQuizNext" disabled>${quizState.index===quizState.questions.length-1?'Finish test':'Next question →'}</button></div>`;
     root.querySelectorAll('[data-quiz-answer]').forEach(btn=>btn.addEventListener('click',()=>{
       if(quizState.answered)return;quizState.answered=true;
       const correct=Number(btn.dataset.quizAnswer)===q.correct.id;if(correct)quizState.score++;
@@ -245,8 +245,9 @@
     try{
       if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(phrase);
       else {const area=document.createElement('textarea');area.value=phrase;document.body.append(area);area.select();document.execCommand('copy');area.remove();}
-      const status=$('#resourcePhraseStatus');if(status)status.textContent=`Copied: “${phrase}”`;
-    }catch(_){const status=$('#resourcePhraseStatus');if(status)status.textContent=phrase;}
+      if('speechSynthesis' in window){speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(phrase);utterance.lang='en-GB';utterance.rate=Number($('#dictionarySpeechRate')?.value||1);speechSynthesis.speak(utterance);}
+      const status=$('#resourcePhraseStatus');if(status)status.textContent=`Copied and playing: “${phrase}”`;
+    }catch(_){const status=$('#resourcePhraseStatus');if(status)status.textContent=`Phrase: ${phrase}`;}
   });
 
   // Initialise every dashboard metric as well as the interactive learning panels.
