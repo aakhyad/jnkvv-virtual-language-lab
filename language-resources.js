@@ -253,21 +253,17 @@
     }
   });
   function renderVocabularyTargets(){
-    const actualTotal=$('#resourceActualTotal');if(actualTotal)actualTotal.textContent=WORDS.length.toLocaleString();
-    Object.entries(VOCABULARY_TARGETS).forEach(([key,item])=>{
+    Object.keys(VOCABULARY_TARGETS).forEach(key=>{
       const actual=WORDS.filter(w=>categoryKey(w.category)===key).length;
-      const count=$(`[data-target-actual="${key}"]`);if(count)count.textContent=actual.toLocaleString();
-      const bar=$(`[data-target-progress="${key}"]`);if(bar)bar.style.width=`${Math.min(100,actual/item.target*100)}%`;
+      const count=$(`[data-target-actual="${key}"]`);
+      if(count)count.textContent=actual.toLocaleString();
       const explore=$(`[data-explore-category="${key}"]`);
       const practise=$(`[data-practise-category="${key}"]`);
-      if(explore){explore.disabled=actual===0;explore.textContent=actual===0?'No words yet':'Explore words';}
-      if(practise){const questionCount=VOCABULARY_QUESTION_BANK.filter(q=>q.category===key).length;practise.disabled=questionCount<4;practise.textContent=questionCount<4?'Practice unavailable':`Practise (${questionCount} bank questions)`;}
+      if(explore){explore.disabled=actual===0;explore.textContent=actual===0?'No entries yet':(key==='idioms'?'Explore entries':'Explore words');}
+      if(practise){const questionCount=VOCABULARY_QUESTION_BANK.filter(q=>q.category===key).length;practise.disabled=questionCount<4;practise.textContent=questionCount<4?'Practice unavailable':`Practise (${questionCount} questions)`;}
     });
   }
-  function renderResourceDashboard(){
-    // The former personal dashboard has been removed. Keep the collection counts current.
-    renderVocabularyTargets();
-  }
+  function renderResourceDashboard(){renderVocabularyTargets();}
   function renderLevel(){
     const item=LEVELS[state.level];
     if($('#cefrLevelName')) $('#cefrLevelName').textContent=`${state.level} · ${item.name}`;
