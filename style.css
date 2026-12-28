@@ -2158,51 +2158,17 @@ body.learning-module-open .site-footer { display:none; }
 @media (max-width: 560px) { .communication-six-grid { grid-template-columns: 1fr; } }
 
 
-/* Daily English Spotlight — scoped styles; other site sections remain unchanged. */
-.spotlight-shell{max-width:1280px;margin:0 auto;border:1px solid #dfe9e8;border-radius:22px;background:#fbfdfd;padding:28px;box-shadow:0 12px 36px rgba(16,43,78,.035)}
-.spotlight-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:22px}
-.spotlight-heading h2{font:800 27px/1.2 Manrope, sans-serif;color:var(--navy);margin:5px 0 7px}
-.spotlight-intro{font-size:13px;color:#718195;margin:0;max-width:690px}
-.spotlight-date-wrap{display:flex;flex-direction:column;gap:5px;text-align:right;color:#718195}
-.spotlight-date-label,.spotlight-date-wrap strong{font-size:9px;letter-spacing:1.2px;font-weight:800}
-.spotlight-date-wrap strong{color:var(--teal);font-size:10px}
-.spotlight-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.spotlight-filter{border:1px solid #dce7e6;border-radius:22px;background:#fff;color:#53677a;padding:8px 14px;font-size:11px;font-weight:750;cursor:pointer;transition:.2s}
-.spotlight-filter:hover,.spotlight-filter.active{background:#123d55;border-color:#123d55;color:#fff}
-.spotlight-card{display:grid;grid-template-columns:1.55fr .85fr;overflow:hidden;border:1px solid #e0e9e8;border-radius:18px;background:linear-gradient(115deg,#fff 0%,#fbfdfd 65%,#f1f8f7 100%);min-height:360px}
-.spotlight-main{padding:27px 30px}
-.spotlight-meta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.spotlight-day-label{font-size:9px;letter-spacing:1.15px;color:#8594a1;font-weight:800}
-.spotlight-main h2{font:800 clamp(27px,3.3vw,39px)/1.15 Manrope,sans-serif;color:var(--navy);letter-spacing:-1px;margin:15px 0 3px}
-.spotlight-hindi{font-size:13px;color:#16877f;font-weight:750;margin:0 0 12px}
-.spotlight-example-box{margin:18px 0 14px;padding:14px 17px;border-left:3px solid #20a69a;background:#eef8f6;border-radius:0 12px 12px 0}
-.spotlight-example-box span,.spotlight-detail span{font-size:8px;letter-spacing:1.25px;font-weight:850;color:#23877f}
-.spotlight-example-box p{font-size:12px;color:#4c6173;line-height:1.65;margin:7px 0 0}
-.spotlight-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.spotlight-detail{border:1px solid #e3ebea;border-radius:12px;padding:12px 14px;background:#fff}
-.spotlight-detail p{font-size:10px;line-height:1.55;color:#657688;margin:7px 0 0}
-.spotlight-actions{margin-top:17px}
-.spotlight-save{border:1px solid #dce7e5;background:#fff;border-radius:10px;padding:11px 15px;color:#29465a;font-size:11px;font-weight:800;cursor:pointer}
-.spotlight-save:hover{border-color:#20a69a;color:#16877f}
-.spotlight-save-status{font-size:9px;color:#8795a1;margin:8px 0 0}
-.spotlight-visual-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:320px;padding:25px;background:radial-gradient(circle at 50% 40%,#e5f7f2,#f1f7f8 68%,#eaf1f5);text-align:center}
-.spotlight-visual-panel img{display:block;width:min(100%,270px);height:220px;object-fit:contain}
-.spotlight-visual-panel p{font-size:9px;letter-spacing:1.5px;color:#31566b;font-weight:850;margin:10px 0 7px}
-.spotlight-visual-note{font-size:7px;letter-spacing:1.5px;color:#8b9aa5}
-.spotlight-quiz{margin-top:15px;border:1px solid #dfe9e8;border-radius:15px;padding:20px;background:#fff}
-.spotlight-quiz[hidden]{display:none}
-.spotlight-quiz-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.spotlight-kicker{font-size:8px;letter-spacing:1.3px;color:#16877f;font-weight:850}
-.spotlight-quiz-heading h3{font:800 18px Manrope;color:var(--navy);margin:5px 0}
-.spotlight-quiz-time{font-size:9px;color:#6f8292;border-radius:20px;background:#eef7f5;padding:7px 10px}
-#spotlightQuizQuestion{font-size:12px;color:#4e6274;font-weight:700}
-.spotlight-quiz-options{display:flex;flex-wrap:wrap;gap:9px}
-.spotlight-option{border:1px solid #dce6e5;border-radius:10px;background:#fff;color:#3d5366;padding:10px 13px;text-align:left;font-size:11px;cursor:pointer}
-.spotlight-option.correct{background:#e9f7f0;border-color:#36a879;color:#176b4b;font-weight:800}
-.spotlight-option.incorrect{background:#fff0ef;border-color:#d96a61;color:#a43b34}
-.spotlight-option:disabled{cursor:default}
-.spotlight-quiz-feedback{font-size:11px;color:#16877f;font-weight:750;margin:10px 0 0}
-.spotlight-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 2px 0}
-.spotlight-navigation button{border:0;background:transparent;color:#16877f;font-size:11px;font-weight:800;cursor:pointer;padding:7px 0}
-.spotlight-navigation span{font-size:10px;color:#82909d}
-@media(max-width:760px){.spotlight-shell{padding:17px;border-radius:16px}.spotlight-heading{align-items:flex-start;flex-direction:column}.spotlight-date-wrap{text-align:left}.spotlight-card{grid-template-columns:1fr}.spotlight-main{padding:21px 18px}.spotlight-visual-panel{min-height:240px}.spotlight-visual-panel img{height:170px}.spotlight-detail-grid{grid-template-columns:1fr}.spotlight-navigation{flex-wrap:wrap}.spotlight-navigation span{order:3;width:100%;text-align:center}}
+/* Assessment Centre refinements */
+.assessment-benefits{margin-top:25px;padding:17px 18px;border:1px solid rgba(255,255,255,.13);border-radius:13px;background:rgba(255,255,255,.045);color:#d0dce7;font-size:12px;line-height:1.7}
+.assessment-benefits p{margin:0 0 8px!important;color:#fff!important;font-size:12px!important}
+.assessment-benefits ul{margin:0 0 12px;padding-left:19px}
+.assessment-benefits li{margin:3px 0}
+.assessment-benefits .assessment-note{margin:10px 0 0!important;color:#b6c9d8!important;font-size:11px!important}
+.quiz-meta{display:flex;justify-content:space-between;gap:10px;margin:-8px 0 17px;color:#718397;font-size:10px;font-weight:700}
+.quiz-level-score{font-weight:800}
+.quiz-card-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px;padding-top:12px;border-top:1px solid #edf1f3;color:#8190a0;font-size:9px}
+.quiz-reset{padding:0;border:0;background:transparent;color:#718397;font:700 10px inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.quiz-reset:hover{color:#167f78}
+.quiz-card .quiz-bottom p.is-correct{color:#16764f}
+.quiz-card .quiz-bottom p.is-wrong{color:#a33d3d}
+@media(max-width:760px){.assessment-inner{grid-template-columns:1fr;gap:25px}.assessment-benefits{margin-top:18px}.quiz-card-footer{align-items:flex-start;flex-direction:column}}
