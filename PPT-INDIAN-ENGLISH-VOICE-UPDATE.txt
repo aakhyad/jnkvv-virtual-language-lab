@@ -1,0 +1,24 @@
+JNKVV VIRTUAL LANGUAGE LABORATORY
+PPT INDIAN ENGLISH VOICE DEMONSTRATIONS
+
+This update adds a Male-style and Female-style Indian English voice demonstration panel to the existing PPT Creation & Presentation Studio.
+
+Features:
+- Six sample presentation speaking scripts in clear, natural Indian Standard English.
+- Select a male-style or female-style pitch preset.
+- Select slow practice, natural pace or normal presentation pace.
+- Listen to the complete sample script.
+- Repeat the opening sentence.
+- Stop playback.
+- Select 10, 15 or 20-minute practice duration.
+
+IMPORTANT VOICE LIMITATION:
+The website uses the browser's built-in SpeechSynthesis (text-to-speech). The actual available voices depend on the student's operating system, browser and installed language voices. The male-style and female-style options adjust pitch only; they do not guarantee an actual male or female speaker. An en-IN voice is selected when available, otherwise the browser's available English voice is used. For consistent, authentic male and female Indian English voices on all devices, add separately recorded audio files later.
+
+No existing learning modules, Supabase settings, or interview features are intentionally changed.
+
+Deployment:
+1. Replace the project files with the contents of this ZIP in the existing GitHub repository, or copy the three updated files into the existing project.
+2. Commit and push to GitHub.
+3. Allow Netlify to deploy.
+4. Open PPT Creation & Presentation Studio and test the Indian English Voice Demonstrations. Browser audio may require a user click and device audio permission/settings.
