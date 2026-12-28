@@ -103,6 +103,18 @@
       commonError:`Use “${word}” in the context shown. Check that a similar word does not change the meaning.`});
   });
 
+  // Core lookup terms: exact headwords commonly needed in agricultural English.
+  const CORE_LOOKUP_WORDS = [
+    ['agriculture','कृषि','The science, practice and business of cultivating soil, producing crops and raising livestock.','Agriculture supports food security, rural livelihoods and the national economy.','A2','Agriculture','/ˈæɡ.rɪ.kʌl.tʃər/','farming; cultivation','sustainable agriculture','Do not confuse agriculture (the broad field) with farming (the practical activity).'],
+    ['agricultural','कृषि संबंधी','Related to agriculture or farming.','The university offers agricultural education and research programmes.','B1','Agriculture','/ˌæɡ.rɪˈkʌl.tʃər.əl/','farming-related','agricultural research','Use agricultural before a noun, as in agricultural science.'],
+    ['farmer','किसान','A person who cultivates land or raises animals for food or other products.','The extension officer discussed improved practices with the farmer.','A1','Agriculture','/ˈfɑː.mər/','grower; cultivator','smallholder farmer','Farmer refers to a person; farm refers to the land or business.'],
+    ['farm','खेत; कृषि फार्म','An area of land used for growing crops or raising animals.','The students visited a farm to observe crop management practices.','A1','Agriculture','/fɑːm/','agricultural holding','farm management','Use farm as a noun or verb depending on the sentence.'],
+    ['cultivate','खेती करना; जोतना','To prepare land and grow crops, or to develop a skill or quality.','Farmers cultivate suitable varieties according to local conditions.','B1','Agriculture','/ˈkʌl.tɪ.veɪt/','grow; till','cultivate the soil','Cultivate can refer to growing crops or developing something abstract.']
+  ];
+  CORE_LOOKUP_WORDS.forEach(([word,hi,meaning,example,level,category,ipa,synonym,collocation,commonError])=>{
+    if(!WORDS.some(w=>w.word.toLowerCase()===word.toLowerCase())) WORDS.push({id:WORDS.length+1,word,hi,meaning,example,level,category,ipa,synonym,collocation,commonError});
+  });
+
   const STORE = 'jnkvv-stage1-resource-progress-v1';
   let state = {level:'A1', known:[], saved:[], reviews:{}, lastCardId:null};
   try { state = {...state,...JSON.parse(localStorage.getItem(STORE)||'{}')}; } catch(_) {}
@@ -113,11 +125,11 @@
   const levelSelect = $('#cefrLevelSelect');
   if (levelSelect) {
     levelSelect.value = state.level;
-    levelSelect.addEventListener('change',()=>{state.level=levelSelect.value;save();renderLevel();renderDictionary();renderFlashcard();renderResourceDashboard();makeQuiz();});
+    levelSelect.addEventListener('change',()=>{state.level=levelSelect.value;if($('#dictionaryLevel'))$('#dictionaryLevel').value=state.level;save();renderLevel();renderDictionary();renderFlashcard();renderResourceDashboard();makeQuiz();});
   }
   function renderResourceDashboard(){
     const words=$('#resourceWordsAvailable');if(words)words.textContent=WORDS.length.toLocaleString();
-    const saved=$('#resourceWordsSaved');if(saved)saved.textContent=state.saved.length.toLocaleString();
+    const saved=$('#resourceWordsSaved');if(saved)saved.textContent=new Set(state.saved).size.toLocaleString();
     const mastered=$('#resourceWordsMastered');if(mastered)mastered.textContent=state.known.length.toLocaleString();
     const level=$('#resourceDashboardLevel');if(level)level.textContent=`${state.level} · ${LEVELS[state.level].name}`;
   }
@@ -126,7 +138,7 @@
   function runQuickDictionarySearch(){
     const value=(quickSearch?.value||'').trim();
     const target=$('#dictionarySearch');
-    if(target){target.value=value;renderDictionary();}
+    if(target){target.value=value;if($('#dictionaryCategory'))$('#dictionaryCategory').value='all';if($('#dictionaryLevel'))$('#dictionaryLevel').value='all';renderDictionary();}
     $('#dictionaryResults')?.scrollIntoView({behavior:'smooth',block:'start'});
     target?.focus({preventScroll:true});
   }
@@ -143,18 +155,37 @@
     speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=Number($('#dictionarySpeechRate')?.value||1);speechSynthesis.speak(u);
   }
   function renderDictionary(){
-    const q=($('#dictionarySearch')?.value||'').trim().toLowerCase();
+    const q=($('#dictionarySearch')?.value||'').trim().toLocaleLowerCase();
     const cat=$('#dictionaryCategory')?.value||'all';
     const lvl=$('#dictionaryLevel')?.value||'all';
-    const rows=WORDS.filter(w=>(cat==='all'||w.category.toLowerCase()===cat)&&(lvl==='all'||w.level===lvl)&&(!q||[w.word,w.hi,w.meaning,w.example,w.category].join(' ').toLowerCase().includes(q)));
+    const norm=v=>String(v||'').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const rows=WORDS.filter(w=>(cat==='all'||w.category.toLowerCase()===cat)&&(lvl==='all'||w.level===lvl)&&(!q||[w.word,w.hi,w.meaning,w.example,w.category,w.synonym,w.collocation].some(v=>norm(v).includes(norm(q)))))
+      .sort((a,b)=>{if(!q)return a.word.localeCompare(b.word);const score=w=>norm(w.word)===norm(q)?0:norm(w.word).startsWith(norm(q))?1:norm(w.hi)===norm(q)?2:3;return score(a)-score(b)||a.word.localeCompare(b.word);});
     const list=$('#dictionaryResults');if(!list)return;list.replaceChildren();
-    if(!rows.length){list.innerHTML='<p class="resource-empty">No matching words. Try another spelling or filter.</p>';return;}
-    for(const w of rows){const card=document.createElement('article');card.className='dictionary-entry';card.innerHTML=`<div class="dictionary-entry-top"><div><h3>${escapeHTML(w.word)}</h3><p class="dictionary-hindi">${escapeHTML(w.hi)}</p></div><span class="resource-level">${w.level}</span></div><p>${escapeHTML(w.meaning)}</p><p class="dictionary-example"><em>${escapeHTML(w.example)}</em></p>${w.synonym?`<p class="dictionary-extra"><strong>Related word:</strong> ${escapeHTML(w.synonym)} <span>·</span> <strong>Common phrase:</strong> ${escapeHTML(w.collocation||'')}</p><p class="dictionary-common-error"><strong>Usage tip:</strong> ${escapeHTML(w.commonError||'Check the example before using this word.')}</p>`:''}<div class="dictionary-entry-foot"><small>${escapeHTML(w.category)} · ${escapeHTML(w.level)}</small><button type="button" class="resource-small-button" data-say="${escapeHTML(w.word)}">▶ Listen</button><button type="button" class="resource-small-button" data-add-card="${w.id}">${state.saved.includes(w.id)?'✓ Saved':'＋ Flashcard'}</button></div>`;list.append(card);}
+    const count=document.createElement('p');count.className='dictionary-result-count';count.textContent=q?`${rows.length} matching ${rows.length===1?'entry':'entries'} · ${WORDS.length} words in this collection`:`Showing ${Math.min(rows.length,30)} of ${rows.length} entries · ${WORDS.length} words in this collection`;list.append(count);
+    if(!rows.length){const empty=document.createElement('div');empty.className='resource-empty';empty.innerHTML='<strong>No matching entry found.</strong><p>Try a shorter spelling, an English word, a Hindi meaning or clear the filters.</p><button type="button" class="resource-small-button" data-clear-dictionary>Clear search and filters</button>';list.append(empty);return;}
+    const visible=q?rows.slice(0,40):rows.slice(0,30);
+    for(const w of visible){
+      const card=document.createElement('article');card.className='dictionary-entry';
+      const family=w.word.endsWith('e')?`${w.word} · ${w.word}d · ${w.word}ing`:`${w.word} · ${w.word}s`;
+      card.innerHTML=`<div class="dictionary-entry-top"><div><h3>${escapeHTML(w.word)}</h3><p class="dictionary-hindi">${escapeHTML(w.hi)}</p><small class="dictionary-ipa">${escapeHTML(w.ipa||'Pronunciation guide not supplied')}</small></div><span class="resource-level">${escapeHTML(w.level)}</span></div>
+      <p><strong>Meaning:</strong> ${escapeHTML(w.meaning)}</p><p class="dictionary-example"><strong>Example:</strong> <em>${escapeHTML(w.example)}</em></p>
+      <div class="dictionary-detail-grid"><p><strong>Category</strong><span>${escapeHTML(w.category)}</span></p><p><strong>Related words</strong><span>${escapeHTML(w.synonym||'See related vocabulary')}</span></p><p><strong>Common phrase</strong><span>${escapeHTML(w.collocation||'Explore usage in the example')}</span></p><p><strong>Word forms</strong><span>${escapeHTML(w.wordFamily||family)}</span></p></div>
+      <p class="dictionary-common-error"><strong>Usage guidance:</strong> ${escapeHTML(w.commonError||'Use the example sentence as a guide and check the word in context.')}</p>
+      <div class="dictionary-entry-foot"><small>${escapeHTML(w.category)} · ${escapeHTML(w.level)}</small><button type="button" class="resource-small-button" data-say="${escapeHTML(w.word)}">▶ Listen</button><button type="button" class="resource-small-button" data-add-card="${w.id}">${state.saved.includes(w.id)?'✓ Saved':'＋ Save word'}</button><button type="button" class="resource-small-button" data-copy-example="${escapeHTML(w.example)}">Copy example</button></div>`;list.append(card);
+    }
+    if(rows.length>visible.length){const more=document.createElement('p');more.className='resource-results-more';more.textContent=`Refine your search to narrow ${rows.length} matching entries.`;list.append(more);}
   }
   $('#dictionarySearch')?.addEventListener('input',renderDictionary);
   $('#dictionaryCategory')?.addEventListener('change',renderDictionary);
   $('#dictionaryLevel')?.addEventListener('change',renderDictionary);
-  $('#dictionaryResults')?.addEventListener('click',e=>{const say=e.target.closest('[data-say]');const add=e.target.closest('[data-add-card]');if(say)speak(say.dataset.say);if(add){const id=Number(add.dataset.addCard);if(!state.saved.includes(id)){state.saved.push(id);save();}add.textContent='✓ Saved';renderSavedFlashcards();renderResourceDashboard();}});
+  $('#dictionaryResults')?.addEventListener('click',async e=>{
+    const say=e.target.closest('[data-say]'),add=e.target.closest('[data-add-card]'),clear=e.target.closest('[data-clear-dictionary]'),copy=e.target.closest('[data-copy-example]');
+    if(say)speak(say.dataset.say);
+    if(add){const id=Number(add.dataset.addCard);if(!state.saved.includes(id)){state.saved.push(id);save();}add.textContent='✓ Saved';renderSavedFlashcards();renderResourceDashboard();}
+    if(clear){if($('#dictionarySearch'))$('#dictionarySearch').value='';if($('#dictionaryCategory'))$('#dictionaryCategory').value='all';if($('#dictionaryLevel'))$('#dictionaryLevel').value='all';renderDictionary();}
+    if(copy){try{await navigator.clipboard.writeText(copy.dataset.copyExample);copy.textContent='Copied';}catch(_){copy.textContent='Copy unavailable';}}
+  });
   let currentCard=null;
   const LEVEL_ORDER={A1:1,A2:2,B1:3,B2:4,C1:5,C2:6};
   function dueCards(){const now=Date.now();return WORDS.filter(w=>(!state.reviews[w.id]||state.reviews[w.id].due<=now)).sort((a,b)=>(LEVEL_ORDER[a.level]-LEVEL_ORDER[b.level])||a.id-b.id);}

@@ -1918,3 +1918,6 @@ body.learning-module-open .site-footer { display:none; }
   .resource-quick-search { flex-direction:column; }
   .resource-quick-search button { width:100%; }
 }
+
+/* Resource Centre dictionary usability improvements */
+.dictionary-result-count,.resource-results-more{margin:0;color:#617184;font-size:12px;font-weight:700}.dictionary-ipa{display:block;margin-top:4px;color:#68798a;font-size:11px}.dictionary-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.dictionary-detail-grid p{display:grid;gap:3px;margin:0;padding:9px;border-radius:9px;background:#f1f6f8;font-size:12px}.dictionary-detail-grid p strong{color:#23445c}.dictionary-detail-grid p span{color:#526577}.dictionary-common-error{padding:9px 11px;border-left:3px solid #72b9b1;background:#f0f8f7;border-radius:0 8px 8px 0;font-size:12px}.dictionary-entry-foot{margin-top:10px}.resource-empty p{margin:7px 0 12px}@media(max-width:560px){.dictionary-detail-grid{grid-template-columns:1fr}.dictionary-entry-foot{align-items:stretch}.dictionary-entry-foot small{width:100%}}
