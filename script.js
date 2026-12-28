@@ -13987,7 +13987,7 @@ function spotlightVisualFor(lesson) {
   return {src:`assets/spotlight/${key}.svg`, alt:`Illustration: ${lesson.word}`};
 }
 function spotlightDayIndex(date) { const start = new Date(date.getFullYear(),0,1); return Math.floor((new Date(date.getFullYear(),date.getMonth(),date.getDate())-start)/86400000); }
-function spotlightForDate(date, offset=0) { const day=spotlightDayIndex(date)+offset; const pool=spotlightFilter==="all"?spotlightLessons:spotlightLessons.filter(x=>x.type===spotlightFilter); return {item:pool[((day%pool.length)+pool.length)%pool.length],index:((day%pool.length)+pool.length)%pool.length,total:pool.length,day:day+1}; }
+function spotlightForDate(date, offset=0) { const pool=spotlightFilter==="all"?spotlightLessons:spotlightLessons.filter(x=>x.type===spotlightFilter); const day=spotlightFilter==="all"?spotlightDayIndex(date)+offset:offset; const index=((day%pool.length)+pool.length)%pool.length; return {item:pool[index],index,total:pool.length,day:index+1}; }
 function renderSpotlight() {
  const date=new Date(spotlightToday); date.setDate(date.getDate()+spotlightOffset); const result=spotlightForDate(date); const w=result.item; spotlightCurrent=w;
  const put=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
