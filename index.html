@@ -541,11 +541,85 @@
     </section>
 
     <section class="word-section section" id="word-of-day">
-      <div class="word-card">
-        <div class="word-content"><p class="section-label">VOCABULARY SPOTLIGHT</p><span class="word-category" id="wordCategory">AGRICULTURE · NOUN</span><h2 id="wordTitle">Sustainable</h2><p class="word-pronunciation" id="wordPronunciation">/səˈsteɪnəbəl/</p><p class="word-definition" id="wordDefinition">Able to continue over time without exhausting natural resources or causing serious environmental damage.</p><p class="word-example" id="wordExample">Example: Sustainable farming helps protect soil, water and biodiversity.</p><div class="word-actions"><button class="btn btn-teal" id="hearWord" type="button">▶ Hear pronunciation</button><button class="text-button" id="nextWord" type="button">Another word ↻</button></div></div>
-        <div class="word-art" aria-hidden="true"><div class="leaf leaf-one">❧</div><div class="leaf leaf-two">❧</div><div class="word-art-circle"><span>WORD</span><strong>OF<br>THE<br>DAY</strong><small>LEARN · USE · GROW</small></div></div>
+  <div class="spotlight-shell">
+    <div class="spotlight-heading">
+      <div>
+        <p class="section-label">DAILY ENGLISH SPOTLIGHT</p>
+        <h2>See it. Understand it. Use it.</h2>
+        <p class="spotlight-intro">Build practical English a little every day through words, expressions and real-life examples.</p>
       </div>
-    </section>
+      <div class="spotlight-date-wrap">
+        <span class="spotlight-date-label">TODAY'S LEARNING</span>
+        <strong id="spotlightDate">DAILY LESSON</strong>
+      </div>
+    </div>
+    <nav class="spotlight-filters" aria-label="Filter daily English lessons">
+      <button type="button" class="spotlight-filter active" data-spotlight-filter="all">All learning</button>
+      <button type="button" class="spotlight-filter" data-spotlight-filter="Word">Word</button>
+      <button type="button" class="spotlight-filter" data-spotlight-filter="Phrase">Phrase</button>
+      <button type="button" class="spotlight-filter" data-spotlight-filter="Idiom">Idiom</button>
+      <button type="button" class="spotlight-filter" data-spotlight-filter="Academic">Academic</button>
+      <button type="button" class="spotlight-filter" data-spotlight-filter="Agriculture">Agriculture</button>
+      <button type="button" class="spotlight-filter" data-spotlight-filter="Professional">Professional</button>
+    </nav>
+    <div class="spotlight-bank-summary" aria-label="Daily English Spotlight content library">
+      <div><strong id="spotlightBankTotal">2,190</strong><span>PRELOADED LESSONS</span></div>
+      <div><strong>365</strong><span>PER CATEGORY</span></div>
+      <div><strong id="spotlightCategoryTotal">365 each category</strong><span>SELECTED LEARNING PATH</span></div>
+    </div>
+    <div class="spotlight-card">
+      <div class="spotlight-main">
+        <div class="spotlight-meta-row">
+          <span class="word-category" id="wordCategory">AGRICULTURE · NOUN</span>
+          <span class="spotlight-day-label" id="spotlightDay">WORD OF THE DAY</span>
+        </div>
+        <h2 id="wordTitle">Sustainable</h2>
+        <p class="word-pronunciation" id="wordPronunciation">/səˈsteɪnəbəl/</p>
+        <p class="spotlight-hindi" id="wordHindi">Hindi: टिकाऊ; सतत</p>
+        <p class="word-definition" id="wordDefinition">Able to continue over time without exhausting natural resources or causing serious environmental damage.</p>
+        <div class="spotlight-example-box">
+          <span>IN CONTEXT</span>
+          <p id="wordExample">Sustainable farming helps protect soil, water and biodiversity.</p>
+        </div>
+        <div class="spotlight-detail-grid">
+          <div class="spotlight-detail">
+            <span>USEFUL CONNECTION</span>
+            <p id="wordExtra">sustainable agriculture · sustainable development</p>
+          </div>
+          <div class="spotlight-detail">
+            <span>QUICK TIP</span>
+            <p id="wordTip">Use this adjective before a noun: sustainable practices.</p>
+          </div>
+        </div>
+        <div class="word-actions spotlight-actions">
+          <button class="btn btn-teal" id="hearWord" type="button">▶ Listen</button>
+          <button class="spotlight-save" id="saveSpotlight" type="button">☆ Save lesson</button>
+          <button class="text-button" id="spotlightQuizToggle" type="button">Try 10-second check ↓</button>
+        </div>
+        <p class="spotlight-save-status" id="spotlightSaveStatus" aria-live="polite">Save useful lessons for revision on this device.</p>
+      </div>
+      <div class="spotlight-visual-panel">
+        <img id="spotlightImage" src="assets/spotlight/field.svg" alt="Illustration for the daily English lesson">
+        <p id="spotlightImageCaption">AGRICULTURE · VISUAL LEARNING</p>
+        <span class="spotlight-visual-note">SEE IT · UNDERSTAND IT · REMEMBER IT</span>
+      </div>
+    </div>
+    <div class="spotlight-quiz" id="spotlightQuiz" hidden>
+      <div class="spotlight-quiz-heading">
+        <div><span class="spotlight-kicker">QUICK KNOWLEDGE CHECK</span><h3>Check what you learned</h3></div>
+        <span class="spotlight-quiz-time">10 seconds</span>
+      </div>
+      <p id="spotlightQuizQuestion">Choose the correct answer.</p>
+      <div class="spotlight-quiz-options" id="spotlightQuizOptions"></div>
+      <p class="spotlight-quiz-feedback" id="spotlightQuizFeedback" aria-live="polite"></p>
+    </div>
+    <div class="spotlight-navigation">
+      <button type="button" id="spotlightPrevious">← Previous lesson</button>
+      <span id="spotlightCounter">Lesson 1 of 33</span>
+      <button type="button" id="nextWord">Next lesson →</button>
+    </div>
+  </div>
+</section>
 
     <section class="assessment-section" id="assessment" aria-labelledby="assessmentTitle">
       <div class="assessment-inner">
