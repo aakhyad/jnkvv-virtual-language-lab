@@ -324,66 +324,95 @@ function formatDuration(seconds) {
   const mins = Math.floor(seconds / 60), secs = seconds % 60;
   return mins ? `${mins} min ${secs} sec` : `${secs} sec`;
 }
+let learningReportRows = [];
+function learningTimeIST(value) {
+  if (!value) return "—";
+  return new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true }).format(new Date(value));
+}
+function learningTimeDuration(seconds) {
+  const n = Math.max(0, Number(seconds) || 0), h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), s = n % 60;
+  return h ? `${h} hr ${m} min ${s} sec` : m ? `${m} min ${s} sec` : `${s} sec`;
+}
+function refreshLearningDeleteControls() {
+  const selected = document.querySelectorAll(".learning-row-select:checked").length;
+  const deleteButton = $("deleteSelectedLearningRows");
+  if (deleteButton) { deleteButton.disabled = selected === 0; deleteButton.textContent = selected ? `Delete selected (${selected})` : "Delete selected"; }
+  const selectAll = $("selectAllLearningRows");
+  const boxes = [...document.querySelectorAll(".learning-row-select")];
+  if (selectAll) { selectAll.checked = boxes.length > 0 && boxes.every(x => x.checked); selectAll.indeterminate = boxes.some(x => x.checked) && !selectAll.checked; }
+}
+async function deleteLearningTimeRecords(ids, description) {
+  if (activeProfile?.role !== "admin") { alert("Only an administrator can delete learning-time records."); return; }
+  if (!ids.length) return;
+  if (!confirm(`Delete ${description}? This action cannot be undone.`)) return;
+  const { error } = await supabase.from("learning_time_logs").delete().in("id", ids);
+  if (error) { alert(`Deletion failed: ${error.message}. Check the admin DELETE policy in Supabase.`); return; }
+  await loadLearningTimeReport();
+  if ($("learningReportMessage")) $("learningReportMessage").textContent = `Deleted ${ids.length} learning-time record(s).`;
+}
 async function loadLearningTimeReport() {
-  const messageBox = $("learningReportMessage"), report = $("learningTimeReport");
+  const messageBox = $("learningReportMessage"), report = $("learningTimeReport"), actions = $("learningReportActions");
   if (!supabase || !report) return;
+  if (activeProfile?.role !== "admin") { if (messageBox) messageBox.textContent = "Only an authorised administrator can manage learning-time records."; if (actions) actions.hidden = true; return; }
   if (messageBox) messageBox.textContent = "Loading student learning time…";
   const { data, error } = await supabase.from("learning_time_logs")
-    .select("student_id, module_key, content_title, duration_seconds, recorded_at, profiles(full_name, roll_number)")
+    .select("id, student_id, module_key, content_title, duration_seconds, recorded_at, profiles(full_name, roll_number)")
     .order("recorded_at", { ascending: false }).limit(1000);
-  if (error) {
-    if (messageBox) messageBox.textContent = "Learning-time report is not available yet. Run the supplied SQL migration and check Supabase permissions.";
-    console.warn("Learning report error:", error.message); return;
-  }
-
+  if (error) { if (messageBox) messageBox.textContent = `Learning-time report unavailable: ${error.message}`; console.warn("Learning report error:", error.message); return; }
+  learningReportRows = data || [];
   report.replaceChildren();
-  const records = (data || []).map(item => {
-    const outAt = item.recorded_at ? new Date(item.recorded_at) : null;
-    const validOut = outAt && !Number.isNaN(outAt.getTime());
-    const duration = Math.max(0, Number(item.duration_seconds || 0));
-    const inAt = validOut ? new Date(outAt.getTime() - duration * 1000) : null;
-    return {
-      student: item.profiles?.full_name || "Unknown student",
-      roll: item.profiles?.roll_number || "—",
-      module: item.module_key || "learning",
-      content: item.content_title || "Learning content",
-      date: validOut ? outAt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) : "—",
-      timeIn: inAt ? inAt.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }) : "—",
-      timeOut: validOut ? outAt.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }) : "—",
-      duration,
-      outMs: validOut ? outAt.getTime() : 0
-    };
-  }).sort((a, b) => b.outMs - a.outMs);
-
-  if (!records.length) {
-    if (messageBox) messageBox.textContent = "No learning-time records have been collected yet. Student activity will appear here as they use the learning laboratory.";
-    return;
+  if (actions) actions.hidden = false;
+  const studentSelect = $("deleteLearningStudent");
+  if (studentSelect) {
+    const previous = studentSelect.value;
+    studentSelect.replaceChildren(new Option("Select student…", ""));
+    const students = new Map();
+    for (const item of learningReportRows) {
+      const name = item.profiles?.full_name || "Unknown student";
+      const roll = item.profiles?.roll_number || "";
+      students.set(item.student_id, `${name}${roll ? ` (${roll})` : ""}`);
+    }
+    for (const [id, label] of students) studentSelect.add(new Option(label, id));
+    if (students.has(previous)) studentSelect.value = previous;
   }
-  if (messageBox) messageBox.textContent = `Showing ${records.length} recorded learning sessions (latest 1,000 records). Time in is estimated from the recorded duration; times are shown in Indian Standard Time (IST).`;
-
-  const wrap = document.createElement("div");
-  wrap.className = "learning-time-table-wrap";
-  const table = document.createElement("table");
-  table.className = "learning-time-table learning-time-admin-table";
-  const thead = document.createElement("thead");
-  const headRow = document.createElement("tr");
-  ["Student name", "Roll number", "Module", "Learning content", "Date", "Time in (IST)", "Time out (IST)", "Time spent"].forEach(label => {
-    const th = document.createElement("th"); th.scope = "col"; th.textContent = label; headRow.append(th);
-  });
-  thead.append(headRow);
+  if (!learningReportRows.length) { if (messageBox) messageBox.textContent = "No learning-time records have been collected yet."; return; }
+  if (messageBox) messageBox.textContent = `Showing ${learningReportRows.length} individual learning-time records (latest 1,000). Select rows to delete, or choose a student to remove all their records.`;
+  const tableWrap = document.createElement("div"); tableWrap.className = "learning-report-table-wrap";
+  const table = document.createElement("table"); table.className = "learning-report-table";
+  const thead = document.createElement("thead"), header = document.createElement("tr");
+  for (const label of ["Select", "Student", "Roll number", "Module", "Learning content", "Date", "Time in (IST)", "Time out (IST)", "Time spent", "Action"]) { const th = document.createElement("th"); th.textContent = label; header.append(th); }
+  thead.append(header); table.append(thead);
   const tbody = document.createElement("tbody");
-  for (const item of records) {
+  for (const item of learningReportRows) {
     const tr = document.createElement("tr");
-    [item.student, item.roll, item.module, item.content, item.date, item.timeIn, item.timeOut, formatDuration(item.duration)].forEach(value => {
-      const td = document.createElement("td"); td.textContent = value; tr.append(td);
-    });
+    const end = new Date(item.recorded_at), start = new Date(end.getTime() - Math.max(0, Number(item.duration_seconds) || 0) * 1000);
+    const name = item.profiles?.full_name || "Unknown student";
+    const values = [name, item.profiles?.roll_number || "—", item.module_key || "—", item.content_title || "—", learningTimeIST(item.recorded_at).split(",").slice(0,2).join(","), learningTimeIST(start), learningTimeIST(end), learningTimeDuration(item.duration_seconds)];
+    const selectTd = document.createElement("td"), checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.className = "learning-row-select"; checkbox.value = item.id; checkbox.setAttribute("aria-label", `Select record for ${name}`); checkbox.addEventListener("change", refreshLearningDeleteControls); selectTd.append(checkbox); tr.append(selectTd);
+    for (const value of values) { const td = document.createElement("td"); td.textContent = value; tr.append(td); }
+    const actionTd = document.createElement("td"), button = document.createElement("button"); button.type = "button"; button.className = "btn btn-danger-outline learning-delete-one"; button.textContent = "Delete"; button.addEventListener("click", () => deleteLearningTimeRecords([item.id], `this learning-time record for ${name}`)); actionTd.append(button); tr.append(actionTd);
     tbody.append(tr);
   }
-  table.append(thead, tbody);
-  wrap.append(table);
-  report.append(wrap);
+  table.append(tbody); tableWrap.append(table); report.append(tableWrap);
+  refreshLearningDeleteControls();
 }
 $("refreshLearningReport")?.addEventListener("click", loadLearningTimeReport);
+$("selectAllLearningRows")?.addEventListener("change", event => { document.querySelectorAll(".learning-row-select").forEach(box => { box.checked = event.target.checked; }); refreshLearningDeleteControls(); });
+$("deleteSelectedLearningRows")?.addEventListener("click", () => { const ids = [...document.querySelectorAll(".learning-row-select:checked")].map(x => x.value); deleteLearningTimeRecords(ids, `${ids.length} selected learning-time record(s)`); });
+$("deleteLearningStudent")?.addEventListener("change", event => { const button = $("deleteStudentLearningRows"); if (button) button.disabled = !event.target.value; });
+$("deleteStudentLearningRows")?.addEventListener("click", async () => {
+  if (activeProfile?.role !== "admin") { alert("Only an administrator can delete learning-time records."); return; }
+  const studentId = $("deleteLearningStudent")?.value;
+  if (!studentId) return;
+  const studentRows = learningReportRows.filter(x => x.student_id === studentId);
+  const label = $("deleteLearningStudent")?.selectedOptions?.[0]?.textContent || "selected student";
+  if (!confirm(`Delete all ${studentRows.length} learning-time records currently loaded for ${label}? This action cannot be undone.`)) return;
+  const { error } = await supabase.from("learning_time_logs").delete().eq("student_id", studentId);
+  if (error) { alert(`Deletion failed: ${error.message}. Check the admin DELETE policy in Supabase.`); return; }
+  $("deleteLearningStudent").value = ""; $("deleteStudentLearningRows").disabled = true;
+  await loadLearningTimeReport();
+  if ($("learningReportMessage")) $("learningReportMessage").textContent = `Deleted all learning-time records for ${label}.`;
+});
 
 // Stage 5: role-aware overview based only on existing Supabase learning and assignment records.
 async function loadStudentPerformanceOverview() {
