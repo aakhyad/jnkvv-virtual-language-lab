@@ -153,7 +153,7 @@
       const explore=$(`[data-explore-category="${key}"]`);
       const practise=$(`[data-practise-category="${key}"]`);
       if(explore){explore.disabled=actual===0;explore.textContent=actual===0?'No words yet':'Explore words';}
-      if(practise){practise.disabled=actual<4;practise.textContent=actual<4?'Practice unavailable':'Practise 20 questions';}
+      if(practise){const questionCount=VOCABULARY_QUESTION_BANK.filter(q=>q.category===key).length;practise.disabled=questionCount<4;practise.textContent=questionCount<4?'Practice unavailable':`Practise (${questionCount} bank questions)`;}
     });
   }
   function renderResourceDashboard(){
@@ -231,7 +231,7 @@
     }
     if(practise){
       const key=practise.dataset.practiseCategory;
-      const count=WORDS.filter(w=>categoryKey(w.category)===key).length;
+      const count=VOCABULARY_QUESTION_BANK.filter(q=>q.category===key).length;
       if(count<4)return;
       activePracticeCategory=key;
       makeQuiz();
@@ -239,44 +239,74 @@
     }
   });
 
+  // Build a 500-item question bank from the loaded dictionary entries.
+  // Four question formats per word: definition, Hindi meaning, identify the word,
+  // and sentence completion. Each question is a distinct word/format combination.
+  function buildVocabularyQuestionBank(){
+    const bank=[];
+    const makeOptions=(correct,field,word)=>{
+      const candidates=WORDS.filter(w=>w.id!==word.id && String(w[field]||'').trim())
+        .map(w=>({id:w.id,label:String(w[field]).trim(),word:w}));
+      const unique=[];const seen=new Set();
+      for(const item of candidates){const key=item.label.toLowerCase();if(!seen.has(key)){seen.add(key);unique.push(item);}}
+      const distractors=unique.sort(()=>Math.random()-.5).slice(0,3);
+      return [{id:word.id,label:String(correct),word},...distractors].sort(()=>Math.random()-.5);
+    };
+    WORDS.forEach(word=>{
+      const formats=[
+        {type:'meaning',prompt:`What does “${word.word}” mean?`,field:'meaning',correct:word.meaning,explanation:`Hindi meaning: ${word.hi}. Example: ${word.example}`},
+        {type:'hindi',prompt:`Which English word matches the Hindi meaning “${word.hi}”?`,field:'word',correct:word.word,explanation:`${word.word}: ${word.meaning} Example: ${word.example}`},
+        {type:'definition',prompt:`Which word matches this definition: “${word.meaning}”?`,field:'word',correct:word.word,explanation:`Hindi meaning: ${word.hi}. Example: ${word.example}`},
+        {type:'sentence',prompt:(String(word.example||'').toLowerCase().includes(word.word.toLowerCase()) ? `Choose the correct word to complete: “${String(word.example).replace(new RegExp(word.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'_____')}”` : `Which vocabulary word is illustrated by this example: “${word.example}”?`),field:'word',correct:word.word,explanation:`The correct word is ${word.word}. ${word.meaning}`}
+      ];
+      formats.forEach(format=>{
+        if(!format.correct || !String(format.correct).trim())return;
+        const options=makeOptions(format.correct,format.field,word);
+        if(options.length===4 && options.some(o=>o.id===word.id)){
+          bank.push({id:`${word.id}-${format.type}`,word,kind:format.type,prompt:format.prompt,options,correctId:word.id,explanation:format.explanation,category:categoryKey(word.category),level:word.level});
+        }
+      });
+    });
+    // Keep a stable maximum of 500 distinct questions; randomise the bank order.
+    for(let i=bank.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[bank[i],bank[k]]=[bank[k],bank[i]];}
+    return bank.slice(0,500);
+  }
+  const VOCABULARY_QUESTION_BANK=buildVocabularyQuestionBank();
+  const bankCountLabel=$('#resourceQuestionBankCount');
+  if(bankCountLabel)bankCountLabel.textContent=VOCABULARY_QUESTION_BANK.length.toLocaleString();
   const quizState={index:0,score:0,answered:false,questions:[]};
   let activePracticeCategory='all';
   function makeQuiz(){
-    const categoryPool=activePracticeCategory==='all'?WORDS:WORDS.filter(w=>categoryKey(w.category)===activePracticeCategory);
-    const levelPool=categoryPool.filter(w=>w.level===state.level);
+    const categoryPool=activePracticeCategory==='all'?VOCABULARY_QUESTION_BANK:VOCABULARY_QUESTION_BANK.filter(q=>q.category===activePracticeCategory);
+    const levelPool=categoryPool.filter(q=>q.level===state.level);
     const pool=levelPool.length>=20?levelPool:categoryPool;
     const source=pool.slice();
-    for(let i=source.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[source[i],source[j]]=[source[j],source[i]];}
-    const selected=source.slice(0,Math.min(20,source.length));
-    quizState.questions=selected.map(correct=>{
-      const distractors=source.filter(w=>w.id!==correct.id).sort(()=>Math.random()-.5).slice(0,3);
-      return {correct,options:[correct,...distractors].sort(()=>Math.random()-.5)};
-    });
+    for(let i=source.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[source[i],source[k]]=[source[k],source[i]];}
+    quizState.questions=source.slice(0,Math.min(20,source.length));
     quizState.index=0;quizState.score=0;quizState.answered=false;renderQuiz();
   }
   function renderQuiz(){
     const root=$('#resourceVocabularyQuiz');if(!root)return;
     if(quizState.index>=quizState.questions.length){
-      root.innerHTML=`<div class="resource-quiz-result"><strong>Practice test complete</strong><p>Your score: ${quizState.score} / ${quizState.questions.length}</p><p>${quizState.score>=16?'Excellent recall.':quizState.score>=12?'Good progress. Review the explanations.':'Keep practising. Revisit the dictionary examples and try again.'}</p><button type="button" class="btn btn-teal" id="restartResourceQuiz">Try another 20-question test</button></div>`;
+      root.innerHTML=`<div class="resource-quiz-result"><strong>Practice test complete</strong><p>Your score: ${quizState.score} / ${quizState.questions.length}</p><p>${quizState.score>=16?'Excellent recall.':quizState.score>=12?'Good progress. Review the explanations.':'Keep practising. Revisit the dictionary examples and try again.'}</p><p>Question bank: ${VOCABULARY_QUESTION_BANK.length} questions. A new attempt selects a different random set when enough questions remain.</p><button type="button" class="btn btn-teal" id="restartResourceQuiz">Try another 20-question test</button></div>`;
       $('#restartResourceQuiz')?.addEventListener('click',makeQuiz);return;
     }
     const q=quizState.questions[quizState.index];
-    root.innerHTML=`<div class="resource-quiz-head"><span>${activePracticeCategory==='all'?'VOCABULARY PRACTICE TEST':escapeHTML(VOCABULARY_TARGETS[activePracticeCategory]?.label||'VOCABULARY PRACTICE TEST')}</span><span>QUESTION ${quizState.index+1} OF ${quizState.questions.length}</span></div><div class="resource-quiz-progress"><span style="width:${(quizState.index+1)/quizState.questions.length*100}%"></span></div><h3>What does “${escapeHTML(q.correct.word)}” mean?</h3><div class="resource-quiz-options">${q.options.map((w,i)=>`<button type="button" class="resource-quiz-option" data-quiz-answer="${w.id}">${String.fromCharCode(65+i)}. ${escapeHTML(w.meaning)}</button>`).join('')}</div><p id="resourceQuizFeedback" class="resource-quiz-feedback" aria-live="polite">Choose the best meaning to receive feedback.</p><div class="resource-quiz-bottom"><span>Score: ${quizState.score}</span><button type="button" class="btn btn-teal" id="resourceQuizNext" disabled>${quizState.index===quizState.questions.length-1?'Finish test':'Next question →'}</button></div>`;
+    root.innerHTML=`<div class="resource-quiz-head"><span>${activePracticeCategory==='all'?'VOCABULARY PRACTICE TEST':escapeHTML(VOCABULARY_TARGETS[activePracticeCategory]?.label||'VOCABULARY PRACTICE TEST')}</span><span>QUESTION ${quizState.index+1} OF ${quizState.questions.length}</span></div><div class="resource-quiz-progress"><span style="width:${(quizState.index+1)/quizState.questions.length*100}%"></span></div><h3>${escapeHTML(q.prompt)}</h3><div class="resource-quiz-options">${q.options.map((option,i)=>`<button type="button" class="resource-quiz-option" data-quiz-answer="${option.id}">${String.fromCharCode(65+i)}. ${escapeHTML(option.label)}</button>`).join('')}</div><p id="resourceQuizFeedback" class="resource-quiz-feedback" aria-live="polite">Choose the best answer to receive feedback.</p><div class="resource-quiz-bottom"><span>Score: ${quizState.score}</span><button type="button" class="btn btn-teal" id="resourceQuizNext" disabled>${quizState.index===quizState.questions.length-1?'Finish test':'Next question →'}</button></div>`;
     root.querySelectorAll('[data-quiz-answer]').forEach(btn=>btn.addEventListener('click',()=>{
       if(quizState.answered)return;quizState.answered=true;
-      const correct=Number(btn.dataset.quizAnswer)===q.correct.id;if(correct)quizState.score++;
+      const correct=Number(btn.dataset.quizAnswer)===q.correctId;if(correct)quizState.score++;
       root.querySelectorAll('[data-quiz-answer]').forEach(option=>{
         option.disabled=true;
-        if(Number(option.dataset.quizAnswer)===q.correct.id)option.classList.add('is-correct');
+        if(Number(option.dataset.quizAnswer)===q.correctId)option.classList.add('is-correct');
         else if(option===btn)option.classList.add('is-wrong');
       });
       const feedback=$('#resourceQuizFeedback');
-      if(feedback)feedback.innerHTML=correct?`<strong>Correct.</strong> ${escapeHTML(q.correct.example)}`:`<strong>Not quite.</strong> Correct meaning: ${escapeHTML(q.correct.meaning)}<br>${escapeHTML(q.correct.example)}`;
+      if(feedback)feedback.innerHTML=`<strong>${correct?'Correct.':'Not quite.'}</strong> ${escapeHTML(q.explanation)}`;
       const next=$('#resourceQuizNext');if(next)next.disabled=false;
     }));
     $('#resourceQuizNext')?.addEventListener('click',()=>{quizState.index++;quizState.answered=false;renderQuiz();});
   }
-
 
   $('#resource-centre')?.addEventListener('click',async e=>{
     const button=e.target.closest('[data-resource-phrase]');if(!button)return;

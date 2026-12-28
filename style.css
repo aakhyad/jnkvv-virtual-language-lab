@@ -2022,3 +2022,10 @@ body.learning-module-open .site-footer { display:none; }
 @media(max-width:520px) {
   .resource-target-actions button { flex:1 1 auto; }
 }
+
+.resource-question-bank-count {
+  display:inline-flex; align-items:center; gap:5px; margin:5px 0 14px;
+  padding:6px 10px; border:1px solid #d5e9e5; border-radius:8px;
+  background:#f0f8f6; color:#526d70; font-size:.78rem;
+}
+.resource-question-bank-count strong { color:#147d80; font-size:1rem; }
