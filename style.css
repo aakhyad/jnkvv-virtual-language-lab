@@ -2139,3 +2139,14 @@ body.learning-module-open .site-footer { display:none; }
 @media (max-width: 560px) {
   .communication-six-grid { grid-template-columns:1fr; }
 }
+
+/* 50 activities per Communication Studio area */
+.communication-category button { cursor:pointer; }
+
+/* Clear student feedback: strengths, corrections and model response */
+.comm-feedback-review { display:grid; gap:.55rem; }
+.comm-feedback-review h5 { margin:.65rem 0 .1rem; color:var(--navy, #173451); }
+.comm-feedback-review ul { margin:.1rem 0 .45rem; padding-left:1.25rem; }
+.comm-feedback-review li { margin:.25rem 0; }
+.comm-feedback-review p { margin:.25rem 0; line-height:1.55; }
+.comm-feedback-review .comm-feedback-note { padding:.7rem; border-radius:.6rem; background:rgba(100,116,139,.10); font-size:.88rem; }

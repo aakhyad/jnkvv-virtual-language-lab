@@ -706,14 +706,42 @@
   $('#commCheckResponse')?.addEventListener('click',()=>{
     if(!currentCommActivity)return;
     const answer=$('#commStudentResponse').value.trim(),feedback=$('#commFeedback');
-    if(!answer){feedback.hidden=false;feedback.innerHTML='<strong>Please write a response first.</strong> Use the expressions above to begin.';return;}
+    if(!answer){feedback.hidden=false;feedback.innerHTML='<strong>Please write a response first.</strong><p>Start with a complete sentence and use the expressions above.</p>';return;}
     const words=answer.split(/\s+/).filter(Boolean),lower=answer.toLowerCase();
     const used=currentCommActivity.expressions.some(x=>x.toLowerCase().split(/\W+/).filter(w=>w.length>3).some(w=>lower.includes(w)));
-    const hasSentence= /[.!?]/.test(answer);
+    const hasSentence=/[.!?]/.test(answer);
     const lengthOk=words.length>=20;
+    const issues=[];
+    if(!/^[A-Z]/.test(answer))issues.push('Start your response with a capital letter.');
+    if(!hasSentence)issues.push('Add a full stop, question mark or other suitable punctuation.');
+    if(/\s{2,}/.test(answer))issues.push('Remove extra spaces between words.');
+    if(/\bi am agree\b/i.test(answer))issues.push('Use “I agree”, not “I am agree”.');
+    if(/\bhe go\b/i.test(answer))issues.push('For he/she/it in the present simple, use the -s form: “he goes”.');
+    if(/\bshe go\b/i.test(answer))issues.push('For he/she/it in the present simple, use the -s form: “she goes”.');
+    if(/\b(he|she|it) have\b/i.test(answer))issues.push('Use “has” with he, she or it.');
+    if(/\bdont\b/i.test(answer))issues.push('Write the contraction with an apostrophe: “don’t”.');
+    if(/\bdoesnt\b/i.test(answer))issues.push('Write “doesn’t” with an apostrophe.');
+    if(/\bi\b/.test(answer) && !/\bI\b/.test(answer))issues.push('Write the pronoun “I” with a capital letter.');
+    const strengths=[];
+    if(lengthOk)strengths.push('Your response has enough detail for this practice task.');
+    else strengths.push(`You wrote ${words.length} words. Try to develop the response to at least 20 words.`);
+    if(used)strengths.push('You used language from the useful expressions.');
+    else strengths.push('Try using at least one useful expression from this lesson.');
+    if(hasSentence)strengths.push('You included sentence punctuation.');
+    const expected=(currentCommActivity.keywords||[]).filter(k=>k.length>3);
+    const missing=expected.filter(k=>!lower.includes(k));
+    const improvement=issues.length?issues.map(x=>`<li>${escapeHTML(x)}</li>`).join(''):'<li>No common writing issue was detected by this basic checklist. Still review your grammar and meaning.</li>';
+    const missingHtml=missing.length?`<p><b>Consider including these topic words:</b> ${missing.slice(0,5).map(escapeHTML).join(', ')}. Use them only if they fit your meaning.</p>`:'';
     feedback.hidden=false;
-    feedback.innerHTML=`<strong>Practice review</strong><ul><li>${words.length} words written ${lengthOk?'— good response length for this task.':'— try to develop your answer with more detail (aim for at least 20 words).'}</li><li>${used?'You used language from the lesson.':'Try including one of the expressions from the lesson.'}</li><li>${hasSentence?'Sentence punctuation detected.':'Use complete sentences and appropriate punctuation.'}</li></ul><p><b>Next improvement:</b> Check grammar, clarity and whether your response fully answers the situation. This is an automated practice checklist, not an AI or teacher assessment.</p>`;
-    $('#commMarkComplete').disabled=!(words.length>=20&&used&&hasSentence);
+    feedback.innerHTML=`<div class="comm-feedback-review">
+      <h5>1. What you did well</h5><ul>${strengths.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul>
+      <h5>2. What to correct or improve</h5><ul>${improvement}</ul>
+      ${missingHtml}
+      <h5>3. Suggested model answer</h5><p>${escapeHTML(currentCommActivity.model)}</p>
+      <p><b>Compare your answer:</b> Check whether you addressed the task, gave enough detail, used suitable expressions and organised your ideas clearly.</p>
+      <p class="comm-feedback-note">This is an automated basic writing checklist. The model answer is an example, not the only correct answer. Other grammatically correct and relevant responses are acceptable. It does not provide a full AI grammar assessment.</p>
+    </div>`;
+    $('#commMarkComplete').disabled=!(lengthOk&&used&&hasSentence&&issues.length===0);
   });
   $('#commMarkComplete')?.addEventListener('click',()=>{
     if(!currentCommActivity)return;commDone.add(currentCommActivity.id);localStorage.setItem('jnkvvCommStudioDone',JSON.stringify([...commDone]));
