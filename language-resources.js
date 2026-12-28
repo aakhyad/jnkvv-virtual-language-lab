@@ -119,8 +119,18 @@
   });
 
   const STORE = 'jnkvv-stage1-resource-progress-v1';
+  const ONLINE_WORDS_STORE = 'jnkvv-online-dictionary-saved-v1';
   let state = {level:'A1', known:[], saved:[], reviews:{}, lastCardId:null};
   try { state = {...state,...JSON.parse(localStorage.getItem(STORE)||'{}')}; } catch(_) {}
+  // Restore online words saved by learners so they remain available after refresh.
+  try {
+    const savedOnline = JSON.parse(localStorage.getItem(ONLINE_WORDS_STORE)||'[]');
+    if (Array.isArray(savedOnline)) savedOnline.forEach(item => {
+      if (item && item.word && !WORDS.some(w=>w.word.toLowerCase()===String(item.word).toLowerCase())) {
+        WORDS.push({...item,id:Math.max(0,...WORDS.map(w=>Number(w.id)||0))+1,category:'Online Dictionary',level:'Online'});
+      }
+    });
+  } catch(_) {}
   const save = () => localStorage.setItem(STORE,JSON.stringify(state));
   // Remove the old browser-only export/import panel if an older cached page still contains it.
   document.querySelectorAll('.resource-progress-tools, #resourceProgressTools, [data-local-progress-panel]').forEach(el=>el.remove());
@@ -274,6 +284,58 @@
     if(!('speechSynthesis' in window)){alert('Text-to-speech is not available in this browser.');return;}
     speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=Number($('#dictionarySpeechRate')?.value||1);speechSynthesis.speak(u);
   }
+  let onlineLookupTimer = null;
+  let onlineLookupSequence = 0;
+  const onlineLookupCache = new Map();
+  function renderOnlineDictionaryResult(result, query, list){
+    if (!list || !result) return;
+    const card=document.createElement('article');card.className='dictionary-entry online-dictionary-entry';
+    const phonetic=result.phonetic || (result.phonetics||[]).find(p=>p.text)?.text || 'Use Listen for audio pronunciation';
+    const definitions=[];
+    (result.meanings||[]).forEach(m=>(m.definitions||[]).slice(0,2).forEach(d=>definitions.push({part:m.partOfSpeech||'',definition:d.definition||'',example:d.example||'',synonyms:[...(d.synonyms||[]),...(m.synonyms||[])],antonyms:[...(d.antonyms||[]),...(m.antonyms||[])]})));
+    const first=definitions[0]||{};
+    const synonyms=[...new Set(definitions.flatMap(d=>d.synonyms||[]))].slice(0,8).join(', ')||'Not supplied by source';
+    const antonyms=[...new Set(definitions.flatMap(d=>d.antonyms||[]))].slice(0,8).join(', ')||'Not supplied by source';
+    const example=definitions.find(d=>d.example)?.example||'No example sentence supplied by the online source.';
+    const translation=result.hindiTranslation||'Hindi translation is not available from this dictionary source.';
+    card.innerHTML=`<div class="dictionary-entry-top"><div><h3>${escapeHTML(result.word||query)}</h3><p class="dictionary-hindi">${escapeHTML(translation)}</p><small class="dictionary-ipa">${escapeHTML(phonetic)}</small></div><span class="resource-level">Online</span></div>
+      <p><strong>Part of speech:</strong> ${escapeHTML(first.part||'Not specified')}</p>
+      <p><strong>Meaning:</strong> ${escapeHTML(first.definition||'No definition supplied by the online source.')}</p>
+      <p class="dictionary-example"><strong>Example:</strong> <em>${escapeHTML(example)}</em></p>
+      <div class="dictionary-detail-grid"><p><strong>Synonyms</strong><span>${escapeHTML(synonyms)}</span></p><p><strong>Antonyms</strong><span>${escapeHTML(antonyms)}</span></p></div>
+      <p class="dictionary-common-error"><strong>Source:</strong> Free Dictionary API · Online result, not yet part of the curated JNKVV collection.</p>
+      <div class="dictionary-entry-foot"><small>Online Dictionary</small><button type="button" class="resource-small-button" data-say="${escapeHTML(result.word||query)}">▶ Listen</button><button type="button" class="resource-small-button" data-save-online="${escapeHTML(result.word||query)}">＋ Save word</button></div>`;
+    list.append(card);
+  }
+  async function lookupOnlineDictionary(query, list, sequence){
+    const clean=query.trim();
+    if(!/^[a-zA-Z][a-zA-Z\s'-]{0,59}$/.test(clean)) return;
+    const key=clean.toLowerCase();
+    const status=document.createElement('p');status.className='dictionary-result-count online-lookup-status';status.textContent='Searching the online English dictionary…';list.append(status);
+    try{
+      let result=onlineLookupCache.get(key);
+      if(!result){
+        const response=await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`,{headers:{'Accept':'application/json'}});
+        if(!response.ok) throw new Error('No online entry found');
+        const data=await response.json();
+        if(!Array.isArray(data)||!data[0]) throw new Error('No online entry found');
+        result=data[0];
+        // Optional Hindi translation lookup; failure does not block the English definition.
+        try{
+          const translated=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en%7Chi`);
+          if(translated.ok){const t=await translated.json();const value=t?.responseData?.translatedText;if(value&&t?.responseStatus===200)result={...result,hindiTranslation:value};}
+        }catch(_){}
+        onlineLookupCache.set(key,result);
+      }
+      if(sequence!==onlineLookupSequence || ($('#dictionarySearch')?.value||'').trim().toLowerCase()!==key)return;
+      status.remove();
+      renderOnlineDictionaryResult(result,clean,list);
+    }catch(_){
+      if(sequence!==onlineLookupSequence)return;
+      status.className='resource-empty online-lookup-status';
+      status.innerHTML='<strong>No matching local or online entry was found.</strong><p>Check the spelling or try a single English word. Online lookup needs an internet connection.</p>';
+    }
+  }
   function renderDictionary(){
     const q=($('#dictionarySearch')?.value||'').trim().toLocaleLowerCase();
     const cat=$('#dictionaryCategory')?.value||'all';
@@ -283,7 +345,13 @@
       .sort((a,b)=>{if(!q)return a.word.localeCompare(b.word);const score=w=>norm(w.word)===norm(q)?0:norm(w.word).startsWith(norm(q))?1:norm(w.hi)===norm(q)?2:3;return score(a)-score(b)||a.word.localeCompare(b.word);});
     const list=$('#dictionaryResults');if(!list)return;list.replaceChildren();
     const count=document.createElement('p');count.className='dictionary-result-count';count.textContent=q?`${rows.length} matching ${rows.length===1?'entry':'entries'} · ${WORDS.length} words in this collection`:`Showing ${Math.min(rows.length,30)} of ${rows.length} entries · ${WORDS.length} words in this collection`;list.append(count);
-    if(!rows.length){const empty=document.createElement('div');empty.className='resource-empty';empty.innerHTML='<strong>No matching entry found.</strong><p>Try a shorter spelling, an English word, a Hindi meaning or clear the filters.</p><button type="button" class="resource-small-button" data-clear-dictionary>Clear search and filters</button>';list.append(empty);return;}
+    if(!rows.length){
+      const empty=document.createElement('div');empty.className='resource-empty';empty.innerHTML=q?'<strong>No local entry found.</strong><p>Checking the online English dictionary for this word…</p>':'<strong>No matching entry found.</strong><p>Try a shorter spelling, an English word, a Hindi meaning or clear the filters.</p><button type="button" class="resource-small-button" data-clear-dictionary>Clear search and filters</button>';list.append(empty);
+      if(q){const sequence=++onlineLookupSequence;clearTimeout(onlineLookupTimer);onlineLookupTimer=setTimeout(()=>lookupOnlineDictionary(q,list,sequence),450);}
+      else {++onlineLookupSequence;clearTimeout(onlineLookupTimer);}
+      return;
+    }
+    ++onlineLookupSequence;clearTimeout(onlineLookupTimer);
     const visible=rows.slice(0,200);
     for(const w of visible){
       const card=document.createElement('article');card.className='dictionary-entry';
@@ -308,6 +376,25 @@
   $('#dictionaryResults')?.addEventListener('click',async e=>{
     const say=e.target.closest('[data-say]'),add=e.target.closest('[data-add-card]'),clear=e.target.closest('[data-clear-dictionary]'),copy=e.target.closest('[data-copy-example]');
     if(say)speak(say.dataset.say);
+    const onlineSave=e.target.closest('[data-save-online]');
+    if(onlineSave){
+      const word=onlineSave.dataset.saveOnline;
+      const online=onlineLookupCache.get(word.toLowerCase());
+      if(online){
+        const meaning=(online.meanings||[]).flatMap(m=>(m.definitions||[]).map(d=>d.definition)).filter(Boolean).slice(0,3).join(' / ')||'Definition from online dictionary';
+        const example=(online.meanings||[]).flatMap(m=>(m.definitions||[]).map(d=>d.example)).find(Boolean)||`Look up “${word}” in context and create your own sentence.`;
+        const hi=online.hindiTranslation||'हिंदी अर्थ उपलब्ध नहीं';
+        const record={word:online.word||word,hi,meaning,example,ipa:online.phonetic||(online.phonetics||[]).find(p=>p.text)?.text||'',synonym:[...new Set((online.meanings||[]).flatMap(m=>m.synonyms||[]))].slice(0,8).join(', '),antonym:[...new Set((online.meanings||[]).flatMap(m=>m.antonyms||[]))].slice(0,8).join(', '),category:'Online Dictionary',level:'Online'};
+        let saved=[];try{saved=JSON.parse(localStorage.getItem(ONLINE_WORDS_STORE)||'[]');}catch(_){}
+        if(!saved.some(w=>String(w.word).toLowerCase()===String(record.word).toLowerCase()))saved.push(record);
+        localStorage.setItem(ONLINE_WORDS_STORE,JSON.stringify(saved));
+        let storedWord=WORDS.find(w=>w.word.toLowerCase()===String(record.word).toLowerCase());
+        if(!storedWord){storedWord={...record,id:Math.max(0,...WORDS.map(w=>Number(w.id)||0))+1};WORDS.push(storedWord);}
+        if(!state.saved.includes(storedWord.id)){state.saved.push(storedWord.id);save();}
+        onlineSave.textContent='✓ Saved';
+        renderSavedFlashcards();renderResourceDashboard();
+      }
+    }
     if(add){const id=Number(add.dataset.addCard);if(!state.saved.includes(id)){state.saved.push(id);save();}add.textContent='✓ Saved';renderSavedFlashcards();renderResourceDashboard();}
     if(clear){if($('#dictionarySearch'))$('#dictionarySearch').value='';if($('#dictionaryCategory'))$('#dictionaryCategory').value='all';if($('#dictionaryLevel'))$('#dictionaryLevel').value='all';renderDictionary();}
     if(copy){try{await navigator.clipboard.writeText(copy.dataset.copyExample);copy.textContent='Copied';}catch(_){copy.textContent='Copy unavailable';}}
