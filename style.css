@@ -2097,3 +2097,30 @@ body.learning-module-open .site-footer { display:none; }
  .communication-category-grid,.comm-learn-grid { grid-template-columns:1fr; }
  .comm-activity-footer { align-items:flex-start; flex-direction:column; }
 }
+
+/* Clear visual feedback for vocabulary-test answers */
+.resource-quiz-option.is-wrong.answer-flash {
+  animation: resourceWrongFlash .75s ease-in-out 2;
+  border: 2px solid #c62828 !important;
+  background: #ffe3e1 !important;
+  color: #8e1717 !important;
+  box-shadow: 0 0 0 3px rgba(198,40,40,.12);
+}
+.resource-quiz-option.is-correct.answer-flash {
+  animation: resourceCorrectFlash .65s ease-in-out 1;
+  border: 2px solid #168b70 !important;
+  background: #dff7ec !important;
+  color: #145b49 !important;
+}
+@keyframes resourceWrongFlash {
+  0%,100% { background:#fff0ef; }
+  50% { background:#ffc9c5; }
+}
+@keyframes resourceCorrectFlash {
+  0%,100% { background:#eaf8f2; }
+  50% { background:#c7f0dc; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .resource-quiz-option.is-wrong.answer-flash,
+  .resource-quiz-option.is-correct.answer-flash { animation:none; }
+}
