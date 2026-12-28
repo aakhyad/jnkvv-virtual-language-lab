@@ -548,7 +548,14 @@ function closeLearningModule() {
   const main=$("#main"), screen=$("#learningModuleScreen");
   main?.classList.remove("learning-module-mode"); if(screen) screen.hidden=true;
   document.body.classList.remove("learning-module-open"); activeLearningModule=null;
-  history.replaceState(null,"", "#learning"); window.scrollTo({top:0,behavior:"smooth"});
+  history.replaceState(null,"", "#learning");
+  // Return every Learning Path's top and bottom dashboard buttons to the
+  // actual "Build skills that open doors" section, not the top of the page.
+  const learningSection=document.getElementById("learning");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if (learningSection) learningSection.scrollIntoView({behavior:"smooth",block:"start"});
+    else window.scrollTo({top:0,behavior:"smooth"});
+  }));
 }
 function renderLearningModuleItem() {
   if (careerModuleListening) { try { careerModuleRecognition?.stop(); } catch (_) {} careerModuleListening = false; }
