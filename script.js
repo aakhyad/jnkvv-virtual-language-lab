@@ -3274,64 +3274,83 @@ assessmentStrands.forEach(([strand, concepts], strandIndex)=> concepts.forEach((
 }));
 // Keep a deterministic, fully distinct bank of exactly 800 questions.
 const questionBank = masteryQuestionBank;
-let masteryLevel = 1, levelCorrect = 0, questionIndex = 0, questions = [], selectedAnswer = null, quizFinished = false;
-const MASTERY_KEY = 'jnkvv-mastery-progress-v1';
-function readMastery(){try{return JSON.parse(localStorage.getItem(MASTERY_KEY))||{level:1,completed:0,used:[]};}catch{return {level:1,completed:0,used:[]};}}
-let mastery = readMastery(); masteryLevel=Math.min(40,Math.max(1,mastery.level||1)); levelCorrect=mastery.completed||0;
-function getLevelQuestions(){
-  const pool=questionBank.filter(q=>q.level===Math.min(10,Math.ceil(masteryLevel/4)));
-  const used=new Set(mastery.used||[]); let available=pool.filter(q=>!used.has(q.q));
-  if(available.length<5){available=pool.slice();mastery.used=[];}
-  for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]];}
-  return available.slice(0,5);
+// Full 800-question journey: every unique bank item is attempted once per assessment run.
+// 10 difficulty bands × 80 questions. Order is shuffled once and saved locally.
+const MASTERY_KEY = 'jnkvv-mastery-progress-v2';
+const TOTAL_QUESTIONS = questionBank.length;
+const QUESTIONS_PER_BAND = 80;
+const levelNames=['FOUNDATION','ELEMENTARY','PRE-INTERMEDIATE','INTERMEDIATE','UPPER-INTERMEDIATE','ADVANCED','ACADEMIC','PROFESSIONAL','EXPERT','MASTERY'];
+function shuffledQuestionIds(){
+  const ids=questionBank.map((_,i)=>i);
+  for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
+  return ids;
 }
-questions=getLevelQuestions();
+function readMastery(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(MASTERY_KEY));
+    if(saved && Array.isArray(saved.order) && saved.order.length===TOTAL_QUESTIONS && Number.isInteger(saved.current)) return saved;
+  }catch{}
+  return {order:shuffledQuestionIds(),current:0,correct:0,bandCorrect:Array(10).fill(0),answers:[]};
+}
+let mastery=readMastery();
+let currentQuestion=null,selectedAnswer=null,quizFinished=false;
 function saveMastery(){localStorage.setItem(MASTERY_KEY,JSON.stringify(mastery));}
+function currentBand(){return Math.min(10,Math.floor(mastery.current/QUESTIONS_PER_BAND)+1);}
 function renderQuestion(){
-  quizFinished=false;const q=questions[questionIndex];if(!q)return;
-  const levelNames=['FOUNDATION','ELEMENTARY','PRE-INTERMEDIATE','INTERMEDIATE','UPPER-INTERMEDIATE','ADVANCED','ACADEMIC','PROFESSIONAL','EXPERT','MASTERY'];
-  const band=Math.min(10,Math.ceil(masteryLevel/4));
-  $('#questionProgress').textContent=`LEVEL ${masteryLevel} · QUESTION ${questionIndex+1} OF 5`;
+  if(mastery.current>=TOTAL_QUESTIONS){renderAssessmentComplete();return;}
+  quizFinished=false;selectedAnswer=null;
+  const overallIndex=mastery.current;
+  const band=currentBand();
+  const bandQuestion=(overallIndex%QUESTIONS_PER_BAND)+1;
+  currentQuestion=questionBank[mastery.order[overallIndex]];
+  $('#questionProgress').textContent=`LEVEL ${band} · QUESTION ${bandQuestion} OF ${QUESTIONS_PER_BAND}`;
+  const overall=$('#quizOverallProgress');if(overall)overall.textContent=`QUESTION ${overallIndex+1} OF ${TOTAL_QUESTIONS}`;
   const levelTag=$('#quizLevelTag');if(levelTag)levelTag.textContent=levelNames[band-1];
-  const progressBar=$('#quizProgressBar');if(progressBar){progressBar.style.width=`${(levelCorrect/5)*100}%`;const track=progressBar.parentElement;if(track)track.setAttribute('aria-valuenow',String(levelCorrect));}
-  const levelScore=$('#quizLevelScore');if(levelScore)levelScore.textContent=`${levelCorrect} / 5 correct`;
-  const bankCount=$('#quizBankCount');if(bankCount)bankCount.textContent=`${questionBank.length} unique questions · 10 difficulty bands`;
-  $('#questionText').textContent=q.q;$('#answerOptions').replaceChildren();
+  const progressBar=$('#quizProgressBar');if(progressBar){progressBar.style.width=`${(bandQuestion/QUESTIONS_PER_BAND)*100}%`;const track=progressBar.parentElement;if(track){track.setAttribute('aria-valuemax',String(QUESTIONS_PER_BAND));track.setAttribute('aria-valuenow',String(bandQuestion));}}
+  const levelScore=$('#quizLevelScore');if(levelScore)levelScore.textContent=`${mastery.bandCorrect[band-1]||0} / ${QUESTIONS_PER_BAND} correct in this level`;
+  const bankCount=$('#quizBankCount');if(bankCount)bankCount.textContent=`${TOTAL_QUESTIONS} unique questions · 10 difficulty bands`;
+  $('#questionText').textContent=currentQuestion.q;$('#answerOptions').replaceChildren();
   const feedback=$('#feedback');feedback.textContent='Select one answer to see feedback and an explanation.';feedback.classList.remove('is-correct','is-wrong');
-  $('#nextQuestion').disabled=true;$('#nextQuestion').textContent='Next question →';selectedAnswer=null;
-  q.options.forEach((option,i)=>{const b=document.createElement('button');b.className='answer-option';b.type='button';b.setAttribute('aria-label',`Option ${String.fromCharCode(65+i)}: ${option}`);b.textContent=`${String.fromCharCode(65+i)}. ${option}`;b.addEventListener('click',()=>chooseAnswer(i));$('#answerOptions').appendChild(b);});
+  $('#nextQuestion').disabled=true;$('#nextQuestion').textContent='Next question →';
+  currentQuestion.options.forEach((option,i)=>{const b=document.createElement('button');b.className='answer-option';b.type='button';b.setAttribute('aria-label',`Option ${String.fromCharCode(65+i)}: ${option}`);b.textContent=`${String.fromCharCode(65+i)}. ${option}`;b.addEventListener('click',()=>chooseAnswer(i));$('#answerOptions').appendChild(b);});
 }
-function chooseAnswer(i){if(selectedAnswer!==null)return;const q=questions[questionIndex];selectedAnswer=i;
-  $$('.answer-option').forEach((b,n)=>{b.disabled=true;if(n===q.answer){b.classList.add('correct');b.setAttribute('aria-label',b.getAttribute('aria-label')+' — correct answer');}if(n===i&&i!==q.answer){b.classList.add('wrong');b.setAttribute('aria-label',b.getAttribute('aria-label')+' — your incorrect answer');}});
-  if(i===q.answer){
-    levelCorrect++;mastery.completed=levelCorrect;mastery.used=[...(mastery.used||[]),q.q];
-    $('#feedback').textContent=`✓ Correct! Your answer: ${q.options[i]}. Explanation: ${q.explanation} ${levelCorrect}/5 correct in this level.`;
-    $('#feedback').classList.add('is-correct');
-    $('#nextQuestion').disabled=false;
-  } else {
-    $('#feedback').textContent=`✗ Incorrect. Your answer: ${q.options[i]}. Correct answer: ${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}. Explanation: ${q.explanation} You can review this point before moving to the next question.`;
-    $('#feedback').classList.add('is-wrong');
-    $('#nextQuestion').disabled=false;
-  }
-  const levelScore=$('#quizLevelScore');if(levelScore)levelScore.textContent=`${levelCorrect} / 5 correct`;const progressBar=$('#quizProgressBar');if(progressBar){progressBar.style.width=`${(levelCorrect/5)*100}%`;const track=progressBar.parentElement;if(track)track.setAttribute('aria-valuenow',String(levelCorrect));}
-  saveMastery();
+function chooseAnswer(i){
+  if(selectedAnswer!==null||quizFinished)return;
+  selectedAnswer=i;const q=currentQuestion;const isCorrect=i===q.answer;
+  $$('.answer-option').forEach((b,n)=>{b.disabled=true;if(n===q.answer){b.classList.add('correct');b.setAttribute('aria-label',b.getAttribute('aria-label')+' — correct answer');}if(n===i&&!isCorrect){b.classList.add('wrong');b.setAttribute('aria-label',b.getAttribute('aria-label')+' — your incorrect answer');}});
+  if(isCorrect){mastery.correct++;mastery.bandCorrect[currentBand()-1]++;$('#feedback').textContent=`✓ Correct! ${q.options[i]}. Explanation: ${q.explanation}`;$('#feedback').classList.add('is-correct');}
+  else{$('#feedback').textContent=`✗ Incorrect. Your answer: ${q.options[i]}. Correct answer: ${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}. Explanation: ${q.explanation}`;$('#feedback').classList.add('is-wrong');}
+  mastery.answers[mastery.current]={id:q.id,correct:isCorrect,selected:i};
+  const levelScore=$('#quizLevelScore');if(levelScore)levelScore.textContent=`${mastery.bandCorrect[currentBand()-1]||0} / ${QUESTIONS_PER_BAND} correct in this level`;
+  $('#nextQuestion').disabled=false;saveMastery();
+}
+function renderAssessmentComplete(){
+  quizFinished=true;
+  $('#questionProgress').textContent='ASSESSMENT COMPLETED';
+  const overall=$('#quizOverallProgress');if(overall)overall.textContent=`${TOTAL_QUESTIONS} OF ${TOTAL_QUESTIONS} QUESTIONS COMPLETED`;
+  $('#quizProgressBar').style.width='100%';
+  $('#questionText').textContent='Congratulations! You completed all 800 questions.';
+  $('#answerOptions').innerHTML=`<div class="prompt-card"><span>ASSESSMENT COMPLETED</span><p>You attempted ${TOTAL_QUESTIONS} unique questions across all 10 difficulty bands.</p><p><strong>${mastery.correct} / ${TOTAL_QUESTIONS}</strong> correct · <strong>${Math.round((mastery.correct/TOTAL_QUESTIONS)*100)}%</strong> accuracy</p></div>`;
+  $('#feedback').textContent='Your assessment journey is complete. Reset the assessment to attempt a fresh shuffled run.';
+  $('#quizLevelScore').textContent=`${mastery.correct} / ${TOTAL_QUESTIONS} total correct`;
+  $('#nextQuestion').textContent='Start a new assessment ↻';$('#nextQuestion').disabled=false;
 }
 $('#nextQuestion')?.addEventListener('click',()=>{
-  if(masteryLevel>40){mastery={level:1,completed:0,used:[]};masteryLevel=1;levelCorrect=0;questions=getLevelQuestions();questionIndex=0;saveMastery();renderQuestion();return;}
+  if(quizFinished){mastery={order:shuffledQuestionIds(),current:0,correct:0,bandCorrect:Array(10).fill(0),answers:[]};saveMastery();renderQuestion();return;}
   if(selectedAnswer===null)return;
-  if(selectedAnswer!==questions[questionIndex].answer){questions[questionIndex]=getLevelQuestions()[0];renderQuestion();return;}
-  if(levelCorrect>=5){
-    masteryLevel++;levelCorrect=0;mastery.level=masteryLevel;mastery.completed=0;mastery.used=[];saveMastery();
-    if(masteryLevel>40){quizFinished=true;$('#questionProgress').textContent='800 QUESTIONS MASTERED';$('#quizProgressBar').style.width='100%';$('#questionText').textContent='Congratulations! You completed all 800 questions.';$('#answerOptions').innerHTML='<div class="prompt-card"><span>MASTERY ACHIEVED</span><p>You have successfully completed all 40 levels. Your English assessment journey is complete.</p></div>';$('#feedback').textContent='All 800 questions answered correctly.';$('#nextQuestion').textContent='Restart assessment ↻';$('#nextQuestion').disabled=false;return;}
-    questions=getLevelQuestions();questionIndex=0;renderQuestion();$('#feedback').textContent=`Level up! Welcome to Level ${masteryLevel}. The questions are more challenging.`;return;
-  }
-  questionIndex=(questionIndex+1)%5;if(questionIndex===0)questions=getLevelQuestions();renderQuestion();
+  mastery.current++;
+  saveMastery();
+  if(mastery.current>=TOTAL_QUESTIONS){renderAssessmentComplete();return;}
+  const previousBand=Math.floor((mastery.current-1)/QUESTIONS_PER_BAND)+1;
+  const nextBand=currentBand();
+  renderQuestion();
+  if(nextBand!==previousBand)$('#feedback').textContent=`Level complete! Welcome to Level ${nextBand}: ${levelNames[nextBand-1]}.`;
 });
 $('#resetAssessment')?.addEventListener('click',()=>{
-  if(!window.confirm('Reset your assessment level and saved progress on this device?'))return;
-  mastery={level:1,completed:0,used:[]};masteryLevel=1;levelCorrect=0;questionIndex=0;selectedAnswer=null;questions=getLevelQuestions();saveMastery();renderQuestion();
+  if(!window.confirm('Reset all 800-question assessment progress on this device?'))return;
+  mastery={order:shuffledQuestionIds(),current:0,correct:0,bandCorrect:Array(10).fill(0),answers:[]};saveMastery();renderQuestion();
 });
-// Render the first question when the page loads. Without this call the question card remains blank.
+// Start or resume the full 800-question assessment.
 renderQuestion();
 
 // Three-question interactive daily challenge with instant explanations.
