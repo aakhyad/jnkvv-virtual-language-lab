@@ -2125,3 +2125,17 @@ body.learning-module-open .site-footer { display:none; }
   .resource-quiz-option.is-wrong.answer-flash,
   .resource-quiz-option.is-correct.answer-flash { animation:none; }
 }
+
+/* Communication Studio: six consolidated practice areas */
+.communication-six-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.communication-category .comm-card-link {
+  display:inline-flex; align-items:center; gap:.45rem; margin-top:.9rem;
+  color:var(--teal, #16877f); font-weight:700; text-decoration:none;
+}
+.communication-category .comm-card-link:hover { text-decoration:underline; }
+@media (max-width: 900px) {
+  .communication-six-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .communication-six-grid { grid-template-columns:1fr; }
+}

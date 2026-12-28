@@ -628,6 +628,23 @@
     ],
   };
   Object.entries(COMMUNICATION_EXTRA).forEach(([key,items])=>COMMUNICATION_ACTIVITIES[key].items.push(...items));
+
+  // Consolidated six-area Communication Studio. Existing activities are reused,
+  // not duplicated, so saved completion IDs remain valid.
+  COMMUNICATION_ACTIVITIES.daily = {label:'Daily Conversations',items:[
+    ...COMMUNICATION_ACTIVITIES.everyday.items,
+    ...COMMUNICATION_ACTIVITIES.classroom.items
+  ]};
+  COMMUNICATION_ACTIVITIES.interviewSkills = {label:'Interview Skills',items:[
+    ...COMMUNICATION_ACTIVITIES.interview.items,
+    ...COMMUNICATION_ACTIVITIES.workplace.items
+  ]};
+  COMMUNICATION_ACTIVITIES.presentation = {label:'Presentation & Public Speaking',items:[
+    ...COMMUNICATION_ACTIVITIES.research.items,
+    ...COMMUNICATION_ACTIVITIES.speaking.items,
+    ...COMMUNICATION_ACTIVITIES.agriculture.items
+  ]};
+
   const commCategoryOrder=Object.keys(COMMUNICATION_ACTIVITIES);
   const commAllActivities=commCategoryOrder.flatMap(k=>COMMUNICATION_ACTIVITIES[k].items);
   let currentCommActivity=null;
