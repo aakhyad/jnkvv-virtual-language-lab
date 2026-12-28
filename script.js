@@ -2719,7 +2719,138 @@ const phonetics = {
  consonants:[["/p/","pen","Voiceless bilabial"],["/b/","book","Voiced bilabial"],["/t/","tea","Voiceless alveolar"],["/d/","day","Voiced alveolar"],["/k/","key","Voiceless velar"],["/g/","go","Voiced velar"],["/f/","fine","Voiceless labiodental"],["/v/","voice","Voiced labiodental"],["/θ/","think","Voiceless dental"],["/ð/","this","Voiced dental"],["/s/","sun","Voiceless alveolar"],["/z/","zoo","Voiced alveolar"],["/ʃ/","ship","Voiceless postalveolar"],["/ʒ/","measure","Voiced postalveolar"],["/tʃ/","chair","Affricate"],["/dʒ/","judge","Voiced affricate"],["/m/","man","Nasal sound"],["/n/","no","Nasal sound"],["/ŋ/","sing","Velar nasal"],["/h/","hat","Glottal sound"],["/l/","light","Lateral approximant"],["/r/","red","Approximant"],["/w/","we","Approximant"],["/j/","yes","Palatal approximant"]]
 };
 function renderPronunciationPractice(){const item=learningModules.pronunciation.items[activeModuleItem];if(!item)return;const set=(id,value)=>{const el=$("#"+id);if(el)el.textContent=value;};set("pronunciationStepBadge",`ACTIVITY ${activeModuleItem+1} OF ${learningModules.pronunciation.items.length}`);set("pronunciationPracticeTitle",item[0]);set("pronunciationPracticeGoal",item[1]);set("pronunciationTarget",item[2]);set("pronunciationCoaching",item[3]);const prev=$("#previousPronunciationActivity"),next=$("#nextPronunciationActivity");if(prev)prev.disabled=activeModuleItem===0;if(next)next.textContent=activeModuleItem===learningModules.pronunciation.items.length-1?"Restart activities ↻":"Next activity →";set("pronunciationFeedback","Listen to the model, practise aloud and record your attempt when you are ready.");}
-function renderPhoneticsLab(){for(const [key,id] of [["vowels","vowelPhoneticsGrid"],["consonants","consonantPhoneticsGrid"]]){const host=$("#"+id);if(!host)return;host.replaceChildren();phonetics[key].forEach(([ipa,word,desc])=>{const btn=document.createElement("button");btn.type="button";btn.className="phonetic-sound-card";btn.innerHTML=`<strong>${ipa}</strong><span>${word}</span><small>${desc}</small>`;btn.addEventListener("click",()=>speakAtRate(word,Number($("#pronunciationSpeed")?.value||1),"phonetics-example"));host.append(btn);});}renderPronunciationPractice();}
+const pronunciation100Activities = [
+// Vowel sounds (1–15)
+["Long /iː/ and short /ɪ/", "Listen for the difference between the long vowel in ‘sheep’ and the short vowel in ‘ship’.", "The sheep is near the ship."],
+["/ɪ/ in everyday words", "Keep this vowel short and relaxed.", "The little village is near the river."],
+["Long /uː/ and short /ʊ/", "Compare the vowel sounds in ‘food’ and ‘good’.", "The good cook prepared fresh food."],
+["/e/ and /æ/ contrast", "Open your mouth slightly more for the vowel in ‘cat’.", "The farmer kept a black bag near the bed."],
+["/ɑː/ in clear speech", "Practise a steady long vowel.", "The farm has a large water tank."],
+["/ɒ/ and /ɔː/ contrast", "Listen carefully to the difference in vowel length and quality.", "The pot is on the board."],
+["Schwa /ə/ in unstressed syllables", "Make the unstressed vowel light and relaxed.", "The teacher collected the papers."],
+["/ɜː/ in stressed words", "Keep the central vowel steady.", "The first research report was useful."],
+["Diphthong /eɪ/", "Move smoothly from one vowel position to the next.", "They planted wheat in the rain."],
+["Diphthong /aɪ/", "Practise a clear glide.", "I like the design of this file."],
+["Diphthong /əʊ/", "Avoid turning the sound into two separate syllables.", "The students grow tomatoes at home."],
+["Diphthong /aʊ/", "Make the glide smooth and natural.", "The farmers found a new route."],
+["Diphthong /ɔɪ/", "Practise the vowel movement in one syllable.", "The soil is moist after the rain."],
+["Vowel length", "Do not make long vowels too short.", "Please leave the green sheet on the seat."],
+["Vowel clarity in a sentence", "Keep each vowel distinct without over-stressing every word.", "We need clean water for healthy crops."],
+// Consonants (16–30)
+["/p/ and /b/", "Feel the difference between unvoiced /p/ and voiced /b/.", "The big pot is beside the blue bag."],
+["/t/ and /d/", "Keep the tongue contact clear behind the upper teeth.", "The students planted ten trees today."],
+["/k/ and /g/", "Practise the contrast at the back of the mouth.", "Good crops grow in clean fields."],
+["/f/ and /v/", "For /v/, add voice while keeping the lower lip near the upper teeth.", "Five farmers visited the village."],
+["/s/ and /z/", "Feel the vibration in /z/.", "The science students use these samples."],
+["/ʃ/ and /s/", "Round the lips slightly for /ʃ/.", "She sells seeds near the school."],
+["/tʃ/ and /dʒ/", "Practise the unvoiced and voiced affricates.", "The judge checked the agricultural project."],
+["/θ/ as in ‘think’", "Place the tongue gently between the teeth and release air.", "Think about the three methods."],
+["/ð/ as in ‘this’", "Use voice with the tongue gently between the teeth.", "This is the third field visit."],
+["/w/ and /v/", "Round the lips for /w/; use lip-to-teeth contact for /v/.", "We visited the vegetable farm."],
+["/r/ clarity", "Use a light, clear English /r/ without adding an extra vowel.", "The research report is ready."],
+["/l/ at the beginning", "Keep the tongue tip clear for the /l/ sound.", "Look at the leaves in the laboratory."],
+["/ŋ/ at the end of words", "Finish the nasal sound without adding a hard /g/.", "The farmers are learning new methods of farming."],
+["Consonant clusters", "Pronounce each consonant without inserting extra vowels.", "The students planted strong, healthy crops."],
+["Final consonants", "Finish the last sound clearly.", "Please check the test results and send the report."],
+// Minimal pairs (31–45)
+["Minimal pair: ship / sheep", "Say both words distinctly; notice vowel length.", "The ship carried sheep across the river."],
+["Minimal pair: full / fool", "Keep /ʊ/ short and /uː/ long.", "The basket is full, but do not fool the buyer."],
+["Minimal pair: bat / bet", "Change only the vowel sound.", "The bat sat beside the bed."],
+["Minimal pair: cap / cup", "Keep the vowel contrast clear.", "Put the cap beside the cup."],
+["Minimal pair: fan / van", "Distinguish /f/ from /v/.", "The fan is inside the van."],
+["Minimal pair: sip / zip", "Use voice for /z/.", "Zip the bag after taking a sip."],
+["Minimal pair: thin / tin", "Use the tongue-between-teeth sound for ‘thin’.", "The thin sheet is inside the tin."],
+["Minimal pair: tree / three", "Practise the initial consonant cluster and /θ/.", "Three trees stand near the field."],
+["Minimal pair: vest / west", "Distinguish lip-to-teeth /v/ from rounded /w/.", "The vest was made in the west of India."],
+["Minimal pair: rice / rise", "Keep /s/ unvoiced and /z/ voiced.", "Rice prices may rise this season."],
+["Minimal pair: seat / sit", "Notice the difference in vowel quality and length.", "Please sit on the front seat."],
+["Minimal pair: late / let", "Practise the diphthong and short vowel.", "Do not be late; let us begin."],
+["Minimal pair: coat / cot", "Keep the vowel contrast audible.", "The coat is hanging near the cot."],
+["Minimal pair: cheap / jeep", "Practise /tʃ/ and /dʒ/.", "The jeep is cheap to maintain."],
+["Minimal pair review", "Listen to each contrast and repeat at a natural pace.", "The farmer chose the right seed for the field."],
+// Syllables (46–55)
+["Count syllables: agriculture", "Break the word into clear spoken beats.", "Agriculture supports millions of families."],
+["Count syllables: laboratory", "Keep the syllables balanced and avoid rushing.", "The soil sample was sent to the laboratory."],
+["Three-syllable academic words", "Speak each syllable clearly.", "The university organised an academic seminar."],
+["Word stress: information", "Give the main stress to the correct syllable.", "Please provide the information tomorrow."],
+["Word stress: development", "Avoid stressing every syllable equally.", "Rural development requires careful planning."],
+["Word stress: technology", "Listen for the strong syllable.", "Technology can support modern agriculture."],
+["Word stress: environment", "Keep the stressed syllable prominent.", "We must protect the environment."],
+["Word stress: research", "Practise the natural stress in the word.", "The research findings are useful."],
+["Word stress: productive", "Make the main stress clear without exaggeration.", "Healthy soil is essential for productive farming."],
+["Syllable linking", "Join words smoothly while keeping them understandable.", "The students are preparing a presentation."],
+// Word and sentence stress (56–65)
+["Stress content words", "Give more prominence to nouns, main verbs and key adjectives.", "Farmers need reliable weather information."],
+["Contrastive stress", "Stress the word that carries the correction.", "We need clean water, not more chemicals."],
+["Emphasis in academic speech", "Highlight the key finding.", "The most important result is improved soil health."],
+["Stress in instructions", "Make the action words clear.", "Collect the sample, label the bag and record the date."],
+["Stress in a presentation opening", "Sound welcoming and confident.", "Good morning, respected teachers and my dear friends."],
+["Stress in transitions", "Use natural emphasis to guide listeners.", "Now, let us move to the next important point."],
+["Stress in comparisons", "Emphasise the contrasting ideas.", "This method is simpler, faster and more affordable."],
+["Stress in conclusions", "Give the main message a clear focus.", "To conclude, sustainable farming benefits everyone."],
+["Sentence focus", "Emphasise the new or important information.", "The field trial showed a significant improvement."],
+["Natural sentence rhythm", "Avoid giving every word equal stress.", "We can improve crop production through better practices."],
+// Intonation (66–75)
+["Falling intonation in statements", "Let your voice fall gently at the end.", "The seminar will begin at ten o’clock."],
+["Rising intonation in yes/no questions", "Allow your voice to rise naturally at the end.", "Have you completed the assignment?"],
+["Wh-question intonation", "Use a clear, natural falling pattern.", "Where did you collect the soil sample?"],
+["Polite requests", "Use a courteous tone and gentle intonation.", "Could you please explain this diagram?"],
+["Listing information", "Keep the list items clear and use a falling tone at the end.", "We studied soil, water, crops and climate."],
+["Expressing interest", "Use natural pitch movement without sounding exaggerated.", "That is an interesting finding."],
+["Clarification questions", "Use a respectful and clear questioning tone.", "Could you please repeat the last point?"],
+["Checking understanding", "Use a natural rising pattern.", "Is that clear to everyone?"],
+["Presentation conclusion intonation", "Finish confidently with a calm falling tone.", "Thank you for your kind attention."],
+["Intonation review", "Read the question and statement with different patterns.", "Why is soil testing important? It helps farmers make informed decisions."],
+// Connected speech and rhythm (76–85)
+["Linking consonant to vowel", "Join the final consonant to the next vowel when speaking naturally.", "Take a look at the example."],
+["Linking vowel to vowel", "Use a smooth transition between adjacent vowel sounds.", "We are studying English."],
+["Natural contractions", "Practise common contractions in conversational English.", "We’re ready, and they’re joining us soon."],
+["Weak forms: to and for", "Keep unstressed function words light.", "We need to prepare for the field visit."],
+["Connected speech in questions", "Speak in meaningful groups rather than word by word.", "What are the main findings of your study?"],
+["Pausing at phrase boundaries", "Pause briefly at commas and longer at full stops.", "After testing the soil, the team prepared its report."],
+["Chunking a long sentence", "Divide the sentence into meaningful groups.", "The new irrigation system / saves water / and supports crop growth."],
+["Speaking at a steady pace", "Maintain a comfortable pace and complete each word.", "Good communication helps students share their ideas clearly."],
+["Avoiding unnecessary pauses", "Plan short phrases before speaking.", "Today I will discuss three important agricultural practices."],
+["Rhythm in a short paragraph", "Use stressed and unstressed words naturally.", "Healthy soil, clean water and quality seeds are important for successful farming."],
+// Indian English clarity (86–93)
+["Clear /v/ and /w/ distinction", "Practise the two sounds without forcing an accent change.", "We visited the village to view the new variety."],
+["Avoid adding extra vowel sounds", "Keep consonant clusters together.", "Please submit the printed project report."],
+["Clear word endings", "Pronounce final consonants without adding an extra syllable.", "The next test starts at six."],
+["Plural endings", "Make plural endings audible where needed.", "The students collected samples from three fields."],
+["Past-tense endings", "Pronounce the ending naturally according to its sound.", "The team measured, tested and recorded the results."],
+["Acronyms and abbreviations", "Say familiar abbreviations clearly and consistently.", "The ICAR team visited the agricultural research centre."],
+["Numbers and dates", "Speak numbers and dates carefully to avoid misunderstanding.", "The workshop will be held on the fifteenth of January."],
+["Professional clarity", "Use a clear, respectful and natural Indian English speaking style.", "May I add one point to the discussion?"],
+// Fluency and presentation (94–100)
+["One-minute self-introduction", "Speak in complete sentences with a calm pace.", "Good morning. My name is Ananya. I am studying agriculture, and I am interested in sustainable farming and communication."],
+["Explain a chart", "Describe the main trend before giving details.", "This chart shows an increase in crop production over the study period."],
+["Explain a process", "Use sequence markers clearly.", "First, collect the soil sample. Next, send it for testing. Finally, use the results to plan nutrient management."],
+["Give an opinion politely", "State your view and support it with a reason.", "In my opinion, practical training is important because it connects classroom learning with field experience."],
+["Answer a follow-up question", "Listen fully, pause briefly and answer directly.", "Thank you for the question. The main reason is that the method saves water and improves efficiency."],
+["Read an academic paragraph", "Maintain clear pronunciation, phrase stress and suitable pauses.", "Agricultural research helps identify better crop varieties, improve resource use and respond to changing field conditions."],
+["Final fluency challenge", "Deliver the sentence naturally, clearly and confidently.", "Good communication, regular practice and clear pronunciation help us share knowledge with confidence."]
+];
+let pronunciationActivityIndex = 0;
+function renderPronunciationActivity(){
+ const host=document.getElementById("pronunciation100Activity"); if(!host)return;
+ const item=pronunciation100Activities[pronunciationActivityIndex];
+ const count=host.querySelector("#pronunciation100Count"),cat=host.querySelector("#pronunciation100Category"),title=host.querySelector("#pronunciation100Title"),tip=host.querySelector("#pronunciation100Tip"),target=document.getElementById("pronunciationTarget"),prev=host.querySelector("#pronunciation100Prev"),next=host.querySelector("#pronunciation100Next"),progress=host.querySelector("#pronunciation100Progress");
+ count.textContent=`ACTIVITY ${String(pronunciationActivityIndex+1).padStart(2,"0")} OF 100`;
+ cat.textContent=pronunciationActivityIndex<15?"VOWEL SOUNDS":pronunciationActivityIndex<30?"CONSONANT SOUNDS":pronunciationActivityIndex<45?"MINIMAL PAIRS":pronunciationActivityIndex<55?"SYLLABLES & WORD STRESS":pronunciationActivityIndex<65?"SENTENCE STRESS":pronunciationActivityIndex<75?"INTONATION":pronunciationActivityIndex<85?"CONNECTED SPEECH & RHYTHM":pronunciationActivityIndex<93?"INDIAN ENGLISH CLARITY":"FLUENCY & PRESENTATION";
+ title.textContent=item[0];tip.textContent=item[1];target.textContent=item[2];prev.disabled=pronunciationActivityIndex===0;next.textContent=pronunciationActivityIndex===99?"Finish activities ✓":"Next activity →";progress.style.width=`${(pronunciationActivityIndex+1)}%`;
+ const feedback=document.getElementById("pronunciationFeedback");if(feedback)feedback.textContent="Listen to the model, then record yourself. Your transcript will be compared with the target sentence; this is a practice aid, not a certified pronunciation score.";
+}
+function ensurePronunciation100UI(){
+ const panel=document.getElementById("phoneticsLabPanel");if(!panel||panel.querySelector("#pronunciation100Activity"))return;
+ const host=document.createElement("section");host.id="pronunciation100Activity";host.className="pronunciation-100-activity";
+ host.innerHTML=`<div class="pron100-head"><div><p class="section-label">PROGRESSIVE SPEAKING PRACTICE</p><h3>100 Pronunciation & Fluency Activities</h3><p>Practise one focused skill at a time. Listen to the model, repeat it, record your attempt and move forward.</p></div><strong id="pronunciation100Count">ACTIVITY 01 OF 100</strong></div><div class="pron100-track"><span id="pronunciation100Progress"></span></div><div class="pron100-card"><div class="pron100-meta"><span id="pronunciation100Category">VOWEL SOUNDS</span><span>INDIAN STANDARD ENGLISH</span></div><h4 id="pronunciation100Title"></h4><p id="pronunciation100Tip"></p><div class="pron100-model"><span>MODEL SENTENCE</span><p id="pronunciationTarget">The farmer measured the moisture in the soil.</p></div><div class="listening-controls"><button class="btn btn-teal" id="playPronunciationModel" type="button">▶ Hear model</button><button class="btn btn-light-outline" id="recordPronunciationAttempt" type="button">● Record my speech</button><label>Model speed <select id="pronunciationSpeed"><option value="0.7">Slow · 0.7×</option><option value="0.85">Careful · 0.85×</option><option value="1" selected>Natural · 1×</option><option value="1.15">Brisk · 1.15×</option></select></label></div><p id="pronunciationFeedback" class="speech-output" aria-live="polite">Listen to the model, then record yourself.</p><div class="pron100-actions"><button class="btn btn-light-outline" id="pronunciation100Prev" type="button">← Previous activity</button><button class="btn btn-teal" id="pronunciation100Next" type="button">Next activity →</button></div></div>`;
+ const intro=panel.querySelector(".phonetics-intro"); if(intro)intro.insertAdjacentElement("afterend",host);else panel.prepend(host);
+ if(!document.getElementById("pronunciation100Styles")){const style=document.createElement("style");style.id="pronunciation100Styles";style.textContent=`.pronunciation-100-activity{margin:18px 0 22px;padding:18px;background:#f7fbfa;border:1px solid #d8e8e4;border-radius:14px}.pron100-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}.pron100-head h3{margin:3px 0 6px;color:#173b52}.pron100-head p{margin:4px 0;color:#637680;line-height:1.55}.pron100-head>strong,.pron100-meta{font-size:11px;letter-spacing:.06em;color:#167d76;font-weight:700}.pron100-track{height:7px;background:#e2eeeb;border-radius:9px;overflow:hidden;margin:14px 0}.pron100-track span{display:block;height:100%;background:#159d91;width:1%;transition:width .2s}.pron100-card{background:#fff;border:1px solid #dce7e4;border-radius:11px;padding:16px}.pron100-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.pron100-card h4{font-size:19px;color:#173b52;margin:12px 0 7px}.pron100-card>p{color:#637680;line-height:1.55}.pron100-model{background:#eff8f5;border-left:4px solid #159d91;border-radius:8px;padding:12px;margin:12px 0}.pron100-model span{font-size:10px;font-weight:700;letter-spacing:.06em;color:#167d76}.pron100-model p{font-size:16px;line-height:1.65;color:#173b52;margin:5px 0 0}.pron100-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}.pron100-actions button:disabled{opacity:.45;cursor:not-allowed}@media(max-width:640px){.pronunciation-100-activity{padding:12px}.pron100-head>strong{width:100%}.pron100-card{padding:12px}}`;document.head.appendChild(style);}
+ host.querySelector("#pronunciation100Prev").addEventListener("click",()=>{if(pronunciationActivityIndex>0){pronunciationActivityIndex--;renderPronunciationActivity();}});
+ host.querySelector("#pronunciation100Next").addEventListener("click",()=>{if(pronunciationActivityIndex<99){pronunciationActivityIndex++;renderPronunciationActivity();}else{host.querySelector("#pronunciation100Count").textContent="100 ACTIVITIES COMPLETED";host.querySelector("#pronunciation100Title").textContent="Well done! You have completed all 100 activities.";host.querySelector("#pronunciation100Tip").textContent="Review the activities you found difficult and practise them again to build consistency.";host.querySelector("#pronunciation100Next").disabled=true;}});
+ renderPronunciationActivity();
+}
+function renderPhoneticsLab(){ensurePronunciation100UI();const oldPractice=document.querySelector("#phoneticsLabPanel .pronunciation-practice-card");if(oldPractice)oldPractice.hidden=true;for(const [key,id] of [["vowels","vowelPhoneticsGrid"],["consonants","consonantPhoneticsGrid"]]){const host=$("#"+id);if(!host)return;host.replaceChildren();phonetics[key].forEach(([ipa,word,desc])=>{const btn=document.createElement("button");btn.type="button";btn.className="phonetic-sound-card";btn.innerHTML=`<strong>${ipa}</strong><span>${word}</span><small>${desc}</small>`;btn.addEventListener("click",()=>speakAtRate(word,Number($("#pronunciationSpeed")?.value||1),"phonetics-example"));host.append(btn);});}renderPronunciationPractice();}
 $("#previousPronunciationActivity")?.addEventListener("click",()=>{if(activeLearningModule!=="pronunciation")return;activeModuleItem=Math.max(0,activeModuleItem-1);renderLearningModuleItem();});
 $("#nextPronunciationActivity")?.addEventListener("click",()=>{if(activeLearningModule!=="pronunciation")return;const total=learningModules.pronunciation.items.length;activeModuleItem=(activeModuleItem+1)%total;renderLearningModuleItem();});
 $("#playPronunciationModel")?.addEventListener("click",()=>speakAtRate($("#pronunciationTarget").textContent,Number($("#pronunciationSpeed")?.value||1),"pronunciation-model"));
