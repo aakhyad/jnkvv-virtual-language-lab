@@ -667,6 +667,15 @@ body.authenticated .access-gate { display:none; }
 }
 
 
+
+/* Daily Language Challenge enhancements */
+.quick-check-insights { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:-7px 0 16px; }
+.quick-check-insights span:first-child { color:#64808b; font-size:9px; font-weight:900; letter-spacing:1px; }
+.quick-check-insights span:last-child { padding:6px 10px; border-radius:30px; background:#fff5e6; color:#91621d; font-size:10px; font-weight:800; white-space:nowrap; }
+.quick-check-option.correct { border-width:2px; }
+.quick-check-option.wrong { border-width:2px; }
+@media (max-width:560px) { .quick-check-insights { align-items:flex-start; flex-direction:column; gap:8px; } }
+
 /* Main navigation refinement: student sign-in remains on the access gate, not the public header. */
 @media (min-width: 1050px) {
   .main-nav { gap: clamp(8px, 1vw, 16px); }
@@ -2183,3 +2192,20 @@ body.learning-module-open .site-footer { display:none; }
 .quiz-meta #quizOverallProgress{color:#147f78;background:#e8f7f4;border:1px solid #c9ebe5;border-radius:999px;padding:6px 10px;font-size:10px;letter-spacing:.35px;white-space:nowrap;}
 .quiz-meta #quizLevelScore{white-space:nowrap;}
 @media(max-width:760px){.quiz-meta{justify-content:flex-start;row-gap:8px}.quiz-meta #quizOverallProgress{order:-1;width:100%;text-align:center}}
+
+
+/* Daily Language Challenge: question-bank summary and optional subject practice. */
+.quick-check-bank-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px}
+.quick-check-bank-summary>div{display:flex;align-items:baseline;gap:8px;padding:11px 13px;border:1px solid #e5ecea;border-radius:12px;background:#f7fbfa}
+.quick-check-bank-summary strong{color:#159f98;font-size:20px;font-weight:900;letter-spacing:-.5px}
+.quick-check-bank-summary span{color:#68798a;font-size:11px;font-weight:700}
+.practice-more-card{margin:-20px 0 48px;padding:23px 24px;border:1px solid #dfe9e6;border-radius:18px;background:linear-gradient(135deg,#f5fbf9,#fff);box-shadow:0 8px 24px rgba(35,60,55,.045)}
+.practice-more-copy h3{margin:6px 0;color:#1c3047;font-size:21px}
+.practice-more-copy p{max-width:760px;margin:0;color:#68798a;font-size:13px;line-height:1.65}
+.practice-more-controls{display:grid;grid-template-columns:minmax(180px,1fr) minmax(150px,.7fr) auto;align-items:end;gap:12px;margin-top:18px}
+.practice-more-controls label{display:grid;gap:7px;color:#536879;font-size:11px;font-weight:800}
+.practice-more-controls select{width:100%;min-height:43px;padding:10px 12px;border:1px solid #dce5e2;border-radius:10px;background:#fff;color:#2c4054;font:500 13px "DM Sans",Arial,sans-serif}
+.practice-more-session{margin-top:22px;padding-top:20px;border-top:1px solid #e2ebe8}
+.practice-more-session-top{display:flex;justify-content:space-between;gap:12px;color:#64808b;font-size:10px;font-weight:900;letter-spacing:.8px}
+.practice-more-exit{margin-top:12px;color:#167e78}
+@media(max-width:650px){.quick-check-bank-summary{grid-template-columns:1fr}.quick-check-bank-summary>div{justify-content:space-between}.practice-more-controls{grid-template-columns:1fr}.practice-more-card{padding:18px}.practice-more-session-top{flex-direction:column}}

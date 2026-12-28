@@ -583,13 +583,36 @@
           <div><span class="quick-check-kicker">DAILY LANGUAGE CHALLENGE</span><h3 id="quickCheckTitle">Check your English</h3></div>
           <span class="quick-check-counter" id="quickCheckCounter">QUESTION 1 OF 3</span>
         </div>
+        <div class="quick-check-bank-summary" aria-label="Question bank summary">
+          <div><strong>1,550</strong><span>Question prompts</span></div>
+          <div><strong>03</strong><span>Questions daily</span></div>
+          <div><strong>05</strong><span>Subject areas</span></div>
+        </div>
         <div class="quick-check-progress"><span id="quickCheckProgress"></span></div>
+        <div class="quick-check-insights"><span id="quickCheckCategory">MIXED DAILY PRACTICE</span><span id="quickCheckStreak">🔥 0-day streak</span></div>
         <p class="quick-check-question" id="quickCheckQuestion">Choose the correct sentence.</p>
         <div class="quick-check-options" id="quickCheckOptions"></div>
         <div class="quick-check-feedback" id="quickCheckFeedback" role="status" aria-live="polite">Select an answer to see an explanation.</div>
         <div class="quick-check-footer">
           <span id="quickCheckScore">Score: 0 / 3</span>
           <button class="btn btn-teal" id="quickCheckNext" type="button" disabled>Next question →</button>
+        </div>
+      </div>
+      <div class="practice-more-card" id="practiceMoreCard">
+        <div class="practice-more-copy"><span class="quick-check-kicker">GO BEYOND TODAY’S CHALLENGE</span><h3>Want more practice?</h3><p>Choose a subject and practise additional questions from the learning bank. Your daily three-question challenge will remain separate.</p></div>
+        <div class="practice-more-controls">
+          <label for="practiceMoreSubject">Choose a subject<select id="practiceMoreSubject"><option value="all">All subject areas</option><option value="Grammar">Grammar</option><option value="Vocabulary">Vocabulary</option><option value="Academic English">Academic English</option><option value="Agricultural English">Agricultural English</option><option value="Professional Communication">Professional Communication</option></select></label>
+          <label for="practiceMoreCount">Practice length<select id="practiceMoreCount"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select></label>
+          <button class="btn btn-teal" id="startPracticeMore" type="button">Start practice →</button>
+        </div>
+        <div class="practice-more-session" id="practiceMoreSession" hidden aria-live="polite">
+          <div class="practice-more-session-top"><span id="practiceMoreCounter">QUESTION 1 OF 10</span><span id="practiceMoreSubjectLabel">MIXED PRACTICE</span></div>
+          <div class="quick-check-progress"><span id="practiceMoreProgress"></span></div>
+          <p class="quick-check-question" id="practiceMoreQuestion"></p>
+          <div class="quick-check-options" id="practiceMoreOptions"></div>
+          <div class="quick-check-feedback" id="practiceMoreFeedback">Select an answer to see an explanation.</div>
+          <div class="quick-check-footer"><span id="practiceMoreScore">Score: 0 / 10</span><button class="btn btn-teal" id="practiceMoreNext" type="button" disabled>Next question →</button></div>
+          <button type="button" class="text-button practice-more-exit" id="practiceMoreExit">Close practice</button>
         </div>
       </div>
       <div class="free-resources-heading" id="free-learning-resources"><div><span class="resource-heading-icon">📚</span><h3>Free learning resources</h3></div><p>Explore additional learning material selected for language development and agricultural awareness.</p></div>

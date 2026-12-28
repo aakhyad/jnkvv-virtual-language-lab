@@ -3457,3 +3457,44 @@ $("#moduleListenWriting")?.addEventListener("click",()=>speak($("#moduleWrittenR
 $("#moduleListenImproved")?.addEventListener("click",()=>speak($("#moduleWrittenCorrection .feedback-corrected")?.textContent||$("#moduleSpeechCorrection .feedback-corrected")?.textContent||"Please check your writing or speaking first to get an improved answer.","module-improved-answer"));
 $("#moduleRetryPractice")?.addEventListener("click",()=>{$("#moduleWrittenResponse").value="";$("#moduleSpeechTranscript").value="";$("#moduleWrittenCorrection").hidden=true;$("#moduleSpeechCorrection").hidden=true;$("#moduleSpeechOutput").textContent="Try the activity again. Use the example as a guide and express your own ideas.";});
 renderQuickCheck();
+
+// Optional subject-wise Practice More mode. It is separate from the three-question daily challenge.
+let practiceMoreQuestions=[], practiceMoreIndex=0, practiceMoreScore=0, practiceMoreAnswered=false, practiceMoreWrong=[], practiceMoreFinished=false;
+function practiceMoreShuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function practiceMoreStart(){
+  const subject=$('#practiceMoreSubject')?.value||'all', count=Math.max(1,Math.min(30,Number($('#practiceMoreCount')?.value)||10));
+  const pool=quickCheckQuestionBank.filter(q=>subject==='all'||q.q.startsWith(subject+':'));
+  if(!pool.length)return;
+  practiceMoreQuestions=practiceMoreShuffle(pool).slice(0,Math.min(count,pool.length));practiceMoreIndex=0;practiceMoreScore=0;practiceMoreAnswered=false;practiceMoreWrong=[];practiceMoreFinished=false;
+  $('#practiceMoreSession').hidden=false;$('#practiceMoreSession').scrollIntoView({behavior:'smooth',block:'nearest'});renderPracticeMore();
+}
+function renderPracticeMore(){
+  const q=practiceMoreQuestions[practiceMoreIndex];if(!q)return;practiceMoreAnswered=false;practiceMoreFinished=false;
+  $('#practiceMoreCounter').textContent=`QUESTION ${practiceMoreIndex+1} OF ${practiceMoreQuestions.length}`;
+  $('#practiceMoreSubjectLabel').textContent=q.q.split(':')[0].toUpperCase();
+  $('#practiceMoreProgress').style.width=`${((practiceMoreIndex+1)/practiceMoreQuestions.length)*100}%`;
+  $('#practiceMoreQuestion').textContent=q.q;const options=$('#practiceMoreOptions');options.replaceChildren();
+  q.options.forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.className='quick-check-option';b.textContent=`${String.fromCharCode(65+i)}. ${option}`;b.addEventListener('click',()=>answerPracticeMore(i));options.appendChild(b);});
+  const feedback=$('#practiceMoreFeedback');feedback.className='quick-check-feedback';feedback.textContent='Select an answer to see an explanation.';
+  $('#practiceMoreScore').textContent=`Score: ${practiceMoreScore} / ${practiceMoreQuestions.length}`;
+  const next=$('#practiceMoreNext');next.disabled=true;next.textContent=practiceMoreIndex===practiceMoreQuestions.length-1?'See practice result →':'Next question →';
+}
+function answerPracticeMore(i){
+  if(practiceMoreAnswered||practiceMoreFinished)return;practiceMoreAnswered=true;const q=practiceMoreQuestions[practiceMoreIndex],correct=i===q.answer;
+  if(correct)practiceMoreScore++;else practiceMoreWrong.push({q,selected:i});
+  $$('#practiceMoreOptions .quick-check-option').forEach((b,n)=>{b.disabled=true;if(n===q.answer)b.classList.add('correct');if(n===i&&!correct)b.classList.add('wrong');});
+  const f=$('#practiceMoreFeedback');f.className=`quick-check-feedback ${correct?'is-correct':'is-wrong'}`;f.textContent=`${correct?'✓ Correct.':'✗ Not quite.'} ${correct?'Well done.':'Your selected answer is red; the correct answer is green.'} Correct answer: ${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}. Explanation: ${q.explanation}`;
+  $('#practiceMoreScore').textContent=`Score: ${practiceMoreScore} / ${practiceMoreQuestions.length}`;$('#practiceMoreNext').disabled=false;
+}
+$('#startPracticeMore')?.addEventListener('click',practiceMoreStart);
+$('#practiceMoreNext')?.addEventListener('click',()=>{
+  if(practiceMoreFinished){practiceMoreStart();return;}if(!practiceMoreAnswered)return;
+  if(practiceMoreIndex<practiceMoreQuestions.length-1){practiceMoreIndex++;renderPracticeMore();return;}
+  practiceMoreFinished=true;const pct=Math.round(practiceMoreScore/practiceMoreQuestions.length*100);
+  $('#practiceMoreCounter').textContent='PRACTICE COMPLETED';$('#practiceMoreSubjectLabel').textContent='YOUR RESULT';$('#practiceMoreProgress').style.width='100%';
+  $('#practiceMoreQuestion').textContent=`You scored ${practiceMoreScore} out of ${practiceMoreQuestions.length} (${pct}%).`;
+  $('#practiceMoreOptions').replaceChildren();const f=$('#practiceMoreFeedback');f.className='quick-check-feedback '+(pct>=50?'is-correct':'is-wrong');
+  f.textContent=practiceMoreWrong.length?`Review ${practiceMoreWrong.length} incorrect answer(s): `+practiceMoreWrong.map((x,n)=>`${n+1}. ${x.q.q} Correct answer: ${x.q.options[x.q.answer]}. ${x.q.explanation}`).join(' | '):'Excellent work. You answered every question correctly.';
+  $('#practiceMoreScore').textContent=`Final score: ${practiceMoreScore} / ${practiceMoreQuestions.length}`;$('#practiceMoreNext').textContent='Practise again ↻';$('#practiceMoreNext').disabled=false;
+});
+$('#practiceMoreExit')?.addEventListener('click',()=>{$('#practiceMoreSession').hidden=true;});
