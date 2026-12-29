@@ -2285,27 +2285,3 @@ body.learning-module-open .site-footer { display:none; }
     margin-top: 22px;
   }
 }
-/* Creator copyright attribution */
-.footer-bottom .footer-copyright {
-    color: #aebed0;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.4px;
-}
-
-.footer-bottom .footer-credit {
-    color: #d4e0e9;
-    font-size: 9px;
-    letter-spacing: 0.5px;
-}
-
-.footer-bottom .footer-credit strong {
-    color: #ffffff;
-    font-weight: 800;
-}
-
-.footer-bottom .footer-tagline {
-    color: #8799aa;
-    font-size: 9px;
-    letter-spacing: 0.6px;
-}
