@@ -2309,3 +2309,200 @@ body.learning-module-open .site-footer { display:none; }
     font-size: 9px;
     letter-spacing: 0.6px;
 }
+
+
+/* ================= FINAL FOOTER REFINEMENT =================
+   Footer-only overrides. The rest of the stylesheet is unchanged.
+*/
+.site-footer {
+  background: #0b203a;
+  color: #d4e0e9;
+  padding: 25px 30px 0;
+}
+
+.site-footer .footer-main,
+.site-footer .footer-bottom {
+  width: min(1220px, 100%);
+  margin-inline: auto;
+}
+
+.site-footer .footer-main {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr) auto;
+  align-items: center;
+  column-gap: 34px;
+  row-gap: 16px;
+  padding: 0 0 20px;
+}
+
+.site-footer .footer-brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.site-footer .footer-institution-logo {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  object-fit: contain;
+}
+
+.site-footer .footer-brand strong {
+  color: #fff;
+  font: 800 14px/1.35 Manrope, sans-serif;
+  letter-spacing: -.15px;
+}
+
+.site-footer .footer-brand small {
+  color: #b4c3d1;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.site-footer .footer-main > p {
+  margin: 0;
+  color: #c0ccd7;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.site-footer .footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px 20px;
+}
+
+.site-footer .footer-links a {
+  color: #d1dce5;
+  font-size: 11px;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+
+.site-footer .footer-links a:hover {
+  color: #79d8cf;
+}
+
+.site-footer .footer-bottom {
+  min-height: 54px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 150px;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255,255,255,.14);
+  color: #aebdca;
+  font-size: 10px;
+  letter-spacing: .15px;
+}
+
+.site-footer .footer-bottom .footer-copyright {
+  color: #b9c7d3;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .1px;
+  text-align: left;
+}
+
+.site-footer .footer-bottom .footer-credit {
+  color: #d5dfe8;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: .1px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.site-footer .footer-bottom .footer-credit strong {
+  color: #fff;
+  font-weight: 800;
+}
+
+.site-footer .footer-bottom .footer-tagline {
+  color: #9eafbd;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: .45px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Tablet: use two balanced rows without squeezing the navigation. */
+@media (max-width: 900px) {
+  .site-footer .footer-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 24px;
+  }
+
+  .site-footer .footer-main > p {
+    text-align: left;
+  }
+
+  .site-footer .footer-links {
+    justify-content: flex-end;
+  }
+
+  .site-footer .footer-bottom {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 12px 20px;
+  }
+
+  .site-footer .footer-bottom .footer-tagline {
+    display: none;
+  }
+}
+
+/* Mobile: stack content cleanly; no clipped credit or horizontal overflow. */
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 22px 18px 0;
+  }
+
+  .site-footer .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-bottom: 17px;
+  }
+
+  .site-footer .footer-brand {
+    gap: 11px;
+  }
+
+  .site-footer .footer-institution-logo {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+
+  .site-footer .footer-brand strong {
+    font-size: 13px;
+  }
+
+  .site-footer .footer-main > p {
+    text-align: left;
+    font-size: 11px;
+  }
+
+  .site-footer .footer-links {
+    justify-content: flex-start;
+    gap: 10px 18px;
+  }
+
+  .site-footer .footer-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 7px;
+    padding: 13px 0 16px;
+  }
+
+  .site-footer .footer-bottom .footer-copyright,
+  .site-footer .footer-bottom .footer-credit {
+    text-align: center;
+  }
+}
