@@ -125,3 +125,28 @@ body.authenticated .access-gate { display:none; }
 .faq-help-card .btn{white-space:nowrap}
 @media(max-width:680px){.faq-help-card{align-items:flex-start;flex-direction:column;padding:18px}.faq-categories{gap:6px}.faq-filter{padding:8px 10px}}
 
+
+
+/* Compact collapsible FAQ layout - scoped to the FAQ section only. */
+#faq .faq-drawer{max-width:900px;margin-top:18px;border:1px solid #dce8ed;border-radius:14px;background:#fff;overflow:hidden}
+#faq .faq-drawer-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 19px;cursor:pointer;color:var(--navy);font:800 13px Manrope,sans-serif;background:#f7fafc}
+#faq .faq-drawer-summary::-webkit-details-marker{display:none}
+#faq .faq-drawer-summary:after{content:"+";font:700 21px Manrope;color:var(--teal)}
+#faq .faq-drawer[open]>.faq-drawer-summary:after{content:"−"}
+#faq .faq-drawer[open]>.faq-drawer-summary{border-bottom:1px solid var(--line)}
+#faq .faq-tools{margin:16px 18px 12px}
+#faq .faq-list{max-width:none;margin:0 18px 18px;border-top:0}
+#faq .faq-category{border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden}
+#faq .faq-category>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;cursor:pointer;background:#fbfcfd;color:var(--navy);font:800 12px Manrope,sans-serif}
+#faq .faq-category>summary::-webkit-details-marker{display:none}
+#faq .faq-category>summary:after{content:"+";color:var(--teal);font:700 18px Manrope}
+#faq .faq-category[open]>summary:after{content:"−"}
+#faq .faq-category-count{margin-left:auto;margin-right:8px;min-width:22px;text-align:center;padding:2px 7px;border-radius:20px;background:#e8f7f4;color:#147f79;font:700 10px Manrope}
+#faq .faq-category>details[data-category]{margin:0 14px;padding:11px 0;border-bottom:1px solid #edf1f4}
+#faq .faq-category>details[data-category]:last-child{border-bottom:0}
+#faq .faq-category>details[data-category]>summary{font-size:12px}
+#faq .faq-drawer-actions{display:flex;justify-content:flex-end;gap:14px;margin-top:10px}
+#faq .faq-text-action{border:0;background:transparent;padding:4px 0;color:#168c84;font:700 10px Manrope,sans-serif}
+#faq .faq-text-action:hover{text-decoration:underline}
+#faq .faq-category[hidden],#faq .faq-drawer[hidden]{display:none}
+@media(max-width:680px){#faq .faq-drawer-summary{padding:14px}#faq .faq-tools{margin:12px}#faq .faq-list{margin:0 12px 12px}#faq .faq-drawer-actions{justify-content:flex-start}}
