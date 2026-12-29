@@ -182,39 +182,3 @@ body.authenticated .access-gate { display:none; }
   #faq .faq-popular-list summary{font-size:11px}
 }
 
-/* Footer copyright and creator attribution */
-.footer-bottom .footer-copyright {
-    color: #aebed0;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.4px;
-}
-
-.footer-bottom .footer-credit {
-    color: #d4e0e9;
-    font-size: 9px;
-    letter-spacing: 0.5px;
-}
-
-.footer-bottom .footer-credit strong {
-    color: #ffffff;
-    font-weight: 800;
-}
-
-.footer-bottom .footer-tagline {
-    color: #8799aa;
-    font-size: 9px;
-    letter-spacing: 0.6px;
-}
-
-@media (max-width: 560px) {
-    .footer-bottom {
-        align-items: center;
-        text-align: center;
-        gap: 12px;
-    }
-
-    .footer-bottom span {
-        line-height: 1.7;
-    }
-}
