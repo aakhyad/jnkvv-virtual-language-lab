@@ -103,3 +103,25 @@ body.authenticated .access-gate { display:none; }
   border: 1px solid rgba(16, 43, 78, 0.12);
   font-weight: 800;
 }
+
+
+/* FAQ Help Centre: scoped styles only */
+.faq-tools{max-width:900px;margin:22px 0 18px}
+.faq-search-wrap{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 15px;min-height:48px;color:var(--teal)}
+.faq-search-wrap>span{font-size:23px;line-height:1}
+.faq-search-wrap input{width:100%;border:0;outline:0;background:transparent;color:var(--navy);font:500 12px Manrope;padding:14px 0}
+.faq-search-wrap input::placeholder{color:#91a0ad}
+.faq-categories{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.faq-filter{border:1px solid var(--line);border-radius:999px;background:#fff;color:#53677b;padding:8px 12px;font:700 10px Manrope;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.faq-filter:hover,.faq-filter.is-active{background:#e9f7f5;border-color:#a9dcd5;color:#147f79}
+.faq-filter:focus-visible,.faq-search-wrap:focus-within{outline:2px solid #42aaa0;outline-offset:2px}
+.faq-results{font-size:10px;color:#8493a1;margin:12px 0 0}
+.faq-list details[hidden]{display:none}
+.faq-empty{max-width:900px;padding:18px;border:1px dashed var(--line);border-radius:10px;color:#718296;font-size:12px}
+.faq-help-card{max-width:900px;margin-top:28px;padding:22px 24px;border:1px solid #d9ece9;border-left:3px solid var(--teal);border-radius:12px;background:linear-gradient(110deg,#f0faf8,#fff);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.faq-help-card h3{font:800 17px Manrope;color:var(--navy);margin:4px 0 7px}
+.faq-help-card p:not(.section-label){max-width:590px;color:#718296;font-size:11px;line-height:1.8;margin:0}
+.faq-help-card .section-label{margin:0;color:var(--teal);font:800 9px Manrope;letter-spacing:1.4px}
+.faq-help-card .btn{white-space:nowrap}
+@media(max-width:680px){.faq-help-card{align-items:flex-start;flex-direction:column;padding:18px}.faq-categories{gap:6px}.faq-filter{padding:8px 10px}}
+
