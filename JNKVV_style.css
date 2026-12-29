@@ -150,3 +150,34 @@ body.authenticated .access-gate { display:none; }
 #faq .faq-text-action:hover{text-decoration:underline}
 #faq .faq-category[hidden],#faq .faq-drawer[hidden]{display:none}
 @media(max-width:680px){#faq .faq-drawer-summary{padding:14px}#faq .faq-tools{margin:12px}#faq .faq-list{margin:0 12px 12px}#faq .faq-drawer-actions{justify-content:flex-start}}
+
+
+/* FAQ refinement: five popular questions first, with a compact all-FAQs view. */
+#faq .faq-categories{
+  display:flex;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  padding:2px 1px 7px;
+  gap:7px;
+}
+#faq .faq-filter{flex:0 0 auto;white-space:nowrap}
+#faq .faq-popular-list{max-width:none;margin:0 18px 12px;border-top:1px solid var(--line)}
+#faq .faq-popular-heading{margin:0;padding:13px 2px 5px;color:var(--navy);font:800 13px Manrope,sans-serif}
+#faq .faq-popular-list details{border-bottom:1px solid var(--line);padding:12px 2px}
+#faq .faq-popular-list summary{font:800 12px Manrope,sans-serif;color:var(--navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+#faq .faq-popular-list summary::-webkit-details-marker{display:none}
+#faq .faq-popular-list summary:after{content:"+";font:700 18px Manrope;color:var(--teal)}
+#faq .faq-popular-list details[open] summary:after{content:"−"}
+#faq .faq-popular-list details p{max-width:800px;color:#718296;font-size:12px;line-height:1.8;margin:9px 0 0}
+#faq .faq-view-all{display:block;margin:10px auto 3px;border:0;background:transparent;color:#168c84;font:800 11px Manrope,sans-serif;cursor:pointer;padding:7px 12px}
+#faq .faq-view-all:hover,#faq .faq-text-action:hover{text-decoration:underline}
+#faq .faq-drawer-actions{justify-content:center;gap:18px}
+#faq .faq-list[hidden],#faq .faq-popular-list[hidden],#faq .faq-category[hidden],#faq .faq-view-all[hidden],#faq .faq-text-action[hidden],#faq .faq-empty[hidden]{display:none!important}
+@media(max-width:680px){
+  #faq .faq-categories{margin-right:-2px;padding-bottom:9px}
+  #faq .faq-popular-list{margin:0 12px 10px}
+  #faq .faq-popular-heading{font-size:12px}
+  #faq .faq-popular-list summary{font-size:11px}
+}
