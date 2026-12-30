@@ -3516,36 +3516,71 @@ body.learning-module-open .site-footer { display:none; }
 }
 
 
-/* STEP 3A — TYPOGRAPHY READABILITY REFINEMENT
-   Carefully improves small supporting text without changing the established
-   DM Sans / Manrope pairing, section hierarchy, colours, layouts or behaviour. */
-.learning-card p {
-  font-size: 13px;
-  line-height: 1.65;
+/* STEP 3B — GLOBAL SECONDARY TEXT CONTRAST REFINEMENT
+   Darkens muted text and small metadata for better readability while preserving
+   white text on dark panels, brand colours, heading sizes and component layout. */
+:root {
+  --muted: #53677b;
+  --text-muted: #53677b;
 }
-.step-card p {
-  font-size: 12px;
-  line-height: 1.65;
+
+/* Common secondary copy on light surfaces. */
+.section > p,
+.section .section-intro,
+.section .section-description,
+.section .section-head > p:not(.section-label),
+.path-card p,
+.path-card .path-description,
+.path-card .path-footer,
+.path-card .path-meta,
+.learning-path-card p,
+.learning-path-card small,
+.practice-panel .practice-description,
+.practice-panel .practice-helper,
+.practice-panel .practice-note,
+.practice-panel .transcript-placeholder,
+.practice-panel .sample-response,
+.practice-panel .task-description,
+.assessment-panel .assessment-description,
+.assessment-panel .assessment-helper,
+.card-description,
+.card-meta,
+.card-footer small,
+.resource-card p,
+.resource-card small {
+  color: #53677b;
 }
-.card-meta span,
-.card-meta a {
-  font-size: 10.5px;
-  line-height: 1.45;
+
+/* Small labels and counters: clearer contrast without changing their scale. */
+.path-card .path-number,
+.path-card .path-code,
+.path-card .path-category,
+.path-card .path-footer,
+.activity-counter,
+.activity-count,
+.activity-progress-label,
+.practice-level-label,
+.section .eyebrow:not(.section-label),
+.section .section-kicker {
+  color: #52677a;
 }
-.section-intro {
-  font-size: 13px;
-  line-height: 1.75;
+
+/* Form hints and neutral helper copy on white/light panels. */
+input::placeholder,
+textarea::placeholder,
+select:disabled,
+.form-help,
+.field-hint,
+.helper-text,
+.muted-text {
+  color: #5c7084;
 }
-.eyebrow,
-.section-label {
-  font-size: 10.5px;
-  line-height: 1.45;
-}
-.hero-kicker {
-  font-size: 11px;
-  line-height: 1.5;
-}
-@media (max-width: 820px) {
-  .learning-card p { font-size: 13px; }
-  .step-card p { font-size: 12px; }
+
+/* Keep secondary copy legible on the dark-blue sections; retain the light palette. */
+.practice-intro p,
+.practice-intro .practice-note,
+.assessment-intro p,
+.assessment-intro .assessment-note,
+.about-inner > div > p:not(.section-label) {
+  color: #c6d4e0;
 }
