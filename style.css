@@ -3502,3 +3502,15 @@ body.learning-module-open .site-footer { display:none; }
     grid-template-columns: .58fr 1.42fr;
   }
 }
+
+
+/* STEP 2D — BALANCE THE PRACTICE STUDIO INTRO HEADING
+   A small desktop-only type adjustment helps the heading sit in two lines
+   alongside the wider white practice panel. */
+@media (min-width: 821px) {
+  .practice-intro h2 {
+    font-size: clamp(27px, 2.8vw, 36px);
+    letter-spacing: -1.5px;
+    line-height: 1.16;
+  }
+}
