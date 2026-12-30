@@ -3491,3 +3491,14 @@ body.learning-module-open .site-footer { display:none; }
     width: calc(100% - 24px);
   }
 }
+
+
+/* STEP 2C — SLIGHTLY WIDEN THE PRACTICE STUDIO WHITE PANEL
+   Desktop only: increases the studio panel's share of the two-column layout
+   by about 11%, while preserving the full-width navy background and all
+   existing tablet/mobile stacking rules. */
+@media (min-width: 821px) {
+  .practice-inner {
+    grid-template-columns: .58fr 1.42fr;
+  }
+}
