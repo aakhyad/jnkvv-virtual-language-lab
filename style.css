@@ -3584,3 +3584,44 @@ select:disabled,
 .about-inner > div > p:not(.section-label) {
   color: #c6d4e0;
 }
+
+
+/* STEP 3C — SITE-WIDE SMALL TEXT READABILITY REFINEMENT
+   Subtle contrast lift for secondary labels, helper text and metadata on
+   light surfaces. No font sizes, spacing, component dimensions or behaviour
+   are changed. Existing dark-section and status colours remain intact. */
+:root {
+  --muted: #53677b;
+  --text-muted: #53677b;
+  --color-muted: #53677b;
+}
+
+/* Common small supporting text across learning, resource and information areas. */
+:where(
+  .section-label, .section-kicker, .eyebrow, .overline,
+  .path-card small, .path-card .path-footer,
+  .learning-path-card small, .learning-path-card .card-meta,
+  .card-meta, .card-footer, .card-footer small,
+  .lesson-meta, .lesson-navigation, .lesson-progress,
+  .progress-label, .activity-counter, .activity-count,
+  .activity-progress-label, .practice-level-label,
+  .form-help, .field-hint, .helper-text, .muted-text,
+  .hint-text, .help-text, .supporting-text,
+  .resource-card small, .resource-card .meta,
+  .footer-main small, .footer-bottom,
+  .transcript-placeholder, .practice-note
+) {
+  color: #53677b;
+}
+
+/* Ensure placeholder and instructional text remain readable on light controls. */
+input::placeholder,
+textarea::placeholder {
+  color: #5c7084;
+  opacity: 1;
+}
+
+/* Preserve intentionally light text on the navy/dark feature sections. */
+:where(.practice-intro, .assessment-intro, .about-inner, .footer-main, .footer-bottom) :where(.section-label, .section-kicker, .eyebrow, small, .muted-text, .helper-text, .supporting-text) {
+  color: #c6d4e0;
+}
