@@ -3447,3 +3447,34 @@ body.learning-module-open .site-footer { display:none; }
   .site-header .main-nav { justify-content: flex-end !important; gap: 6px !important; }
   .site-header .header-auth-actions { gap: 8px !important; }
 }
+
+
+/* STEP 2A — DESKTOP CONTENT WIDTH AND ALIGNMENT
+   Widen primary page containers modestly on large screens only.
+   Existing content, section order, card layouts and interactions are unchanged. */
+@media (min-width: 1440px) {
+  .hero-inner,
+  .section {
+    max-width: 1440px;
+  }
+
+  .ribbon-inner,
+  .welcome-inner,
+  .practice-inner,
+  .assessment-inner,
+  .about-inner,
+  .footer-main,
+  .footer-bottom {
+    max-width: 1360px;
+  }
+
+  .hero-inner {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .section {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
