@@ -3449,32 +3449,45 @@ body.learning-module-open .site-footer { display:none; }
 }
 
 
-/* STEP 2A — DESKTOP CONTENT WIDTH AND ALIGNMENT
-   Widen primary page containers modestly on large screens only.
-   Existing content, section order, card layouts and interactions are unchanged. */
-@media (min-width: 1440px) {
-  .hero-inner,
-  .section {
-    max-width: 1440px;
-  }
+/* STEP 2B — CONSISTENT OVERALL CONTENT WIDTH
+   Slightly narrows the principal page containers while keeping full-bleed
+   section backgrounds, existing content, grids and interactions unchanged. */
+:where(.hero-inner, .section, .ribbon-inner, .welcome-inner,
+       .practice-inner, .assessment-inner, .about-inner,
+       .footer-main, .footer-bottom, .spotlight-shell) {
+  box-sizing: border-box;
+  width: calc(100% - 48px);
+}
 
-  .ribbon-inner,
-  .welcome-inner,
-  .practice-inner,
-  .assessment-inner,
-  .about-inner,
-  .footer-main,
-  .footer-bottom {
-    max-width: 1360px;
-  }
+.hero-inner,
+.section,
+.spotlight-shell {
+  max-width: 1200px;
+}
 
-  .hero-inner {
-    padding-left: 40px;
-    padding-right: 40px;
-  }
+.ribbon-inner,
+.welcome-inner,
+.practice-inner,
+.assessment-inner,
+.about-inner,
+.footer-main,
+.footer-bottom {
+  max-width: 1150px;
+}
 
-  .section {
-    padding-left: 40px;
-    padding-right: 40px;
+/* Preserve comfortable gutters on smaller screens; do not constrain backgrounds. */
+@media (max-width: 820px) {
+  :where(.hero-inner, .section, .ribbon-inner, .welcome-inner,
+         .practice-inner, .assessment-inner, .about-inner,
+         .footer-main, .footer-bottom, .spotlight-shell) {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (max-width: 560px) {
+  :where(.hero-inner, .section, .ribbon-inner, .welcome-inner,
+         .practice-inner, .assessment-inner, .about-inner,
+         .footer-main, .footer-bottom, .spotlight-shell) {
+    width: calc(100% - 24px);
   }
 }
